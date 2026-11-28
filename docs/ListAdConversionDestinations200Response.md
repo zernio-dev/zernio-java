@@ -39,6 +39,7 @@
 | AMAZONADS | &quot;amazonads&quot; |
 | HUBSPOT | &quot;hubspot&quot; |
 | SALESFORCE | &quot;salesforce&quot; |
+| MAILCHIMP | &quot;mailchimp&quot; |
 
 
 

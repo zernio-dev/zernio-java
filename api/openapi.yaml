@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.875.0
+  version: 1.878.0
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -15931,6 +15931,7 @@ paths:
           - outbrainads
           - klaviyo
           - attentive
+          - mailchimp
           - impact
           - awin
           - hubspot
@@ -24913,6 +24914,53 @@ paths:
           description: "Klaviyo could not confirm the key right now, so nothing was\
             \ saved (code platform_api_error). Retry in a minute."
       summary: Connect a Klaviyo account
+      tags:
+      - Connect
+      x-resource-group: accounts
+      x-oauth-scopes:
+      - accounts:write
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /v1/connect/mailchimp/credentials:
+    post:
+      description: |
+        Connect Mailchimp with an API key (Profile, Extras, API keys). The key ends with its data center, such as `-us6`.
+
+        Zernio reads the key's account once to check it. Connecting the same account again replaces its key.
+
+        Each event you forward to one of its audiences (`POST /v1/events`, forwarding rules) adds the email as a transactional contact when it is new (an existing member keeps its status), tags it with the event name and records the event on it.
+
+        Requires the Ads add-on.
+      operationId: connectMailchimpCredentials
+      requestBody:
+        content:
+          application/json:
+            example:
+              apiKey: 0123456789abcdef0123456789abcdef-us6
+              profileId: 6507a1b2c3d4e5f6a7b8c9d0
+            schema:
+              $ref: "#/components/schemas/connectMailchimpCredentials_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/connectMailchimpCredentials_200_response"
+          description: Mailchimp account connected
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          description: "Unauthorized, or Mailchimp did not accept the key (code invalid_credentials)."
+        "402":
+          $ref: "#/components/responses/PaymentRequired"
+        "403":
+          description: Ads add-on required.
+        "502":
+          description: "Mailchimp could not confirm the key right now, so nothing\
+            \ was saved (code platform_api_error). Retry in a minute."
+      summary: Connect a Mailchimp account
       tags:
       - Connect
       x-resource-group: accounts
@@ -82690,6 +82738,7 @@ paths:
         - Amazon Ads (`amazonads`) via the Amazon Ads Conversions API (`POST /adsApi/v1/create/events`)
         - HubSpot (`hubspot`): the contact is found by email (created when new) and the conversion is logged as a note on it
         - Salesforce (`salesforce`): the Lead or Contact is found by email (a Lead is created when new) and the conversion is logged as a completed Task on it
+        - Mailchimp (`mailchimp`): the email is added to the audience as a transactional contact (an existing member keeps its status), tagged with the event name, and the conversion is recorded as a contact event
 
         ### `destinationId` per platform
 
@@ -82720,6 +82769,8 @@ paths:
         - HubSpot: the connection's portal id (hub id). Each event needs an unhashed `email`; a new contact also takes `firstName`, `lastName` and `phone`, an existing one is left as it is.
         - Salesforce: the connection's org id. Each event needs an unhashed `email`, searched among Contacts and unconverted Leads; a new person is created the way the connection creates people (a Lead by default).
         - HubSpot and Salesforce never get back events whose source they are, and have no test mode: an event with `testCode` is not sent.
+        - Mailchimp: an audience id (`GET /v1/ads/conversions/destinations` lists the key's audiences). Each event needs an unhashed `email`. No test mode: an event with `testCode` is not sent.
+        - Mailchimp event names keep letters, digits, `-` and `_` (anything else becomes `_`), cut to 30 characters, with `value`, `currency`, `source` and `event_id` as properties.
 
         Callers can list valid destinations via `GET /v1/ads/conversions/destinations`.
 
@@ -83773,6 +83824,7 @@ paths:
       - outbrainads
       - klaviyo
       - attentive
+      - mailchimp
       - impact
       - awin
       - campaignmanager360
@@ -83885,6 +83937,7 @@ paths:
       - outbrainads
       - klaviyo
       - attentive
+      - mailchimp
       - impact
       - awin
       - campaignmanager360
@@ -84648,6 +84701,7 @@ paths:
       - outbrainads
       - klaviyo
       - attentive
+      - mailchimp
       - impact
       - awin
       - campaignmanager360
@@ -133830,6 +133884,7 @@ components:
           - outbrainads
           - klaviyo
           - attentive
+          - mailchimp
           - impact
           - awin
           - google
@@ -172830,6 +172885,43 @@ components:
           type: string
         testAccount:
           type: boolean
+        accountName:
+          type: string
+        redirectUrl:
+          type: string
+    connectMailchimpCredentials_request:
+      properties:
+        apiKey:
+          description: "Mailchimp API key, ending with its data center (e.g. -us6)."
+          type: string
+        name:
+          description: Optional display name for the account.
+          maxLength: 100
+          type: string
+        profileId:
+          description: Your Zernio profile ID
+          type: string
+        state:
+          description: Optional state passthrough for the connect flow.
+          type: string
+        redirect_url:
+          description: "Optional URL to redirect to after a successful connection,\
+            \ echoed back as redirectUrl."
+          type: string
+      required:
+      - apiKey
+      - profileId
+    connectMailchimpCredentials_200_response:
+      example:
+        accountId: accountId
+        mailchimpAccountId: mailchimpAccountId
+        redirectUrl: redirectUrl
+        accountName: accountName
+      properties:
+        accountId:
+          type: string
+        mailchimpAccountId:
+          type: string
         accountName:
           type: string
         redirectUrl:
@@ -232987,6 +233079,7 @@ components:
           - amazonads
           - hubspot
           - salesforce
+          - mailchimp
           type: string
         eventsReceived:
           description: Events accepted by the platform.
@@ -234087,6 +234180,7 @@ components:
           - amazonads
           - hubspot
           - salesforce
+          - mailchimp
           type: string
         eventsSent:
           description: Events the platform accepted.
@@ -235708,6 +235802,7 @@ components:
           - amazonads
           - hubspot
           - salesforce
+          - mailchimp
           - null
           nullable: true
           type: string
@@ -236180,7 +236275,7 @@ components:
         destinationId:
           description: "The platform destination: a pixel, a conversion action, a\
             \ conversion rule, a GA4 web stream measurement id (`G-…`), a HubSpot\
-            \ portal id or a Salesforce org id."
+            \ portal id, a Salesforce org id or a Mailchimp audience id."
           type: string
         eventNames:
           items:
@@ -236910,6 +237005,7 @@ components:
           - amazonads
           - hubspot
           - salesforce
+          - mailchimp
           type: string
         destinations:
           items:

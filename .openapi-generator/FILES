@@ -775,6 +775,8 @@ docs/ConnectKlaviyoCredentialsRequest.md
 docs/ConnectLineCredentials200Response.md
 docs/ConnectLineCredentials200ResponseWebhook.md
 docs/ConnectLineCredentialsRequest.md
+docs/ConnectMailchimpCredentials200Response.md
+docs/ConnectMailchimpCredentialsRequest.md
 docs/ConnectOpenAIAdsCredentials200Response.md
 docs/ConnectOpenAIAdsCredentialsRequest.md
 docs/ConnectOutbrainAdsCredentials200Response.md
@@ -5197,6 +5199,8 @@ src/main/java/dev/zernio/model/ConnectKlaviyoCredentialsRequest.java
 src/main/java/dev/zernio/model/ConnectLineCredentials200Response.java
 src/main/java/dev/zernio/model/ConnectLineCredentials200ResponseWebhook.java
 src/main/java/dev/zernio/model/ConnectLineCredentialsRequest.java
+src/main/java/dev/zernio/model/ConnectMailchimpCredentials200Response.java
+src/main/java/dev/zernio/model/ConnectMailchimpCredentialsRequest.java
 src/main/java/dev/zernio/model/ConnectOpenAIAdsCredentials200Response.java
 src/main/java/dev/zernio/model/ConnectOpenAIAdsCredentialsRequest.java
 src/main/java/dev/zernio/model/ConnectOutbrainAdsCredentials200Response.java
@@ -8695,3 +8699,5 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/ConnectMailchimpCredentials200ResponseTest.java
+src/test/java/dev/zernio/model/ConnectMailchimpCredentialsRequestTest.java

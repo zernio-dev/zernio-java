@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.875.0
+- API version: 1.878.0
 
-- Build date: 2026-11-28T16:48:59.853410682Z[Etc/UTC]
+- Build date: 2026-11-28T17:57:01.509682629Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.875.0</version>
+  <version>1.878.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.875.0"
+compile "dev.zernio:zernio-sdk:1.878.0"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.875.0.jar`
+- `target/zernio-sdk-1.878.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -1325,6 +1325,8 @@ Class | Method | HTTP request | Description
 *ConnectApi* | [**connectKlaviyoCredentialsWithHttpInfo**](docs/ConnectApi.md#connectKlaviyoCredentialsWithHttpInfo) | **POST** /v1/connect/klaviyo/credentials | Connect a Klaviyo account
 *ConnectApi* | [**connectLineCredentials**](docs/ConnectApi.md#connectLineCredentials) | **POST** /v1/connect/line/credentials | Connect LINE Official Account
 *ConnectApi* | [**connectLineCredentialsWithHttpInfo**](docs/ConnectApi.md#connectLineCredentialsWithHttpInfo) | **POST** /v1/connect/line/credentials | Connect LINE Official Account
+*ConnectApi* | [**connectMailchimpCredentials**](docs/ConnectApi.md#connectMailchimpCredentials) | **POST** /v1/connect/mailchimp/credentials | Connect a Mailchimp account
+*ConnectApi* | [**connectMailchimpCredentialsWithHttpInfo**](docs/ConnectApi.md#connectMailchimpCredentialsWithHttpInfo) | **POST** /v1/connect/mailchimp/credentials | Connect a Mailchimp account
 *ConnectApi* | [**connectOpenAIAdsCredentials**](docs/ConnectApi.md#connectOpenAIAdsCredentials) | **POST** /v1/connect/openai-ads/credentials | Connect an OpenAI Ads account
 *ConnectApi* | [**connectOpenAIAdsCredentialsWithHttpInfo**](docs/ConnectApi.md#connectOpenAIAdsCredentialsWithHttpInfo) | **POST** /v1/connect/openai-ads/credentials | Connect an OpenAI Ads account
 *ConnectApi* | [**connectOutbrainAdsCredentials**](docs/ConnectApi.md#connectOutbrainAdsCredentials) | **POST** /v1/connect/outbrain-ads/credentials | Connect an Outbrain marketer
@@ -3696,6 +3698,8 @@ Class | Method | HTTP request | Description
  - [ConnectLineCredentials200Response](docs/ConnectLineCredentials200Response.md)
  - [ConnectLineCredentials200ResponseWebhook](docs/ConnectLineCredentials200ResponseWebhook.md)
  - [ConnectLineCredentialsRequest](docs/ConnectLineCredentialsRequest.md)
+ - [ConnectMailchimpCredentials200Response](docs/ConnectMailchimpCredentials200Response.md)
+ - [ConnectMailchimpCredentialsRequest](docs/ConnectMailchimpCredentialsRequest.md)
  - [ConnectOpenAIAdsCredentials200Response](docs/ConnectOpenAIAdsCredentials200Response.md)
  - [ConnectOpenAIAdsCredentialsRequest](docs/ConnectOpenAIAdsCredentialsRequest.md)
  - [ConnectOutbrainAdsCredentials200Response](docs/ConnectOutbrainAdsCredentials200Response.md)

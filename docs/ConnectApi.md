@@ -34,6 +34,8 @@ All URIs are relative to *https://zernio.com/api*
 | [**connectKlaviyoCredentialsWithHttpInfo**](ConnectApi.md#connectKlaviyoCredentialsWithHttpInfo) | **POST** /v1/connect/klaviyo/credentials | Connect a Klaviyo account |
 | [**connectLineCredentials**](ConnectApi.md#connectLineCredentials) | **POST** /v1/connect/line/credentials | Connect LINE Official Account |
 | [**connectLineCredentialsWithHttpInfo**](ConnectApi.md#connectLineCredentialsWithHttpInfo) | **POST** /v1/connect/line/credentials | Connect LINE Official Account |
+| [**connectMailchimpCredentials**](ConnectApi.md#connectMailchimpCredentials) | **POST** /v1/connect/mailchimp/credentials | Connect a Mailchimp account |
+| [**connectMailchimpCredentialsWithHttpInfo**](ConnectApi.md#connectMailchimpCredentialsWithHttpInfo) | **POST** /v1/connect/mailchimp/credentials | Connect a Mailchimp account |
 | [**connectOpenAIAdsCredentials**](ConnectApi.md#connectOpenAIAdsCredentials) | **POST** /v1/connect/openai-ads/credentials | Connect an OpenAI Ads account |
 | [**connectOpenAIAdsCredentialsWithHttpInfo**](ConnectApi.md#connectOpenAIAdsCredentialsWithHttpInfo) | **POST** /v1/connect/openai-ads/credentials | Connect an OpenAI Ads account |
 | [**connectOutbrainAdsCredentials**](ConnectApi.md#connectOutbrainAdsCredentials) | **POST** /v1/connect/outbrain-ads/credentials | Connect an Outbrain marketer |
@@ -2629,6 +2631,160 @@ ApiResponse<[**ConnectLineCredentials200Response**](ConnectLineCredentials200Res
 | **400** | Invalid request. &#x60;code&#x60; is &#x60;invalid_field_value&#x60; with &#x60;param&#x60; &#x60;channelSecret&#x60; when LINE rejected the Channel ID and Channel secret. |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | The connect token was issued for a different profile or platform (INSUFFICIENT_PERMISSIONS). |  -  |
+
+
+## connectMailchimpCredentials
+
+> ConnectMailchimpCredentials200Response connectMailchimpCredentials(connectMailchimpCredentialsRequest)
+
+Connect a Mailchimp account
+
+Connect Mailchimp with an API key (Profile, Extras, API keys). The key ends with its data center, such as &#x60;-us6&#x60;.  Zernio reads the key&#39;s account once to check it. Connecting the same account again replaces its key.  Each event you forward to one of its audiences (&#x60;POST /v1/events&#x60;, forwarding rules) adds the email as a transactional contact when it is new (an existing member keeps its status), tags it with the event name and records the event on it.  Requires the Ads add-on. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.ConnectApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        ConnectApi apiInstance = new ConnectApi(defaultClient);
+        ConnectMailchimpCredentialsRequest connectMailchimpCredentialsRequest = new ConnectMailchimpCredentialsRequest(); // ConnectMailchimpCredentialsRequest | 
+        try {
+            ConnectMailchimpCredentials200Response result = apiInstance.connectMailchimpCredentials(connectMailchimpCredentialsRequest);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ConnectApi#connectMailchimpCredentials");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **connectMailchimpCredentialsRequest** | [**ConnectMailchimpCredentialsRequest**](ConnectMailchimpCredentialsRequest.md)|  | |
+
+### Return type
+
+[**ConnectMailchimpCredentials200Response**](ConnectMailchimpCredentials200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Mailchimp account connected |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Unauthorized, or Mailchimp did not accept the key (code invalid_credentials). |  -  |
+| **402** | Payment method or enterprise contract required: the authenticated account hit a billing gate before the connection could proceed. Switch on &#x60;reason&#x60; to render the right prompt:  - &#x60;free_tier_exceeded&#x60;: the team has connected more accounts than the free tier allows. Add a payment method to continue (billed per additional connected account). - &#x60;twitter_passthrough&#x60;: connecting an X account requires a card on file, even the 1st one, because X API calls are passed through per call. Prepaid-balance accounts never get it: they pay X calls from the balance. - &#x60;enterprise_required&#x60;: the team&#39;s enterprise contract sets a connected-account cap and it has been reached. Self-service teams have NO cap (the $1/account rate continues at any scale). The user already has a card on file; this gate is about contract terms. - &#x60;card_verification_required&#x60;: the card on file was flagged at add time (prepaid, or issued in a different country than the billing address). A one-time verification charge of &#x60;details.verification_amount_cents&#x60; (USD) is pending; it is credited to the team&#39;s usage balance, not a fee.  **What to do:** redirect the end-user to &#x60;dashboard_url&#x60;.  - &#x60;free_tier_exceeded&#x60;, &#x60;twitter_passthrough&#x60;, &#x60;card_verification_required&#x60;: it opens the Zernio billing page (the add-payment-method drawer, or the verification step). The request succeeds once the card is on file (or verified, or paid). - &#x60;enterprise_required&#x60;: it opens the enterprise contact form (not the billing tab), to adjust the contract&#39;s limit.  |  -  |
+| **403** | Ads add-on required. |  -  |
+| **502** | Mailchimp could not confirm the key right now, so nothing was saved (code platform_api_error). Retry in a minute. |  -  |
+
+## connectMailchimpCredentialsWithHttpInfo
+
+> ApiResponse<ConnectMailchimpCredentials200Response> connectMailchimpCredentials connectMailchimpCredentialsWithHttpInfo(connectMailchimpCredentialsRequest)
+
+Connect a Mailchimp account
+
+Connect Mailchimp with an API key (Profile, Extras, API keys). The key ends with its data center, such as &#x60;-us6&#x60;.  Zernio reads the key&#39;s account once to check it. Connecting the same account again replaces its key.  Each event you forward to one of its audiences (&#x60;POST /v1/events&#x60;, forwarding rules) adds the email as a transactional contact when it is new (an existing member keeps its status), tags it with the event name and records the event on it.  Requires the Ads add-on. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.ConnectApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        ConnectApi apiInstance = new ConnectApi(defaultClient);
+        ConnectMailchimpCredentialsRequest connectMailchimpCredentialsRequest = new ConnectMailchimpCredentialsRequest(); // ConnectMailchimpCredentialsRequest | 
+        try {
+            ApiResponse<ConnectMailchimpCredentials200Response> response = apiInstance.connectMailchimpCredentialsWithHttpInfo(connectMailchimpCredentialsRequest);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ConnectApi#connectMailchimpCredentials");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **connectMailchimpCredentialsRequest** | [**ConnectMailchimpCredentialsRequest**](ConnectMailchimpCredentialsRequest.md)|  | |
+
+### Return type
+
+ApiResponse<[**ConnectMailchimpCredentials200Response**](ConnectMailchimpCredentials200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Mailchimp account connected |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Unauthorized, or Mailchimp did not accept the key (code invalid_credentials). |  -  |
+| **402** | Payment method or enterprise contract required: the authenticated account hit a billing gate before the connection could proceed. Switch on &#x60;reason&#x60; to render the right prompt:  - &#x60;free_tier_exceeded&#x60;: the team has connected more accounts than the free tier allows. Add a payment method to continue (billed per additional connected account). - &#x60;twitter_passthrough&#x60;: connecting an X account requires a card on file, even the 1st one, because X API calls are passed through per call. Prepaid-balance accounts never get it: they pay X calls from the balance. - &#x60;enterprise_required&#x60;: the team&#39;s enterprise contract sets a connected-account cap and it has been reached. Self-service teams have NO cap (the $1/account rate continues at any scale). The user already has a card on file; this gate is about contract terms. - &#x60;card_verification_required&#x60;: the card on file was flagged at add time (prepaid, or issued in a different country than the billing address). A one-time verification charge of &#x60;details.verification_amount_cents&#x60; (USD) is pending; it is credited to the team&#39;s usage balance, not a fee.  **What to do:** redirect the end-user to &#x60;dashboard_url&#x60;.  - &#x60;free_tier_exceeded&#x60;, &#x60;twitter_passthrough&#x60;, &#x60;card_verification_required&#x60;: it opens the Zernio billing page (the add-payment-method drawer, or the verification step). The request succeeds once the card is on file (or verified, or paid). - &#x60;enterprise_required&#x60;: it opens the enterprise contact form (not the billing tab), to adjust the contract&#39;s limit.  |  -  |
+| **403** | Ads add-on required. |  -  |
+| **502** | Mailchimp could not confirm the key right now, so nothing was saved (code platform_api_error). Retry in a minute. |  -  |
 
 
 ## connectOpenAIAdsCredentials

@@ -78,6 +78,7 @@
 | OUTBRAINADS | &quot;outbrainads&quot; |
 | KLAVIYO | &quot;klaviyo&quot; |
 | ATTENTIVE | &quot;attentive&quot; |
+| MAILCHIMP | &quot;mailchimp&quot; |
 | IMPACT | &quot;impact&quot; |
 | AWIN | &quot;awin&quot; |
 | GOOGLE | &quot;google&quot; |
