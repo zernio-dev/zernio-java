@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.879.0
+- API version: 1.880.0
 
-- Build date: 2026-11-28T20:19:24.540220584Z[Etc/UTC]
+- Build date: 2026-11-28T23:14:18.006096853Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.879.0</version>
+  <version>1.880.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.879.0"
+compile "dev.zernio:zernio-sdk:1.880.0"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.879.0.jar`
+- `target/zernio-sdk-1.880.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -163,6 +163,8 @@ Class | Method | HTTP request | Description
 *AccountSettingsApi* | [**getTelegramCommandsWithHttpInfo**](docs/AccountSettingsApi.md#getTelegramCommandsWithHttpInfo) | **GET** /v1/accounts/{accountId}/telegram-commands | Get TG bot commands
 *AccountSettingsApi* | [**getWechatServerConfig**](docs/AccountSettingsApi.md#getWechatServerConfig) | **GET** /v1/accounts/{accountId}/wechat-server-config | Get WeChat server config
 *AccountSettingsApi* | [**getWechatServerConfigWithHttpInfo**](docs/AccountSettingsApi.md#getWechatServerConfigWithHttpInfo) | **GET** /v1/accounts/{accountId}/wechat-server-config | Get WeChat server config
+*AccountSettingsApi* | [**listFacebookAlbums**](docs/AccountSettingsApi.md#listFacebookAlbums) | **GET** /v1/accounts/{accountId}/facebook-albums | List a Facebook Page&#39;s photo albums
+*AccountSettingsApi* | [**listFacebookAlbumsWithHttpInfo**](docs/AccountSettingsApi.md#listFacebookAlbumsWithHttpInfo) | **GET** /v1/accounts/{accountId}/facebook-albums | List a Facebook Page&#39;s photo albums
 *AccountSettingsApi* | [**listFacebookBlockedUsers**](docs/AccountSettingsApi.md#listFacebookBlockedUsers) | **GET** /v1/accounts/{accountId}/facebook-blocked-users | List the people blocked on a Facebook Page
 *AccountSettingsApi* | [**listFacebookBlockedUsersWithHttpInfo**](docs/AccountSettingsApi.md#listFacebookBlockedUsersWithHttpInfo) | **GET** /v1/accounts/{accountId}/facebook-blocked-users | List the people blocked on a Facebook Page
 *AccountSettingsApi* | [**setInstagramIceBreakers**](docs/AccountSettingsApi.md#setInstagramIceBreakers) | **PUT** /v1/accounts/{accountId}/instagram-ice-breakers | Set IG ice breakers
@@ -4384,6 +4386,7 @@ Class | Method | HTTP request | Description
  - [ExternalPostSummary](docs/ExternalPostSummary.md)
  - [ExternalPostSummaryAnalytics](docs/ExternalPostSummaryAnalytics.md)
  - [ExternalPostWebhookPost](docs/ExternalPostWebhookPost.md)
+ - [FacebookAlbum](docs/FacebookAlbum.md)
  - [FacebookBlockedUser](docs/FacebookBlockedUser.md)
  - [FacebookBlockedUserRef](docs/FacebookBlockedUserRef.md)
  - [FacebookOrInstagramPost](docs/FacebookOrInstagramPost.md)
@@ -5447,6 +5450,7 @@ Class | Method | HTTP request | Description
  - [ListEvents200Response](docs/ListEvents200Response.md)
  - [ListEvents200ResponseEventsInner](docs/ListEvents200ResponseEventsInner.md)
  - [ListEvents200ResponseEventsInnerAllOfDeliveriesInner](docs/ListEvents200ResponseEventsInnerAllOfDeliveriesInner.md)
+ - [ListFacebookAlbums200Response](docs/ListFacebookAlbums200Response.md)
  - [ListFacebookBlockedUsers200Response](docs/ListFacebookBlockedUsers200Response.md)
  - [ListFacebookPages200Response](docs/ListFacebookPages200Response.md)
  - [ListFacebookPages200ResponsePagesInner](docs/ListFacebookPages200ResponsePagesInner.md)

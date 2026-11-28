@@ -1472,6 +1472,7 @@ docs/ExternalPostMediaItem.md
 docs/ExternalPostSummary.md
 docs/ExternalPostSummaryAnalytics.md
 docs/ExternalPostWebhookPost.md
+docs/FacebookAlbum.md
 docs/FacebookBlockedUser.md
 docs/FacebookBlockedUserRef.md
 docs/FacebookOrInstagramPost.md
@@ -2552,6 +2553,7 @@ docs/ListEventNames200ResponseNamesInner.md
 docs/ListEvents200Response.md
 docs/ListEvents200ResponseEventsInner.md
 docs/ListEvents200ResponseEventsInnerAllOfDeliveriesInner.md
+docs/ListFacebookAlbums200Response.md
 docs/ListFacebookBlockedUsers200Response.md
 docs/ListFacebookPages200Response.md
 docs/ListFacebookPages200ResponsePagesInner.md
@@ -5885,6 +5887,7 @@ src/main/java/dev/zernio/model/ExternalPostMediaItem.java
 src/main/java/dev/zernio/model/ExternalPostSummary.java
 src/main/java/dev/zernio/model/ExternalPostSummaryAnalytics.java
 src/main/java/dev/zernio/model/ExternalPostWebhookPost.java
+src/main/java/dev/zernio/model/FacebookAlbum.java
 src/main/java/dev/zernio/model/FacebookBlockedUser.java
 src/main/java/dev/zernio/model/FacebookBlockedUserRef.java
 src/main/java/dev/zernio/model/FacebookOrInstagramPost.java
@@ -6948,6 +6951,7 @@ src/main/java/dev/zernio/model/ListEventNames200ResponseNamesInner.java
 src/main/java/dev/zernio/model/ListEvents200Response.java
 src/main/java/dev/zernio/model/ListEvents200ResponseEventsInner.java
 src/main/java/dev/zernio/model/ListEvents200ResponseEventsInnerAllOfDeliveriesInner.java
+src/main/java/dev/zernio/model/ListFacebookAlbums200Response.java
 src/main/java/dev/zernio/model/ListFacebookBlockedUsers200Response.java
 src/main/java/dev/zernio/model/ListFacebookPages200Response.java
 src/main/java/dev/zernio/model/ListFacebookPages200ResponsePagesInner.java
@@ -8699,3 +8703,5 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/FacebookAlbumTest.java
+src/test/java/dev/zernio/model/ListFacebookAlbums200ResponseTest.java

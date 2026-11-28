@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.879.0
+  version: 1.880.0
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -26931,6 +26931,102 @@ paths:
       x-oauth-scopes:
       - accounts:write
       x-content-type: application/json
+      x-accepts:
+      - application/json
+  /v1/accounts/{accountId}/facebook-albums:
+    get:
+      description: |
+        Returns the photo albums of the Page selected on a `facebook` account, as Meta
+        returns them from the Page's `albums` edge.
+
+        Cursor-paginated: pass `nextCursor` from the previous response as `cursor` to read
+        the next page. `nextCursor` is null when there are no more pages. Meta does not say
+        whether a page is the last one, so the final page can come back empty with
+        `nextCursor` null.
+      operationId: listFacebookAlbums
+      parameters:
+      - description: The ID of a connected Facebook account.
+        explode: false
+        in: path
+        name: accountId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - description: Page size.
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 25
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      - description: The `nextCursor` of the previous page.
+        explode: true
+        in: query
+        name: cursor
+        required: false
+        schema:
+          maxLength: 1000
+          minLength: 1
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/listFacebookAlbums_200_response"
+          description: One page of the Page's albums
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: "Invalid accountId, limit or cursor, an account on another\
+            \ platform (`platform_not_supported`), or Meta refused the request (`platform_api_error`)."
+          x-summary: "A parameter is invalid, the account is on another platform,\
+            \ or Meta refused the request."
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: "The API key is not scoped to this account, or Meta refused\
+            \ the request (`platform_api_error`, for example a missing permission)."
+          x-summary: "The API key is not scoped to this account, or Meta refused the\
+            \ request: use a permitted key or a Page role that can manage the Page."
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: The account is not reachable by the caller (`account_not_found`).
+        "409":
+          $ref: "#/components/responses/AccountConnectionRequired"
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: The connection has no Facebook Page selected (`linked_account_required`).
+            Select a Page or reconnect the account.
+          x-summary: "The connection has no Facebook Page selected: select a Page\
+            \ or reconnect the account."
+      security:
+      - bearerAuth: []
+      summary: List a Facebook Page's photo albums
+      tags:
+      - Account Settings
+      x-resource-group: accounts
+      x-oauth-scopes:
+      - accounts:read
+      - accounts:write
       x-accepts:
       - application/json
   /v1/accounts/{accountId}/linkedin-organizations:
@@ -128172,6 +128268,38 @@ components:
       - permalinkUrl
       - pictureUrl
       - taggedTime
+    FacebookAlbum:
+      example:
+        name: name
+        count: 0
+        description: description
+        createdTime: createdTime
+        id: id
+      properties:
+        id:
+          description: Facebook album ID.
+          type: string
+        name:
+          description: Album title.
+          nullable: true
+          type: string
+        description:
+          nullable: true
+          type: string
+        count:
+          description: Approximate number of photos in the album as Meta counts them.
+          nullable: true
+          type: integer
+        createdTime:
+          description: Creation time as Meta returns it (ISO 8601).
+          nullable: true
+          type: string
+      required:
+      - count
+      - createdTime
+      - description
+      - id
+      - name
     FacebookBlockedUser:
       example:
         name: name
@@ -174512,6 +174640,33 @@ components:
             type: string
           description: "Replaces the opening hours. Keys are `{day}_{slot}_{open|close}`\
             \ with day `mon` to `sun` and slot 1 or 2, values are 24h `HH:MM` times."
+    listFacebookAlbums_200_response:
+      example:
+        nextCursor: nextCursor
+        data:
+        - name: name
+          count: 0
+          description: description
+          createdTime: createdTime
+          id: id
+        - name: name
+          count: 0
+          description: description
+          createdTime: createdTime
+          id: id
+      properties:
+        data:
+          items:
+            $ref: "#/components/schemas/FacebookAlbum"
+          type: array
+        nextCursor:
+          description: Pass as `cursor` to read the next page. Null when there are
+            no more pages.
+          nullable: true
+          type: string
+      required:
+      - data
+      - nextCursor
     getLinkedInOrganizations_200_response_organizations_inner:
       example:
         vanityName: vanityName
