@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.878.1
+  version: 1.879.0
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -27217,10 +27217,10 @@ paths:
       - application/json
   /v1/accounts/{accountId}/linkedin-post-analytics:
     get:
-      description: Returns analytics for a specific LinkedIn post by URN. Works for
-        both personal and organization accounts. Saves and sends are only populated
-        for personal accounts (LinkedIn does not expose these metrics on the organization
-        analytics endpoint).
+      description: "Returns analytics for a specific LinkedIn post by URN. Works for\
+        \ both personal and organization accounts. Saves, sends, profile views and\
+        \ follows are only populated for personal accounts (LinkedIn does not expose\
+        \ these metrics on the organization analytics endpoint)."
       operationId: getLinkedInPostAnalytics
       parameters:
       - description: The ID of the LinkedIn account
@@ -27258,9 +27258,11 @@ paths:
                   shares: 12
                   saves: 48
                   sends: 9
-                  clicks: 0
+                  clicks: 31
+                  profileViews: 14
+                  follows: 3
                   views: 1250
-                  engagementRate: 6.22
+                  engagementRate: 5.15
                 lastUpdated: 2025-01-15T10:30:00.000Z
               schema:
                 $ref: "#/components/schemas/getLinkedInPostAnalytics_200_response"
@@ -134799,7 +134801,7 @@ components:
           description: |-
             Accounts that started following from this post.
 
-            - Reported for Instagram feed posts and stories (organic follows), Facebook Reels (Meta post_video_followers) and the TikTok business lane.
+            - Reported for Instagram feed posts and stories (organic follows), Facebook Reels (Meta post_video_followers), the TikTok business lane and LinkedIn personal posts.
             - Null on Instagram Reels and non-Reels video, and on Facebook posts that are not Reels, where Meta does not expose this metric for the media.
             - 0 for other platforms.
           example: 0
@@ -134837,10 +134839,13 @@ components:
           example: 0
           type: number
         profileViews:
-          description: "Instagram feed posts (images and carousels; 0 on Reels and\
-            \ Stories) and TikTok accounts connected through the TikTok for Business\
-            \ app: profile views from users who reached the profile through this post\
-            \ (TikTok T+24-48h). 0 for other platforms."
+          description: |-
+            Profile views from users who reached the profile through this post.
+
+            - Instagram feed posts (images and carousels; 0 on Reels and Stories).
+            - TikTok accounts connected through the TikTok for Business app (T+24-48h).
+            - LinkedIn personal posts (0 on organization posts).
+            - 0 for other platforms.
           example: 0
           type: integer
         websiteClicks:
@@ -161521,9 +161526,9 @@ components:
           type: integer
         follows:
           description: "Follows attributed to the post on this date (Instagram feed\
-            \ and stories, Facebook Reels, TikTok business lane). Null on Instagram\
-            \ Reels and video and on Facebook posts that are not Reels, where Meta\
-            \ has no follows metric; 0 on other platforms."
+            \ and stories, Facebook Reels, TikTok business lane, LinkedIn personal\
+            \ posts). Null on Instagram Reels and video and on Facebook posts that\
+            \ are not Reels, where Meta has no follows metric; 0 on other platforms."
           nullable: true
           type: integer
         completionRate:
@@ -161532,8 +161537,8 @@ components:
           type: number
         profileViews:
           description: "Instagram feed posts (images and carousels; 0 on Reels and\
-            \ Stories) and TikTok business lane: profile views attributed to the post\
-            \ on this date; 0 elsewhere"
+            \ Stories), TikTok business lane and LinkedIn personal posts: profile\
+            \ views attributed to the post on this date; 0 elsewhere"
           type: integer
         websiteClicks:
           description: "TikTok business lane: website-link clicks attributed to the\
@@ -174579,13 +174584,15 @@ components:
     getLinkedInPostAnalytics_200_response_analytics:
       example:
         shares: 5
-        engagementRate: 2.027123023002322
+        engagementRate: 7.386281948385884
         comments: 5
         saves: 2
         reach: 6
+        follows: 2
         clicks: 9
+        profileViews: 3
         impressions: 0
-        views: 3
+        views: 4
         likes: 1
         sends: 7
       properties:
@@ -174613,7 +174620,16 @@ components:
             only; 0 for organization accounts)
           type: integer
         clicks:
-          description: Clicks on the post (organization accounts only)
+          description: "Organization accounts: all clicks on the post (LinkedIn clickCount).\
+            \ Personal accounts: clicks on links in the post."
+          type: integer
+        profileViews:
+          description: Profile views that came from the post (personal accounts only;
+            0 for organization accounts)
+          type: integer
+        follows:
+          description: Follows gained from the post (personal accounts only; 0 for
+            organization accounts)
           type: integer
         views:
           description: Video views (video posts only)
@@ -174630,13 +174646,15 @@ components:
       example:
         analytics:
           shares: 5
-          engagementRate: 2.027123023002322
+          engagementRate: 7.386281948385884
           comments: 5
           saves: 2
           reach: 6
+          follows: 2
           clicks: 9
+          profileViews: 3
           impressions: 0
-          views: 3
+          views: 4
           likes: 1
           sends: 7
         accountId: accountId
@@ -263350,7 +263368,8 @@ components:
           type: integer
         follows:
           description: "Follows attributed to this post (Instagram feed and stories,\
-            \ Facebook Reels, TikTok business lane)"
+            \ Facebook Reels, TikTok business lane, LinkedIn personal posts; 0 on\
+            \ LinkedIn organization posts)"
           type: integer
         igReelsAvgWatchTime:
           description: "Average watch time per play, in milliseconds (Instagram Reels,\
@@ -263371,7 +263390,8 @@ components:
           type: number
         profileViews:
           description: "Instagram feed posts (images and carousels; 0 on Reels and\
-            \ Stories) and TikTok business lane: profile views attributed to the post"
+            \ Stories), TikTok business lane and LinkedIn personal posts: profile\
+            \ views attributed to the post"
           type: integer
         websiteClicks:
           description: "TikTok business lane: website-link clicks attributed to the\
