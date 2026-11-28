@@ -49,6 +49,8 @@
 | CAMPAIGNMANAGER360 | &quot;campaignmanager360&quot; |
 | TRADEDESKADS | &quot;tradedeskads&quot; |
 | AMAZONADS | &quot;amazonads&quot; |
+| HUBSPOT | &quot;hubspot&quot; |
+| SALESFORCE | &quot;salesforce&quot; |
 
 
 
