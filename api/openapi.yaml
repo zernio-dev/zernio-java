@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.881.2
+  version: 1.881.3
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -232754,7 +232754,9 @@ components:
           maxLength: 100
           type: string
         sourceAudienceId:
-          description: Required for lookalike audiences
+          description: "Required for lookalike audiences. The seed audience: its id\
+            \ on the ad platform, or the Zernio audience id this endpoint returned\
+            \ (it must be in the same ad account and already exist on the platform)."
           type: string
         country:
           description: "2-letter code, required for lookalike audiences"
