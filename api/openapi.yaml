@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.881.1
+  version: 1.881.2
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -118257,13 +118257,7 @@ components:
       - currency
       - submissions
       - totals
-    CreatorCampaignCaps:
-      example:
-        maxAccountsPerParticipant: 1
-        maxSubmissionsPerParticipantPerDay: 1
-        maxXReadSpendCents: 1
-        authenticityThreshold: 73.86281948385884
-        maxParticipants: 1
+    CreatorCampaignCapsInput:
       properties:
         maxParticipants:
           description: Invites and joins past this count answer 403.
@@ -118291,12 +118285,21 @@ components:
           minimum: 1
           type: integer
         authenticityThreshold:
-          description: A submission whose authenticity score falls below this is flagged
-            `low_authenticity`. It is never rejected automatically. Defaults to 40
-            on create.
+          description: "A submission whose authenticity score falls below this is\
+            \ flagged `low_authenticity`. It is never rejected automatically. Defaults\
+            \ to 40 on create, whether `caps` is left out or sent without it."
           maximum: 100
           minimum: 0
           type: number
+    CreatorCampaignCaps:
+      allOf:
+      - $ref: "#/components/schemas/CreatorCampaignCapsInput"
+      example:
+        maxAccountsPerParticipant: 1
+        maxSubmissionsPerParticipantPerDay: 1
+        maxXReadSpendCents: 1
+        authenticityThreshold: 73.86281948385884
+        maxParticipants: 1
       required:
       - authenticityThreshold
     CreatorCampaignBranding:
@@ -118720,9 +118723,10 @@ components:
           $ref: "#/components/schemas/CreatorCampaignEconomics"
         caps:
           allOf:
-          - $ref: "#/components/schemas/CreatorCampaignCaps"
+          - $ref: "#/components/schemas/CreatorCampaignCapsInput"
           description: "Omitted, the campaign starts with authenticityThreshold 40\
-            \ and no other caps."
+            \ and no other caps. Sent without `authenticityThreshold`, that one starts\
+            \ at 40 too."
         platforms:
           description: "Platforms creators may post on. At least one is needed to\
             \ activate. `twitter` (X) needs usage-based billing: X reads are billed\

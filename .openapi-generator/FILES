@@ -1243,6 +1243,7 @@ docs/CreatorCampaignAdResultsTotals.md
 docs/CreatorCampaignAutoPayout.md
 docs/CreatorCampaignBranding.md
 docs/CreatorCampaignCaps.md
+docs/CreatorCampaignCapsInput.md
 docs/CreatorCampaignCommissionTerms.md
 docs/CreatorCampaignEconomics.md
 docs/CreatorCampaignEconomicsAdPerformance.md
@@ -5664,6 +5665,7 @@ src/main/java/dev/zernio/model/CreatorCampaignAdResultsTotals.java
 src/main/java/dev/zernio/model/CreatorCampaignAutoPayout.java
 src/main/java/dev/zernio/model/CreatorCampaignBranding.java
 src/main/java/dev/zernio/model/CreatorCampaignCaps.java
+src/main/java/dev/zernio/model/CreatorCampaignCapsInput.java
 src/main/java/dev/zernio/model/CreatorCampaignCommissionTerms.java
 src/main/java/dev/zernio/model/CreatorCampaignEconomics.java
 src/main/java/dev/zernio/model/CreatorCampaignEconomicsAdPerformance.java
@@ -8703,3 +8705,4 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/CreatorCampaignCapsInputTest.java

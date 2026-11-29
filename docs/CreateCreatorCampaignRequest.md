@@ -11,7 +11,7 @@
 |**name** | **String** |  |  |
 |**brandName** | **String** |  |  |
 |**economics** | [**CreatorCampaignEconomics**](CreatorCampaignEconomics.md) |  |  |
-|**caps** | [**CreatorCampaignCaps**](CreatorCampaignCaps.md) | Omitted, the campaign starts with authenticityThreshold 40 and no other caps. |  [optional] |
+|**caps** | [**CreatorCampaignCapsInput**](CreatorCampaignCapsInput.md) | Omitted, the campaign starts with authenticityThreshold 40 and no other caps. Sent without &#x60;authenticityThreshold&#x60;, that one starts at 40 too. |  [optional] |
 |**platforms** | [**List&lt;PlatformsEnum&gt;**](#List&lt;PlatformsEnum&gt;) | Platforms creators may post on. At least one is needed to activate. &#x60;twitter&#x60; (X) needs usage-based billing: X reads are billed at cost, up to &#x60;caps.maxXReadSpendCents&#x60;, and X views are the post&#39;s impressions. &#x60;facebook&#x60; takes Page reels and videos only. |  [optional] |
 |**contentRules** | **String** |  |  [optional] |
 |**startsAt** | **OffsetDateTime** |  |  [optional] |
