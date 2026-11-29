@@ -1473,7 +1473,7 @@ No authorization required
 
 Start connecting a creator account
 
-Returns the URL that connects one of the creator&#39;s own social accounts, read-only, so their posts can be verified. Only the campaign&#39;s platforms are accepted.  &#x60;authUrl&#x60; opens the welcome screen in the campaign&#39;s brand, then the platform&#39;s sign-in.  The creator comes back to their participant page, or to the connect window&#39;s result screen when &#x60;windowUrl&#x60; is sent. 
+Returns the URL that connects one of the creator&#39;s own social accounts, read-only, so their posts can be verified. Only the campaign&#39;s platforms are accepted.  &#x60;authUrl&#x60; opens the welcome screen in the campaign&#39;s brand, then the platform&#39;s sign-in.  The creator comes back to their participant page, or to the connect window&#39;s result screen when &#x60;windowUrl&#x60; is sent.  With &#x60;returnUrl&#x60; the creator ends on your site instead, once the account is saved. We add &#x60;zernio_status&#x60; (&#x60;connected&#x60; or &#x60;failed&#x60;), &#x60;zernio_platform&#x60; and, on a failure, &#x60;zernio_error&#x60; (a short code such as &#x60;access_denied&#x60; or &#x60;connect_expired&#x60;).  Treat them as a hint for what to show: read the portal (&#x60;GET /public/creator-campaigns/{token}&#x60;) for the connected accounts. The origin is checked again at that moment, so a &#x60;returnUrl&#x60; whose origin you removed from the campaign ends on our participant page.  While the campaign&#39;s &#x60;hostedJoinPage&#x60; is false, a connect without &#x60;returnUrl&#x60; ends on the campaign&#39;s &#x60;creatorPortalUrl&#x60; with the same parameters. 
 
 ### Example
 
@@ -1533,7 +1533,7 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Authorization URL. |  -  |
-| **400** | The platform or &#x60;windowUrl&#x60; is not accepted (&#x60;invalid_field_value&#x60;), the campaign allows no more connected accounts, or the campaign has ended (&#x60;invalid_resource_state&#x60;). |  -  |
+| **400** | The platform, &#x60;windowUrl&#x60; or &#x60;returnUrl&#x60; is not accepted (&#x60;invalid_field_value&#x60;), the campaign allows no more connected accounts, or the campaign has ended (&#x60;invalid_resource_state&#x60;). |  -  |
 | **404** | The token is malformed, unknown or expired. Every case answers the same, so a link can never be probed. |  -  |
 | **409** | The creator&#39;s participation was suspended or removed (&#x60;invalid_resource_state&#x60;). |  -  |
 
@@ -1543,7 +1543,7 @@ No authorization required
 
 Start connecting a creator account
 
-Returns the URL that connects one of the creator&#39;s own social accounts, read-only, so their posts can be verified. Only the campaign&#39;s platforms are accepted.  &#x60;authUrl&#x60; opens the welcome screen in the campaign&#39;s brand, then the platform&#39;s sign-in.  The creator comes back to their participant page, or to the connect window&#39;s result screen when &#x60;windowUrl&#x60; is sent. 
+Returns the URL that connects one of the creator&#39;s own social accounts, read-only, so their posts can be verified. Only the campaign&#39;s platforms are accepted.  &#x60;authUrl&#x60; opens the welcome screen in the campaign&#39;s brand, then the platform&#39;s sign-in.  The creator comes back to their participant page, or to the connect window&#39;s result screen when &#x60;windowUrl&#x60; is sent.  With &#x60;returnUrl&#x60; the creator ends on your site instead, once the account is saved. We add &#x60;zernio_status&#x60; (&#x60;connected&#x60; or &#x60;failed&#x60;), &#x60;zernio_platform&#x60; and, on a failure, &#x60;zernio_error&#x60; (a short code such as &#x60;access_denied&#x60; or &#x60;connect_expired&#x60;).  Treat them as a hint for what to show: read the portal (&#x60;GET /public/creator-campaigns/{token}&#x60;) for the connected accounts. The origin is checked again at that moment, so a &#x60;returnUrl&#x60; whose origin you removed from the campaign ends on our participant page.  While the campaign&#39;s &#x60;hostedJoinPage&#x60; is false, a connect without &#x60;returnUrl&#x60; ends on the campaign&#39;s &#x60;creatorPortalUrl&#x60; with the same parameters. 
 
 ### Example
 
@@ -1606,7 +1606,7 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Authorization URL. |  -  |
-| **400** | The platform or &#x60;windowUrl&#x60; is not accepted (&#x60;invalid_field_value&#x60;), the campaign allows no more connected accounts, or the campaign has ended (&#x60;invalid_resource_state&#x60;). |  -  |
+| **400** | The platform, &#x60;windowUrl&#x60; or &#x60;returnUrl&#x60; is not accepted (&#x60;invalid_field_value&#x60;), the campaign allows no more connected accounts, or the campaign has ended (&#x60;invalid_resource_state&#x60;). |  -  |
 | **404** | The token is malformed, unknown or expired. Every case answers the same, so a link can never be probed. |  -  |
 | **409** | The creator&#39;s participation was suspended or removed (&#x60;invalid_resource_state&#x60;). |  -  |
 

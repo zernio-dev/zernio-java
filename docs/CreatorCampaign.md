@@ -36,6 +36,9 @@
 |**storeAccountId** | **String** | The connected store (Shopify or WooCommerce) whose orders pay commission and whose products creators can ask as samples. Null when the campaign has neither. |  |
 |**sampleProducts** | [**List&lt;CreatorCampaignSampleProduct&gt;**](CreatorCampaignSampleProduct.md) | Products creators can ask a free sample of. |  |
 |**sampleContentDueDays** | **Integer** | Days after a sample is approved before a creator with no post since shows as owing content (&#x60;contentOwed&#x60;). |  |
+|**creatorReturnOrigins** | **List&lt;String&gt;** | Origins (&#x60;https://brand.com&#x60;) the creator portal endpoints may send a creator back to with &#x60;returnUrl&#x60;. |  |
+|**hostedJoinPage** | **Boolean** | False when you run your own creator area: our join pages then only point creators to &#x60;creatorPortalUrl&#x60;. |  |
+|**creatorPortalUrl** | **String** | Your creator area, linked from our join pages while &#x60;hostedJoinPage&#x60; is false. |  |
 |**createdAt** | **OffsetDateTime** |  |  |
 |**updatedAt** | **OffsetDateTime** |  |  |
 |**hasOpenInvite** | **Boolean** | True once an open invite link was created. The link itself is returned only when it is created. |  |
