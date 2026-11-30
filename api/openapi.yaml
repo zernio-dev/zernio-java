@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.883.1
+  version: 1.884.0
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -80250,7 +80250,7 @@ paths:
         - `income`: the household-income tiers the platform can target (Meta, TikTok, Google) (details below)
         - `language`: Google-only
         - `workPosition`, `workEmployer`, `workIndustry`: the Meta-only work demographics, whose ids feed `TargetingSpec.workPositions`/`workEmployers`/`workIndustries`
-        - `industry`, `jobFunction`, `seniority`, `companySize`, `skill`: the LinkedIn-only B2B facets, whose URNs feed `TargetingSpec.industries`/`jobFunctions`/`seniorities`/`companySizes`/`skills`
+        - `industry`, `jobFunction`, `jobTitle`, `seniority`, `companySize`, `skill`: the LinkedIn-only B2B facets, whose URNs feed `TargetingSpec.industries`/`jobFunctions`/`jobTitles`/`seniorities`/`companySizes`/`skills`
         - `community`: Reddit only. Subreddits matching `q`. The id is the subreddit name for `TargetingSpec.communities` / `excludedCommunities`, `platformId` is Reddit's own id, and `audienceSize` its subscriber count when Reddit reports it
         - `conversationKeyword`: Reddit only. Reddit's keyword suggestions for the seed `q`. The id is the keyword for `TargetingSpec.conversationKeywords` / `excludedConversationKeywords`
 
@@ -80336,15 +80336,16 @@ paths:
 
         ### LinkedIn B2B
 
-        LinkedIn B2B searches (`industry`, `jobFunction`, `seniority`, `companySize`, `skill`) return the full URN to pass straight back, so no URN id fragment has to be assembled by hand:
+        LinkedIn B2B searches (`industry`, `jobFunction`, `jobTitle`, `seniority`, `companySize`, `skill`) return the full URN to pass straight back, so no URN id fragment has to be assembled by hand:
 
         - `urn:li:industry:4`
         - `urn:li:function:8`
+        - `urn:li:title:9`
         - `urn:li:seniority:6`
         - `urn:li:staffCountRange:(51,200)`
         - `urn:li:skill:1346`
 
-        Only `industry` and `skill` are server-side name searches (LinkedIn's typeahead finder).
+        Only `industry`, `jobTitle` and `skill` are server-side name searches (LinkedIn's typeahead finder).
 
         LinkedIn exposes no typeahead for job functions, seniorities and company sizes. Zernio fetches each whole table (26, 10 and 9 entries), caches it, and does the matching, ranking and `limit` cutoff itself. Those three never carry `audienceSize`.
 
@@ -80433,7 +80434,7 @@ paths:
           - `income`: resolves the normalized income tiers.
           - `language`: resolves Google's targetable language_constant table (Google only).
           - `workPosition`/`workEmployer`/`workIndustry`: resolve Meta work demographics.
-          - `industry`/`jobFunction`/`seniority`/`companySize`/`skill`: resolve LinkedIn B2B facets (LinkedIn only).
+          - `industry`/`jobFunction`/`jobTitle`/`seniority`/`companySize`/`skill`: resolve LinkedIn B2B facets (LinkedIn only). `jobTitle` returns `urn:li:title:*` URNs for `targeting.jobTitles`.
         explode: true
         in: query
         name: dimension
@@ -80454,6 +80455,7 @@ paths:
           - workIndustry
           - industry
           - jobFunction
+          - jobTitle
           - seniority
           - companySize
           - skill
@@ -144524,10 +144526,9 @@ components:
           type: array
         jobTitles:
           description: "LinkedIn B2B only. Job title id fragments, or the full urn:li:title:*\
-            \ URN from LinkedIn's adTargetingEntities typeahead on the titles facet.\
-            \ /v1/ads/targeting/search has no title dimension. Values are ORed. Cannot\
-            \ be combined with seniorities or jobFunctions: POST /v1/ads/create and\
-            \ /v1/ads/boost return 400 mutually_exclusive_fields, and on targeting\
+            \ URN from /v1/ads/targeting/search?dimension=jobTitle. Values are ORed.\
+            \ Cannot be combined with seniorities or jobFunctions: POST /v1/ads/create\
+            \ and /v1/ads/boost return 400 mutually_exclusive_fields, and on targeting\
             \ updates LinkedIn rejects the combination."
           items:
             type: string
@@ -231424,9 +231425,9 @@ components:
         type:
           description: "What the result is. Equals the requested dimension (interest,\
             \ interestSuggestion, interestKeyword, behavior, hashtag, income, language,\
-            \ workPosition, workEmployer, workIndustry, industry, jobFunction, seniority,\
-            \ companySize, skill, community, conversationKeyword), or the location\
-            \ level for geo (country, region, city, zip, metro, ...)."
+            \ workPosition, workEmployer, workIndustry, industry, jobFunction, jobTitle,\
+            \ seniority, companySize, skill, community, conversationKeyword), or the\
+            \ location level for geo (country, region, city, zip, metro, ...)."
           type: string
         path:
           description: "Optional breadcrumb of parent labels (e.g. ['United States',\
