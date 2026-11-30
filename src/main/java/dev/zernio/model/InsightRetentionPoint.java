@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   InsightRetentionPoint.JSON_PROPERTY_STOPPED_WATCHING,
   InsightRetentionPoint.JSON_PROPERTY_TOTAL_SEGMENT_IMPRESSIONS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-30T20:51:39.185629802Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-30T21:03:23.535934817Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class InsightRetentionPoint {
   public static final String JSON_PROPERTY_ELAPSED_VIDEO_TIME_RATIO = "elapsedVideoTimeRatio";
   @javax.annotation.Nonnull

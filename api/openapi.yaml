@@ -38762,8 +38762,10 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: "Inbox addon required, profile limit reached, or a sandbox\
-            \ send with a template other than the locked sandbox template"
+          description: |
+            Inbox addon required, profile limit reached, or a sandbox send with a template other than the locked sandbox template.
+
+            A Bluesky account whose App Password lacks DM access returns code BAD_TOKEN_SCOPE: reconnect it with an App Password that has "Allow access to your direct messages" checked.
         "404":
           content:
             application/json:
@@ -39514,12 +39516,13 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
-          description: "Inbox addon required, a sandbox send with a template other\
-            \ than the locked sandbox template, or Meta rejected the send outside\
-            \ the messaging window (type platform_error, code platform_api_error,\
-            \ platform, platformError with code/subcode/fbtraceId/type)"
+          description: |
+            Inbox addon required, a sandbox send with a template other than the locked sandbox template, or Meta rejected the send outside the messaging window (type platform_error, code platform_api_error, platform, platformError with code/subcode/fbtraceId/type).
+
+            A Bluesky account whose App Password lacks DM access returns code BAD_TOKEN_SCOPE: reconnect it with an App Password that has "Allow access to your direct messages" checked.
           x-summary: "The send was refused: enable the Inbox add-on, use the locked\
-            \ sandbox template, and send inside the messaging window."
+            \ sandbox template, send inside the messaging window, and give a Bluesky\
+            \ App Password DM access."
         "409":
           content:
             application/json:

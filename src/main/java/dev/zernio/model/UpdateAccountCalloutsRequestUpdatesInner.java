@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   UpdateAccountCalloutsRequestUpdatesInner.JSON_PROPERTY_ASSET_RESOURCE_NAME,
   UpdateAccountCalloutsRequestUpdatesInner.JSON_PROPERTY_CALLOUT_ASSET
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-30T20:51:39.185629802Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-30T21:03:23.535934817Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateAccountCalloutsRequestUpdatesInner {
   public static final String JSON_PROPERTY_ASSET_RESOURCE_NAME = "assetResourceName";
   @javax.annotation.Nonnull

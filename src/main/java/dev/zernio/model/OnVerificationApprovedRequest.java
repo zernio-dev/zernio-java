@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   OnVerificationApprovedRequest.JSON_PROPERTY_TIMESTAMP,
   OnVerificationApprovedRequest.JSON_PROPERTY_VERIFICATION
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-30T20:51:39.185629802Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-30T21:03:23.535934817Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class OnVerificationApprovedRequest {
   public static final String JSON_PROPERTY_TEST = "test";
   @javax.annotation.Nullable
