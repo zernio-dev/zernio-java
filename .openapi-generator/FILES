@@ -2118,6 +2118,8 @@ docs/GohighlevelFunnelTracking.md
 docs/GohighlevelFunnelTrackingFunnelsInner.md
 docs/GohighlevelFunnelTrackingVerified.md
 docs/GohighlevelSettings.md
+docs/GohighlevelSettingsAdsSetup.md
+docs/GohighlevelSettingsAdsSetupAdAccountsToChooseInner.md
 docs/GoogleAdLabel.md
 docs/GoogleAdLabelAssignments.md
 docs/GoogleAdsAccessRole.md
@@ -6535,6 +6537,8 @@ src/main/java/dev/zernio/model/GohighlevelFunnelTracking.java
 src/main/java/dev/zernio/model/GohighlevelFunnelTrackingFunnelsInner.java
 src/main/java/dev/zernio/model/GohighlevelFunnelTrackingVerified.java
 src/main/java/dev/zernio/model/GohighlevelSettings.java
+src/main/java/dev/zernio/model/GohighlevelSettingsAdsSetup.java
+src/main/java/dev/zernio/model/GohighlevelSettingsAdsSetupAdAccountsToChooseInner.java
 src/main/java/dev/zernio/model/GoogleAdLabel.java
 src/main/java/dev/zernio/model/GoogleAdLabelAssignments.java
 src/main/java/dev/zernio/model/GoogleAdsAccessRole.java
@@ -8727,3 +8731,5 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/GohighlevelSettingsAdsSetupAdAccountsToChooseInnerTest.java
+src/test/java/dev/zernio/model/GohighlevelSettingsAdsSetupTest.java

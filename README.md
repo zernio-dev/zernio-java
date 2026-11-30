@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.888.1
+- API version: 1.889.0
 
-- Build date: 2026-11-30T14:44:53.582578533Z[Etc/UTC]
+- Build date: 2026-11-30T14:52:06.557549011Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.888.1</version>
+  <version>1.889.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.888.1"
+compile "dev.zernio:zernio-sdk:1.889.0"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.888.1.jar`
+- `target/zernio-sdk-1.889.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -5038,6 +5038,8 @@ Class | Method | HTTP request | Description
  - [GohighlevelFunnelTrackingFunnelsInner](docs/GohighlevelFunnelTrackingFunnelsInner.md)
  - [GohighlevelFunnelTrackingVerified](docs/GohighlevelFunnelTrackingVerified.md)
  - [GohighlevelSettings](docs/GohighlevelSettings.md)
+ - [GohighlevelSettingsAdsSetup](docs/GohighlevelSettingsAdsSetup.md)
+ - [GohighlevelSettingsAdsSetupAdAccountsToChooseInner](docs/GohighlevelSettingsAdsSetupAdAccountsToChooseInner.md)
  - [GoogleAdLabel](docs/GoogleAdLabel.md)
  - [GoogleAdLabelAssignments](docs/GoogleAdLabelAssignments.md)
  - [GoogleAdsAccessRole](docs/GoogleAdsAccessRole.md)

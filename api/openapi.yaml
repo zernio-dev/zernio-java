@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.888.1
+  version: 1.889.0
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -133892,6 +133892,18 @@ components:
         mirrorConversations: true
         relayConversions: true
         companyId: companyId
+        adsSetup:
+          ruleTakesGohighlevel: true
+          hasAdAccount: true
+          adAccountsToChoose:
+          - accountId: accountId
+            adAccountId: adAccountId
+            name: name
+            platform: platform
+          - accountId: accountId
+            adAccountId: adAccountId
+            name: name
+            platform: platform
         writeBackAttribution: true
         locationId: locationId
         installedBy: installedBy
@@ -133931,7 +133943,9 @@ components:
         reportToAds:
           description: "Relayed conversions are forwarded to the profile's ad platforms.\
             \ A new connection starts with this on when its profile already sends\
-            \ events to an ad account, else off; reconnecting keeps the value."
+            \ events to an ad account, else off; reconnecting keeps the value. Saving\
+            \ a forwarding rule that takes HighLevel events turns it on, unless it\
+            \ was set through this endpoint."
           type: boolean
         syncContacts:
           description: "Inbox contacts are matched to HighLevel contacts by phone,\
@@ -133954,8 +133968,11 @@ components:
             \ the contact's Conversations thread under the Zernio channel (answerable\
             \ from HighLevel) instead of a note. Default true."
           type: boolean
+        adsSetup:
+          $ref: "#/components/schemas/GohighlevelSettings_adsSetup"
       required:
       - _id
+      - adsSetup
       - companyId
       - installedBy
       - locationId
@@ -177359,6 +177376,18 @@ components:
           mirrorConversations: true
           relayConversions: true
           companyId: companyId
+          adsSetup:
+            ruleTakesGohighlevel: true
+            hasAdAccount: true
+            adAccountsToChoose:
+            - accountId: accountId
+              adAccountId: adAccountId
+              name: name
+              platform: platform
+            - accountId: accountId
+              adAccountId: adAccountId
+              name: name
+              platform: platform
           writeBackAttribution: true
           locationId: locationId
           installedBy: installedBy
@@ -177416,6 +177445,18 @@ components:
           mirrorConversations: true
           relayConversions: true
           companyId: companyId
+          adsSetup:
+            ruleTakesGohighlevel: true
+            hasAdAccount: true
+            adAccountsToChoose:
+            - accountId: accountId
+              adAccountId: adAccountId
+              name: name
+              platform: platform
+            - accountId: accountId
+              adAccountId: adAccountId
+              name: name
+              platform: platform
           writeBackAttribution: true
           locationId: locationId
           installedBy: installedBy
@@ -263248,6 +263289,65 @@ components:
           - updated
           - deleted
           type: string
+    GohighlevelSettings_adsSetup_adAccountsToChoose_inner:
+      example:
+        accountId: accountId
+        adAccountId: adAccountId
+        name: name
+        platform: platform
+      properties:
+        accountId:
+          description: The connected ad platform account.
+          type: string
+        platform:
+          type: string
+        adAccountId:
+          nullable: true
+          type: string
+        name:
+          nullable: true
+          type: string
+      required:
+      - accountId
+      - adAccountId
+      - name
+      - platform
+    GohighlevelSettings_adsSetup:
+      description: What stands between this connection's conversions and the profile's
+        ad accounts. The ad platforms are read only while no forwarding rule takes
+        HighLevel events.
+      example:
+        ruleTakesGohighlevel: true
+        hasAdAccount: true
+        adAccountsToChoose:
+        - accountId: accountId
+          adAccountId: adAccountId
+          name: name
+          platform: platform
+        - accountId: accountId
+          adAccountId: adAccountId
+          name: name
+          platform: platform
+      properties:
+        ruleTakesGohighlevel:
+          description: "A forwarding rule of the profile takes HighLevel events (its\
+            \ sources include gohighlevel, or it has no sources filter)."
+          type: boolean
+        hasAdAccount:
+          description: The profile has an ad account that can receive conversions.
+            Always true while ruleTakesGohighlevel is true.
+          type: boolean
+        adAccountsToChoose:
+          description: "The ad accounts of each platform where the profile has several\
+            \ and no forwarding rule yet: pick one with a forwarding rule (createForwardingRule).\
+            \ Empty while ruleTakesGohighlevel is true."
+          items:
+            $ref: "#/components/schemas/GohighlevelSettings_adsSetup_adAccountsToChoose_inner"
+          type: array
+      required:
+      - adAccountsToChoose
+      - hasAdAccount
+      - ruleTakesGohighlevel
     GohighlevelAudienceSync_audiences_inner:
       example:
         adAccountId: adAccountId
