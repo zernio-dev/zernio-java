@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.885.0
+  version: 1.885.1
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -82569,8 +82569,9 @@ paths:
         "404":
           $ref: "#/components/responses/NotFound"
         "422":
-          description: "The audience is not a customer_list, is not on Meta or Reddit\
-            \ (code `feature_not_available`), or has no platform ID yet."
+          description: "The audience is not a customer_list, is on a network without\
+            \ member removal (code `feature_not_available`), or has no platform ID\
+            \ yet."
       security:
       - bearerAuth: []
       summary: Remove users from audience
@@ -144576,7 +144577,7 @@ components:
             - LinkedIn: segment ids (the platformAudienceId from GET /v1/ads/audiences). Zernio resolves it to the targetable LinkedIn ad segment; an unknown id returns 400.
             - Google: user list ids.
             - X: custom audience ids.
-            - Reddit: ids of custom audiences built in Reddit Ads Manager (GET /v1/ads/audiences does not list Reddit audiences).
+            - Reddit: custom audience ids, as returned by GET /v1/ads/audiences (audiences created through Zernio or in Reddit Ads Manager).
             - OpenAI: not supported (400).
           items:
             type: string

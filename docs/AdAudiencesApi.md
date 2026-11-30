@@ -1218,7 +1218,7 @@ public class Example {
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | Ads access required. Legacy plans need the Ads add-on; included by default on usage-based plans.  Also returned with code &#x60;ad_account_not_selected&#x60; when the connection has selected ad accounts and the ad account this request targets is not among them. &#x60;details&#x60; carries &#x60;accountId&#x60;, &#x60;adAccountId&#x60; and &#x60;selectedAdAccountIds&#x60;.  To fix it, add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection) or use a connection that has it selected.  |  -  |
 | **404** | Resource not found |  -  |
-| **422** | The audience is not a customer_list, is not on Meta or Reddit (code &#x60;feature_not_available&#x60;), or has no platform ID yet. |  -  |
+| **422** | The audience is not a customer_list, is on a network without member removal (code &#x60;feature_not_available&#x60;), or has no platform ID yet. |  -  |
 
 ## removeUsersFromAdAudienceWithHttpInfo
 
@@ -1298,7 +1298,7 @@ ApiResponse<[**RemoveUsersFromAdAudience200Response**](RemoveUsersFromAdAudience
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | Ads access required. Legacy plans need the Ads add-on; included by default on usage-based plans.  Also returned with code &#x60;ad_account_not_selected&#x60; when the connection has selected ad accounts and the ad account this request targets is not among them. &#x60;details&#x60; carries &#x60;accountId&#x60;, &#x60;adAccountId&#x60; and &#x60;selectedAdAccountIds&#x60;.  To fix it, add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection) or use a connection that has it selected.  |  -  |
 | **404** | Resource not found |  -  |
-| **422** | The audience is not a customer_list, is not on Meta or Reddit (code &#x60;feature_not_available&#x60;), or has no platform ID yet. |  -  |
+| **422** | The audience is not a customer_list, is on a network without member removal (code &#x60;feature_not_available&#x60;), or has no platform ID yet. |  -  |
 
 
 ## replaceAdAudienceCompanies
