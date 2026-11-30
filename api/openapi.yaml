@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.887.1
+  version: 1.888.0
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -27437,9 +27437,9 @@ paths:
   /v1/accounts/{accountId}/linkedin-post-analytics:
     get:
       description: "Returns analytics for a specific LinkedIn post by URN. Works for\
-        \ both personal and organization accounts. Saves, sends, profile views and\
-        \ follows are only populated for personal accounts (LinkedIn does not expose\
-        \ these metrics on the organization analytics endpoint)."
+        \ both personal and organization accounts. Saves, sends, profile views, follows\
+        \ and premium custom button clicks are only populated for personal accounts\
+        \ (LinkedIn does not expose these metrics on the organization analytics endpoint)."
       operationId: getLinkedInPostAnalytics
       parameters:
       - description: The ID of the LinkedIn account
@@ -27480,6 +27480,7 @@ paths:
                   clicks: 31
                   profileViews: 14
                   follows: 3
+                  premiumCtaClicks: 2
                   views: 1250
                   engagementRate: 5.15
                 lastUpdated: 2025-01-15T10:30:00.000Z
@@ -175424,18 +175425,19 @@ components:
           type: string
     getLinkedInPostAnalytics_200_response_analytics:
       example:
-        shares: 5
-        engagementRate: 7.386281948385884
         comments: 5
-        saves: 2
         reach: 6
         follows: 2
-        clicks: 9
         profileViews: 3
         impressions: 0
-        views: 4
-        likes: 1
         sends: 7
+        shares: 5
+        engagementRate: 1.2315135367772556
+        saves: 2
+        clicks: 9
+        premiumCtaClicks: 4
+        views: 7
+        likes: 1
       properties:
         impressions:
           description: Times the post was shown
@@ -175472,6 +175474,10 @@ components:
           description: Follows gained from the post (personal accounts only; 0 for
             organization accounts)
           type: integer
+        premiumCtaClicks:
+          description: Clicks on the author's LinkedIn Premium custom button from
+            this post (personal accounts only; 0 for organization accounts)
+          type: integer
         views:
           description: Video views (video posts only)
           type: integer
@@ -175486,18 +175492,19 @@ components:
     getLinkedInPostAnalytics_200_response:
       example:
         analytics:
-          shares: 5
-          engagementRate: 7.386281948385884
           comments: 5
-          saves: 2
           reach: 6
           follows: 2
-          clicks: 9
           profileViews: 3
           impressions: 0
-          views: 4
-          likes: 1
           sends: 7
+          shares: 5
+          engagementRate: 1.2315135367772556
+          saves: 2
+          clicks: 9
+          premiumCtaClicks: 4
+          views: 7
+          likes: 1
         accountId: accountId
         lastUpdated: 2000-01-23T04:56:07.000+00:00
         accountType: personal
