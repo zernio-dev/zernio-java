@@ -37,6 +37,8 @@
 | WOOCOMMERCE | &quot;woocommerce&quot; |
 | STRIPE | &quot;stripe&quot; |
 | PADDLE | &quot;paddle&quot; |
+| WHOP | &quot;whop&quot; |
+| CHARGEBEE | &quot;chargebee&quot; |
 | WEB | &quot;web&quot; |
 | SALESFORCE | &quot;salesforce&quot; |
 | GOHIGHLEVEL | &quot;gohighlevel&quot; |

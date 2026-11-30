@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.886.0
+- API version: 1.887.0
 
-- Build date: 2026-11-30T11:48:15.839843205Z[Etc/UTC]
+- Build date: 2026-11-30T12:27:05.667891900Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.886.0</version>
+  <version>1.887.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.886.0"
+compile "dev.zernio:zernio-sdk:1.887.0"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.886.0.jar`
+- `target/zernio-sdk-1.887.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -195,6 +195,8 @@ Class | Method | HTTP request | Description
 *AccountsApi* | [**getAllAccountsHealthWithHttpInfo**](docs/AccountsApi.md#getAllAccountsHealthWithHttpInfo) | **GET** /v1/accounts/health | Check accounts health
 *AccountsApi* | [**getBlueskySettings**](docs/AccountsApi.md#getBlueskySettings) | **GET** /v1/accounts/{accountId}/bluesky-settings | Get Bluesky account settings
 *AccountsApi* | [**getBlueskySettingsWithHttpInfo**](docs/AccountsApi.md#getBlueskySettingsWithHttpInfo) | **GET** /v1/accounts/{accountId}/bluesky-settings | Get Bluesky account settings
+*AccountsApi* | [**getChargebeeSettings**](docs/AccountsApi.md#getChargebeeSettings) | **GET** /v1/accounts/{accountId}/chargebee-settings | Get Chargebee sales settings
+*AccountsApi* | [**getChargebeeSettingsWithHttpInfo**](docs/AccountsApi.md#getChargebeeSettingsWithHttpInfo) | **GET** /v1/accounts/{accountId}/chargebee-settings | Get Chargebee sales settings
 *AccountsApi* | [**getFollowerStats**](docs/AccountsApi.md#getFollowerStats) | **GET** /v1/accounts/follower-stats | Get follower stats
 *AccountsApi* | [**getFollowerStatsWithHttpInfo**](docs/AccountsApi.md#getFollowerStatsWithHttpInfo) | **GET** /v1/accounts/follower-stats | Get follower stats
 *AccountsApi* | [**getGohighlevelFunnelTracking**](docs/AccountsApi.md#getGohighlevelFunnelTracking) | **GET** /v1/accounts/{accountId}/gohighlevel-funnel-tracking | Get HighLevel funnel tracking
@@ -217,6 +219,8 @@ Class | Method | HTTP request | Description
 *AccountsApi* | [**getStripeSettingsWithHttpInfo**](docs/AccountsApi.md#getStripeSettingsWithHttpInfo) | **GET** /v1/accounts/{accountId}/stripe-settings | Get Stripe account settings
 *AccountsApi* | [**getTikTokCreatorInfo**](docs/AccountsApi.md#getTikTokCreatorInfo) | **GET** /v1/accounts/{accountId}/tiktok/creator-info | Get TikTok creator info
 *AccountsApi* | [**getTikTokCreatorInfoWithHttpInfo**](docs/AccountsApi.md#getTikTokCreatorInfoWithHttpInfo) | **GET** /v1/accounts/{accountId}/tiktok/creator-info | Get TikTok creator info
+*AccountsApi* | [**getWhopSettings**](docs/AccountsApi.md#getWhopSettings) | **GET** /v1/accounts/{accountId}/whop-settings | Get Whop sales settings
+*AccountsApi* | [**getWhopSettingsWithHttpInfo**](docs/AccountsApi.md#getWhopSettingsWithHttpInfo) | **GET** /v1/accounts/{accountId}/whop-settings | Get Whop sales settings
 *AccountsApi* | [**grantBusinessPartner**](docs/AccountsApi.md#grantBusinessPartner) | **POST** /v1/accounts/{accountId}/business-partners | Share the Page with a partner business
 *AccountsApi* | [**grantBusinessPartnerWithHttpInfo**](docs/AccountsApi.md#grantBusinessPartnerWithHttpInfo) | **POST** /v1/accounts/{accountId}/business-partners | Share the Page with a partner business
 *AccountsApi* | [**listAccounts**](docs/AccountsApi.md#listAccounts) | **GET** /v1/accounts | List accounts
@@ -245,6 +249,8 @@ Class | Method | HTTP request | Description
 *AccountsApi* | [**updateAccountWithHttpInfo**](docs/AccountsApi.md#updateAccountWithHttpInfo) | **PUT** /v1/accounts/{accountId} | Update account
 *AccountsApi* | [**updateBlueskySettings**](docs/AccountsApi.md#updateBlueskySettings) | **PATCH** /v1/accounts/{accountId}/bluesky-settings | Update Bluesky account settings
 *AccountsApi* | [**updateBlueskySettingsWithHttpInfo**](docs/AccountsApi.md#updateBlueskySettingsWithHttpInfo) | **PATCH** /v1/accounts/{accountId}/bluesky-settings | Update Bluesky account settings
+*AccountsApi* | [**updateChargebeeSettings**](docs/AccountsApi.md#updateChargebeeSettings) | **PATCH** /v1/accounts/{accountId}/chargebee-settings | Update Chargebee sales settings
+*AccountsApi* | [**updateChargebeeSettingsWithHttpInfo**](docs/AccountsApi.md#updateChargebeeSettingsWithHttpInfo) | **PATCH** /v1/accounts/{accountId}/chargebee-settings | Update Chargebee sales settings
 *AccountsApi* | [**updateGohighlevelSettings**](docs/AccountsApi.md#updateGohighlevelSettings) | **PATCH** /v1/accounts/{accountId}/gohighlevel-settings | Update HighLevel account settings
 *AccountsApi* | [**updateGohighlevelSettingsWithHttpInfo**](docs/AccountsApi.md#updateGohighlevelSettingsWithHttpInfo) | **PATCH** /v1/accounts/{accountId}/gohighlevel-settings | Update HighLevel account settings
 *AccountsApi* | [**updateHubSpotSettings**](docs/AccountsApi.md#updateHubSpotSettings) | **PATCH** /v1/accounts/{accountId}/hubspot-settings | Update HubSpot account settings
@@ -259,6 +265,8 @@ Class | Method | HTTP request | Description
 *AccountsApi* | [**updateStoreSettingsWithHttpInfo**](docs/AccountsApi.md#updateStoreSettingsWithHttpInfo) | **PATCH** /v1/accounts/{accountId}/store-settings | Update Shopify or WooCommerce store settings
 *AccountsApi* | [**updateStripeSettings**](docs/AccountsApi.md#updateStripeSettings) | **PATCH** /v1/accounts/{accountId}/stripe-settings | Update Stripe account settings
 *AccountsApi* | [**updateStripeSettingsWithHttpInfo**](docs/AccountsApi.md#updateStripeSettingsWithHttpInfo) | **PATCH** /v1/accounts/{accountId}/stripe-settings | Update Stripe account settings
+*AccountsApi* | [**updateWhopSettings**](docs/AccountsApi.md#updateWhopSettings) | **PATCH** /v1/accounts/{accountId}/whop-settings | Update Whop sales settings
+*AccountsApi* | [**updateWhopSettingsWithHttpInfo**](docs/AccountsApi.md#updateWhopSettingsWithHttpInfo) | **PATCH** /v1/accounts/{accountId}/whop-settings | Update Whop sales settings
 *AccountsApi* | [**verifyGohighlevelFunnelTracking**](docs/AccountsApi.md#verifyGohighlevelFunnelTracking) | **POST** /v1/accounts/{accountId}/gohighlevel-funnel-tracking/verify | Check the Zernio tag on a HighLevel funnel page
 *AccountsApi* | [**verifyGohighlevelFunnelTrackingWithHttpInfo**](docs/AccountsApi.md#verifyGohighlevelFunnelTrackingWithHttpInfo) | **POST** /v1/accounts/{accountId}/gohighlevel-funnel-tracking/verify | Check the Zernio tag on a HighLevel funnel page
 *AdAccountsApi* | [**addAccountCallouts**](docs/AdAccountsApi.md#addAccountCallouts) | **POST** /v1/ads/accounts/callouts | Add account callouts
@@ -1323,6 +1331,8 @@ Class | Method | HTTP request | Description
 *ConnectApi* | [**connectAwinCredentialsWithHttpInfo**](docs/ConnectApi.md#connectAwinCredentialsWithHttpInfo) | **POST** /v1/connect/awin/credentials | Connect an Awin advertiser
 *ConnectApi* | [**connectBlueskyCredentials**](docs/ConnectApi.md#connectBlueskyCredentials) | **POST** /v1/connect/bluesky/credentials | Connect Bluesky account
 *ConnectApi* | [**connectBlueskyCredentialsWithHttpInfo**](docs/ConnectApi.md#connectBlueskyCredentialsWithHttpInfo) | **POST** /v1/connect/bluesky/credentials | Connect Bluesky account
+*ConnectApi* | [**connectChargebeeCredentials**](docs/ConnectApi.md#connectChargebeeCredentials) | **POST** /v1/connect/chargebee/credentials | Connect a Chargebee site
+*ConnectApi* | [**connectChargebeeCredentialsWithHttpInfo**](docs/ConnectApi.md#connectChargebeeCredentialsWithHttpInfo) | **POST** /v1/connect/chargebee/credentials | Connect a Chargebee site
 *ConnectApi* | [**connectDiscordChannel**](docs/ConnectApi.md#connectDiscordChannel) | **POST** /v1/connect/discord | Connect a Discord channel
 *ConnectApi* | [**connectDiscordChannelWithHttpInfo**](docs/ConnectApi.md#connectDiscordChannelWithHttpInfo) | **POST** /v1/connect/discord | Connect a Discord channel
 *ConnectApi* | [**connectImpactCredentials**](docs/ConnectApi.md#connectImpactCredentials) | **POST** /v1/connect/impact/credentials | Connect an Impact program
@@ -3693,6 +3703,8 @@ Class | Method | HTTP request | Description
  - [ConnectAwinCredentialsRequest](docs/ConnectAwinCredentialsRequest.md)
  - [ConnectBlueskyCredentials200Response](docs/ConnectBlueskyCredentials200Response.md)
  - [ConnectBlueskyCredentialsRequest](docs/ConnectBlueskyCredentialsRequest.md)
+ - [ConnectChargebeeCredentials200Response](docs/ConnectChargebeeCredentials200Response.md)
+ - [ConnectChargebeeCredentialsRequest](docs/ConnectChargebeeCredentialsRequest.md)
  - [ConnectCustomDomain](docs/ConnectCustomDomain.md)
  - [ConnectCustomDomainRecordsInner](docs/ConnectCustomDomainRecordsInner.md)
  - [ConnectDiscordChannelRequest](docs/ConnectDiscordChannelRequest.md)
@@ -5809,7 +5821,6 @@ Class | Method | HTTP request | Description
  - [OwnedPhoneNumberFeatures](docs/OwnedPhoneNumberFeatures.md)
  - [OwnedPhoneNumberProfileId](docs/OwnedPhoneNumberProfileId.md)
  - [OwnedPhoneNumberProfileIdOneOf](docs/OwnedPhoneNumberProfileIdOneOf.md)
- - [PaddleSettings](docs/PaddleSettings.md)
  - [Pagination](docs/Pagination.md)
  - [PauseWorkflow200Response](docs/PauseWorkflow200Response.md)
  - [PayoutBatch](docs/PayoutBatch.md)
@@ -6092,6 +6103,7 @@ Class | Method | HTTP request | Description
  - [RunGoogleAnalyticsRealtimeReportRequestAllOfMinuteRangesInner](docs/RunGoogleAnalyticsRealtimeReportRequestAllOfMinuteRangesInner.md)
  - [RunGoogleAnalyticsReportRequest](docs/RunGoogleAnalyticsReportRequest.md)
  - [RunGoogleAnalyticsReportRequestAllOfDateRangesInner](docs/RunGoogleAnalyticsReportRequestAllOfDateRangesInner.md)
+ - [SalesSettings](docs/SalesSettings.md)
  - [SalesforceSettings](docs/SalesforceSettings.md)
  - [SalesforceSettingsSyncIssue](docs/SalesforceSettingsSyncIssue.md)
  - [SavedTargetingAudience](docs/SavedTargetingAudience.md)
@@ -6598,6 +6610,7 @@ Class | Method | HTTP request | Description
  - [UpdateCampaignTargetingRequestTargeting](docs/UpdateCampaignTargetingRequestTargeting.md)
  - [UpdateCampaignTargetingRequestTargetingDevicesInner](docs/UpdateCampaignTargetingRequestTargetingDevicesInner.md)
  - [UpdateCampaignTargetingRequestTargetingDevicesInnerOneOf](docs/UpdateCampaignTargetingRequestTargetingDevicesInnerOneOf.md)
+ - [UpdateChargebeeSettingsRequest](docs/UpdateChargebeeSettingsRequest.md)
  - [UpdateCommentAutomation200Response](docs/UpdateCommentAutomation200Response.md)
  - [UpdateCommentAutomation200ResponseAutomation](docs/UpdateCommentAutomation200ResponseAutomation.md)
  - [UpdateCommentAutomationRequest](docs/UpdateCommentAutomationRequest.md)
@@ -6749,6 +6762,7 @@ Class | Method | HTTP request | Description
  - [UpdateWhatsAppTemplateById200ResponseTemplate](docs/UpdateWhatsAppTemplateById200ResponseTemplate.md)
  - [UpdateWhatsAppTemplateByIdRequest](docs/UpdateWhatsAppTemplateByIdRequest.md)
  - [UpdateWhatsAppTemplateRequest](docs/UpdateWhatsAppTemplateRequest.md)
+ - [UpdateWhopSettingsRequest](docs/UpdateWhopSettingsRequest.md)
  - [UpdateWorkflow200Response](docs/UpdateWorkflow200Response.md)
  - [UpdateWorkflow200ResponseWorkflow](docs/UpdateWorkflow200ResponseWorkflow.md)
  - [UpdateWorkflowRequest](docs/UpdateWorkflowRequest.md)

@@ -26,6 +26,8 @@ All URIs are relative to *https://zernio.com/api*
 | [**connectAwinCredentialsWithHttpInfo**](ConnectApi.md#connectAwinCredentialsWithHttpInfo) | **POST** /v1/connect/awin/credentials | Connect an Awin advertiser |
 | [**connectBlueskyCredentials**](ConnectApi.md#connectBlueskyCredentials) | **POST** /v1/connect/bluesky/credentials | Connect Bluesky account |
 | [**connectBlueskyCredentialsWithHttpInfo**](ConnectApi.md#connectBlueskyCredentialsWithHttpInfo) | **POST** /v1/connect/bluesky/credentials | Connect Bluesky account |
+| [**connectChargebeeCredentials**](ConnectApi.md#connectChargebeeCredentials) | **POST** /v1/connect/chargebee/credentials | Connect a Chargebee site |
+| [**connectChargebeeCredentialsWithHttpInfo**](ConnectApi.md#connectChargebeeCredentialsWithHttpInfo) | **POST** /v1/connect/chargebee/credentials | Connect a Chargebee site |
 | [**connectDiscordChannel**](ConnectApi.md#connectDiscordChannel) | **POST** /v1/connect/discord | Connect a Discord channel |
 | [**connectDiscordChannelWithHttpInfo**](ConnectApi.md#connectDiscordChannelWithHttpInfo) | **POST** /v1/connect/discord | Connect a Discord channel |
 | [**connectImpactCredentials**](ConnectApi.md#connectImpactCredentials) | **POST** /v1/connect/impact/credentials | Connect an Impact program |
@@ -2021,6 +2023,162 @@ ApiResponse<[**ConnectBlueskyCredentials200Response**](ConnectBlueskyCredentials
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | The connect token was issued for a different profile or platform (INSUFFICIENT_PERMISSIONS). |  -  |
 | **500** | Internal error |  -  |
+
+
+## connectChargebeeCredentials
+
+> ConnectChargebeeCredentials200Response connectChargebeeCredentials(connectChargebeeCredentialsRequest)
+
+Connect a Chargebee site
+
+Connect a Chargebee site with its name (the part of its URL before &#x60;.chargebee.com&#x60;) and a Full-Access API key (Settings, Configure Chargebee, API Keys). A test site (&#x60;&lt;name&gt;-test&#x60;) connects the same way.  Zernio checks the key, then registers its own webhook endpoint on the site (&#x60;payment_succeeded&#x60;, &#x60;payment_refunded&#x60;, &#x60;credit_note_created&#x60;). A site holds at most five webhook endpoints.  Chargebee signs no webhook, so the endpoint is protected with basic auth: Zernio generates the password and keeps it and the key encrypted. Disconnecting removes the endpoint; connecting the same profile again replaces both.  Paid invoices and refunds are stored as &#x60;Purchase&#x60; events (source &#x60;chargebee&#x60;) and counted in campaign results. They go to the ad platforms only once forwarding is turned on (&#x60;PATCH /v1/accounts/{accountId}/chargebee-settings&#x60;). 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.ConnectApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        ConnectApi apiInstance = new ConnectApi(defaultClient);
+        ConnectChargebeeCredentialsRequest connectChargebeeCredentialsRequest = new ConnectChargebeeCredentialsRequest(); // ConnectChargebeeCredentialsRequest | 
+        try {
+            ConnectChargebeeCredentials200Response result = apiInstance.connectChargebeeCredentials(connectChargebeeCredentialsRequest);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ConnectApi#connectChargebeeCredentials");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **connectChargebeeCredentialsRequest** | [**ConnectChargebeeCredentialsRequest**](ConnectChargebeeCredentialsRequest.md)|  | |
+
+### Return type
+
+[**ConnectChargebeeCredentials200Response**](ConnectChargebeeCredentials200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Chargebee site connected |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Unauthorized, or Chargebee did not accept the site and key (code invalid_credentials). |  -  |
+| **402** | Payment method or enterprise contract required: the authenticated account hit a billing gate before the connection could proceed. Switch on &#x60;reason&#x60; to render the right prompt:  - &#x60;free_tier_exceeded&#x60;: the team has connected more accounts than the free tier allows. Add a payment method to continue (billed per additional connected account). - &#x60;twitter_passthrough&#x60;: connecting an X account requires a card on file, even the 1st one, because X API calls are passed through per call. Prepaid-balance accounts never get it: they pay X calls from the balance. - &#x60;enterprise_required&#x60;: the team&#39;s enterprise contract sets a connected-account cap and it has been reached. Self-service teams have NO cap (the $1/account rate continues at any scale). The user already has a card on file; this gate is about contract terms. - &#x60;card_verification_required&#x60;: the card on file was flagged at add time (prepaid, or issued in a different country than the billing address). A one-time verification charge of &#x60;details.verification_amount_cents&#x60; (USD) is pending; it is credited to the team&#39;s usage balance, not a fee.  **What to do:** redirect the end-user to &#x60;dashboard_url&#x60;.  - &#x60;free_tier_exceeded&#x60;, &#x60;twitter_passthrough&#x60;, &#x60;card_verification_required&#x60;: it opens the Zernio billing page (the add-payment-method drawer, or the verification step). The request succeeds once the card is on file (or verified, or paid). - &#x60;enterprise_required&#x60;: it opens the enterprise contact form (not the billing tab), to adjust the contract&#39;s limit.  |  -  |
+| **403** | Write access required. |  -  |
+| **409** | The profile already holds a different Chargebee site (code profile_platform_conflict). |  -  |
+| **502** | Chargebee could not confirm the key or did not accept the webhook endpoint right now, for example because the site already holds five (code platform_api_error). |  -  |
+
+## connectChargebeeCredentialsWithHttpInfo
+
+> ApiResponse<ConnectChargebeeCredentials200Response> connectChargebeeCredentials connectChargebeeCredentialsWithHttpInfo(connectChargebeeCredentialsRequest)
+
+Connect a Chargebee site
+
+Connect a Chargebee site with its name (the part of its URL before &#x60;.chargebee.com&#x60;) and a Full-Access API key (Settings, Configure Chargebee, API Keys). A test site (&#x60;&lt;name&gt;-test&#x60;) connects the same way.  Zernio checks the key, then registers its own webhook endpoint on the site (&#x60;payment_succeeded&#x60;, &#x60;payment_refunded&#x60;, &#x60;credit_note_created&#x60;). A site holds at most five webhook endpoints.  Chargebee signs no webhook, so the endpoint is protected with basic auth: Zernio generates the password and keeps it and the key encrypted. Disconnecting removes the endpoint; connecting the same profile again replaces both.  Paid invoices and refunds are stored as &#x60;Purchase&#x60; events (source &#x60;chargebee&#x60;) and counted in campaign results. They go to the ad platforms only once forwarding is turned on (&#x60;PATCH /v1/accounts/{accountId}/chargebee-settings&#x60;). 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.ConnectApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        ConnectApi apiInstance = new ConnectApi(defaultClient);
+        ConnectChargebeeCredentialsRequest connectChargebeeCredentialsRequest = new ConnectChargebeeCredentialsRequest(); // ConnectChargebeeCredentialsRequest | 
+        try {
+            ApiResponse<ConnectChargebeeCredentials200Response> response = apiInstance.connectChargebeeCredentialsWithHttpInfo(connectChargebeeCredentialsRequest);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ConnectApi#connectChargebeeCredentials");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **connectChargebeeCredentialsRequest** | [**ConnectChargebeeCredentialsRequest**](ConnectChargebeeCredentialsRequest.md)|  | |
+
+### Return type
+
+ApiResponse<[**ConnectChargebeeCredentials200Response**](ConnectChargebeeCredentials200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Chargebee site connected |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Unauthorized, or Chargebee did not accept the site and key (code invalid_credentials). |  -  |
+| **402** | Payment method or enterprise contract required: the authenticated account hit a billing gate before the connection could proceed. Switch on &#x60;reason&#x60; to render the right prompt:  - &#x60;free_tier_exceeded&#x60;: the team has connected more accounts than the free tier allows. Add a payment method to continue (billed per additional connected account). - &#x60;twitter_passthrough&#x60;: connecting an X account requires a card on file, even the 1st one, because X API calls are passed through per call. Prepaid-balance accounts never get it: they pay X calls from the balance. - &#x60;enterprise_required&#x60;: the team&#39;s enterprise contract sets a connected-account cap and it has been reached. Self-service teams have NO cap (the $1/account rate continues at any scale). The user already has a card on file; this gate is about contract terms. - &#x60;card_verification_required&#x60;: the card on file was flagged at add time (prepaid, or issued in a different country than the billing address). A one-time verification charge of &#x60;details.verification_amount_cents&#x60; (USD) is pending; it is credited to the team&#39;s usage balance, not a fee.  **What to do:** redirect the end-user to &#x60;dashboard_url&#x60;.  - &#x60;free_tier_exceeded&#x60;, &#x60;twitter_passthrough&#x60;, &#x60;card_verification_required&#x60;: it opens the Zernio billing page (the add-payment-method drawer, or the verification step). The request succeeds once the card is on file (or verified, or paid). - &#x60;enterprise_required&#x60;: it opens the enterprise contact form (not the billing tab), to adjust the contract&#39;s limit.  |  -  |
+| **403** | Write access required. |  -  |
+| **409** | The profile already holds a different Chargebee site (code profile_platform_conflict). |  -  |
+| **502** | Chargebee could not confirm the key or did not accept the webhook endpoint right now, for example because the site already holds five (code platform_api_error). |  -  |
 
 
 ## connectDiscordChannel
@@ -4805,7 +4963,7 @@ ApiResponse<[**ConnectWhatsAppEmbeddedSignup200Response**](ConnectWhatsAppEmbedd
 
 Connect a Whop account
 
-Connect a Whop account with an Account API key from the Whop dashboard (Developer &gt; API keys). The key only has to be able to read its own account: Zernio calls &#x60;GET /accounts/me&#x60; once to learn the account id (&#x60;biz_...&#x60;) and name, then stores the key.  What the connection unlocks today is the Whop Pixel through the tracking-tags API: the account id is the pixel, so &#x60;GET /v1/accounts/{accountId}/tracking-tags&#x60; lists it and &#x60;POST .../tracking-tags/{biz_...}/install&#x60; puts it on a Shopify store or WordPress site. Whop campaigns are not managed through Zernio. One Whop account per profile. 
+Connect a Whop account with an Account API key from the Whop dashboard (Developer &gt; API keys). The key only has to be able to read its own account: Zernio calls &#x60;GET /accounts/me&#x60; once to learn the account id (&#x60;biz_...&#x60;) and name, then stores the key.  The connection unlocks the Whop Pixel through the tracking-tags API: the account id is the pixel, so &#x60;GET /v1/accounts/{accountId}/tracking-tags&#x60; lists it and &#x60;POST .../tracking-tags/{biz_...}/install&#x60; puts it on a Shopify store or WordPress site. Whop campaigns are not managed through Zernio. One Whop account per profile.  It also counts Whop sales: when the key has the &#x60;developer:manage_webhook&#x60; permission, Zernio registers its own webhook on the account (&#x60;payment.succeeded&#x60;, &#x60;refund.created&#x60;, &#x60;refund.updated&#x60;) and keeps its signing secret encrypted. Disconnecting removes the webhook.  Payments and refunds are stored as &#x60;Purchase&#x60; events (source &#x60;whop&#x60;) and go to the ad platforms once forwarding is turned on (&#x60;PATCH /v1/accounts/{accountId}/whop-settings&#x60;). A key without the permission still connects, with &#x60;salesWebhookRegistered: false&#x60;. 
 
 ### Example
 
@@ -4880,7 +5038,7 @@ public class Example {
 
 Connect a Whop account
 
-Connect a Whop account with an Account API key from the Whop dashboard (Developer &gt; API keys). The key only has to be able to read its own account: Zernio calls &#x60;GET /accounts/me&#x60; once to learn the account id (&#x60;biz_...&#x60;) and name, then stores the key.  What the connection unlocks today is the Whop Pixel through the tracking-tags API: the account id is the pixel, so &#x60;GET /v1/accounts/{accountId}/tracking-tags&#x60; lists it and &#x60;POST .../tracking-tags/{biz_...}/install&#x60; puts it on a Shopify store or WordPress site. Whop campaigns are not managed through Zernio. One Whop account per profile. 
+Connect a Whop account with an Account API key from the Whop dashboard (Developer &gt; API keys). The key only has to be able to read its own account: Zernio calls &#x60;GET /accounts/me&#x60; once to learn the account id (&#x60;biz_...&#x60;) and name, then stores the key.  The connection unlocks the Whop Pixel through the tracking-tags API: the account id is the pixel, so &#x60;GET /v1/accounts/{accountId}/tracking-tags&#x60; lists it and &#x60;POST .../tracking-tags/{biz_...}/install&#x60; puts it on a Shopify store or WordPress site. Whop campaigns are not managed through Zernio. One Whop account per profile.  It also counts Whop sales: when the key has the &#x60;developer:manage_webhook&#x60; permission, Zernio registers its own webhook on the account (&#x60;payment.succeeded&#x60;, &#x60;refund.created&#x60;, &#x60;refund.updated&#x60;) and keeps its signing secret encrypted. Disconnecting removes the webhook.  Payments and refunds are stored as &#x60;Purchase&#x60; events (source &#x60;whop&#x60;) and go to the ad platforms once forwarding is turned on (&#x60;PATCH /v1/accounts/{accountId}/whop-settings&#x60;). A key without the permission still connects, with &#x60;salesWebhookRegistered: false&#x60;. 
 
 ### Example
 

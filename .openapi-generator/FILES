@@ -762,6 +762,8 @@ docs/ConnectAwinCredentials200Response.md
 docs/ConnectAwinCredentialsRequest.md
 docs/ConnectBlueskyCredentials200Response.md
 docs/ConnectBlueskyCredentialsRequest.md
+docs/ConnectChargebeeCredentials200Response.md
+docs/ConnectChargebeeCredentialsRequest.md
 docs/ConnectCustomDomain.md
 docs/ConnectCustomDomainRecordsInner.md
 docs/ConnectDiscordChannelRequest.md
@@ -2912,7 +2914,6 @@ docs/OwnedPhoneNumber.md
 docs/OwnedPhoneNumberFeatures.md
 docs/OwnedPhoneNumberProfileId.md
 docs/OwnedPhoneNumberProfileIdOneOf.md
-docs/PaddleSettings.md
 docs/Pagination.md
 docs/PauseWorkflow200Response.md
 docs/PayoutBatch.md
@@ -3205,6 +3206,7 @@ docs/RunGoogleAnalyticsRealtimeReportRequest.md
 docs/RunGoogleAnalyticsRealtimeReportRequestAllOfMinuteRangesInner.md
 docs/RunGoogleAnalyticsReportRequest.md
 docs/RunGoogleAnalyticsReportRequestAllOfDateRangesInner.md
+docs/SalesSettings.md
 docs/SalesforceSettings.md
 docs/SalesforceSettingsSyncIssue.md
 docs/SavedTargetingAudience.md
@@ -3719,6 +3721,7 @@ docs/UpdateCampaignTargetingRequest.md
 docs/UpdateCampaignTargetingRequestTargeting.md
 docs/UpdateCampaignTargetingRequestTargetingDevicesInner.md
 docs/UpdateCampaignTargetingRequestTargetingDevicesInnerOneOf.md
+docs/UpdateChargebeeSettingsRequest.md
 docs/UpdateCommentAutomation200Response.md
 docs/UpdateCommentAutomation200ResponseAutomation.md
 docs/UpdateCommentAutomationRequest.md
@@ -3870,6 +3873,7 @@ docs/UpdateWhatsAppTemplateById200Response.md
 docs/UpdateWhatsAppTemplateById200ResponseTemplate.md
 docs/UpdateWhatsAppTemplateByIdRequest.md
 docs/UpdateWhatsAppTemplateRequest.md
+docs/UpdateWhopSettingsRequest.md
 docs/UpdateWorkflow200Response.md
 docs/UpdateWorkflow200ResponseWorkflow.md
 docs/UpdateWorkflowRequest.md
@@ -5196,6 +5200,8 @@ src/main/java/dev/zernio/model/ConnectAwinCredentials200Response.java
 src/main/java/dev/zernio/model/ConnectAwinCredentialsRequest.java
 src/main/java/dev/zernio/model/ConnectBlueskyCredentials200Response.java
 src/main/java/dev/zernio/model/ConnectBlueskyCredentialsRequest.java
+src/main/java/dev/zernio/model/ConnectChargebeeCredentials200Response.java
+src/main/java/dev/zernio/model/ConnectChargebeeCredentialsRequest.java
 src/main/java/dev/zernio/model/ConnectCustomDomain.java
 src/main/java/dev/zernio/model/ConnectCustomDomainRecordsInner.java
 src/main/java/dev/zernio/model/ConnectDiscordChannelRequest.java
@@ -7312,7 +7318,6 @@ src/main/java/dev/zernio/model/OwnedPhoneNumber.java
 src/main/java/dev/zernio/model/OwnedPhoneNumberFeatures.java
 src/main/java/dev/zernio/model/OwnedPhoneNumberProfileId.java
 src/main/java/dev/zernio/model/OwnedPhoneNumberProfileIdOneOf.java
-src/main/java/dev/zernio/model/PaddleSettings.java
 src/main/java/dev/zernio/model/Pagination.java
 src/main/java/dev/zernio/model/PauseWorkflow200Response.java
 src/main/java/dev/zernio/model/PayoutBatch.java
@@ -7595,6 +7600,7 @@ src/main/java/dev/zernio/model/RunGoogleAnalyticsRealtimeReportRequest.java
 src/main/java/dev/zernio/model/RunGoogleAnalyticsRealtimeReportRequestAllOfMinuteRangesInner.java
 src/main/java/dev/zernio/model/RunGoogleAnalyticsReportRequest.java
 src/main/java/dev/zernio/model/RunGoogleAnalyticsReportRequestAllOfDateRangesInner.java
+src/main/java/dev/zernio/model/SalesSettings.java
 src/main/java/dev/zernio/model/SalesforceSettings.java
 src/main/java/dev/zernio/model/SalesforceSettingsSyncIssue.java
 src/main/java/dev/zernio/model/SavedTargetingAudience.java
@@ -8101,6 +8107,7 @@ src/main/java/dev/zernio/model/UpdateCampaignTargetingRequest.java
 src/main/java/dev/zernio/model/UpdateCampaignTargetingRequestTargeting.java
 src/main/java/dev/zernio/model/UpdateCampaignTargetingRequestTargetingDevicesInner.java
 src/main/java/dev/zernio/model/UpdateCampaignTargetingRequestTargetingDevicesInnerOneOf.java
+src/main/java/dev/zernio/model/UpdateChargebeeSettingsRequest.java
 src/main/java/dev/zernio/model/UpdateCommentAutomation200Response.java
 src/main/java/dev/zernio/model/UpdateCommentAutomation200ResponseAutomation.java
 src/main/java/dev/zernio/model/UpdateCommentAutomationRequest.java
@@ -8252,6 +8259,7 @@ src/main/java/dev/zernio/model/UpdateWhatsAppTemplateById200Response.java
 src/main/java/dev/zernio/model/UpdateWhatsAppTemplateById200ResponseTemplate.java
 src/main/java/dev/zernio/model/UpdateWhatsAppTemplateByIdRequest.java
 src/main/java/dev/zernio/model/UpdateWhatsAppTemplateRequest.java
+src/main/java/dev/zernio/model/UpdateWhopSettingsRequest.java
 src/main/java/dev/zernio/model/UpdateWorkflow200Response.java
 src/main/java/dev/zernio/model/UpdateWorkflow200ResponseWorkflow.java
 src/main/java/dev/zernio/model/UpdateWorkflowRequest.java
@@ -8719,10 +8727,8 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
-src/test/java/dev/zernio/model/AuthProviderErrorTest.java
-src/test/java/dev/zernio/model/ConnectPaddleCredentials200ResponseTest.java
-src/test/java/dev/zernio/model/ConnectPaddleCredentialsRequestTest.java
-src/test/java/dev/zernio/model/GetPaddleSettings200ResponseTest.java
-src/test/java/dev/zernio/model/PaddleSettingsTest.java
-src/test/java/dev/zernio/model/UpdatePaddleSettings200ResponseTest.java
-src/test/java/dev/zernio/model/UpdatePaddleSettingsRequestTest.java
+src/test/java/dev/zernio/model/ConnectChargebeeCredentials200ResponseTest.java
+src/test/java/dev/zernio/model/ConnectChargebeeCredentialsRequestTest.java
+src/test/java/dev/zernio/model/SalesSettingsTest.java
+src/test/java/dev/zernio/model/UpdateChargebeeSettingsRequestTest.java
+src/test/java/dev/zernio/model/UpdateWhopSettingsRequestTest.java

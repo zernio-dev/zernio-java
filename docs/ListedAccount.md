@@ -91,6 +91,7 @@
 | GOOGLETAGMANAGER | &quot;googletagmanager&quot; |
 | STRIPE | &quot;stripe&quot; |
 | PADDLE | &quot;paddle&quot; |
+| CHARGEBEE | &quot;chargebee&quot; |
 | GOOGLESEARCHCONSOLE | &quot;googlesearchconsole&quot; |
 | CAMPAIGNMANAGER360 | &quot;campaignmanager360&quot; |
 | TRADEDESKADS | &quot;tradedeskads&quot; |

@@ -8,7 +8,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**message** | **String** |  |  [optional] |
-|**account** | [**PaddleSettings**](PaddleSettings.md) |  |  [optional] |
+|**account** | [**SalesSettings**](SalesSettings.md) |  |  [optional] |
 
 
 
