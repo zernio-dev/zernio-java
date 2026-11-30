@@ -12,6 +12,8 @@
 |**username** | **String** |  |  [optional] |
 |**picture** | **String** |  |  [optional] |
 |**isOwner** | **Boolean** |  |  [optional] |
+|**headline** | **String** | LinkedIn only: the commenter&#39;s headline. Absent when LinkedIn does not return it. |  [optional] |
+|**profileUrl** | **URI** | LinkedIn only: the commenter&#39;s public profile URL. Absent when LinkedIn does not return it. |  [optional] |
 |**verifiedType** | [**VerifiedTypeEnum**](#VerifiedTypeEnum) | X verified badge type. Only present for X comments. |  [optional] |
 
 

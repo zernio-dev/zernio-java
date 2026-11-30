@@ -8,6 +8,8 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**platform** | [**PlatformEnum**](#PlatformEnum) | Platform of the comments. |  |
+|**postUrn** | **String** | LinkedIn-only. The post the ad promotes, whose comments these are. |  [optional] |
+|**linkedinAccountId** | **String** | LinkedIn-only. The connected LinkedIn account (Company Page or personal profile) these comments were read through. Pass it as &#x60;accountId&#x60; (with &#x60;postUrn&#x60; as the postId) to /v1/inbox/comments to reply or delete. |  [optional] |
 |**placement** | [**PlacementEnum**](#PlacementEnum) | The placement these comments are for, useful when you didn&#39;t pass ?placement&#x3D; and want to know which one you got. |  [optional] |
 |**adId** | **String** | Internal Zernio ad ID. |  |
 |**platformAdId** | **String** | Platform ad ID. |  [optional] |
@@ -31,6 +33,7 @@
 | FACEBOOK | &quot;facebook&quot; |
 | INSTAGRAM | &quot;instagram&quot; |
 | TIKTOK | &quot;tiktok&quot; |
+| LINKEDIN | &quot;linkedin&quot; |
 
 
 
