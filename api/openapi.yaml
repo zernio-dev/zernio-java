@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.889.2
+  version: 1.891.0
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -17975,7 +17975,7 @@ paths:
       - description: |
           Comma-separated permission areas to request instead of the platform's full permission set.
 
-          **Values:** `posting`, `analytics`, `comments`, `messaging`, `ads`; on google and microsoft, `email`, `calendar`, `files`, `contacts`, `directory`; on microsoft only, `shared_mailboxes`. `directory` adds people search (Google: `directory.readonly` and `contacts.other.readonly`; Microsoft: `People.Read` and `User.ReadBasic.All`).
+          **Values:** `posting`, `analytics`, `comments`, `messaging`, `ads`, `ads_read`; on google and microsoft, `email`, `calendar`, `files`, `contacts`, `directory`; on microsoft only, `shared_mailboxes`. `directory` adds people search (Google: `directory.readonly` and `contacts.other.readonly`; Microsoft: `People.Read` and `User.ReadBasic.All`).
 
           `shared_mailboxes` (Microsoft only) adds `Mail.ReadWrite.Shared` and `Mail.Send.Shared`, so the account can add shared mailboxes it has access to with `POST /v1/email/shared-mailboxes`. Pass it next to `email`. To add it to a connected account, reconnect with `scopes=email,shared_mailboxes`.
 
@@ -18019,6 +18019,13 @@ paths:
 
           Areas accumulate: reconnecting with more areas widens the grant, and `GET /v1/accounts/{accountId}/health` reports the result.
 
+          `ads_read` (facebook, linkedin, pinterest) connects ads read-only:
+
+          - It asks only for the ads read scopes: facebook `ads_read`; linkedin `r_ads` and `r_ads_reporting`; pinterest `ads:read` and `pins:read`. Nothing that can change ads or audiences, or read leads, is requested.
+          - Ad reads and insights work. Every ad write through a connection made with `ads_read` and without `ads` answers 403 `ads_connection_read_only`.
+          - Reconnect with `ads` to give it write access.
+          - To connect a Meta ad account read-only, use `GET /v1/connect/facebook/ads?scopes=ads_read`.
+
           On tiktok, a connect without `posting` returns 409 `INVALID_RESOURCE_STATE` (`param: scopes`) when the profile already holds an account from Zernio's older TikTok app: that account can only be replaced by a grant that includes posting.
         explode: true
         in: query
@@ -18026,7 +18033,7 @@ paths:
         required: false
         schema:
           description: "Comma-separated subset of posting, analytics, comments, messaging,\
-            \ ads, email, shared_mailboxes, calendar, files, contacts, directory."
+            \ ads, ads_read, email, shared_mailboxes, calendar, files, contacts, directory."
           example: "posting,analytics"
           type: string
         style: form
@@ -18598,6 +18605,26 @@ paths:
           enum:
           - full
           - advertise
+          type: string
+        style: form
+      - description: |
+          `ads_read` connects read-only: the platform is asked only for its ads read scopes (Meta `ads_read`, LinkedIn `r_ads` and `r_ads_reporting`, Pinterest `ads:read` and `pins:read`), and every ad write through the connection answers 403 `ads_connection_read_only`. Reads and insights work as usual.
+
+          Available on facebook, linkedin and pinterest with the standard login; 400 `INVALID_FIELD_VALUE` (`param: scopes`) elsewhere and with `loginMode=business`. For Meta use `facebook`: the Instagram variant of the login always asks for Page permissions, and both land on the same Meta ads connection.
+
+          A reconnect never narrows: `ads_read` on a full connection keeps it full, and `ads` (the default) on a read-only one gives it write access.
+
+          When the profile's posting account holds more than `ads_read` and must sign in again, the request answers 409 `INVALID_RESOURCE_STATE` (`param: scopes`). Add `ads_read` to that account first with `GET /v1/connect/{platform}?scopes=<its areas>,ads_read`.
+        example: ads_read
+        explode: true
+        in: query
+        name: scopes
+        required: false
+        schema:
+          default: ads
+          enum:
+          - ads
+          - ads_read
           type: string
         style: form
       - description: Business login only. Facebook Page ID to select from the token
@@ -109732,6 +109759,7 @@ components:
         createdAt: 2000-01-23T04:56:07.000+00:00
         hasSlackSigningSecret: true
         id: id
+        callbackOnConnectDomain: true
         sharedWebhookUrl: https://openapi-generator.tech
         status: ok
       properties:
@@ -109780,10 +109808,16 @@ components:
           description: Connected accounts currently running on this app.
           type: integer
         redirectUri:
-          description: The OAuth redirect URI to allow in your app's settings on the
-            platform.
+          description: "The OAuth redirect URI to allow in your app's settings on\
+            \ the platform. On your connect domain when `callbackOnConnectDomain`\
+            \ is true and the domain is active, otherwise on zernio.com."
           format: uri
           type: string
+        callbackOnConnectDomain:
+          description: "Whether the OAuth callback runs on your active connect domain,\
+            \ so the platform can verify your brand. False by default: set it to true\
+            \ to move the callback."
+          type: boolean
         webhook:
           $ref: "#/components/schemas/OAuthApp_webhook"
         sharedWebhookUrl:
@@ -172632,6 +172666,7 @@ components:
           createdAt: 2000-01-23T04:56:07.000+00:00
           hasSlackSigningSecret: true
           id: id
+          callbackOnConnectDomain: true
           sharedWebhookUrl: https://openapi-generator.tech
           status: ok
         - redirectUri: https://openapi-generator.tech
@@ -172659,6 +172694,7 @@ components:
           createdAt: 2000-01-23T04:56:07.000+00:00
           hasSlackSigningSecret: true
           id: id
+          callbackOnConnectDomain: true
           sharedWebhookUrl: https://openapi-generator.tech
           status: ok
         platforms:
@@ -172752,6 +172788,12 @@ components:
             - messaging
             type: string
           type: array
+        callbackOnConnectDomain:
+          default: false
+          description: "Put the OAuth callback on your active connect domain, so the\
+            \ platform can verify your brand. Allow the returned `redirectUri` in\
+            \ your app's settings."
+          type: boolean
       required:
       - clientId
       - clientSecret
@@ -172785,6 +172827,7 @@ components:
           createdAt: 2000-01-23T04:56:07.000+00:00
           hasSlackSigningSecret: true
           id: id
+          callbackOnConnectDomain: true
           sharedWebhookUrl: https://openapi-generator.tech
           status: ok
       properties:
@@ -172839,6 +172882,11 @@ components:
             - messaging
             type: string
           type: array
+        callbackOnConnectDomain:
+          description: "Move the OAuth callback to your active connect domain (true)\
+            \ or back to zernio.com (false). Allow the new `redirectUri` in your app's\
+            \ settings first, or connects fail."
+          type: boolean
     getPendingOAuthData_200_response_organizations_inner:
       example:
         urn: urn

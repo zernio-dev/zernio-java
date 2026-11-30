@@ -15,6 +15,7 @@
 |**metaAppSecret** | **String** | Instagram only: the secret of that Meta app. Never returned. |  [optional] |
 |**slackSigningSecret** | **String** | Slack only: the signing secret from the app&#39;s Basic Information page. Needed to receive events from your Slack app; any other platform is a 400. |  [optional] |
 |**scopeAreas** | [**List&lt;ScopeAreasEnum&gt;**](#List&lt;ScopeAreasEnum&gt;) | Areas this app requests. Defaults to every area the platform supports; an area the platform cannot request separately is a 400. |  [optional] |
+|**callbackOnConnectDomain** | **Boolean** | Put the OAuth callback on your active connect domain, so the platform can verify your brand. Allow the returned &#x60;redirectUri&#x60; in your app&#39;s settings. |  [optional] |
 
 
 
