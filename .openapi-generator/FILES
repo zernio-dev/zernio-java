@@ -8727,8 +8727,3 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
-src/test/java/dev/zernio/model/ConnectChargebeeCredentials200ResponseTest.java
-src/test/java/dev/zernio/model/ConnectChargebeeCredentialsRequestTest.java
-src/test/java/dev/zernio/model/SalesSettingsTest.java
-src/test/java/dev/zernio/model/UpdateChargebeeSettingsRequestTest.java
-src/test/java/dev/zernio/model/UpdateWhopSettingsRequestTest.java
