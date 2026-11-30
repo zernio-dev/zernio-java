@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.884.0
+  version: 1.885.0
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -45810,9 +45810,12 @@ paths:
       x-accepts:
       - application/json
     patch:
-      description: Display name (inbox and API responses) and the contact card (vCard)
-        recipients see when they save the sender. The contact card is what a contactCard
-        send shares.
+      description: |
+        Updates what the sender shows and where its calls go:
+
+        - Display name, used in the inbox and API responses.
+        - Contact card (vCard) recipients see when they save the sender. It is also what a contactCard send shares.
+        - Call forwarding number. Available on phone senders ordered through Zernio (`callForwardingAvailable: true`); it must be in the same country as the sender.
       operationId: updateImessageSender
       parameters:
       - explode: false
@@ -45836,11 +45839,21 @@ paths:
                 $ref: "#/components/schemas/orderImessageSender_202_response"
           description: Sender updated
         "400":
-          $ref: "#/components/responses/BadRequest"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: "Invalid body, a callForwardingNumber outside the sender's\
+            \ country (code: invalid_field_value), or call forwarding set on an email\
+            \ sender, a sender registered from your own provider account, or a canceled\
+            \ sender (code: imessage_call_forwarding_unavailable)."
         "401":
           $ref: "#/components/responses/Unauthorized"
         "404":
           description: Sender not found
+        "409":
+          description: "callForwardingNumber was set while the sender is still being\
+            \ set up (code: imessage_sender_setting_up)"
       security:
       - bearerAuth: []
       summary: Update an iMessage sender
@@ -111415,10 +111428,12 @@ components:
         \ is asynchronous: poll GET /v1/imessage/senders/{senderId} or subscribe to\
         \ account.connected."
       example:
+        callForwardingAvailable: true
         kind: phone
         displayName: displayName
         handle: handle
         accountId: accountId
+        callForwardingNumber: callForwardingNumber
         createdAt: 2000-01-23T04:56:07.000+00:00
         optInLink: optInLink
         provider: provider
@@ -111483,6 +111498,16 @@ components:
           type: string
         accountId:
           description: The messaging account created at activation
+          nullable: true
+          type: string
+        callForwardingAvailable:
+          description: "Whether callForwardingNumber can be set: true on phone senders\
+            \ ordered through Zernio, false on email senders and senders registered\
+            \ from your own provider account."
+          type: boolean
+        callForwardingNumber:
+          description: E.164 number that calls to this sender are forwarded to; null
+            when forwarding is off.
           nullable: true
           type: string
         createdAt:
@@ -190049,10 +190074,12 @@ components:
     listImessageSenderOrders_200_response:
       example:
         senders:
-        - kind: phone
+        - callForwardingAvailable: true
+          kind: phone
           displayName: displayName
           handle: handle
           accountId: accountId
+          callForwardingNumber: callForwardingNumber
           createdAt: 2000-01-23T04:56:07.000+00:00
           optInLink: optInLink
           provider: provider
@@ -190062,10 +190089,12 @@ components:
           id: id
           region: US
           status: ordering
-        - kind: phone
+        - callForwardingAvailable: true
+          kind: phone
           displayName: displayName
           handle: handle
           accountId: accountId
+          callForwardingNumber: callForwardingNumber
           createdAt: 2000-01-23T04:56:07.000+00:00
           optInLink: optInLink
           provider: provider
@@ -190142,10 +190171,12 @@ components:
     orderImessageSender_202_response:
       example:
         sender:
+          callForwardingAvailable: true
           kind: phone
           displayName: displayName
           handle: handle
           accountId: accountId
+          callForwardingNumber: callForwardingNumber
           createdAt: 2000-01-23T04:56:07.000+00:00
           optInLink: optInLink
           provider: provider
@@ -190183,10 +190214,12 @@ components:
     getImessageSender_200_response:
       example:
         sender:
+          callForwardingAvailable: true
           kind: phone
           displayName: displayName
           handle: handle
           accountId: accountId
+          callForwardingNumber: callForwardingNumber
           createdAt: 2000-01-23T04:56:07.000+00:00
           optInLink: optInLink
           provider: provider
@@ -190235,6 +190268,13 @@ components:
           type: string
         contact:
           $ref: "#/components/schemas/updateImessageSender_request_contact"
+        callForwardingNumber:
+          description: "E.164 number (leading +) that calls to this sender ring through\
+            \ to, in the same country as the sender. null turns forwarding off."
+          example: "+12025550199"
+          nullable: true
+          pattern: "^\\+[1-9]\\d{6,14}$"
+          type: string
     listImessageAudience_200_response:
       example:
         total: 0
@@ -193870,10 +193910,12 @@ components:
           maxCallDurationSeconds: 6
           sipTrunkId: sipTrunkId
         imessage:
-        - kind: phone
+        - callForwardingAvailable: true
+          kind: phone
           displayName: displayName
           handle: handle
           accountId: accountId
+          callForwardingNumber: callForwardingNumber
           createdAt: 2000-01-23T04:56:07.000+00:00
           optInLink: optInLink
           provider: provider
@@ -193883,10 +193925,12 @@ components:
           id: id
           region: US
           status: ordering
-        - kind: phone
+        - callForwardingAvailable: true
+          kind: phone
           displayName: displayName
           handle: handle
           accountId: accountId
+          callForwardingNumber: callForwardingNumber
           createdAt: 2000-01-23T04:56:07.000+00:00
           optInLink: optInLink
           provider: provider

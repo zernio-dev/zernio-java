@@ -20,6 +20,8 @@ A provisioned iMessage sender order and its lifecycle. Activation is asynchronou
 |**displayName** | **String** |  |  [optional] |
 |**failureReason** | **String** |  |  [optional] |
 |**accountId** | **String** | The messaging account created at activation |  [optional] |
+|**callForwardingAvailable** | **Boolean** | Whether callForwardingNumber can be set: true on phone senders ordered through Zernio, false on email senders and senders registered from your own provider account. |  [optional] |
+|**callForwardingNumber** | **String** | E.164 number that calls to this sender are forwarded to; null when forwarding is off. |  [optional] |
 |**createdAt** | **OffsetDateTime** |  |  [optional] |
 
 
