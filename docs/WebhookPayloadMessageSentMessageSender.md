@@ -2,7 +2,7 @@
 
 # WebhookPayloadMessageSentMessageSender
 
-**On this event the sender is your own business, not the person you are talking to.** `id` is the Zernio account id and `name`, `username` and `picture` are that connected account's own profile.  Do not read these to name or update a contact: doing so on an echo relabels the customer's record with your business name. The other party is `conversation.participantId` / `participantName` / `participantUsername`.  `participantId` is always set. On a thread the business started, `participantUsername` and `participantName` can be empty on the first events; Zernio fills them shortly after when Meta returns the contact (`participantName` then holds the @username until the contact writes and their profile is read). 
+**On this event the sender is your own business, not the person you are talking to.** `id` is the Zernio account id and `name`, `username` and `picture` are that connected account's own profile.  Do not read these to name or update a contact: doing so on an echo relabels the customer's record with your business name. The other party is `conversation.participantId` / `participantName` / `participantUsername`.  `participantId` is always set. On a thread the business started, `participantUsername` and `participantName` are set when Meta returns the contact within a few seconds, and are filled shortly after otherwise.  Until the contact writes and their profile is read, `participantName` holds the @username. 
 
 ## Properties
 
