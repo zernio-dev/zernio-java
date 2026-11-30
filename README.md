@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.885.1
+- API version: 1.886.0
 
-- Build date: 2026-11-30T10:23:10.497554630Z[Etc/UTC]
+- Build date: 2026-11-30T11:48:15.839843205Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.885.1</version>
+  <version>1.886.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.885.1"
+compile "dev.zernio:zernio-sdk:1.886.0"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.885.1.jar`
+- `target/zernio-sdk-1.886.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -205,6 +205,8 @@ Class | Method | HTTP request | Description
 *AccountsApi* | [**getHubSpotSettingsWithHttpInfo**](docs/AccountsApi.md#getHubSpotSettingsWithHttpInfo) | **GET** /v1/accounts/{accountId}/hubspot-settings | Get HubSpot account settings
 *AccountsApi* | [**getInstagramFollowStatus**](docs/AccountsApi.md#getInstagramFollowStatus) | **GET** /v1/accounts/{accountId}/follow-status/{userId} | Check whether an Instagram user follows the account
 *AccountsApi* | [**getInstagramFollowStatusWithHttpInfo**](docs/AccountsApi.md#getInstagramFollowStatusWithHttpInfo) | **GET** /v1/accounts/{accountId}/follow-status/{userId} | Check whether an Instagram user follows the account
+*AccountsApi* | [**getPaddleSettings**](docs/AccountsApi.md#getPaddleSettings) | **GET** /v1/accounts/{accountId}/paddle-settings | Get Paddle sales settings
+*AccountsApi* | [**getPaddleSettingsWithHttpInfo**](docs/AccountsApi.md#getPaddleSettingsWithHttpInfo) | **GET** /v1/accounts/{accountId}/paddle-settings | Get Paddle sales settings
 *AccountsApi* | [**getSalesforceSettings**](docs/AccountsApi.md#getSalesforceSettings) | **GET** /v1/accounts/{accountId}/salesforce-settings | Get Salesforce account settings
 *AccountsApi* | [**getSalesforceSettingsWithHttpInfo**](docs/AccountsApi.md#getSalesforceSettingsWithHttpInfo) | **GET** /v1/accounts/{accountId}/salesforce-settings | Get Salesforce account settings
 *AccountsApi* | [**getSlackSettings**](docs/AccountsApi.md#getSlackSettings) | **GET** /v1/accounts/{accountId}/slack-settings | Get Slack account settings
@@ -247,6 +249,8 @@ Class | Method | HTTP request | Description
 *AccountsApi* | [**updateGohighlevelSettingsWithHttpInfo**](docs/AccountsApi.md#updateGohighlevelSettingsWithHttpInfo) | **PATCH** /v1/accounts/{accountId}/gohighlevel-settings | Update HighLevel account settings
 *AccountsApi* | [**updateHubSpotSettings**](docs/AccountsApi.md#updateHubSpotSettings) | **PATCH** /v1/accounts/{accountId}/hubspot-settings | Update HubSpot account settings
 *AccountsApi* | [**updateHubSpotSettingsWithHttpInfo**](docs/AccountsApi.md#updateHubSpotSettingsWithHttpInfo) | **PATCH** /v1/accounts/{accountId}/hubspot-settings | Update HubSpot account settings
+*AccountsApi* | [**updatePaddleSettings**](docs/AccountsApi.md#updatePaddleSettings) | **PATCH** /v1/accounts/{accountId}/paddle-settings | Update Paddle sales settings
+*AccountsApi* | [**updatePaddleSettingsWithHttpInfo**](docs/AccountsApi.md#updatePaddleSettingsWithHttpInfo) | **PATCH** /v1/accounts/{accountId}/paddle-settings | Update Paddle sales settings
 *AccountsApi* | [**updateSalesforceSettings**](docs/AccountsApi.md#updateSalesforceSettings) | **PATCH** /v1/accounts/{accountId}/salesforce-settings | Update Salesforce account settings
 *AccountsApi* | [**updateSalesforceSettingsWithHttpInfo**](docs/AccountsApi.md#updateSalesforceSettingsWithHttpInfo) | **PATCH** /v1/accounts/{accountId}/salesforce-settings | Update Salesforce account settings
 *AccountsApi* | [**updateSlackSettings**](docs/AccountsApi.md#updateSlackSettings) | **PATCH** /v1/accounts/{accountId}/slack-settings | Update Slack account settings
@@ -1333,6 +1337,8 @@ Class | Method | HTTP request | Description
 *ConnectApi* | [**connectOpenAIAdsCredentialsWithHttpInfo**](docs/ConnectApi.md#connectOpenAIAdsCredentialsWithHttpInfo) | **POST** /v1/connect/openai-ads/credentials | Connect an OpenAI Ads account
 *ConnectApi* | [**connectOutbrainAdsCredentials**](docs/ConnectApi.md#connectOutbrainAdsCredentials) | **POST** /v1/connect/outbrain-ads/credentials | Connect an Outbrain marketer
 *ConnectApi* | [**connectOutbrainAdsCredentialsWithHttpInfo**](docs/ConnectApi.md#connectOutbrainAdsCredentialsWithHttpInfo) | **POST** /v1/connect/outbrain-ads/credentials | Connect an Outbrain marketer
+*ConnectApi* | [**connectPaddleCredentials**](docs/ConnectApi.md#connectPaddleCredentials) | **POST** /v1/connect/paddle/credentials | Connect a Paddle account
+*ConnectApi* | [**connectPaddleCredentialsWithHttpInfo**](docs/ConnectApi.md#connectPaddleCredentialsWithHttpInfo) | **POST** /v1/connect/paddle/credentials | Connect a Paddle account
 *ConnectApi* | [**connectShopifyWithToken**](docs/ConnectApi.md#connectShopifyWithToken) | **POST** /v1/connect/shopify/token | Connect a Shopify store with a custom-app Admin token
 *ConnectApi* | [**connectShopifyWithTokenWithHttpInfo**](docs/ConnectApi.md#connectShopifyWithTokenWithHttpInfo) | **POST** /v1/connect/shopify/token | Connect a Shopify store with a custom-app Admin token
 *ConnectApi* | [**connectSlackChannel**](docs/ConnectApi.md#connectSlackChannel) | **POST** /v1/connect/slack | Connect a Slack channel
@@ -3232,6 +3238,7 @@ Class | Method | HTTP request | Description
  - [AttachNumberToSipTrunkRequest](docs/AttachNumberToSipTrunkRequest.md)
  - [AudienceUploadUser](docs/AudienceUploadUser.md)
  - [AudienceUploadUserConsent](docs/AudienceUploadUserConsent.md)
+ - [AuthProviderError](docs/AuthProviderError.md)
  - [AutoRecharge](docs/AutoRecharge.md)
  - [AutocompleteContacts200Response](docs/AutocompleteContacts200Response.md)
  - [AutocompleteContacts200ResponseDataInner](docs/AutocompleteContacts200ResponseDataInner.md)
@@ -3706,6 +3713,8 @@ Class | Method | HTTP request | Description
  - [ConnectOpenAIAdsCredentialsRequest](docs/ConnectOpenAIAdsCredentialsRequest.md)
  - [ConnectOutbrainAdsCredentials200Response](docs/ConnectOutbrainAdsCredentials200Response.md)
  - [ConnectOutbrainAdsCredentialsRequest](docs/ConnectOutbrainAdsCredentialsRequest.md)
+ - [ConnectPaddleCredentials200Response](docs/ConnectPaddleCredentials200Response.md)
+ - [ConnectPaddleCredentialsRequest](docs/ConnectPaddleCredentialsRequest.md)
  - [ConnectShopifyWithToken200Response](docs/ConnectShopifyWithToken200Response.md)
  - [ConnectShopifyWithToken200ResponseAccount](docs/ConnectShopifyWithToken200ResponseAccount.md)
  - [ConnectShopifyWithTokenRequest](docs/ConnectShopifyWithTokenRequest.md)
@@ -4829,6 +4838,7 @@ Class | Method | HTTP request | Description
  - [GetMessengerIceBreakers200Response](docs/GetMessengerIceBreakers200Response.md)
  - [GetMessengerMenu200Response](docs/GetMessengerMenu200Response.md)
  - [GetMetaSavedAudience200Response](docs/GetMetaSavedAudience200Response.md)
+ - [GetPaddleSettings200Response](docs/GetPaddleSettings200Response.md)
  - [GetPageWebhookSubscription200Response](docs/GetPageWebhookSubscription200Response.md)
  - [GetPayoutBatch200Response](docs/GetPayoutBatch200Response.md)
  - [GetPendingOAuthData200Response](docs/GetPendingOAuthData200Response.md)
@@ -5799,6 +5809,7 @@ Class | Method | HTTP request | Description
  - [OwnedPhoneNumberFeatures](docs/OwnedPhoneNumberFeatures.md)
  - [OwnedPhoneNumberProfileId](docs/OwnedPhoneNumberProfileId.md)
  - [OwnedPhoneNumberProfileIdOneOf](docs/OwnedPhoneNumberProfileIdOneOf.md)
+ - [PaddleSettings](docs/PaddleSettings.md)
  - [Pagination](docs/Pagination.md)
  - [PauseWorkflow200Response](docs/PauseWorkflow200Response.md)
  - [PayoutBatch](docs/PayoutBatch.md)
@@ -6689,6 +6700,8 @@ Class | Method | HTTP request | Description
  - [UpdateLinkedInOrganizationRequest](docs/UpdateLinkedInOrganizationRequest.md)
  - [UpdateOAuthAppRequest](docs/UpdateOAuthAppRequest.md)
  - [UpdateOrgConnectionRequest](docs/UpdateOrgConnectionRequest.md)
+ - [UpdatePaddleSettings200Response](docs/UpdatePaddleSettings200Response.md)
+ - [UpdatePaddleSettingsRequest](docs/UpdatePaddleSettingsRequest.md)
  - [UpdatePinterestBoardsRequest](docs/UpdatePinterestBoardsRequest.md)
  - [UpdatePostMetadata200Response](docs/UpdatePostMetadata200Response.md)
  - [UpdatePostMetadataRequest](docs/UpdatePostMetadataRequest.md)

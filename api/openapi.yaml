@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.885.1
+  version: 1.886.0
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -15955,6 +15955,7 @@ paths:
           - googletagmanager
           - googlesearchconsole
           - stripe
+          - paddle
           - campaignmanager360
           - tradedeskads
           - tradedeskdsp
@@ -24980,6 +24981,54 @@ paths:
       x-content-type: application/json
       x-accepts:
       - application/json
+  /v1/connect/paddle/credentials:
+    post:
+      description: |
+        Connect Paddle Billing with an API key (Developer tools, Authentication) that has the Notification settings (write), Transactions (read) and Customers (read) permissions. A sandbox key connects the sandbox account.
+
+        Zernio checks the key, then registers its own webhook on the account and keeps the key and the webhook's signing secret encrypted. Disconnecting removes the webhook; connecting the same account again replaces both.
+
+        Paid sales and refunds are stored as `Purchase` events (source `paddle`) and counted in campaign results. They go to the ad platforms only once forwarding is turned on (`PATCH /v1/accounts/{accountId}/paddle-settings`).
+      operationId: connectPaddleCredentials
+      requestBody:
+        content:
+          application/json:
+            example:
+              apiKey: pdl_live_apikey_01gtgztp8f4kek3yd4g1wrksa3_q6TGTJyvoIz7LDtXT65bX7_AYV
+              profileId: 6507a1b2c3d4e5f6a7b8c9d0
+            schema:
+              $ref: "#/components/schemas/connectPaddleCredentials_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/connectPaddleCredentials_200_response"
+          description: Paddle account connected
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          description: "Unauthorized, or Paddle did not accept the key (code invalid_credentials)."
+        "402":
+          $ref: "#/components/responses/PaymentRequired"
+        "403":
+          description: Write access required.
+        "409":
+          description: The profile already holds a different Paddle account (code
+            profile_platform_conflict).
+        "502":
+          description: Paddle could not confirm the key or did not accept the webhook
+            right now (code platform_api_error). Retry in a minute.
+      summary: Connect a Paddle account
+      tags:
+      - Connect
+      x-resource-group: accounts
+      x-oauth-scopes:
+      - accounts:write
+      x-content-type: application/json
+      x-accepts:
+      - application/json
   /v1/connect/attentive/credentials:
     post:
       description: |
@@ -31710,6 +31759,83 @@ paths:
         "404":
           description: Account not found
       summary: Update Shopify or WooCommerce store settings
+      tags:
+      - Accounts
+      x-resource-group: accounts
+      x-oauth-scopes:
+      - accounts:write
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /v1/accounts/{accountId}/paddle-settings:
+    get:
+      description: "Read whether a connected Paddle account's sales go to the ad platforms,\
+        \ and since when."
+      operationId: getPaddleSettings
+      parameters:
+      - explode: false
+        in: path
+        name: accountId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/getPaddleSettings_200_response"
+          description: Sales settings
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          description: Account not found
+      summary: Get Paddle sales settings
+      tags:
+      - Accounts
+      x-resource-group: accounts
+      x-oauth-scopes:
+      - accounts:read
+      - accounts:write
+      x-accepts:
+      - application/json
+    patch:
+      description: |-
+        Turn sending a Paddle account's sales to the ad platforms on or off. Sales are always stored and counted in campaign results; this only decides whether they are also forwarded.
+
+        Turning it on sends only sales paid from then on: one-off sales as `Purchase` and a subscription's first payment as `Subscribe`. Renewals and refunds are never sent.
+      operationId: updatePaddleSettings
+      parameters:
+      - explode: false
+        in: path
+        name: accountId
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/updatePaddleSettings_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/updatePaddleSettings_200_response"
+          description: Updated settings
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          description: Account not found
+      summary: Update Paddle sales settings
       tags:
       - Accounts
       x-resource-group: accounts
@@ -83857,6 +83983,7 @@ paths:
           - shopify
           - woocommerce
           - stripe
+          - paddle
           - web
           - salesforce
           - gohighlevel
@@ -107892,10 +108019,10 @@ components:
           type: string
         source:
           description: "Where the event came from: `api`, `relay`, `web`, `shopify`,\
-            \ `woocommerce`, `stripe`, `hubspot`, `salesforce`, `gohighlevel`, `meta_leads`,\
-            \ `google_leads`, `linkedin_leads`, `tiktok_leads`, `form_leads` (a website\
-            \ form or `POST /v1/leads`) or `postback` (an affiliate network's postback\
-            \ to a tracking link)."
+            \ `woocommerce`, `stripe`, `paddle`, `hubspot`, `salesforce`, `gohighlevel`,\
+            \ `meta_leads`, `google_leads`, `linkedin_leads`, `tiktok_leads`, `form_leads`\
+            \ (a website form or `POST /v1/leads`) or `postback` (an affiliate network's\
+            \ postback to a tracking link)."
           type: string
         eventName:
           type: string
@@ -117065,6 +117192,12 @@ components:
           reasonCode: auth_failed
           platform: platform
           username: username
+          providerError:
+            code: AADSTS53003
+            errorCodes:
+            - 53003
+            error: invalid_grant
+            message: message
         timestamp: 2000-01-23T04:56:07.000+00:00
       properties:
         id:
@@ -117102,6 +117235,45 @@ components:
       - event
       - id
       - timestamp
+    AuthProviderError:
+      description: "Google and Microsoft: what the token endpoint answered when it\
+        \ refused to renew the account, recorded when the refusal disconnected it.\
+        \ Null in account health when the account is connected or the cause is something\
+        \ else."
+      example:
+        code: AADSTS53003
+        errorCodes:
+        - 53003
+        error: invalid_grant
+        message: message
+      properties:
+        code:
+          description: "The most specific code: the first AADSTS code for Microsoft\
+            \ (for example AADSTS53003, blocked by Conditional Access), otherwise\
+            \ the OAuth error."
+          example: AADSTS53003
+          type: string
+        error:
+          description: "The OAuth error, such as invalid_grant or interaction_required."
+          example: invalid_grant
+          type: string
+        message:
+          description: "The provider's error description, whitespace collapsed and\
+            \ cut to 500 characters. Microsoft's includes its trace and correlation\
+            \ IDs."
+          nullable: true
+          type: string
+        errorCodes:
+          description: "Microsoft only: every AADSTS code in the answer, as numbers."
+          example:
+          - 53003
+          items:
+            type: integer
+          type: array
+      required:
+      - code
+      - error
+      - message
     WebhookAdsSyncAccount:
       example:
         accountId: accountId
@@ -133457,6 +133629,35 @@ components:
       - _id
       - forwardOrders
       - platform
+    PaddleSettings:
+      example:
+        forwardSales: true
+        forwardSalesSince: 2000-01-23T04:56:07.000+00:00
+        _id: _id
+        platform: paddle
+      properties:
+        _id:
+          description: Zernio account ID of the Paddle connection.
+          type: string
+        platform:
+          enum:
+          - paddle
+          type: string
+        forwardSales:
+          description: Whether the account's sales go to the profile's forwarding
+            rules.
+          type: boolean
+        forwardSalesSince:
+          description: When forwarding was turned on. Only sales paid from then on
+            are sent; null while it is off.
+          format: date-time
+          nullable: true
+          type: string
+      required:
+      - _id
+      - forwardSales
+      - forwardSalesSince
+      - platform
     GohighlevelSettings:
       example:
         locationName: locationName
@@ -134171,6 +134372,7 @@ components:
           - wechat
           - googletagmanager
           - stripe
+          - paddle
           - googlesearchconsole
           - campaignmanager360
           - tradedeskads
@@ -154298,6 +154500,7 @@ components:
             - shopify
             - woocommerce
             - stripe
+            - paddle
             - web
             - salesforce
             - gohighlevel
@@ -165384,18 +165587,14 @@ components:
           type: string
     getAllAccountsHealth_200_response_accounts_inner:
       example:
-        scopeAreas:
-          key: granted
         publishingRestriction:
           lastFailedAt: 2000-01-23T04:56:07.000+00:00
           reason: restricted
           blocksPublishNow: true
           message: message
           since: 2000-01-23T04:56:07.000+00:00
-        needsReconnect: true
         displayName: displayName
         tokenValid: true
-        unhealthySince: 2000-01-23T04:56:07.000+00:00
         messagingRestriction:
           lastSeenAt: 2000-01-23T04:56:07.000+00:00
           code: 2
@@ -165407,22 +165606,27 @@ components:
         - issues
         - issues
         platform: platform
-        accountId: accountId
-        disconnectReason: disconnectReason
+        providerError: ""
         canPost: true
-        disconnectionType: intentional
         analyticsSupported: true
         analyticsOff:
           code: X_ANALYTICS_NOT_ENABLED
           message: message
-        profileId: profileId
-        ownerUserId: ownerUserId
         inboundActivity: ""
         analyticsSync:
           lastSyncedAt: 2000-01-23T04:56:07.000+00:00
           status: ok
-        tokenExpiresAt: 2000-01-23T04:56:07.000+00:00
         coexistenceHistorySync: ""
+        scopeAreas:
+          key: granted
+        needsReconnect: true
+        unhealthySince: 2000-01-23T04:56:07.000+00:00
+        accountId: accountId
+        disconnectReason: disconnectReason
+        disconnectionType: intentional
+        profileId: profileId
+        ownerUserId: ownerUserId
+        tokenExpiresAt: 2000-01-23T04:56:07.000+00:00
         username: username
         status: healthy
         canFetchAnalytics: true
@@ -165510,6 +165714,10 @@ components:
           format: date-time
           nullable: true
           type: string
+        providerError:
+          allOf:
+          - $ref: "#/components/schemas/AuthProviderError"
+          nullable: true
         analyticsSync:
           $ref: "#/components/schemas/getAllAccountsHealth_200_response_accounts_inner_analyticsSync"
         analyticsOff:
@@ -165535,18 +165743,14 @@ components:
           warning: 1
           error: 5
         accounts:
-        - scopeAreas:
-            key: granted
-          publishingRestriction:
+        - publishingRestriction:
             lastFailedAt: 2000-01-23T04:56:07.000+00:00
             reason: restricted
             blocksPublishNow: true
             message: message
             since: 2000-01-23T04:56:07.000+00:00
-          needsReconnect: true
           displayName: displayName
           tokenValid: true
-          unhealthySince: 2000-01-23T04:56:07.000+00:00
           messagingRestriction:
             lastSeenAt: 2000-01-23T04:56:07.000+00:00
             code: 2
@@ -165558,37 +165762,38 @@ components:
           - issues
           - issues
           platform: platform
-          accountId: accountId
-          disconnectReason: disconnectReason
+          providerError: ""
           canPost: true
-          disconnectionType: intentional
           analyticsSupported: true
           analyticsOff:
             code: X_ANALYTICS_NOT_ENABLED
             message: message
-          profileId: profileId
-          ownerUserId: ownerUserId
           inboundActivity: ""
           analyticsSync:
             lastSyncedAt: 2000-01-23T04:56:07.000+00:00
             status: ok
-          tokenExpiresAt: 2000-01-23T04:56:07.000+00:00
           coexistenceHistorySync: ""
+          scopeAreas:
+            key: granted
+          needsReconnect: true
+          unhealthySince: 2000-01-23T04:56:07.000+00:00
+          accountId: accountId
+          disconnectReason: disconnectReason
+          disconnectionType: intentional
+          profileId: profileId
+          ownerUserId: ownerUserId
+          tokenExpiresAt: 2000-01-23T04:56:07.000+00:00
           username: username
           status: healthy
           canFetchAnalytics: true
-        - scopeAreas:
-            key: granted
-          publishingRestriction:
+        - publishingRestriction:
             lastFailedAt: 2000-01-23T04:56:07.000+00:00
             reason: restricted
             blocksPublishNow: true
             message: message
             since: 2000-01-23T04:56:07.000+00:00
-          needsReconnect: true
           displayName: displayName
           tokenValid: true
-          unhealthySince: 2000-01-23T04:56:07.000+00:00
           messagingRestriction:
             lastSeenAt: 2000-01-23T04:56:07.000+00:00
             code: 2
@@ -165600,22 +165805,27 @@ components:
           - issues
           - issues
           platform: platform
-          accountId: accountId
-          disconnectReason: disconnectReason
+          providerError: ""
           canPost: true
-          disconnectionType: intentional
           analyticsSupported: true
           analyticsOff:
             code: X_ANALYTICS_NOT_ENABLED
             message: message
-          profileId: profileId
-          ownerUserId: ownerUserId
           inboundActivity: ""
           analyticsSync:
             lastSyncedAt: 2000-01-23T04:56:07.000+00:00
             status: ok
-          tokenExpiresAt: 2000-01-23T04:56:07.000+00:00
           coexistenceHistorySync: ""
+          scopeAreas:
+            key: granted
+          needsReconnect: true
+          unhealthySince: 2000-01-23T04:56:07.000+00:00
+          accountId: accountId
+          disconnectReason: disconnectReason
+          disconnectionType: intentional
+          profileId: profileId
+          ownerUserId: ownerUserId
+          tokenExpiresAt: 2000-01-23T04:56:07.000+00:00
           username: username
           status: healthy
           canFetchAnalytics: true
@@ -166082,6 +166292,7 @@ components:
         - recommendations
         - recommendations
         platform: platform
+        providerError: ""
         analyticsOff:
           code: X_ANALYTICS_NOT_ENABLED
           message: message
@@ -166261,6 +166472,10 @@ components:
           format: date-time
           nullable: true
           type: string
+        providerError:
+          allOf:
+          - $ref: "#/components/schemas/AuthProviderError"
+          nullable: true
         analyticsSync:
           $ref: "#/components/schemas/getAllAccountsHealth_200_response_accounts_inner_analyticsSync"
         analyticsOff:
@@ -173224,6 +173439,41 @@ components:
           type: string
         redirectUrl:
           type: string
+    connectPaddleCredentials_request:
+      properties:
+        apiKey:
+          description: "Paddle Billing API key, starting with pdl_live_apikey_ (live)\
+            \ or pdl_sdbx_apikey_ (sandbox)."
+          type: string
+        name:
+          description: Optional display name for the account.
+          maxLength: 100
+          type: string
+        profileId:
+          description: Your Zernio profile ID
+          type: string
+        redirect_url:
+          description: "Optional URL to redirect to after a successful connection,\
+            \ echoed back as redirectUrl."
+          type: string
+      required:
+      - apiKey
+      - profileId
+    connectPaddleCredentials_200_response:
+      example:
+        accountId: accountId
+        redirectUrl: redirectUrl
+        platformUserId: platformUserId
+        accountName: accountName
+      properties:
+        accountId:
+          type: string
+        platformUserId:
+          type: string
+        accountName:
+          type: string
+        redirectUrl:
+          type: string
     connectAttentiveCredentials_request:
       properties:
         apiKey:
@@ -177409,6 +177659,37 @@ components:
           type: string
         account:
           $ref: "#/components/schemas/StoreSettings"
+    getPaddleSettings_200_response:
+      example:
+        account:
+          forwardSales: true
+          forwardSalesSince: 2000-01-23T04:56:07.000+00:00
+          _id: _id
+          platform: paddle
+      properties:
+        account:
+          $ref: "#/components/schemas/PaddleSettings"
+    updatePaddleSettings_request:
+      properties:
+        forwardSales:
+          description: Send new sales through the profile's forwarding rules that
+            take the `paddle` source.
+          type: boolean
+      required:
+      - forwardSales
+    updatePaddleSettings_200_response:
+      example:
+        message: message
+        account:
+          forwardSales: true
+          forwardSalesSince: 2000-01-23T04:56:07.000+00:00
+          _id: _id
+          platform: paddle
+      properties:
+        message:
+          type: string
+        account:
+          $ref: "#/components/schemas/PaddleSettings"
     getSlackSettings_200_response_account:
       example:
         teamName: teamName
@@ -236648,6 +236929,7 @@ components:
             - shopify
             - woocommerce
             - stripe
+            - paddle
             - web
             - salesforce
             - gohighlevel
@@ -253809,6 +254091,12 @@ components:
         reasonCode: auth_failed
         platform: platform
         username: username
+        providerError:
+          code: AADSTS53003
+          errorCodes:
+          - 53003
+          error: invalid_grant
+          message: message
       properties:
         accountId:
           description: "The account's unique identifier (same as used in /v1/accounts/{accountId})"
@@ -253851,6 +254139,8 @@ components:
             \ reconnects the same account in place. Send it to the user."
           format: uri
           type: string
+        providerError:
+          $ref: "#/components/schemas/AuthProviderError"
       required:
       - accountId
       - disconnectionType
@@ -255604,8 +255894,9 @@ components:
         source:
           description: "Who sent it: `api`, `relay`, a lead form (`meta_leads`, `google_leads`,\
             \ `linkedin_leads`, `tiktok_leads`, `form_leads`), a store (`shopify`,\
-            \ `woocommerce`), `stripe`, `hubspot`, `salesforce`, `gohighlevel`, `web`\
-            \ or `postback` (an affiliate network's postback to a tracking link)."
+            \ `woocommerce`), a billing platform (`stripe`, `paddle`), `hubspot`,\
+            \ `salesforce`, `gohighlevel`, `web` or `postback` (an affiliate network's\
+            \ postback to a tracking link)."
           type: string
         actionSource:
           nullable: true

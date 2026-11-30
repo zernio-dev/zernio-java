@@ -36,6 +36,7 @@
 | SHOPIFY | &quot;shopify&quot; |
 | WOOCOMMERCE | &quot;woocommerce&quot; |
 | STRIPE | &quot;stripe&quot; |
+| PADDLE | &quot;paddle&quot; |
 | WEB | &quot;web&quot; |
 | SALESFORCE | &quot;salesforce&quot; |
 | GOHIGHLEVEL | &quot;gohighlevel&quot; |
