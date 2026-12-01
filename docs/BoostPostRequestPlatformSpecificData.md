@@ -2,11 +2,12 @@
 
 # BoostPostRequestPlatformSpecificData
 
-Platform-specific options. The platform is derived from `accountId`; sending options for a different platform returns a 400. LinkedIn (campaign bidding and delivery controls) and Meta (the bid trio) have options today.  **Meta**: `bidStrategy`, `bidAmount` and `roasAverageFloor` may be sent here instead of at the root, which is the preferred home going forward. Sending the bid fields in BOTH places returns a 400 (`mutually_exclusive_fields`). 
+Platform-specific options. The platform is derived from `accountId`; sending options for a different platform returns a 400. LinkedIn (campaign bidding and delivery controls), Meta (the bid trio) and TikTok (`placements`) have options today.  **Meta**: `bidStrategy`, `bidAmount` and `roasAverageFloor` may be sent here instead of at the root, which is the preferred home going forward. Sending the bid fields in BOTH places returns a 400 (`mutually_exclusive_fields`). 
 
 ## oneOf schemas
 * [LinkedInAdsPlatformData](LinkedInAdsPlatformData.md)
 * [MetaAdsPlatformData](MetaAdsPlatformData.md)
+* [TikTokAdsPlatformData](TikTokAdsPlatformData.md)
 
 ## Example
 ```java
@@ -14,6 +15,7 @@ Platform-specific options. The platform is derived from `accountId`; sending opt
 import dev.zernio.model.BoostPostRequestPlatformSpecificData;
 import dev.zernio.model.LinkedInAdsPlatformData;
 import dev.zernio.model.MetaAdsPlatformData;
+import dev.zernio.model.TikTokAdsPlatformData;
 
 public class Example {
     public static void main(String[] args) {
@@ -32,6 +34,13 @@ public class Example {
         exampleBoostPostRequestPlatformSpecificData.setActualInstance(exampleMetaAdsPlatformData);
         // to get back the MetaAdsPlatformData set earlier
         MetaAdsPlatformData testMetaAdsPlatformData = (MetaAdsPlatformData) exampleBoostPostRequestPlatformSpecificData.getActualInstance();
+
+        // create a new TikTokAdsPlatformData
+        TikTokAdsPlatformData exampleTikTokAdsPlatformData = new TikTokAdsPlatformData();
+        // set BoostPostRequestPlatformSpecificData to TikTokAdsPlatformData
+        exampleBoostPostRequestPlatformSpecificData.setActualInstance(exampleTikTokAdsPlatformData);
+        // to get back the TikTokAdsPlatformData set earlier
+        TikTokAdsPlatformData testTikTokAdsPlatformData = (TikTokAdsPlatformData) exampleBoostPostRequestPlatformSpecificData.getActualInstance();
     }
 }
 ```

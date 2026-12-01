@@ -24,6 +24,7 @@
 |---- | -----|
 | FACEBOOK | &quot;facebook&quot; |
 | TIKTOK | &quot;tiktok&quot; |
+| PINTEREST | &quot;pinterest&quot; |
 
 
 

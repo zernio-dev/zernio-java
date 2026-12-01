@@ -4,6 +4,8 @@ All URIs are relative to *https://zernio.com/api*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
+| [**deleteCampaignResultMetric**](AdCampaignResultsApi.md#deleteCampaignResultMetric) | **DELETE** /v1/ads/campaign-results/metrics/{key} | Delete a formula |
+| [**deleteCampaignResultMetricWithHttpInfo**](AdCampaignResultsApi.md#deleteCampaignResultMetricWithHttpInfo) | **DELETE** /v1/ads/campaign-results/metrics/{key} | Delete a formula |
 | [**getCampaignResultEvents**](AdCampaignResultsApi.md#getCampaignResultEvents) | **GET** /v1/ads/campaign-results/events | List the events that count as campaign results |
 | [**getCampaignResultEventsWithHttpInfo**](AdCampaignResultsApi.md#getCampaignResultEventsWithHttpInfo) | **GET** /v1/ads/campaign-results/events | List the events that count as campaign results |
 | [**getCampaignResultProfit**](AdCampaignResultsApi.md#getCampaignResultProfit) | **GET** /v1/ads/campaign-results/profit | Get your profit setting |
@@ -29,6 +31,154 @@ All URIs are relative to *https://zernio.com/api*
 | [**uploadCampaignResults**](AdCampaignResultsApi.md#uploadCampaignResults) | **POST** /v1/ads/campaign-results | Upload your results per campaign |
 | [**uploadCampaignResultsWithHttpInfo**](AdCampaignResultsApi.md#uploadCampaignResultsWithHttpInfo) | **POST** /v1/ads/campaign-results | Upload your results per campaign |
 
+
+
+## deleteCampaignResultMetric
+
+> void deleteCampaignResultMetric(key)
+
+Delete a formula
+
+Deletes a formula your team defined with &#x60;PUT /v1/ads/campaign-results/metrics/{key}&#x60;. It leaves the Campaigns table, reports and &#x60;GET /v1/ads/campaign-results&#x60;. Ad rules that read it get no value.  If the key is a built-in formula&#39;s (such as &#x60;cost_per_sale&#x60;), the built-in comes back with its default formula.  A metric you send is not a formula and answers 404: its next upload would create it again. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdCampaignResultsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdCampaignResultsApi apiInstance = new AdCampaignResultsApi(defaultClient);
+        String key = "key_example"; // String | 
+        try {
+            apiInstance.deleteCampaignResultMetric(key);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdCampaignResultsApi#deleteCampaignResultMetric");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **key** | **String**|  | |
+
+### Return type
+
+
+null (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **204** | Deleted. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **404** | Resource not found |  -  |
+
+## deleteCampaignResultMetricWithHttpInfo
+
+> ApiResponse<Void> deleteCampaignResultMetric deleteCampaignResultMetricWithHttpInfo(key)
+
+Delete a formula
+
+Deletes a formula your team defined with &#x60;PUT /v1/ads/campaign-results/metrics/{key}&#x60;. It leaves the Campaigns table, reports and &#x60;GET /v1/ads/campaign-results&#x60;. Ad rules that read it get no value.  If the key is a built-in formula&#39;s (such as &#x60;cost_per_sale&#x60;), the built-in comes back with its default formula.  A metric you send is not a formula and answers 404: its next upload would create it again. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdCampaignResultsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdCampaignResultsApi apiInstance = new AdCampaignResultsApi(defaultClient);
+        String key = "key_example"; // String | 
+        try {
+            ApiResponse<Void> response = apiInstance.deleteCampaignResultMetricWithHttpInfo(key);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdCampaignResultsApi#deleteCampaignResultMetric");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **key** | **String**|  | |
+
+### Return type
+
+
+ApiResponse<Void>
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **204** | Deleted. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **404** | Resource not found |  -  |
 
 
 ## getCampaignResultEvents

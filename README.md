@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.905.1
+- API version: 1.906.0
 
-- Build date: 2026-12-01T11:13:39.399923931Z[Etc/UTC]
+- Build date: 2026-12-01T11:22:03.078894174Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.905.1</version>
+  <version>1.906.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.905.1"
+compile "dev.zernio:zernio-sdk:1.906.0"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.905.1.jar`
+- `target/zernio-sdk-1.906.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -433,6 +433,8 @@ Class | Method | HTTP request | Description
 *AdAudiencesApi* | [**replaceAdAudienceCompaniesWithHttpInfo**](docs/AdAudiencesApi.md#replaceAdAudienceCompaniesWithHttpInfo) | **POST** /v1/ads/audiences/{audienceId}/companies | Replace audience companies
 *AdAudiencesApi* | [**updateAdAudience**](docs/AdAudiencesApi.md#updateAdAudience) | **PUT** /v1/ads/audiences/{audienceId} | Update an audience
 *AdAudiencesApi* | [**updateAdAudienceWithHttpInfo**](docs/AdAudiencesApi.md#updateAdAudienceWithHttpInfo) | **PUT** /v1/ads/audiences/{audienceId} | Update an audience
+*AdCampaignResultsApi* | [**deleteCampaignResultMetric**](docs/AdCampaignResultsApi.md#deleteCampaignResultMetric) | **DELETE** /v1/ads/campaign-results/metrics/{key} | Delete a formula
+*AdCampaignResultsApi* | [**deleteCampaignResultMetricWithHttpInfo**](docs/AdCampaignResultsApi.md#deleteCampaignResultMetricWithHttpInfo) | **DELETE** /v1/ads/campaign-results/metrics/{key} | Delete a formula
 *AdCampaignResultsApi* | [**getCampaignResultEvents**](docs/AdCampaignResultsApi.md#getCampaignResultEvents) | **GET** /v1/ads/campaign-results/events | List the events that count as campaign results
 *AdCampaignResultsApi* | [**getCampaignResultEventsWithHttpInfo**](docs/AdCampaignResultsApi.md#getCampaignResultEventsWithHttpInfo) | **GET** /v1/ads/campaign-results/events | List the events that count as campaign results
 *AdCampaignResultsApi* | [**getCampaignResultProfit**](docs/AdCampaignResultsApi.md#getCampaignResultProfit) | **GET** /v1/ads/campaign-results/profit | Get your profit setting
@@ -4533,6 +4535,7 @@ Class | Method | HTTP request | Description
  - [GetAdAccountLiveEntities200ResponseAdSetsInnerSchedule](docs/GetAdAccountLiveEntities200ResponseAdSetsInnerSchedule.md)
  - [GetAdAccountLiveEntities200ResponseCampaignsInner](docs/GetAdAccountLiveEntities200ResponseCampaignsInner.md)
  - [GetAdAccountLiveEntities200ResponseCampaignsInnerBudget](docs/GetAdAccountLiveEntities200ResponseCampaignsInnerBudget.md)
+ - [GetAdAccountLiveEntities200ResponseCampaignsInnerSchedule](docs/GetAdAccountLiveEntities200ResponseCampaignsInnerSchedule.md)
  - [GetAdAccountLiveEntities200ResponsePaging](docs/GetAdAccountLiveEntities200ResponsePaging.md)
  - [GetAdAnalytics202Response](docs/GetAdAnalytics202Response.md)
  - [GetAdAudience200Response](docs/GetAdAudience200Response.md)
@@ -5773,6 +5776,7 @@ Class | Method | HTTP request | Description
  - [MetaLeadFormPlatformDataCustomDisclaimerCheckboxesInner](docs/MetaLeadFormPlatformDataCustomDisclaimerCheckboxesInner.md)
  - [MetaLeadFormQuestionsInner](docs/MetaLeadFormQuestionsInner.md)
  - [MetaLeadFormThankYouPage](docs/MetaLeadFormThankYouPage.md)
+ - [MetaMessageExtensionsInner](docs/MetaMessageExtensionsInner.md)
  - [MetaPageOwnership](docs/MetaPageOwnership.md)
  - [MetaPageOwnershipBusiness](docs/MetaPageOwnershipBusiness.md)
  - [MetaPageOwnershipInstagramBusinessAccount](docs/MetaPageOwnershipInstagramBusinessAccount.md)
@@ -6465,6 +6469,7 @@ Class | Method | HTTP request | Description
  - [TestAutomationRequest](docs/TestAutomationRequest.md)
  - [TestWebhookRequest](docs/TestWebhookRequest.md)
  - [ThreadsPlatformData](docs/ThreadsPlatformData.md)
+ - [TikTokAdsPlatformData](docs/TikTokAdsPlatformData.md)
  - [TikTokAdsPlatformQueryBody](docs/TikTokAdsPlatformQueryBody.md)
  - [TikTokDryRunVerdict](docs/TikTokDryRunVerdict.md)
  - [TikTokDryRunVerdictTiktokInner](docs/TikTokDryRunVerdictTiktokInner.md)
