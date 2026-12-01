@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.918.0
+  version: 1.919.0
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -14002,6 +14002,8 @@ paths:
 
         The decision, the optional `comment`, the reviewer's user id and the time are kept on the post as `metadata.review`.
         Returns 409 when the post is not `pending_approval`.
+
+        Any team member who can write in one of the post's profiles may review it, and so may an `approver` (a role that can only see and review posts in its profiles). A `viewer` cannot.
       operationId: reviewPost
       parameters:
       - explode: false
@@ -135775,6 +135777,7 @@ components:
           - billing_admin
           - member
           - viewer
+          - approver
           type: string
         createdAt:
           format: date-time
@@ -166208,8 +166211,8 @@ components:
           nullable: true
           type: string
         role:
-          description: "One of owner, admin, billing_admin, member or viewer. Always\
-            \ owner when isRoot is true."
+          description: "One of owner, admin, billing_admin, member, viewer or approver.\
+            \ Always owner when isRoot is true."
           nullable: true
           type: string
         isRoot:
@@ -168705,11 +168708,13 @@ components:
             - 'admin': manages the team (invite/remove members, change roles and access) and billing, but not ownership transfer or account deletion.
             - 'billing_admin' (displayed as Billing Manager): manages billing only.
             - 'viewer': a read-only member who can view everything in their profile scope but cannot perform any content mutation (publish, edit, delete, connect accounts).
+            - 'approver': sees only the posts and calendar of their profile scope and approves or rejects posts in `pending_approval` there (`POST /v1/posts/{postId}/review`). Every other write is refused with 403, and so are reads outside publishing and accounts. Approvers are free: billing is per connected account, never per member.
           enum:
           - admin
           - member
           - billing_admin
           - viewer
+          - approver
           type: string
         disabledResourceGroups:
           description: |
@@ -168734,8 +168739,8 @@ components:
         readOnly:
           deprecated: true
           description: "Deprecated. Use role 'viewer' instead. When true, the invite\
-            \ is created with role 'viewer'. Cannot be combined with role 'billing_admin'\
-            \ or 'admin'."
+            \ is created with role 'viewer'. Cannot be combined with role 'billing_admin',\
+            \ 'admin' or 'approver'."
           type: boolean
       required:
       - scope

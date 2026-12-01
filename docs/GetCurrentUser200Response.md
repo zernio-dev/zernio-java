@@ -11,7 +11,7 @@
 |**name** | **String** |  |  [optional] |
 |**email** | **String** | Only returned to a dashboard session. Omitted for API keys. |  [optional] |
 |**image** | **String** |  |  [optional] |
-|**role** | **String** | One of owner, admin, billing_admin, member or viewer. Always owner when isRoot is true. |  [optional] |
+|**role** | **String** | One of owner, admin, billing_admin, member, viewer or approver. Always owner when isRoot is true. |  [optional] |
 |**isRoot** | **Boolean** | True when the user owns the account, false when they were invited to it. |  [optional] |
 |**invitedBy** | **String** | Id of the user who invited this user. Null when isRoot is true. |  [optional] |
 |**invitedToProfile** | **String** | Only present when isRoot is false. |  [optional] |

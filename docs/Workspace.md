@@ -25,6 +25,7 @@
 | BILLING_ADMIN | &quot;billing_admin&quot; |
 | MEMBER | &quot;member&quot; |
 | VIEWER | &quot;viewer&quot; |
+| APPROVER | &quot;approver&quot; |
 
 
 
