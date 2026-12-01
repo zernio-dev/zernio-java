@@ -12,6 +12,7 @@ Text, images (up to 10), videos (up to 10), and mixed media albums. Captions up 
 |**disableWebPagePreview** | **Boolean** | Disable link preview generation for URLs in the message |  [optional] |
 |**disableNotification** | **Boolean** | Send the message silently (users will receive notification without sound) |  [optional] |
 |**protectContent** | **Boolean** | Protect message content from forwarding and saving |  [optional] |
+|**messageThreadId** | **Integer** | Forum topic (message thread) id to post into, in a supergroup with topics. |  [optional] |
 
 
 

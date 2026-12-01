@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.912.0
+  version: 1.913.0
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -131027,6 +131027,11 @@ components:
         protectContent:
           description: Protect message content from forwarding and saving
           type: boolean
+        messageThreadId:
+          description: "Forum topic (message thread) id to post into, in a supergroup\
+            \ with topics."
+          minimum: 1
+          type: integer
     SnapchatPlatformData:
       description: "Requires a Public Profile. Single media item only. Content types:\
         \ story (ephemeral 24h), saved_story (permanent, title max 45 chars), spotlight\
