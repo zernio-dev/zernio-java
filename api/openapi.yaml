@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.911.0
+  version: 1.912.0
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -108642,33 +108642,41 @@ components:
       example:
         visits: 5
         bots: 9
-        recovered: 8
-        checkouts: 6
-        purchases: 6
-        leads: 9
-        consented: 9
+        recovered: 9
+        checkouts: 3
+        held: 9
+        purchases: 8
+        leads: 6
+        consented: 6
       properties:
         visits:
-          description: Page views without bots.
+          description: Page views without bots or hits held as suspicious.
           type: integer
         bots:
           description: Page views from bots.
+          type: integer
+        held:
+          description: "Hits of any event held as suspicious (an automated browser,\
+            \ or a form bot that filled a hidden field), bots aside: stored, never\
+            \ sent to ad platforms and never counted in `visits`, `purchases`, `leads`\
+            \ or `checkouts`."
           type: integer
         consented:
           description: "Page views with ad storage consent, at most `visits`."
           type: integer
         purchases:
-          description: Purchases recorded on the site.
+          description: Purchases recorded on the site without hits held as suspicious.
           type: integer
         recovered:
           description: "Purchases with ad consent for which no browser pixel fired,\
             \ so only the server reported them."
           type: integer
         leads:
-          description: Leads recorded on the site without bots.
+          description: Leads recorded on the site without bots or hits held as suspicious.
           type: integer
         checkouts:
-          description: Checkouts started on the site without bots.
+          description: Checkouts started on the site without bots or hits held as
+            suspicious.
           type: integer
     SmsOptOutRequest:
       example:
@@ -237211,27 +237219,30 @@ components:
         today:
           visits: 5
           bots: 9
-          recovered: 8
-          checkouts: 6
-          purchases: 6
-          leads: 9
-          consented: 9
+          recovered: 9
+          checkouts: 3
+          held: 9
+          purchases: 8
+          leads: 6
+          consented: 6
         "30d":
           visits: 5
           bots: 9
-          recovered: 8
-          checkouts: 6
-          purchases: 6
-          leads: 9
-          consented: 9
+          recovered: 9
+          checkouts: 3
+          held: 9
+          purchases: 8
+          leads: 6
+          consented: 6
         "7d":
           visits: 5
           bots: 9
-          recovered: 8
-          checkouts: 6
-          purchases: 6
-          leads: 9
-          consented: 9
+          recovered: 9
+          checkouts: 3
+          held: 9
+          purchases: 8
+          leads: 6
+          consented: 6
       properties:
         today:
           $ref: "#/components/schemas/TrackingSitePeriodTotals"
@@ -237251,27 +237262,30 @@ components:
           today:
             visits: 5
             bots: 9
-            recovered: 8
-            checkouts: 6
-            purchases: 6
-            leads: 9
-            consented: 9
+            recovered: 9
+            checkouts: 3
+            held: 9
+            purchases: 8
+            leads: 6
+            consented: 6
           "30d":
             visits: 5
             bots: 9
-            recovered: 8
-            checkouts: 6
-            purchases: 6
-            leads: 9
-            consented: 9
+            recovered: 9
+            checkouts: 3
+            held: 9
+            purchases: 8
+            leads: 6
+            consented: 6
           "7d":
             visits: 5
             bots: 9
-            recovered: 8
-            checkouts: 6
-            purchases: 6
-            leads: 9
-            consented: 9
+            recovered: 9
+            checkouts: 3
+            held: 9
+            purchases: 8
+            leads: 6
+            consented: 6
         hitsToday: 4
         sendsNowhere: true
       properties:
@@ -237304,9 +237318,9 @@ components:
           type: boolean
     getEventsOverview_200_response_eventNames_inner:
       example:
-        websiteToday: 3
+        websiteToday: 6
         fromWebsite: true
-        serverToday: 6
+        serverToday: 1
         eventName: eventName
         serverSources:
         - serverSources
@@ -237377,27 +237391,30 @@ components:
             today:
               visits: 5
               bots: 9
-              recovered: 8
-              checkouts: 6
-              purchases: 6
-              leads: 9
-              consented: 9
+              recovered: 9
+              checkouts: 3
+              held: 9
+              purchases: 8
+              leads: 6
+              consented: 6
             "30d":
               visits: 5
               bots: 9
-              recovered: 8
-              checkouts: 6
-              purchases: 6
-              leads: 9
-              consented: 9
+              recovered: 9
+              checkouts: 3
+              held: 9
+              purchases: 8
+              leads: 6
+              consented: 6
             "7d":
               visits: 5
               bots: 9
-              recovered: 8
-              checkouts: 6
-              purchases: 6
-              leads: 9
-              consented: 9
+              recovered: 9
+              checkouts: 3
+              held: 9
+              purchases: 8
+              leads: 6
+              consented: 6
           hitsToday: 4
           sendsNowhere: true
         - lastActiveOn: 2000-01-23
@@ -237410,40 +237427,43 @@ components:
             today:
               visits: 5
               bots: 9
-              recovered: 8
-              checkouts: 6
-              purchases: 6
-              leads: 9
-              consented: 9
+              recovered: 9
+              checkouts: 3
+              held: 9
+              purchases: 8
+              leads: 6
+              consented: 6
             "30d":
               visits: 5
               bots: 9
-              recovered: 8
-              checkouts: 6
-              purchases: 6
-              leads: 9
-              consented: 9
+              recovered: 9
+              checkouts: 3
+              held: 9
+              purchases: 8
+              leads: 6
+              consented: 6
             "7d":
               visits: 5
               bots: 9
-              recovered: 8
-              checkouts: 6
-              purchases: 6
-              leads: 9
-              consented: 9
+              recovered: 9
+              checkouts: 3
+              held: 9
+              purchases: 8
+              leads: 6
+              consented: 6
           hitsToday: 4
           sendsNowhere: true
         eventNames:
-        - websiteToday: 3
+        - websiteToday: 6
           fromWebsite: true
-          serverToday: 6
+          serverToday: 1
           eventName: eventName
           serverSources:
           - serverSources
           - serverSources
-        - websiteToday: 3
+        - websiteToday: 6
           fromWebsite: true
-          serverToday: 6
+          serverToday: 1
           eventName: eventName
           serverSources:
           - serverSources
