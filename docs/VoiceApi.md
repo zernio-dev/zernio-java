@@ -525,11 +525,11 @@ ApiResponse<[**CreateVoiceCall200Response**](CreateVoiceCall200Response.md)>
 
 ## createVoiceWebInboundSession
 
-> CreateVoiceWebInboundSession200Response createVoiceWebInboundSession()
+> CreateVoiceWebInboundSession200Response createVoiceWebInboundSession(createVoiceWebInboundSessionRequest)
 
 Register a browser to receive calls
 
-Mints a login token for the &#x60;@telnyx/webrtc&#x60; SDK so a browser can receive inbound calls to numbers with &#x60;ringInBrowser&#x60; on.  The token belongs to one long-lived credential per number owner, so every registered tab (including teammates&#39; with calls access) rings together. Tokens last about 24 hours; request a new one to re-register.  Dashboard sessions only: API keys and connector tokens get &#x60;403&#x60;. Returns &#x60;{ enabled: false }&#x60; when none of the owner&#39;s numbers ring in the browser. 
+Mints a login token for the &#x60;@telnyx/webrtc&#x60; SDK so a browser can receive inbound calls to numbers with &#x60;ringInBrowser&#x60; on.  With an API key or OAuth token, &#x60;phoneNumberId&#x60; is required. The token then rings only for that number, so each of your users can take calls for their own number. Only the most recently registered tab of a number rings.  Recording and transcription follow the number&#39;s settings. An unanswered or unregistered browser falls back to the number&#39;s forward destination, then voicemail.  From a dashboard session without &#x60;phoneNumberId&#x60;, the token rings for every number of the owner that the member can take calls for. Tokens last about 24 hours; request a new one to register again. Connector tokens get &#x60;403&#x60;.  Returns &#x60;{ enabled: false }&#x60; when the number (or, owner-wide, every number) has Calls or &#x60;ringInBrowser&#x60; off. 
 
 ### Example
 
@@ -552,8 +552,9 @@ public class Example {
         bearerAuth.setBearerToken("BEARER TOKEN");
 
         VoiceApi apiInstance = new VoiceApi(defaultClient);
+        CreateVoiceWebInboundSessionRequest createVoiceWebInboundSessionRequest = new CreateVoiceWebInboundSessionRequest(); // CreateVoiceWebInboundSessionRequest | 
         try {
-            CreateVoiceWebInboundSession200Response result = apiInstance.createVoiceWebInboundSession();
+            CreateVoiceWebInboundSession200Response result = apiInstance.createVoiceWebInboundSession(createVoiceWebInboundSessionRequest);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling VoiceApi#createVoiceWebInboundSession");
@@ -568,7 +569,10 @@ public class Example {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **createVoiceWebInboundSessionRequest** | [**CreateVoiceWebInboundSessionRequest**](CreateVoiceWebInboundSessionRequest.md)|  | [optional] |
 
 ### Return type
 
@@ -581,24 +585,26 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Token minted, or browser ringing is off. |  -  |
+| **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | Not a dashboard session, or calls are turned off for this team member |  -  |
+| **403** | A connector token, a profile-scoped API key or a team member that cannot reach the number&#39;s profile, or calls are turned off for this team member |  -  |
+| **404** | Resource not found |  -  |
 | **502** | Failed to mint the WebRTC token |  -  |
 
 ## createVoiceWebInboundSessionWithHttpInfo
 
-> ApiResponse<CreateVoiceWebInboundSession200Response> createVoiceWebInboundSession createVoiceWebInboundSessionWithHttpInfo()
+> ApiResponse<CreateVoiceWebInboundSession200Response> createVoiceWebInboundSession createVoiceWebInboundSessionWithHttpInfo(createVoiceWebInboundSessionRequest)
 
 Register a browser to receive calls
 
-Mints a login token for the &#x60;@telnyx/webrtc&#x60; SDK so a browser can receive inbound calls to numbers with &#x60;ringInBrowser&#x60; on.  The token belongs to one long-lived credential per number owner, so every registered tab (including teammates&#39; with calls access) rings together. Tokens last about 24 hours; request a new one to re-register.  Dashboard sessions only: API keys and connector tokens get &#x60;403&#x60;. Returns &#x60;{ enabled: false }&#x60; when none of the owner&#39;s numbers ring in the browser. 
+Mints a login token for the &#x60;@telnyx/webrtc&#x60; SDK so a browser can receive inbound calls to numbers with &#x60;ringInBrowser&#x60; on.  With an API key or OAuth token, &#x60;phoneNumberId&#x60; is required. The token then rings only for that number, so each of your users can take calls for their own number. Only the most recently registered tab of a number rings.  Recording and transcription follow the number&#39;s settings. An unanswered or unregistered browser falls back to the number&#39;s forward destination, then voicemail.  From a dashboard session without &#x60;phoneNumberId&#x60;, the token rings for every number of the owner that the member can take calls for. Tokens last about 24 hours; request a new one to register again. Connector tokens get &#x60;403&#x60;.  Returns &#x60;{ enabled: false }&#x60; when the number (or, owner-wide, every number) has Calls or &#x60;ringInBrowser&#x60; off. 
 
 ### Example
 
@@ -622,8 +628,9 @@ public class Example {
         bearerAuth.setBearerToken("BEARER TOKEN");
 
         VoiceApi apiInstance = new VoiceApi(defaultClient);
+        CreateVoiceWebInboundSessionRequest createVoiceWebInboundSessionRequest = new CreateVoiceWebInboundSessionRequest(); // CreateVoiceWebInboundSessionRequest | 
         try {
-            ApiResponse<CreateVoiceWebInboundSession200Response> response = apiInstance.createVoiceWebInboundSessionWithHttpInfo();
+            ApiResponse<CreateVoiceWebInboundSession200Response> response = apiInstance.createVoiceWebInboundSessionWithHttpInfo(createVoiceWebInboundSessionRequest);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -640,7 +647,10 @@ public class Example {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **createVoiceWebInboundSessionRequest** | [**CreateVoiceWebInboundSessionRequest**](CreateVoiceWebInboundSessionRequest.md)|  | [optional] |
 
 ### Return type
 
@@ -653,15 +663,17 @@ ApiResponse<[**CreateVoiceWebInboundSession200Response**](CreateVoiceWebInboundS
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Token minted, or browser ringing is off. |  -  |
+| **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | Not a dashboard session, or calls are turned off for this team member |  -  |
+| **403** | A connector token, a profile-scoped API key or a team member that cannot reach the number&#39;s profile, or calls are turned off for this team member |  -  |
+| **404** | Resource not found |  -  |
 | **502** | Failed to mint the WebRTC token |  -  |
 
 

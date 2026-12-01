@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.893.2
+- API version: 1.894.0
 
-- Build date: 2026-12-01T02:18:19.476367452Z[Etc/UTC]
+- Build date: 2026-12-01T02:46:11.179471610Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.893.2</version>
+  <version>1.894.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.893.2"
+compile "dev.zernio:zernio-sdk:1.894.0"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.893.2.jar`
+- `target/zernio-sdk-1.894.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -4139,6 +4139,7 @@ Class | Method | HTTP request | Description
  - [CreateVoiceCall200Response](docs/CreateVoiceCall200Response.md)
  - [CreateVoiceCallRequest](docs/CreateVoiceCallRequest.md)
  - [CreateVoiceWebInboundSession200Response](docs/CreateVoiceWebInboundSession200Response.md)
+ - [CreateVoiceWebInboundSessionRequest](docs/CreateVoiceWebInboundSessionRequest.md)
  - [CreateVoiceWebSession200Response](docs/CreateVoiceWebSession200Response.md)
  - [CreateWebhookSettingsRequest](docs/CreateWebhookSettingsRequest.md)
  - [CreateWhatsAppDataset200Response](docs/CreateWhatsAppDataset200Response.md)

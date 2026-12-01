@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.893.2
+  version: 1.894.0
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -45833,10 +45833,20 @@ paths:
       description: |
         Mints a login token for the `@telnyx/webrtc` SDK so a browser can receive inbound calls to numbers with `ringInBrowser` on.
 
-        The token belongs to one long-lived credential per number owner, so every registered tab (including teammates' with calls access) rings together. Tokens last about 24 hours; request a new one to re-register.
+        With an API key or OAuth token, `phoneNumberId` is required. The token then rings only for that number, so each of your users can take calls for their own number. Only the most recently registered tab of a number rings.
 
-        Dashboard sessions only: API keys and connector tokens get `403`. Returns `{ enabled: false }` when none of the owner's numbers ring in the browser.
+        Recording and transcription follow the number's settings. An unanswered or unregistered browser falls back to the number's forward destination, then voicemail.
+
+        From a dashboard session without `phoneNumberId`, the token rings for every number of the owner that the member can take calls for. Tokens last about 24 hours; request a new one to register again. Connector tokens get `403`.
+
+        Returns `{ enabled: false }` when the number (or, owner-wide, every number) has Calls or `ringInBrowser` off.
       operationId: createVoiceWebInboundSession
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/createVoiceWebInboundSession_request"
+        required: false
       responses:
         "200":
           content:
@@ -45844,11 +45854,16 @@ paths:
               schema:
                 $ref: "#/components/schemas/createVoiceWebInboundSession_200_response"
           description: "Token minted, or browser ringing is off."
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: "Not a dashboard session, or calls are turned off for this\
-            \ team member"
+          description: "A connector token, a profile-scoped API key or a team member\
+            \ that cannot reach the number's profile, or calls are turned off for\
+            \ this team member"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "502":
           description: Failed to mint the WebRTC token
       security:
@@ -45859,6 +45874,7 @@ paths:
       x-resource-group: messages
       x-oauth-scopes:
       - messaging:write
+      x-content-type: application/json
       x-accepts:
       - application/json
   /v1/voice/calls/web/dial:
@@ -190646,6 +190662,13 @@ components:
         sdk:
           example: '@telnyx/webrtc'
           type: string
+    createVoiceWebInboundSession_request:
+      properties:
+        phoneNumberId:
+          description: The phone number to ring this browser for (the `id` from GET
+            /v1/phone-numbers). Required with an API key or OAuth token.
+          example: 66f1a2b3c4d5e6f7a8b9c0d1
+          type: string
     createVoiceWebInboundSession_200_response:
       example:
         sdk: '@telnyx/webrtc'
@@ -190660,6 +190683,8 @@ components:
         sdk:
           example: '@telnyx/webrtc'
           type: string
+      required:
+      - enabled
     dialVoiceWebCall_request:
       properties:
         to:
@@ -197875,10 +197900,11 @@ components:
             \ current one."
           type: string
         ringInBrowser:
-          description: "Ring the owner's open Zernio dashboard tabs first (registered\
-            \ via POST /v1/voice/calls/web/inbound). Unanswered after 20 seconds,\
-            \ declined, or with no tab open, the call takes the forward destination,\
-            \ else voicemail. Superseded by an active IVR."
+          description: "Ring the browsers registered via POST /v1/voice/calls/web/inbound\
+            \ first: the number's own (registered with its phoneNumberId) and the\
+            \ owner's open Zernio dashboard tabs. Unanswered after 20 seconds, declined,\
+            \ or with no tab open, the call takes the forward destination, else voicemail.\
+            \ Superseded by an active IVR."
           type: boolean
         recordingEnabled:
           type: boolean

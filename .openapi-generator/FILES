@@ -1203,6 +1203,7 @@ docs/CreateVerificationRequest.md
 docs/CreateVoiceCall200Response.md
 docs/CreateVoiceCallRequest.md
 docs/CreateVoiceWebInboundSession200Response.md
+docs/CreateVoiceWebInboundSessionRequest.md
 docs/CreateVoiceWebSession200Response.md
 docs/CreateWebhookSettingsRequest.md
 docs/CreateWhatsAppDataset200Response.md
@@ -5638,6 +5639,7 @@ src/main/java/dev/zernio/model/CreateVerificationRequest.java
 src/main/java/dev/zernio/model/CreateVoiceCall200Response.java
 src/main/java/dev/zernio/model/CreateVoiceCallRequest.java
 src/main/java/dev/zernio/model/CreateVoiceWebInboundSession200Response.java
+src/main/java/dev/zernio/model/CreateVoiceWebInboundSessionRequest.java
 src/main/java/dev/zernio/model/CreateVoiceWebSession200Response.java
 src/main/java/dev/zernio/model/CreateWebhookSettingsRequest.java
 src/main/java/dev/zernio/model/CreateWhatsAppDataset200Response.java
@@ -8731,3 +8733,4 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/CreateVoiceWebInboundSessionRequestTest.java
