@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.919.0
+  version: 1.919.1
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -16509,7 +16509,8 @@ paths:
         schema:
           type: string
         style: simple
-      - description: Bypass the cache and re-query Meta
+      - description: Re-query Meta even when it could not resolve this user in the
+          last 2 minutes. A known follow status is always re-checked live.
         explode: true
         in: query
         name: refresh

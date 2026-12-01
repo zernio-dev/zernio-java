@@ -1818,7 +1818,7 @@ public class Example {
         AccountsApi apiInstance = new AccountsApi(defaultClient);
         String accountId = "accountId_example"; // String | Instagram account ID
         String userId = "userId_example"; // String | Instagram-scoped user id (IGSID) from a webhook payload
-        Boolean refresh = true; // Boolean | Bypass the cache and re-query Meta
+        Boolean refresh = true; // Boolean | Re-query Meta even when it could not resolve this user in the last 2 minutes. A known follow status is always re-checked live.
         try {
             GetInstagramFollowStatus200Response result = apiInstance.getInstagramFollowStatus(accountId, userId, refresh);
             System.out.println(result);
@@ -1840,7 +1840,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **accountId** | **String**| Instagram account ID | |
 | **userId** | **String**| Instagram-scoped user id (IGSID) from a webhook payload | |
-| **refresh** | **Boolean**| Bypass the cache and re-query Meta | [optional] |
+| **refresh** | **Boolean**| Re-query Meta even when it could not resolve this user in the last 2 minutes. A known follow status is always re-checked live. | [optional] |
 
 ### Return type
 
@@ -1896,7 +1896,7 @@ public class Example {
         AccountsApi apiInstance = new AccountsApi(defaultClient);
         String accountId = "accountId_example"; // String | Instagram account ID
         String userId = "userId_example"; // String | Instagram-scoped user id (IGSID) from a webhook payload
-        Boolean refresh = true; // Boolean | Bypass the cache and re-query Meta
+        Boolean refresh = true; // Boolean | Re-query Meta even when it could not resolve this user in the last 2 minutes. A known follow status is always re-checked live.
         try {
             ApiResponse<GetInstagramFollowStatus200Response> response = apiInstance.getInstagramFollowStatusWithHttpInfo(accountId, userId, refresh);
             System.out.println("Status code: " + response.getStatusCode());
@@ -1920,7 +1920,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **accountId** | **String**| Instagram account ID | |
 | **userId** | **String**| Instagram-scoped user id (IGSID) from a webhook payload | |
-| **refresh** | **Boolean**| Bypass the cache and re-query Meta | [optional] |
+| **refresh** | **Boolean**| Re-query Meta even when it could not resolve this user in the last 2 minutes. A known follow status is always re-checked live. | [optional] |
 
 ### Return type
 
