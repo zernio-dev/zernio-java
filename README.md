@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.899.0
+- API version: 1.901.0
 
-- Build date: 2026-12-01T09:42:33.642418880Z[Etc/UTC]
+- Build date: 2026-12-01T09:55:16.970816025Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.899.0</version>
+  <version>1.901.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.899.0"
+compile "dev.zernio:zernio-sdk:1.901.0"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.899.0.jar`
+- `target/zernio-sdk-1.901.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -4703,6 +4703,7 @@ Class | Method | HTTP request | Description
  - [GetEventsOverviewDaily200ResponseBreakdownEventsInner](docs/GetEventsOverviewDaily200ResponseBreakdownEventsInner.md)
  - [GetEventsOverviewDaily200ResponseBreakdownSourcesInner](docs/GetEventsOverviewDaily200ResponseBreakdownSourcesInner.md)
  - [GetEventsOverviewDaily200ResponseDaysInner](docs/GetEventsOverviewDaily200ResponseDaysInner.md)
+ - [GetEventsOverviewDaily200ResponseDuplicatesRemoved](docs/GetEventsOverviewDaily200ResponseDuplicatesRemoved.md)
  - [GetEventsOverviewDaily200ResponsePixelMissedInner](docs/GetEventsOverviewDaily200ResponsePixelMissedInner.md)
  - [GetEventsOverviewDaily200ResponsePixelMissedInnerDaysInner](docs/GetEventsOverviewDaily200ResponsePixelMissedInnerDaysInner.md)
  - [GetEventsOverviewDaily200ResponsePlatformsInner](docs/GetEventsOverviewDaily200ResponsePlatformsInner.md)

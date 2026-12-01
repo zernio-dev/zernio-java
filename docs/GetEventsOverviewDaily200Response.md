@@ -15,6 +15,7 @@
 |**pixelMissed** | [**List&lt;GetEventsOverviewDaily200ResponsePixelMissedInner&gt;**](GetEventsOverviewDaily200ResponsePixelMissedInner.md) | For each platform sent to in the period, the website conversions of people who allowed ad cookies (bots left out) and how many its browser pixel missed, which Zernio sent from its server. Most missed first; &#x60;null&#x60; without a tracked website in scope. |  [optional] |
 |**breakdown** | [**GetEventsOverviewDaily200ResponseBreakdown**](GetEventsOverviewDaily200ResponseBreakdown.md) |  |  [optional] |
 |**previous** | [**GetEventsOverviewDaily200ResponsePrevious**](GetEventsOverviewDaily200ResponsePrevious.md) |  |  [optional] |
+|**duplicatesRemoved** | [**GetEventsOverviewDaily200ResponseDuplicatesRemoved**](GetEventsOverviewDaily200ResponseDuplicatesRemoved.md) |  |  [optional] |
 
 
 
