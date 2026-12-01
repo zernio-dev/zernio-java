@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.906.0
+- API version: 1.908.0
 
-- Build date: 2026-12-01T11:22:03.078894174Z[Etc/UTC]
+- Build date: 2026-12-01T11:33:04.263929898Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.906.0</version>
+  <version>1.908.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.906.0"
+compile "dev.zernio:zernio-sdk:1.908.0"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.906.0.jar`
+- `target/zernio-sdk-1.908.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -4570,6 +4570,11 @@ Class | Method | HTTP request | Description
  - [GetAdRuleHourlyWindows200Response](docs/GetAdRuleHourlyWindows200Response.md)
  - [GetAdSetDetails200Response](docs/GetAdSetDetails200Response.md)
  - [GetAdSetTargeting200Response](docs/GetAdSetTargeting200Response.md)
+ - [GetAdSetTargeting200ResponseCreativesInner](docs/GetAdSetTargeting200ResponseCreativesInner.md)
+ - [GetAdSetTargeting200ResponseCreativesInnerCreative](docs/GetAdSetTargeting200ResponseCreativesInnerCreative.md)
+ - [GetAdSetTargeting200ResponseUnmappedTargeting](docs/GetAdSetTargeting200ResponseUnmappedTargeting.md)
+ - [GetAdSetTargeting200ResponseUnmappedTargetingInclude](docs/GetAdSetTargeting200ResponseUnmappedTargetingInclude.md)
+ - [GetAdSetTargeting200ResponseUnmappedTargetingIncludeAndInner](docs/GetAdSetTargeting200ResponseUnmappedTargetingIncludeAndInner.md)
  - [GetAdTrackingTags200Response](docs/GetAdTrackingTags200Response.md)
  - [GetAdTree202Response](docs/GetAdTree202Response.md)
  - [GetAdVideoStatus200Response](docs/GetAdVideoStatus200Response.md)

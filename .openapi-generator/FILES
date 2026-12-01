@@ -1622,6 +1622,11 @@ docs/GetAdReview200ResponseReviewReviewFeedback.md
 docs/GetAdRuleHourlyWindows200Response.md
 docs/GetAdSetDetails200Response.md
 docs/GetAdSetTargeting200Response.md
+docs/GetAdSetTargeting200ResponseCreativesInner.md
+docs/GetAdSetTargeting200ResponseCreativesInnerCreative.md
+docs/GetAdSetTargeting200ResponseUnmappedTargeting.md
+docs/GetAdSetTargeting200ResponseUnmappedTargetingInclude.md
+docs/GetAdSetTargeting200ResponseUnmappedTargetingIncludeAndInner.md
 docs/GetAdTrackingTags200Response.md
 docs/GetAdTree202Response.md
 docs/GetAdVideoStatus200Response.md
@@ -6070,6 +6075,11 @@ src/main/java/dev/zernio/model/GetAdReview200ResponseReviewReviewFeedback.java
 src/main/java/dev/zernio/model/GetAdRuleHourlyWindows200Response.java
 src/main/java/dev/zernio/model/GetAdSetDetails200Response.java
 src/main/java/dev/zernio/model/GetAdSetTargeting200Response.java
+src/main/java/dev/zernio/model/GetAdSetTargeting200ResponseCreativesInner.java
+src/main/java/dev/zernio/model/GetAdSetTargeting200ResponseCreativesInnerCreative.java
+src/main/java/dev/zernio/model/GetAdSetTargeting200ResponseUnmappedTargeting.java
+src/main/java/dev/zernio/model/GetAdSetTargeting200ResponseUnmappedTargetingInclude.java
+src/main/java/dev/zernio/model/GetAdSetTargeting200ResponseUnmappedTargetingIncludeAndInner.java
 src/main/java/dev/zernio/model/GetAdTrackingTags200Response.java
 src/main/java/dev/zernio/model/GetAdTree202Response.java
 src/main/java/dev/zernio/model/GetAdVideoStatus200Response.java
@@ -8773,6 +8783,8 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
-src/test/java/dev/zernio/model/GetAdAccountLiveEntities200ResponseCampaignsInnerScheduleTest.java
-src/test/java/dev/zernio/model/MetaMessageExtensionsInnerTest.java
-src/test/java/dev/zernio/model/TikTokAdsPlatformDataTest.java
+src/test/java/dev/zernio/model/GetAdSetTargeting200ResponseCreativesInnerCreativeTest.java
+src/test/java/dev/zernio/model/GetAdSetTargeting200ResponseCreativesInnerTest.java
+src/test/java/dev/zernio/model/GetAdSetTargeting200ResponseUnmappedTargetingIncludeAndInnerTest.java
+src/test/java/dev/zernio/model/GetAdSetTargeting200ResponseUnmappedTargetingIncludeTest.java
+src/test/java/dev/zernio/model/GetAdSetTargeting200ResponseUnmappedTargetingTest.java
