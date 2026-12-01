@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.920.0
+  version: 1.921.0
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -88149,6 +88149,8 @@ paths:
 
         If Meta creates a new ad set without the requested `whatsappPhoneNumber`, the 201 response carries a `warnings` entry. This can happen even when the number is linked (Meta can drop a Page's second linked number).
 
+        A field this endpoint does not accept (for example `bodies` or `headlines` arrays) does not fail the request: the response lists it in `ignoredFields`, with a `warnings` entry, and nothing is applied from it.
+
         ### Idempotency
 
         This endpoint is not idempotent at the platform level: a blind retry creates a second campaign/ad set/ad. Send an `Idempotency-Key` header to make retries safe.
@@ -156468,6 +156470,9 @@ components:
       example:
         adType: single
         ad: "{}"
+        ignoredFields:
+        - ignoredFields
+        - ignoredFields
         warnings:
         - warnings
         - warnings
@@ -156506,6 +156511,15 @@ components:
             - Multi-destination ad set (`destinations` including whatsapp) that Meta kept without the requested `whatsappPhoneNumber` in its promoted_object, which an existing ad set cannot change. A WhatsApp-only ad set returns no such warning, because every ad routes conversations by the number on its WhatsApp button.
             - The ad set joined a CBO campaign (`existingCampaignId`) whose own bid strategy applies, so a different `bidStrategy` or a `roasAverageFloor` that strategy cannot take was not applied.
             - An entry starting with `activation_failed:`: Meta refused the final switch to ACTIVE. Nothing was deleted. The entry names what was kept PAUSED and what was switched ACTIVE, and quotes Meta's error and the status calls that switch the PAUSED ones on later.
+            - An entry starting with `Ignored fields` (POST /v1/ads/messaging): the request carried fields this endpoint does not accept, listed in `ignoredFields`.
+          items:
+            type: string
+          type: array
+        ignoredFields:
+          description: "POST /v1/ads/messaging only. Request fields this endpoint\
+            \ does not accept, so nothing was applied from them, top level or per\
+            \ creative (as `creatives[1].bodies`). A matching entry is added to `warnings`.\
+            \ The request still succeeds."
           items:
             type: string
           type: array
@@ -156552,6 +156566,15 @@ components:
             - A multi-destination ad set (`destinations` including whatsapp) that Meta kept without the requested `whatsappPhoneNumber` in its promoted_object, which an existing ad set cannot change. A WhatsApp-only ad set returns no such warning, because every ad routes conversations by the number on its WhatsApp button.
             - The ad set joined a CBO campaign (`existingCampaignId`) whose own bid strategy applies, so a different `bidStrategy`, or a `roasAverageFloor` that strategy cannot take, was not applied.
             - An entry starting with `activation_failed:` when Meta refused the final switch to ACTIVE. Nothing was deleted; the entry names what was kept PAUSED and what was switched ACTIVE, and quotes Meta's error and the status calls that switch the PAUSED ones on later.
+            - An entry starting with `Ignored fields` (POST /v1/ads/messaging): the request carried fields this endpoint does not accept, listed in `ignoredFields`.
+          items:
+            type: string
+          type: array
+        ignoredFields:
+          description: "POST /v1/ads/messaging only. Request fields this endpoint\
+            \ does not accept, so nothing was applied from them, top level or per\
+            \ creative (as `creatives[1].bodies`). A matching entry is added to `warnings`.\
+            \ The request still succeeds."
           items:
             type: string
           type: array
@@ -240366,6 +240389,12 @@ components:
     createMessagingAd_200_response:
       example:
         validateOnly: true
+        ignoredFields:
+        - ignoredFields
+        - ignoredFields
+        warnings:
+        - warnings
+        - warnings
         message: message
         results:
         - node: campaign
@@ -240384,6 +240413,17 @@ components:
           type: array
         message:
           type: string
+        ignoredFields:
+          description: "Request fields this endpoint does not accept, top level or\
+            \ per creative (as `creatives[1].bodies`). Nothing is applied from them."
+          items:
+            type: string
+          type: array
+        warnings:
+          description: Present with `ignoredFields` and names the ignored fields.
+          items:
+            type: string
+          type: array
       required:
       - message
       - results
