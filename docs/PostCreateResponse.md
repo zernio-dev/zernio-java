@@ -9,7 +9,7 @@
 |------------ | ------------- | ------------- | -------------|
 |**message** | **String** |  |  [optional] |
 |**post** | [**Post**](Post.md) |  |  [optional] |
-|**warnings** | **List&lt;String&gt;** | Advisory notices about a post that was still created: media truncated for a platform, a recycling caveat, or a field that was ignored because it sat outside platforms[].platformSpecificData. Absent when there are none. |  [optional] |
+|**warnings** | **List&lt;String&gt;** | Advisory notices about a post that was still created: truncated media, a recycling caveat, a field outside platforms[].platformSpecificData, or another platform&#39;s name for an option (e.g. &#x60;madeWithAi&#x60; on Instagram, which reads &#x60;isAiGenerated&#x60;). Absent when there are none. |  [optional] |
 
 
 
