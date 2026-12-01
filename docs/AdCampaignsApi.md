@@ -10841,7 +10841,7 @@ public class Example {
 | **404** | Ad set not found |  -  |
 | **409** | Conflict. Nothing is written.  - Campaign is CBO: a budget, or a bidStrategy other than the campaign&#39;s (Meta), belongs on /v1/ads/campaigns/{campaignId}. - Code &#x60;invalid_resource_state&#x60;: the ad set has no ads yet and the request sends &#x60;status&#x60;, &#x60;budget&#x60;, &#x60;bidStrategy&#x60;, &#x60;bidAmount&#x60; or &#x60;roasAverageFloor&#x60;. These are written through its ads on every platform except Reddit, so add an ad first. A Reddit ad group with no ads takes these fields directly. |  -  |
 | **422** | bidStrategy is LOWEST_COST_WITH_MIN_ROAS on OpenAI or Reddit (unsupported: no ROAS-based bidding), a Reddit budget that the ad group cannot take (campaign budget, or a daily/lifetime switch), or a &#x60;targeting.incomeTier&#x60; Meta has no income segment for |  -  |
-| **502** | Meta: the ad set&#39;s live targeting could not be read, so the placements or targeting update was not written |  -  |
+| **502** | Meta: the ad set&#39;s live targeting could not be read, so the placements or targeting update was not written; or Meta answered success to a platformSpecificData.adSchedule update but kept the previous schedule (param platformSpecificData.adSchedule) |  -  |
 | **501** | bidStrategy not supported on the platform (Meta, TikTok, OpenAI and Reddit only) |  -  |
 
 ## updateAdSetWithHttpInfo
@@ -10927,7 +10927,7 @@ ApiResponse<[**UpdateAdSet200Response**](UpdateAdSet200Response.md)>
 | **404** | Ad set not found |  -  |
 | **409** | Conflict. Nothing is written.  - Campaign is CBO: a budget, or a bidStrategy other than the campaign&#39;s (Meta), belongs on /v1/ads/campaigns/{campaignId}. - Code &#x60;invalid_resource_state&#x60;: the ad set has no ads yet and the request sends &#x60;status&#x60;, &#x60;budget&#x60;, &#x60;bidStrategy&#x60;, &#x60;bidAmount&#x60; or &#x60;roasAverageFloor&#x60;. These are written through its ads on every platform except Reddit, so add an ad first. A Reddit ad group with no ads takes these fields directly. |  -  |
 | **422** | bidStrategy is LOWEST_COST_WITH_MIN_ROAS on OpenAI or Reddit (unsupported: no ROAS-based bidding), a Reddit budget that the ad group cannot take (campaign budget, or a daily/lifetime switch), or a &#x60;targeting.incomeTier&#x60; Meta has no income segment for |  -  |
-| **502** | Meta: the ad set&#39;s live targeting could not be read, so the placements or targeting update was not written |  -  |
+| **502** | Meta: the ad set&#39;s live targeting could not be read, so the placements or targeting update was not written; or Meta answered success to a platformSpecificData.adSchedule update but kept the previous schedule (param platformSpecificData.adSchedule) |  -  |
 | **501** | bidStrategy not supported on the platform (Meta, TikTok, OpenAI and Reddit only) |  -  |
 
 
