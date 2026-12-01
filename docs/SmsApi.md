@@ -1127,7 +1127,7 @@ ApiResponse<[**DisableSmsOnNumber200Response**](DisableSmsOnNumber200Response.md
 
 Enable SMS on a number
 
-Turns on SMS for one of your numbers. Idempotent: re-running re-attempts any carrier-side setup that failed.  ### Carrier capability check  The number&#39;s real carrier capability is checked first:  - &#x60;smsCapable: false&#x60;: the number type can&#39;t do SMS at all. - &#x60;notReady: true&#x60;: the number is still provisioning at the carrier; try again once provisioning finishes.  ### US registration  US numbers additionally need a carrier registration before messages deliver. The response tells you which path applies:  - &#x60;alreadyRegistered: true&#x60;: a prior registration still covers this number; SMS was reactivated. - &#x60;reusable&#x60; set: you have an approved registration this number can join in one click via &#x60;POST /v1/phone-numbers/{id}/sms/reuse-registration&#x60; (no new brand/campaign, no extra carrier fee). - &#x60;needsRegistration: true&#x60; and no &#x60;reusable&#x60;: start one via &#x60;POST /v1/sms/registrations&#x60;. 
+Turns on SMS for one of your numbers. Idempotent: re-running re-attempts any carrier-side setup that failed.  ### Carrier capability check  The number&#39;s real carrier capability is checked first:  - &#x60;smsCapable: false&#x60;: the number type can&#39;t do SMS at all. - &#x60;notReady: true&#x60;: the number is still provisioning at the carrier; try again once provisioning finishes. - &#x60;pending: true&#x60;: the carrier refused to enable messaging on the number for now. SMS stays off, and we keep retrying and turn it on automatically once the carrier allows it.  ### US registration  US numbers additionally need a carrier registration before messages deliver. The response tells you which path applies:  - &#x60;alreadyRegistered: true&#x60;: a prior registration still covers this number; SMS was reactivated. - &#x60;reusable&#x60; set: you have an approved registration this number can join in one click via &#x60;POST /v1/phone-numbers/{id}/sms/reuse-registration&#x60; (no new brand/campaign, no extra carrier fee). - &#x60;needsRegistration: true&#x60; and no &#x60;reusable&#x60;: start one via &#x60;POST /v1/sms/registrations&#x60;. 
 
 ### Example
 
@@ -1189,7 +1189,7 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Result. Check &#x60;enabled&#x60;: a 200 with &#x60;enabled: false&#x60; means the number can&#39;t do SMS (&#x60;smsCapable: false&#x60;) or isn&#39;t ready yet (&#x60;notReady: true&#x60;). |  -  |
+| **200** | Result. Check &#x60;enabled&#x60;: a 200 with &#x60;enabled: false&#x60; means the number can&#39;t do SMS (&#x60;smsCapable: false&#x60;), isn&#39;t ready yet (&#x60;notReady: true&#x60;) or is waiting on the carrier (&#x60;pending: true&#x60;). |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | The API key is scoped to profiles that do not include this number. |  -  |
 | **404** | Number not found |  -  |
@@ -1202,7 +1202,7 @@ public class Example {
 
 Enable SMS on a number
 
-Turns on SMS for one of your numbers. Idempotent: re-running re-attempts any carrier-side setup that failed.  ### Carrier capability check  The number&#39;s real carrier capability is checked first:  - &#x60;smsCapable: false&#x60;: the number type can&#39;t do SMS at all. - &#x60;notReady: true&#x60;: the number is still provisioning at the carrier; try again once provisioning finishes.  ### US registration  US numbers additionally need a carrier registration before messages deliver. The response tells you which path applies:  - &#x60;alreadyRegistered: true&#x60;: a prior registration still covers this number; SMS was reactivated. - &#x60;reusable&#x60; set: you have an approved registration this number can join in one click via &#x60;POST /v1/phone-numbers/{id}/sms/reuse-registration&#x60; (no new brand/campaign, no extra carrier fee). - &#x60;needsRegistration: true&#x60; and no &#x60;reusable&#x60;: start one via &#x60;POST /v1/sms/registrations&#x60;. 
+Turns on SMS for one of your numbers. Idempotent: re-running re-attempts any carrier-side setup that failed.  ### Carrier capability check  The number&#39;s real carrier capability is checked first:  - &#x60;smsCapable: false&#x60;: the number type can&#39;t do SMS at all. - &#x60;notReady: true&#x60;: the number is still provisioning at the carrier; try again once provisioning finishes. - &#x60;pending: true&#x60;: the carrier refused to enable messaging on the number for now. SMS stays off, and we keep retrying and turn it on automatically once the carrier allows it.  ### US registration  US numbers additionally need a carrier registration before messages deliver. The response tells you which path applies:  - &#x60;alreadyRegistered: true&#x60;: a prior registration still covers this number; SMS was reactivated. - &#x60;reusable&#x60; set: you have an approved registration this number can join in one click via &#x60;POST /v1/phone-numbers/{id}/sms/reuse-registration&#x60; (no new brand/campaign, no extra carrier fee). - &#x60;needsRegistration: true&#x60; and no &#x60;reusable&#x60;: start one via &#x60;POST /v1/sms/registrations&#x60;. 
 
 ### Example
 
@@ -1267,7 +1267,7 @@ ApiResponse<[**EnableSmsOnNumber200Response**](EnableSmsOnNumber200Response.md)>
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Result. Check &#x60;enabled&#x60;: a 200 with &#x60;enabled: false&#x60; means the number can&#39;t do SMS (&#x60;smsCapable: false&#x60;) or isn&#39;t ready yet (&#x60;notReady: true&#x60;). |  -  |
+| **200** | Result. Check &#x60;enabled&#x60;: a 200 with &#x60;enabled: false&#x60; means the number can&#39;t do SMS (&#x60;smsCapable: false&#x60;), isn&#39;t ready yet (&#x60;notReady: true&#x60;) or is waiting on the carrier (&#x60;pending: true&#x60;). |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | The API key is scoped to profiles that do not include this number. |  -  |
 | **404** | Number not found |  -  |

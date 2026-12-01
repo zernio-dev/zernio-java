@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.893.1
+  version: 1.893.2
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -53243,6 +53243,7 @@ paths:
 
         - `smsCapable: false`: the number type can't do SMS at all.
         - `notReady: true`: the number is still provisioning at the carrier; try again once provisioning finishes.
+        - `pending: true`: the carrier refused to enable messaging on the number for now. SMS stays off, and we keep retrying and turn it on automatically once the carrier allows it.
 
         ### US registration
 
@@ -53268,8 +53269,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/enableSmsOnNumber_200_response"
           description: "Result. Check `enabled`: a 200 with `enabled: false` means\
-            \ the number can't do SMS (`smsCapable: false`) or isn't ready yet (`notReady:\
-            \ true`)."
+            \ the number can't do SMS (`smsCapable: false`), isn't ready yet (`notReady:\
+            \ true`) or is waiting on the carrier (`pending: true`)."
           x-summary: "Check `enabled`: false means the number cannot do SMS or is\
             \ not ready yet."
         "401":
@@ -198408,6 +198409,7 @@ components:
         country: country
         registrationStatus: pending
         alreadyRegistered: true
+        pending: true
         notReady: true
         isActive: true
         message: message
@@ -198425,7 +198427,7 @@ components:
         enabled:
           type: boolean
         id:
-          description: The SMS account ID (present when enabled).
+          description: The SMS account ID (present when enabled or pending).
           type: string
         phoneNumber:
           type: string
@@ -198444,6 +198446,10 @@ components:
           type: boolean
         notReady:
           description: Number is still provisioning at the carrier; retry shortly.
+          type: boolean
+        pending:
+          description: The carrier refused to enable messaging on the number for now.
+            SMS turns on automatically once it allows it.
           type: boolean
         needsRegistration:
           description: US only; a carrier registration is required before delivery.
