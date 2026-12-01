@@ -283,7 +283,7 @@ public class Example {
 
         AnalyticsApi apiInstance = new AnalyticsApi(defaultClient);
         String postId = "postId_example"; // String | Returns analytics for a single post. Accepts Zernio Post IDs, External Post IDs and the platform's native post ID. Zernio IDs are auto-resolved to External Post analytics.
-        String platform = "platform_example"; // String | Filter by platform (default \"all\")
+        String platform = "platform_example"; // String | Filter by platform (default \"all\"). Send one platform or a comma-separated list, such as instagram,twitter,linkedin.
         String profileId = "profileId_example"; // String | Filter by profile ID (default \"all\"). With a native postId, selects that profile's copy of the post.
         String accountId = "accountId_example"; // String | Filter by account ID. With a native postId, selects that account's copy of the post.
         String source = "all"; // String | Filter by post source: late (posted via Zernio API), external (synced from platform), all (default)
@@ -315,7 +315,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **postId** | **String**| Returns analytics for a single post. Accepts Zernio Post IDs, External Post IDs and the platform&#39;s native post ID. Zernio IDs are auto-resolved to External Post analytics. | [optional] |
-| **platform** | **String**| Filter by platform (default \&quot;all\&quot;) | [optional] |
+| **platform** | **String**| Filter by platform (default \&quot;all\&quot;). Send one platform or a comma-separated list, such as instagram,twitter,linkedin. | [optional] |
 | **profileId** | **String**| Filter by profile ID (default \&quot;all\&quot;). With a native postId, selects that profile&#39;s copy of the post. | [optional] |
 | **accountId** | **String**| Filter by account ID. With a native postId, selects that account&#39;s copy of the post. | [optional] |
 | **source** | **String**| Filter by post source: late (posted via Zernio API), external (synced from platform), all (default) | [optional] [default to all] [enum: all, late, external] |
@@ -386,7 +386,7 @@ public class Example {
 
         AnalyticsApi apiInstance = new AnalyticsApi(defaultClient);
         String postId = "postId_example"; // String | Returns analytics for a single post. Accepts Zernio Post IDs, External Post IDs and the platform's native post ID. Zernio IDs are auto-resolved to External Post analytics.
-        String platform = "platform_example"; // String | Filter by platform (default \"all\")
+        String platform = "platform_example"; // String | Filter by platform (default \"all\"). Send one platform or a comma-separated list, such as instagram,twitter,linkedin.
         String profileId = "profileId_example"; // String | Filter by profile ID (default \"all\"). With a native postId, selects that profile's copy of the post.
         String accountId = "accountId_example"; // String | Filter by account ID. With a native postId, selects that account's copy of the post.
         String source = "all"; // String | Filter by post source: late (posted via Zernio API), external (synced from platform), all (default)
@@ -420,7 +420,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **postId** | **String**| Returns analytics for a single post. Accepts Zernio Post IDs, External Post IDs and the platform&#39;s native post ID. Zernio IDs are auto-resolved to External Post analytics. | [optional] |
-| **platform** | **String**| Filter by platform (default \&quot;all\&quot;) | [optional] |
+| **platform** | **String**| Filter by platform (default \&quot;all\&quot;). Send one platform or a comma-separated list, such as instagram,twitter,linkedin. | [optional] |
 | **profileId** | **String**| Filter by profile ID (default \&quot;all\&quot;). With a native postId, selects that profile&#39;s copy of the post. | [optional] |
 | **accountId** | **String**| Filter by account ID. With a native postId, selects that account&#39;s copy of the post. | [optional] |
 | **source** | **String**| Filter by post source: late (posted via Zernio API), external (synced from platform), all (default) | [optional] [default to all] [enum: all, late, external] |

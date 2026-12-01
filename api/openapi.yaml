@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.915.0
+  version: 1.917.0
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -3295,7 +3295,8 @@ paths:
         schema:
           type: string
         style: form
-      - description: Filter by platform (default "all")
+      - description: "Filter by platform (default \"all\"). Send one platform or a\
+          \ comma-separated list, such as instagram,twitter,linkedin."
         explode: true
         in: query
         name: platform
@@ -12214,12 +12215,15 @@ paths:
           - cancelled
           type: string
         style: form
-      - explode: true
+      - description: Filter posts to those with at least one destination on one of
+          these platforms. Send one platform or a comma-separated list. Unknown platform
+          names are ignored; when none is known the list is empty.
+        explode: true
         in: query
         name: platform
         required: false
         schema:
-          example: twitter
+          example: "instagram,twitter,linkedin"
           type: string
         style: form
       - description: "Filter posts to a specific profile (24-char hex ObjectId), including\
@@ -83588,6 +83592,11 @@ paths:
         - TikTok: 1000. Microsoft: its offline conversion cap per request. X: 500. Other destinations are sent in their platform's own batch size or one event at a time.
         - An event a platform would refuse (too old, no usable identifier) is listed in `failures` and the rest of its chunk is still sent, except on Google Ads and OpenAI Ads.
 
+        ### Limits
+
+        - The request body is limited to 4 MB (413 `payload_too_large`), one event to 32 KB of JSON, 16 levels of nesting and 8,192 characters in any text field; `eventName` and `eventId` to 256 characters (400 with the event's index in `param`).
+        - A 503 means Zernio could not take the events right now: send the same request again after `Retry-After`. Destinations skip an event id they already took, so a retry does not double count.
+
         ### Dedup
 
         Pass a stable `eventId` on every event:
@@ -83672,12 +83681,25 @@ paths:
             - Google Ads, code `invalid_resource_state`: the connection reaches only a Google Ads manager account with no client accounts yet. Create one with POST /v1/ads/accounts or under the manager in Google Ads, then retry.
           x-summary: "The account is not ready to receive conversions: create the\
             \ missing tracking tag or fix the Google Ads connection, then retry."
-        "429":
+        "413":
+          $ref: "#/components/responses/EventsBodyTooLarge"
+        "503":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
           description: |
-            LinkedIn token-level rate limit hit (600 requests/min, 300k/day
-            per token). Retry with backoff. Meta and Google have their own
-            rate-limit semantics surfaced via platform-specific 4xx responses.
-          x-summary: "The LinkedIn rate limit was reached: retry later with backoff."
+            Zernio or the destination platform could not take the events right now, for example LinkedIn's token-level rate limit (600 requests a minute, 300k a day per token) with nothing left to queue. Send the same request again after `Retry-After`; the platform dedupes on `eventId`.
+          headers:
+            Retry-After:
+              description: Minimum delay in seconds before retrying.
+              explode: false
+              schema:
+                example: 30
+                type: integer
+              style: simple
+          x-summary: "Zernio or the platform could not take the events right now:\
+            \ send the same request again after Retry-After."
       security:
       - bearerAuth: []
       summary: Send conversion events to one destination (legacy)
@@ -84631,6 +84653,11 @@ paths:
         - Events sent with `testCode` are forwarded but not stored.
         - Sending an event again with the same `eventId` replaces the stored one.
         - A stored `Purchase`, `Lead` or `QualifiedLead` tied to one of your campaigns (see `campaign` on each event) counts in `GET /v1/ads/campaign-results` and in ad rules as `sales` and `revenue`, `leads` or `qualified_leads`.
+
+        ### Limits
+
+        - The request body is limited to 4 MB (413 `payload_too_large`), one event to 32 KB of JSON, 16 levels of nesting and 8,192 characters in any text field; `eventName` and `eventId` to 256 characters (400 with the event's index in `param`).
+        - A 503 means Zernio could not take the events right now: send the same request again after `Retry-After`. Destinations skip an event id they already took, so a retry does not double count.
       operationId: sendEvents
       parameters:
       - $ref: "#/components/parameters/IdempotencyKeyHeader"
@@ -84673,8 +84700,12 @@ paths:
           $ref: "#/components/responses/NotFound"
         "409":
           $ref: "#/components/responses/IdempotencyKeyInFlight"
+        "413":
+          $ref: "#/components/responses/EventsBodyTooLarge"
         "422":
           $ref: "#/components/responses/IdempotencyKeyReused"
+        "503":
+          $ref: "#/components/responses/TemporarilyUnavailable"
       security:
       - bearerAuth: []
       summary: Send events to every destination
@@ -103760,6 +103791,19 @@ components:
         \ needs reconnection (code `ads_connection_required`)."
       x-summary: "The store must re-approve the Zernio app or needs reconnecting:\
         \ send the merchant to `details.authUrl`."
+    EventsBodyTooLarge:
+      content:
+        application/json:
+          example:
+            error: The request body is limited to 4 MB; send the events in smaller
+              batches
+            type: invalid_request_error
+            code: payload_too_large
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+      description: "The request body is over 4 MB. Nothing was taken: split the events\
+        \ into smaller requests."
+      x-summary: "The request body is over 4 MB: send the events in smaller batches."
     TemporarilyUnavailable:
       content:
         application/json:
