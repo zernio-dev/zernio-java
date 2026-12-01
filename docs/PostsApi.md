@@ -1401,7 +1401,7 @@ ApiResponse<[**PostRetryResponse**](PostRetryResponse.md)>
 
 Approve or reject a post
 
-Approves or rejects a post saved with &#x60;requiresApproval: true&#x60; (status &#x60;pending_approval&#x60;). &#x60;approve&#x60; schedules the post for its &#x60;scheduledFor&#x60; and fires the &#x60;post.scheduled&#x60; webhook. When that time has already passed, the post publishes within a couple of minutes. &#x60;reject&#x60; returns the post to &#x60;draft&#x60;. Returns 409 when the post is not &#x60;pending_approval&#x60;. 
+Approves or rejects a post saved with &#x60;requiresApproval: true&#x60; (status &#x60;pending_approval&#x60;). &#x60;approve&#x60; schedules the post for its &#x60;scheduledFor&#x60; and fires the &#x60;post.scheduled&#x60; webhook. When that time has already passed, the post publishes within a couple of minutes. &#x60;reject&#x60; returns the post to &#x60;draft&#x60;.  The decision, the optional &#x60;comment&#x60;, the reviewer&#39;s user id and the time are kept on the post as &#x60;metadata.review&#x60;. Returns 409 when the post is not &#x60;pending_approval&#x60;. 
 
 ### Example
 
@@ -1478,7 +1478,7 @@ public class Example {
 
 Approve or reject a post
 
-Approves or rejects a post saved with &#x60;requiresApproval: true&#x60; (status &#x60;pending_approval&#x60;). &#x60;approve&#x60; schedules the post for its &#x60;scheduledFor&#x60; and fires the &#x60;post.scheduled&#x60; webhook. When that time has already passed, the post publishes within a couple of minutes. &#x60;reject&#x60; returns the post to &#x60;draft&#x60;. Returns 409 when the post is not &#x60;pending_approval&#x60;. 
+Approves or rejects a post saved with &#x60;requiresApproval: true&#x60; (status &#x60;pending_approval&#x60;). &#x60;approve&#x60; schedules the post for its &#x60;scheduledFor&#x60; and fires the &#x60;post.scheduled&#x60; webhook. When that time has already passed, the post publishes within a couple of minutes. &#x60;reject&#x60; returns the post to &#x60;draft&#x60;.  The decision, the optional &#x60;comment&#x60;, the reviewer&#39;s user id and the time are kept on the post as &#x60;metadata.review&#x60;. Returns 409 when the post is not &#x60;pending_approval&#x60;. 
 
 ### Example
 

@@ -21,6 +21,7 @@ One person. Each key is plaintext or its SHA-256 hash (64 hex characters). At le
 |**zip** | **String** |  |  [optional] |
 |**country** | **String** | ISO 3166-1 alpha-2 code. |  [optional] |
 |**externalId** | **String** | Your own id for the person. Meta only. |  [optional] |
+|**xHandle** | **String** | The person&#39;s X @handle (with or without the @), or SHA-256 of it without the @ and lowercased. X only. |  [optional] |
 |**region** | **String** | Where the person is (ISO country, or US-CA). With no granted consent, EEA, UK and CH people are dropped before upload. |  [optional] |
 |**consent** | [**AudienceUploadUserConsent**](AudienceUploadUserConsent.md) |  |  [optional] |
 

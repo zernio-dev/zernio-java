@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.913.0
+  version: 1.915.0
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -13993,6 +13993,8 @@ paths:
         Approves or rejects a post saved with `requiresApproval: true` (status `pending_approval`).
         `approve` schedules the post for its `scheduledFor` and fires the `post.scheduled` webhook. When that time has already passed, the post publishes within a couple of minutes.
         `reject` returns the post to `draft`.
+
+        The decision, the optional `comment`, the reviewer's user id and the time are kept on the post as `metadata.review`.
         Returns 409 when the post is not `pending_approval`.
       operationId: reviewPost
       parameters:
@@ -14007,7 +14009,8 @@ paths:
         content:
           application/json:
             example:
-              decision: approve
+              decision: reject
+              comment: Swap the cover image before this goes out
             schema:
               $ref: "#/components/schemas/reviewPost_request"
         required: true
@@ -83228,7 +83231,7 @@ paths:
 
         ### Hashing it yourself
 
-        Hash the normalized value, or it will not match: email trimmed and lowercased; first and last name lowercased without punctuation; `birthYear` as `YYYY`, `birthMonth` and `birthDay` as two digits; `gender` as `m` or `f`; `country` as a lowercase ISO 3166-1 alpha-2 code.
+        Hash the normalized value, or it will not match: email trimmed and lowercased; first and last name lowercased without punctuation; `birthYear` as `YYYY`, `birthMonth` and `birthDay` as two digits; `gender` as `m` or `f`; `country` as a lowercase ISO 3166-1 alpha-2 code; `xHandle` lowercased without the `@`.
 
         Phone is the one key the platforms disagree on: Meta hashes the digits with the country code and no `+` (`14155551234`), Google wants E.164 with the `+` (`+14155551234`). Send phones in plaintext to match on both; a hashed phone is sent unchanged to each platform.
 
@@ -83236,9 +83239,10 @@ paths:
 
         | Platform | Keys used |
         |---|---|
-        | Meta | every key |
+        | Meta | every key except `xHandle` |
         | Google | `email`, `phone`, and the address (`firstName`, `lastName`, `country`, `zip`) when all four are present with `country` and `zip` in plaintext |
-        | TikTok, LinkedIn, Pinterest, X, Reddit | `email` |
+        | X | `email`, `xHandle` |
+        | TikTok, LinkedIn, Pinterest, Reddit | `email` |
 
         Keys a platform does not use are ignored. A row with none of the keys that platform uses counts in `numInvalid`.
 
@@ -104280,6 +104284,10 @@ components:
           type: string
         externalId:
           description: Your own id for the person. Meta only.
+          type: string
+        xHandle:
+          description: "The person's X @handle (with or without the @), or SHA-256\
+            \ of it without the @ and lowercased. X only."
           type: string
         region:
           description: "Where the person is (ISO country, or US-CA). With no granted\
@@ -165868,6 +165876,11 @@ components:
           enum:
           - approve
           - reject
+          type: string
+        comment:
+          description: "Optional note for the post author, for example what to change.\
+            \ Stored as metadata.review.comment."
+          maxLength: 2000
           type: string
       required:
       - decision
