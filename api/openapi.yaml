@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.917.0
+  version: 1.918.0
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -495,7 +495,7 @@ tags:
 
     **Events:**
 
-    - Posts: `post.scheduled`, `post.published`, `post.failed`, `post.partial`, `post.cancelled`, `post.recycled`, `post.platform.published`, `post.platform.failed`, `post.platform.deleted`, `post.tiktok.url_resolved`, `post.external.created`, `post.external.updated`, `post.external.deleted`, `post.tracking_completed`, `post.authenticity_changed`
+    - Posts: `post.scheduled`, `post.pending_approval`, `post.published`, `post.failed`, `post.partial`, `post.cancelled`, `post.recycled`, `post.platform.published`, `post.platform.failed`, `post.platform.deleted`, `post.tiktok.url_resolved`, `post.external.created`, `post.external.updated`, `post.external.deleted`, `post.tracking_completed`, `post.authenticity_changed`
     - Accounts and analytics: `account.connected`, `account.disconnected`, `account.permissions_changed`, `account.ads.initial_sync_completed`, `account.ads.sync_failed`, `account.ads.sync_recovered`, `account.rate_limited`, `account.restricted`, `account.recovered`, `account.privacy_request`, `analytics.synced`
     - Messages: `message.received`, `message.sent`, `message.edited`, `message.deleted`, `message.delivered`, `message.read`, `message.played`, `message.held`, `message.failed`, `reaction.received`, `referral.received`, `conversation.started`, `conversation.control_changed`
     - Calls: `call.received`, `call.ended`, `call.failed`, `call.permission_request`, `call.transcript_segment`, `call.recording_ready`
@@ -13997,6 +13997,8 @@ paths:
         Approves or rejects a post saved with `requiresApproval: true` (status `pending_approval`).
         `approve` schedules the post for its `scheduledFor` and fires the `post.scheduled` webhook. When that time has already passed, the post publishes within a couple of minutes.
         `reject` returns the post to `draft`.
+
+        Team members who can approve a post get one email every 15 minutes listing the posts sent for their approval.
 
         The decision, the optional `comment`, the reviewer's user id and the time are kept on the post as `metadata.review`.
         Returns 409 when the post is not `pending_approval`.
@@ -34273,6 +34275,7 @@ paths:
                   secret: your-secret-key
                   events:
                   - post.scheduled
+                  - post.pending_approval
                   - post.published
                   - post.failed
                   - post.partial
@@ -117134,6 +117137,7 @@ components:
           items:
             enum:
             - post.scheduled
+            - post.pending_approval
             - post.published
             - post.failed
             - post.partial
@@ -117544,6 +117548,7 @@ components:
         event:
           enum:
           - post.scheduled
+          - post.pending_approval
           - post.published
           - post.failed
           - post.partial
@@ -165843,8 +165848,9 @@ components:
         requiresApproval:
           description: "Send true on a draft to submit it for approval: it becomes\
             \ pending_approval and publishes only after POST /v1/posts/{postId}/review\
-            \ approves it. Cannot be combined with isDraft, publishNow, queuedFromProfile\
-            \ or queueId. Returns 409 when the post is not a draft."
+            \ approves it, and fires the post.pending_approval webhook. Cannot be\
+            \ combined with isDraft, publishNow, queuedFromProfile or queueId. Returns\
+            \ 409 when the post is not a draft."
           type: boolean
         timezone:
           type: string
@@ -180105,6 +180111,7 @@ components:
           items:
             enum:
             - post.scheduled
+            - post.pending_approval
             - post.published
             - post.failed
             - post.partial
@@ -180361,6 +180368,7 @@ components:
           items:
             enum:
             - post.scheduled
+            - post.pending_approval
             - post.published
             - post.failed
             - post.partial
@@ -180663,6 +180671,7 @@ components:
             \ The sample is marked with `test: true`."
           enum:
           - post.scheduled
+          - post.pending_approval
           - post.published
           - post.failed
           - post.partial
@@ -274956,6 +274965,7 @@ x-documentation:
     Receive real-time notifications for post status changes, account events, and incoming messages:
 
     - `post.scheduled` - Post entered the scheduled state: created with a schedule, added to a queue, a draft promoted to scheduled or queued, a failed post retried, or a recycled clone created
+    - `post.pending_approval` - Post saved waiting for approval: created with `requiresApproval: true`, or a draft submitted with it. Approve or reject it with `POST /v1/posts/{postId}/review`
     - `post.published` - Post successfully published. If a platform target later fails background reconciliation, the post is re-rolled up and a `post.failed` or `post.partial` follows for the same post.
     - `post.failed` - Post failed on all platforms. Can follow an earlier `post.published` for the same post when background reconciliation discovers the publish never actually completed.
     - `post.partial` - Post published to some platforms, failed on others. Can follow an earlier `post.published` for the same post when background reconciliation discovers one target's publish never actually completed.
@@ -275120,7 +275130,7 @@ x-documentation:
     | `post.tracking_completed`, `post.authenticity_changed` | `post.accountId` |
     | `message.*`, `reaction.received`, `referral.received`, `conversation.*`, `comment.received`, `mention.received`, `review.*`, `lead.received`, `call.*` | `account.accountId` (`account.id` carries the same value, kept for compatibility; `call.received`, `call.ended` and `call.failed` also carry `call.accountId`) |
     | `post.platform.*`, `post.tiktok.url_resolved` | `account.accountId` (the target this event is about; `post.platforms[].accountId` lists every target) |
-    | `post.scheduled`, `post.published`, `post.failed`, `post.partial`, `post.cancelled`, `post.recycled` | `post.platforms[].accountId`, one per target; there is no top-level account |
+    | `post.scheduled`, `post.pending_approval`, `post.published`, `post.failed`, `post.partial`, `post.cancelled`, `post.recycled` | `post.platforms[].accountId`, one per target; there is no top-level account |
     | `post.external.*` | `account.accountId` (also `post.accountId`) |
     | `ad.status_changed`, `ad.review.*`, `ad.video.processed`, `ad_rule.triggered`, `whatsapp.template.*`, `whatsapp.account.*`, `whatsapp.contact.identity_changed` | `account.accountId` |
     | `whatsapp.automatic_event`, `automation.*` | top-level `accountId` |

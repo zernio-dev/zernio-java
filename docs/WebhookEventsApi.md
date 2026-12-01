@@ -248,6 +248,8 @@ All URIs are relative to *https://zernio.com/api*
 | [**onPostFailedWithHttpInfo**](WebhookEventsApi.md#onPostFailedWithHttpInfo) | **POST** /post.failed | Post failed event |
 | [**onPostPartial**](WebhookEventsApi.md#onPostPartial) | **POST** /post.partial | Post partial event |
 | [**onPostPartialWithHttpInfo**](WebhookEventsApi.md#onPostPartialWithHttpInfo) | **POST** /post.partial | Post partial event |
+| [**onPostPendingApproval**](WebhookEventsApi.md#onPostPendingApproval) | **POST** /post.pending_approval | Post pending approval event |
+| [**onPostPendingApprovalWithHttpInfo**](WebhookEventsApi.md#onPostPendingApprovalWithHttpInfo) | **POST** /post.pending_approval | Post pending approval event |
 | [**onPostPlatformDeleted**](WebhookEventsApi.md#onPostPlatformDeleted) | **POST** /post.platform.deleted | Post platform deleted event |
 | [**onPostPlatformDeletedWithHttpInfo**](WebhookEventsApi.md#onPostPlatformDeletedWithHttpInfo) | **POST** /post.platform.deleted | Post platform deleted event |
 | [**onPostPlatformFailed**](WebhookEventsApi.md#onPostPlatformFailed) | **POST** /post.platform.failed | Post platform failed event |
@@ -17663,6 +17665,148 @@ ApiResponse<Void>
 | **200** | Webhook received successfully |  -  |
 
 
+## onPostPendingApproval
+
+> void onPostPendingApproval(webhookPayloadPost)
+
+Post pending approval event
+
+A post was saved waiting for approval.  ### When it fires  Created with &#x60;requiresApproval: true&#x60;, or a draft updated with &#x60;requiresApproval: true&#x60;. A post rejected back to draft and submitted again fires it again.  ### What follows  &#x60;POST /v1/posts/{postId}/review&#x60; decides it: approving fires &#x60;post.scheduled&#x60;, rejecting moves it back to &#x60;draft&#x60; and fires nothing. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.WebhookEventsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        WebhookEventsApi apiInstance = new WebhookEventsApi(defaultClient);
+        WebhookPayloadPost webhookPayloadPost = new WebhookPayloadPost(); // WebhookPayloadPost | 
+        try {
+            apiInstance.onPostPendingApproval(webhookPayloadPost);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling WebhookEventsApi#onPostPendingApproval");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **webhookPayloadPost** | [**WebhookPayloadPost**](WebhookPayloadPost.md)|  | |
+
+### Return type
+
+
+null (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+## onPostPendingApprovalWithHttpInfo
+
+> ApiResponse<Void> onPostPendingApproval onPostPendingApprovalWithHttpInfo(webhookPayloadPost)
+
+Post pending approval event
+
+A post was saved waiting for approval.  ### When it fires  Created with &#x60;requiresApproval: true&#x60;, or a draft updated with &#x60;requiresApproval: true&#x60;. A post rejected back to draft and submitted again fires it again.  ### What follows  &#x60;POST /v1/posts/{postId}/review&#x60; decides it: approving fires &#x60;post.scheduled&#x60;, rejecting moves it back to &#x60;draft&#x60; and fires nothing. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.WebhookEventsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        WebhookEventsApi apiInstance = new WebhookEventsApi(defaultClient);
+        WebhookPayloadPost webhookPayloadPost = new WebhookPayloadPost(); // WebhookPayloadPost | 
+        try {
+            ApiResponse<Void> response = apiInstance.onPostPendingApprovalWithHttpInfo(webhookPayloadPost);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling WebhookEventsApi#onPostPendingApproval");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **webhookPayloadPost** | [**WebhookPayloadPost**](WebhookPayloadPost.md)|  | |
+
+### Return type
+
+
+ApiResponse<Void>
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+
 ## onPostPlatformDeleted
 
 > void onPostPlatformDeleted(webhookPayloadPostPlatform)
@@ -18379,7 +18523,7 @@ ApiResponse<Void>
 
 Post scheduled event
 
-A post entered the scheduled state.  ### When it fires  Created with a schedule (with &#x60;publishNow&#x60;, accepted and queued), promoted from draft, added to a queue, retried after failing, or created as a recycled clone.  ### Approval and repeats  A post saved with &#x60;requiresApproval: true&#x60; fires it on approval, not at creation. One post can emit it more than once.  ### When it does not fire  Editing or moving an already-scheduled post to another time does not fire it. 
+A post entered the scheduled state.  ### When it fires  Created with a schedule (with &#x60;publishNow&#x60;, accepted and queued), promoted from draft, added to a queue, retried after failing, or created as a recycled clone.  ### Approval and repeats  A post saved with &#x60;requiresApproval: true&#x60; fires &#x60;post.pending_approval&#x60; at creation and this event on approval. One post can emit it more than once.  ### When it does not fire  Editing or moving an already-scheduled post to another time does not fire it. 
 
 ### Example
 
@@ -18448,7 +18592,7 @@ null (empty response body)
 
 Post scheduled event
 
-A post entered the scheduled state.  ### When it fires  Created with a schedule (with &#x60;publishNow&#x60;, accepted and queued), promoted from draft, added to a queue, retried after failing, or created as a recycled clone.  ### Approval and repeats  A post saved with &#x60;requiresApproval: true&#x60; fires it on approval, not at creation. One post can emit it more than once.  ### When it does not fire  Editing or moving an already-scheduled post to another time does not fire it. 
+A post entered the scheduled state.  ### When it fires  Created with a schedule (with &#x60;publishNow&#x60;, accepted and queued), promoted from draft, added to a queue, retried after failing, or created as a recycled clone.  ### Approval and repeats  A post saved with &#x60;requiresApproval: true&#x60; fires &#x60;post.pending_approval&#x60; at creation and this event on approval. One post can emit it more than once.  ### When it does not fire  Editing or moving an already-scheduled post to another time does not fire it. 
 
 ### Example
 

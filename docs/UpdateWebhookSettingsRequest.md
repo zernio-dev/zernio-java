@@ -26,6 +26,7 @@
 | Name | Value |
 |---- | -----|
 | POST_SCHEDULED | &quot;post.scheduled&quot; |
+| POST_PENDING_APPROVAL | &quot;post.pending_approval&quot; |
 | POST_PUBLISHED | &quot;post.published&quot; |
 | POST_FAILED | &quot;post.failed&quot; |
 | POST_PARTIAL | &quot;post.partial&quot; |
