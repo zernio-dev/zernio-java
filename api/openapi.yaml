@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.902.0
+  version: 1.903.0
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -69164,6 +69164,16 @@ paths:
         schema:
           type: string
         style: form
+      - description: "Comma-separated Meta catalog product item ids or `catalog_id:base64url(retailer_id)`\
+          \ values (max 50) to render in a catalog ad, forwarded as Meta's `product_item_ids`.\
+          \ Without it Meta picks products from the ad's product set."
+        explode: true
+        in: query
+        name: productItemIds
+        required: false
+        schema:
+          type: string
+        style: form
       responses:
         "409":
           description: "Several active connections on the API key's profiles reach\
@@ -80750,7 +80760,7 @@ paths:
 
         Results are scoped to the advertiser's targetable markets (pass `adAccountId` when the connection holds several advertisers). A two-letter `q` also matches a country by ISO code (`q=GB` returns the United Kingdom first).
 
-        A `country` result's id is its ISO 3166-1 alpha-2 code, for `targeting.countries`. Every other id is TikTok's numeric location id, usable in `regions`/`cities`/`metros` keys on `POST /v1/ads/create`.
+        A `country` result's id is its ISO 3166-1 alpha-2 code, for `targeting.countries`. Every other id is TikTok's numeric location id, usable in `regions`/`cities`/`metros` keys on `POST /v1/ads/create`, `POST /v1/ads/boost` and `PUT /v1/ads/{adId}`.
 
         ### LinkedIn geo
 
@@ -219892,6 +219902,17 @@ components:
             \ or `instagram_user_id`, and a `source_instagram_media_id` spec without\
             \ `instagram_user_id`, get the connection's Facebook Page and Instagram\
             \ account, as a create would."
+        productItemIds:
+          description: "Meta catalog product item ids (or `catalog_id:base64url(retailer_id)`)\
+            \ to render in a catalog (Advantage+ catalog) creative, forwarded as Meta's\
+            \ `product_item_ids`. Without it Meta picks products from the creative's\
+            \ product set."
+          items:
+            pattern: "^[0-9]+(:[A-Za-z0-9_-]+=*)?$"
+            type: string
+          maxItems: 50
+          minItems: 1
+          type: array
       required:
       - accountId
       - adAccountId
