@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261201.210229
+  version: 1.20261201.222907
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -123796,6 +123796,12 @@ components:
           id: id
           expiresAt: 2000-01-23T04:56:07.000+00:00
         metadata:
+          templateHeader:
+            mediaUrl: mediaUrl
+            format: text
+            text: text
+          noRenderableContent: true
+          templateLanguage: templateLanguage
           metaInteractive:
             key: ""
           unsupported:
@@ -123803,10 +123809,6 @@ components:
             details: details
             title: title
             type: type
-          templateHeader:
-            mediaUrl: mediaUrl
-            format: text
-            text: text
           templateName: templateName
           templateButtons:
           - phoneNumber: phoneNumber
@@ -123820,7 +123822,6 @@ components:
           quotedMessageId: quotedMessageId
           tiktokMessageType: tiktokMessageType
           templateFooter: templateFooter
-          templateLanguage: templateLanguage
           location:
             address: address
             latitude: 6.027456183070403
@@ -184101,6 +184102,11 @@ components:
             \ fields of this row are null. Identifiers and metadata stay."
           type: boolean
         participantPicture:
+          description: "Avatar URL, or null when none is known. Instagram serves a\
+            \ signed CDN link that expires after a few days. An expired or missing\
+            \ Instagram picture is re-fetched when the conversation is listed (at\
+            \ most every 6 hours per participant), so a refreshed link may appear\
+            \ on the next read."
           nullable: true
           type: string
         participantVerifiedType:
@@ -259596,10 +259602,16 @@ components:
           type: string
     WebhookPayloadMessageSent_metadata:
       description: |
-        Platform-specific context for the sent message: a quote-reply reference, a WhatsApp location pin, WhatsApp contact cards, WhatsApp template name, language, header, footer and buttons, Meta's reason a WhatsApp Business app echo has no renderable body, the TikTok message type, or outgoing Instagram/Facebook buttons, quick replies and template.
+        Platform-specific context for the sent message: a quote-reply reference, a WhatsApp location pin, WhatsApp contact cards, WhatsApp template name, language, header, footer and buttons, Meta's reason a WhatsApp Business app echo has no renderable body, the TikTok message type, or outgoing Instagram/Facebook buttons, quick replies, template and no-renderable-content flag.
 
         The key is present only when the send carried some context: it is never null and never an empty object. Read it to tell a location or contact-card message from a text one without a GET on the message.
       example:
+        templateHeader:
+          mediaUrl: mediaUrl
+          format: text
+          text: text
+        noRenderableContent: true
+        templateLanguage: templateLanguage
         metaInteractive:
           key: ""
         unsupported:
@@ -259607,10 +259619,6 @@ components:
           details: details
           title: title
           type: type
-        templateHeader:
-          mediaUrl: mediaUrl
-          format: text
-          text: text
         templateName: templateName
         templateButtons:
         - phoneNumber: phoneNumber
@@ -259624,7 +259632,6 @@ components:
         quotedMessageId: quotedMessageId
         tiktokMessageType: tiktokMessageType
         templateFooter: templateFooter
-        templateLanguage: templateLanguage
         location:
           address: address
           latitude: 6.027456183070403
@@ -259660,6 +259667,13 @@ components:
           type: array
         unsupported:
           $ref: "#/components/schemas/WebhookPayloadMessageSent_metadata_unsupported"
+        noRenderableContent:
+          description: "Instagram and Facebook Messenger only. Set when the sent message\
+            \ carries nothing an integrator can render: a `template` attachment with\
+            \ no text and no parseable content, a story reply with neither text nor\
+            \ attachments, or Meta's `is_unsupported` flag. Absence means not flagged,\
+            \ never checked and renderable."
+          type: boolean
         metaInteractive:
           additionalProperties: true
           description: "Instagram/Facebook only. The buttons, quickReplies and/or\
