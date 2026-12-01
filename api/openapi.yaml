@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.895.0
+  version: 1.896.0
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -245611,10 +245611,8 @@ components:
     listPartnershipAdContent_200_response_media_inner:
       example:
         hasPermissionForPartnershipAd: true
-        permissionType: permissionType
         adEligibility: adEligibility
         id: id
-        permissionStatus: permissionStatus
         permalink: permalink
         ownerId: ownerId
         eligibilityErrors:
@@ -245628,17 +245626,13 @@ components:
         ownerId:
           type: string
         hasPermissionForPartnershipAd:
-          description: True when Meta reports the post as AD_READY or NEEDS_ATTENTION.
+          description: "True when Meta reports the post as AD_READY or NEEDS_ATTENTION,\
+            \ false for INELIGIBLE or EXCLUDED. Absent when Meta reports no eligibility\
+            \ for the post."
           type: boolean
         adEligibility:
           description: "Meta's eligibility for the post: AD_READY, NEEDS_ATTENTION,\
             \ INELIGIBLE or EXCLUDED."
-          type: string
-        permissionType:
-          description: "Meta's permission type for the post, passed through."
-          type: string
-        permissionStatus:
-          description: "Meta's permission status for the post, passed through."
           type: string
         eligibilityErrors:
           description: "Why Meta will not run the post, or what needs attention."
@@ -245649,20 +245643,16 @@ components:
       example:
         media:
         - hasPermissionForPartnershipAd: true
-          permissionType: permissionType
           adEligibility: adEligibility
           id: id
-          permissionStatus: permissionStatus
           permalink: permalink
           ownerId: ownerId
           eligibilityErrors:
           - eligibilityErrors
           - eligibilityErrors
         - hasPermissionForPartnershipAd: true
-          permissionType: permissionType
           adEligibility: adEligibility
           id: id
-          permissionStatus: permissionStatus
           permalink: permalink
           ownerId: ownerId
           eligibilityErrors:
