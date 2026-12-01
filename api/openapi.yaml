@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261201.222907
+  version: 1.20261201.225828
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -123796,6 +123796,9 @@ components:
           id: id
           expiresAt: 2000-01-23T04:56:07.000+00:00
         metadata:
+          storyReply:
+            storyId: storyId
+            storyUrl: storyUrl
           templateHeader:
             mediaUrl: mediaUrl
             format: text
@@ -259575,6 +259578,24 @@ components:
           description: "Meta's name for the content WhatsApp could not deliver, e.g.\
             \ unknown or album. Absent when Meta sends none."
           type: string
+    WebhookPayloadMessageSent_metadata_storyReply:
+      description: "Instagram only. The story this outgoing message replies to, set\
+        \ when the account answered a story from the native Instagram app. Same shape\
+        \ as `storyReply` on message.received. `storyUrl` is a Meta CDN link that\
+        \ expires about 24 hours after the story posted."
+      example:
+        storyId: storyId
+        storyUrl: storyUrl
+      properties:
+        storyId:
+          description: The Instagram story ID the reply answers.
+          type: string
+        storyUrl:
+          description: Meta CDN URL for the story media. Expires about 24 hours after
+            the story posted.
+          type: string
+      required:
+      - storyId
     WebhookPayloadMessageSent_metadata_location:
       description: |
         WhatsApp only. The location pin this message carries, in the same shape the inbox send API accepts.
@@ -259606,6 +259627,9 @@ components:
 
         The key is present only when the send carried some context: it is never null and never an empty object. Read it to tell a location or contact-card message from a text one without a GET on the message.
       example:
+        storyReply:
+          storyId: storyId
+          storyUrl: storyUrl
         templateHeader:
           mediaUrl: mediaUrl
           format: text
@@ -259674,6 +259698,8 @@ components:
             \ attachments, or Meta's `is_unsupported` flag. Absence means not flagged,\
             \ never checked and renderable."
           type: boolean
+        storyReply:
+          $ref: "#/components/schemas/WebhookPayloadMessageSent_metadata_storyReply"
         metaInteractive:
           additionalProperties: true
           description: "Instagram/Facebook only. The buttons, quickReplies and/or\
