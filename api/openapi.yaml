@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.901.0
+  version: 1.901.1
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -234130,7 +234130,8 @@ components:
           type: string
         sourceId:
           description: "Required for meta_engagement: the Page / IG account / video\
-            \ id."
+            \ id, as a string (a JSON number above 2^53 is rounded before it reaches\
+            \ Zernio). For `video` without a `rule` it must be all digits."
           type: string
         event:
           description: |
