@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.897.0
+- API version: 1.898.0
 
-- Build date: 2026-12-01T08:53:33.245538726Z[Etc/UTC]
+- Build date: 2026-12-01T09:05:50.542254662Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.897.0</version>
+  <version>1.898.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.897.0"
+compile "dev.zernio:zernio-sdk:1.898.0"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.897.0.jar`
+- `target/zernio-sdk-1.898.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -619,10 +619,14 @@ Class | Method | HTTP request | Description
 *AdCreativesApi* | [**checkPartnershipApprovedCreatorsWithHttpInfo**](docs/AdCreativesApi.md#checkPartnershipApprovedCreatorsWithHttpInfo) | **GET** /v1/ads/partnership-approved-creators | Check approved creators
 *AdCreativesApi* | [**createAdCreative**](docs/AdCreativesApi.md#createAdCreative) | **POST** /v1/ads/creatives | Create a standalone creative
 *AdCreativesApi* | [**createAdCreativeWithHttpInfo**](docs/AdCreativesApi.md#createAdCreativeWithHttpInfo) | **POST** /v1/ads/creatives | Create a standalone creative
+*AdCreativesApi* | [**createPartnershipAdCode**](docs/AdCreativesApi.md#createPartnershipAdCode) | **POST** /v1/ads/partnership-ad-codes | Create a partnership ad code
+*AdCreativesApi* | [**createPartnershipAdCodeWithHttpInfo**](docs/AdCreativesApi.md#createPartnershipAdCodeWithHttpInfo) | **POST** /v1/ads/partnership-ad-codes | Create a partnership ad code
 *AdCreativesApi* | [**deleteAdCreative**](docs/AdCreativesApi.md#deleteAdCreative) | **DELETE** /v1/ads/creatives/{creativeId} | Delete a creative
 *AdCreativesApi* | [**deleteAdCreativeWithHttpInfo**](docs/AdCreativesApi.md#deleteAdCreativeWithHttpInfo) | **DELETE** /v1/ads/creatives/{creativeId} | Delete a creative
 *AdCreativesApi* | [**deleteAdVideo**](docs/AdCreativesApi.md#deleteAdVideo) | **DELETE** /v1/ads/videos/{videoId} | Delete an ad video
 *AdCreativesApi* | [**deleteAdVideoWithHttpInfo**](docs/AdCreativesApi.md#deleteAdVideoWithHttpInfo) | **DELETE** /v1/ads/videos/{videoId} | Delete an ad video
+*AdCreativesApi* | [**deletePartnershipAdCode**](docs/AdCreativesApi.md#deletePartnershipAdCode) | **DELETE** /v1/ads/partnership-ad-codes | Delete a partnership ad code
+*AdCreativesApi* | [**deletePartnershipAdCodeWithHttpInfo**](docs/AdCreativesApi.md#deletePartnershipAdCodeWithHttpInfo) | **DELETE** /v1/ads/partnership-ad-codes | Delete a partnership ad code
 *AdCreativesApi* | [**generateAdPreviews**](docs/AdCreativesApi.md#generateAdPreviews) | **POST** /v1/ads/preview | Render pre-create ad previews
 *AdCreativesApi* | [**generateAdPreviewsWithHttpInfo**](docs/AdCreativesApi.md#generateAdPreviewsWithHttpInfo) | **POST** /v1/ads/preview | Render pre-create ad previews
 *AdCreativesApi* | [**getAdCreative**](docs/AdCreativesApi.md#getAdCreative) | **GET** /v1/ads/creatives/{creativeId} | Creative details
@@ -645,10 +649,16 @@ Class | Method | HTTP request | Description
 *AdCreativesApi* | [**listPartnershipAdContentWithHttpInfo**](docs/AdCreativesApi.md#listPartnershipAdContentWithHttpInfo) | **GET** /v1/ads/partnership-content | List partnership ad content
 *AdCreativesApi* | [**listPartnershipAdPermissions**](docs/AdCreativesApi.md#listPartnershipAdPermissions) | **GET** /v1/ads/partnership-permissions | List partnership permissions
 *AdCreativesApi* | [**listPartnershipAdPermissionsWithHttpInfo**](docs/AdCreativesApi.md#listPartnershipAdPermissionsWithHttpInfo) | **GET** /v1/ads/partnership-permissions | List partnership permissions
+*AdCreativesApi* | [**listPartnershipBoostAccess**](docs/AdCreativesApi.md#listPartnershipBoostAccess) | **GET** /v1/ads/partnership-boost-access | List brands allowed to boost a post
+*AdCreativesApi* | [**listPartnershipBoostAccessWithHttpInfo**](docs/AdCreativesApi.md#listPartnershipBoostAccessWithHttpInfo) | **GET** /v1/ads/partnership-boost-access | List brands allowed to boost a post
+*AdCreativesApi* | [**listPartnershipCreatorPosts**](docs/AdCreativesApi.md#listPartnershipCreatorPosts) | **GET** /v1/ads/partnership-creator-posts | List creator posts
+*AdCreativesApi* | [**listPartnershipCreatorPostsWithHttpInfo**](docs/AdCreativesApi.md#listPartnershipCreatorPostsWithHttpInfo) | **GET** /v1/ads/partnership-creator-posts | List creator posts
 *AdCreativesApi* | [**removePartnershipApprovedCreator**](docs/AdCreativesApi.md#removePartnershipApprovedCreator) | **DELETE** /v1/ads/partnership-approved-creators | Remove an approved creator
 *AdCreativesApi* | [**removePartnershipApprovedCreatorWithHttpInfo**](docs/AdCreativesApi.md#removePartnershipApprovedCreatorWithHttpInfo) | **DELETE** /v1/ads/partnership-approved-creators | Remove an approved creator
 *AdCreativesApi* | [**setPartnershipAdPermission**](docs/AdCreativesApi.md#setPartnershipAdPermission) | **POST** /v1/ads/partnership-permissions | Set partnership permission
 *AdCreativesApi* | [**setPartnershipAdPermissionWithHttpInfo**](docs/AdCreativesApi.md#setPartnershipAdPermissionWithHttpInfo) | **POST** /v1/ads/partnership-permissions | Set partnership permission
+*AdCreativesApi* | [**setPartnershipBoostAccess**](docs/AdCreativesApi.md#setPartnershipBoostAccess) | **POST** /v1/ads/partnership-boost-access | Allow or stop a brand boosting a post
+*AdCreativesApi* | [**setPartnershipBoostAccessWithHttpInfo**](docs/AdCreativesApi.md#setPartnershipBoostAccessWithHttpInfo) | **POST** /v1/ads/partnership-boost-access | Allow or stop a brand boosting a post
 *AdCreativesApi* | [**updateAdCreative**](docs/AdCreativesApi.md#updateAdCreative) | **PUT** /v1/ads/creatives/{creativeId} | Rename a creative
 *AdCreativesApi* | [**updateAdCreativeWithHttpInfo**](docs/AdCreativesApi.md#updateAdCreativeWithHttpInfo) | **PUT** /v1/ads/creatives/{creativeId} | Rename a creative
 *AdCreativesApi* | [**uploadAdImage**](docs/AdCreativesApi.md#uploadAdImage) | **POST** /v1/ads/images | Upload an ad image from base64
@@ -4042,6 +4052,8 @@ Class | Method | HTTP request | Description
  - [CreateMicrosoftOrgConnectionRequest](docs/CreateMicrosoftOrgConnectionRequest.md)
  - [CreateOAuthApp201Response](docs/CreateOAuthApp201Response.md)
  - [CreateOAuthAppRequest](docs/CreateOAuthAppRequest.md)
+ - [CreatePartnershipAdCode201Response](docs/CreatePartnershipAdCode201Response.md)
+ - [CreatePartnershipAdCodeRequest](docs/CreatePartnershipAdCodeRequest.md)
  - [CreatePayeeOnboardingLink200Response](docs/CreatePayeeOnboardingLink200Response.md)
  - [CreatePhoneNumberKycLink200Response](docs/CreatePhoneNumberKycLink200Response.md)
  - [CreatePhoneNumberKycLinkRequest](docs/CreatePhoneNumberKycLinkRequest.md)
@@ -4294,6 +4306,7 @@ Class | Method | HTTP request | Description
  - [DeleteOAuthApp200Response](docs/DeleteOAuthApp200Response.md)
  - [DeleteOrgConnection200Response](docs/DeleteOrgConnection200Response.md)
  - [DeleteOrgConnection200ResponseData](docs/DeleteOrgConnection200ResponseData.md)
+ - [DeletePartnershipAdCode200Response](docs/DeletePartnershipAdCode200Response.md)
  - [DeleteSipTrunk200Response](docs/DeleteSipTrunk200Response.md)
  - [DeleteSmsOptOut200Response](docs/DeleteSmsOptOut200Response.md)
  - [DeleteSmsSenderId200Response](docs/DeleteSmsSenderId200Response.md)
@@ -5593,6 +5606,9 @@ Class | Method | HTTP request | Description
  - [ListPartnershipAdContent200ResponseMediaInner](docs/ListPartnershipAdContent200ResponseMediaInner.md)
  - [ListPartnershipAdPermissions200Response](docs/ListPartnershipAdPermissions200Response.md)
  - [ListPartnershipAdPermissions200ResponsePermissionsInner](docs/ListPartnershipAdPermissions200ResponsePermissionsInner.md)
+ - [ListPartnershipBoostAccess200Response](docs/ListPartnershipBoostAccess200Response.md)
+ - [ListPartnershipCreatorPosts200Response](docs/ListPartnershipCreatorPosts200Response.md)
+ - [ListPartnershipCreatorPosts200ResponsePostsInner](docs/ListPartnershipCreatorPosts200ResponsePostsInner.md)
  - [ListPayees200Response](docs/ListPayees200Response.md)
  - [ListPhoneNumberCountries200Response](docs/ListPhoneNumberCountries200Response.md)
  - [ListPhoneNumberCountries200ResponseCountriesInner](docs/ListPhoneNumberCountries200ResponseCountriesInner.md)
@@ -6333,6 +6349,8 @@ Class | Method | HTTP request | Description
  - [SetMessengerMenuRequest](docs/SetMessengerMenuRequest.md)
  - [SetPartnershipAdPermission200Response](docs/SetPartnershipAdPermission200Response.md)
  - [SetPartnershipAdPermissionRequest](docs/SetPartnershipAdPermissionRequest.md)
+ - [SetPartnershipBoostAccess200Response](docs/SetPartnershipBoostAccess200Response.md)
+ - [SetPartnershipBoostAccessRequest](docs/SetPartnershipBoostAccessRequest.md)
  - [SetPostCommentsEnabledRequest](docs/SetPostCommentsEnabledRequest.md)
  - [SetPostCommentsEnabledResponse](docs/SetPostCommentsEnabledResponse.md)
  - [SetRedditPostFlairRequest](docs/SetRedditPostFlairRequest.md)

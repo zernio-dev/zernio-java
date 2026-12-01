@@ -10,10 +10,14 @@ All URIs are relative to *https://zernio.com/api*
 | [**checkPartnershipApprovedCreatorsWithHttpInfo**](AdCreativesApi.md#checkPartnershipApprovedCreatorsWithHttpInfo) | **GET** /v1/ads/partnership-approved-creators | Check approved creators |
 | [**createAdCreative**](AdCreativesApi.md#createAdCreative) | **POST** /v1/ads/creatives | Create a standalone creative |
 | [**createAdCreativeWithHttpInfo**](AdCreativesApi.md#createAdCreativeWithHttpInfo) | **POST** /v1/ads/creatives | Create a standalone creative |
+| [**createPartnershipAdCode**](AdCreativesApi.md#createPartnershipAdCode) | **POST** /v1/ads/partnership-ad-codes | Create a partnership ad code |
+| [**createPartnershipAdCodeWithHttpInfo**](AdCreativesApi.md#createPartnershipAdCodeWithHttpInfo) | **POST** /v1/ads/partnership-ad-codes | Create a partnership ad code |
 | [**deleteAdCreative**](AdCreativesApi.md#deleteAdCreative) | **DELETE** /v1/ads/creatives/{creativeId} | Delete a creative |
 | [**deleteAdCreativeWithHttpInfo**](AdCreativesApi.md#deleteAdCreativeWithHttpInfo) | **DELETE** /v1/ads/creatives/{creativeId} | Delete a creative |
 | [**deleteAdVideo**](AdCreativesApi.md#deleteAdVideo) | **DELETE** /v1/ads/videos/{videoId} | Delete an ad video |
 | [**deleteAdVideoWithHttpInfo**](AdCreativesApi.md#deleteAdVideoWithHttpInfo) | **DELETE** /v1/ads/videos/{videoId} | Delete an ad video |
+| [**deletePartnershipAdCode**](AdCreativesApi.md#deletePartnershipAdCode) | **DELETE** /v1/ads/partnership-ad-codes | Delete a partnership ad code |
+| [**deletePartnershipAdCodeWithHttpInfo**](AdCreativesApi.md#deletePartnershipAdCodeWithHttpInfo) | **DELETE** /v1/ads/partnership-ad-codes | Delete a partnership ad code |
 | [**generateAdPreviews**](AdCreativesApi.md#generateAdPreviews) | **POST** /v1/ads/preview | Render pre-create ad previews |
 | [**generateAdPreviewsWithHttpInfo**](AdCreativesApi.md#generateAdPreviewsWithHttpInfo) | **POST** /v1/ads/preview | Render pre-create ad previews |
 | [**getAdCreative**](AdCreativesApi.md#getAdCreative) | **GET** /v1/ads/creatives/{creativeId} | Creative details |
@@ -36,10 +40,16 @@ All URIs are relative to *https://zernio.com/api*
 | [**listPartnershipAdContentWithHttpInfo**](AdCreativesApi.md#listPartnershipAdContentWithHttpInfo) | **GET** /v1/ads/partnership-content | List partnership ad content |
 | [**listPartnershipAdPermissions**](AdCreativesApi.md#listPartnershipAdPermissions) | **GET** /v1/ads/partnership-permissions | List partnership permissions |
 | [**listPartnershipAdPermissionsWithHttpInfo**](AdCreativesApi.md#listPartnershipAdPermissionsWithHttpInfo) | **GET** /v1/ads/partnership-permissions | List partnership permissions |
+| [**listPartnershipBoostAccess**](AdCreativesApi.md#listPartnershipBoostAccess) | **GET** /v1/ads/partnership-boost-access | List brands allowed to boost a post |
+| [**listPartnershipBoostAccessWithHttpInfo**](AdCreativesApi.md#listPartnershipBoostAccessWithHttpInfo) | **GET** /v1/ads/partnership-boost-access | List brands allowed to boost a post |
+| [**listPartnershipCreatorPosts**](AdCreativesApi.md#listPartnershipCreatorPosts) | **GET** /v1/ads/partnership-creator-posts | List creator posts |
+| [**listPartnershipCreatorPostsWithHttpInfo**](AdCreativesApi.md#listPartnershipCreatorPostsWithHttpInfo) | **GET** /v1/ads/partnership-creator-posts | List creator posts |
 | [**removePartnershipApprovedCreator**](AdCreativesApi.md#removePartnershipApprovedCreator) | **DELETE** /v1/ads/partnership-approved-creators | Remove an approved creator |
 | [**removePartnershipApprovedCreatorWithHttpInfo**](AdCreativesApi.md#removePartnershipApprovedCreatorWithHttpInfo) | **DELETE** /v1/ads/partnership-approved-creators | Remove an approved creator |
 | [**setPartnershipAdPermission**](AdCreativesApi.md#setPartnershipAdPermission) | **POST** /v1/ads/partnership-permissions | Set partnership permission |
 | [**setPartnershipAdPermissionWithHttpInfo**](AdCreativesApi.md#setPartnershipAdPermissionWithHttpInfo) | **POST** /v1/ads/partnership-permissions | Set partnership permission |
+| [**setPartnershipBoostAccess**](AdCreativesApi.md#setPartnershipBoostAccess) | **POST** /v1/ads/partnership-boost-access | Allow or stop a brand boosting a post |
+| [**setPartnershipBoostAccessWithHttpInfo**](AdCreativesApi.md#setPartnershipBoostAccessWithHttpInfo) | **POST** /v1/ads/partnership-boost-access | Allow or stop a brand boosting a post |
 | [**updateAdCreative**](AdCreativesApi.md#updateAdCreative) | **PUT** /v1/ads/creatives/{creativeId} | Rename a creative |
 | [**updateAdCreativeWithHttpInfo**](AdCreativesApi.md#updateAdCreativeWithHttpInfo) | **PUT** /v1/ads/creatives/{creativeId} | Rename a creative |
 | [**uploadAdImage**](AdCreativesApi.md#uploadAdImage) | **POST** /v1/ads/images | Upload an ad image from base64 |
@@ -527,6 +537,162 @@ ApiResponse<[**AdWriteValidation**](AdWriteValidation.md)>
 | **502** | Meta accepted the request then failed to produce the media (upload session, chunk transfer, processing timeout, or a response with no image hash). Inspect &#x60;platformError.reason&#x60;. |  -  |
 
 
+## createPartnershipAdCode
+
+> CreatePartnershipAdCode201Response createPartnershipAdCode(createPartnershipAdCodeRequest)
+
+Create a partnership ad code
+
+Creates a partnership ad code for one of the creator&#39;s Instagram posts (private beta).  The creator shares the code with a brand, which can then run the post as a Partnership Ad. Instagram shows the code only when it is created. Requires instagram_branded_content_creator permission. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdCreativesApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdCreativesApi apiInstance = new AdCreativesApi(defaultClient);
+        CreatePartnershipAdCodeRequest createPartnershipAdCodeRequest = new CreatePartnershipAdCodeRequest(); // CreatePartnershipAdCodeRequest | 
+        try {
+            CreatePartnershipAdCode201Response result = apiInstance.createPartnershipAdCode(createPartnershipAdCodeRequest);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdCreativesApi#createPartnershipAdCode");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **createPartnershipAdCodeRequest** | [**CreatePartnershipAdCodeRequest**](CreatePartnershipAdCodeRequest.md)|  | |
+
+### Return type
+
+[**CreatePartnershipAdCode201Response**](CreatePartnershipAdCode201Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | The ad code of the post. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required. Partnership operations also require private beta access. |  -  |
+| **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
+| **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
+| **422** | The creator Instagram Business Account could not be resolved. |  -  |
+
+## createPartnershipAdCodeWithHttpInfo
+
+> ApiResponse<CreatePartnershipAdCode201Response> createPartnershipAdCode createPartnershipAdCodeWithHttpInfo(createPartnershipAdCodeRequest)
+
+Create a partnership ad code
+
+Creates a partnership ad code for one of the creator&#39;s Instagram posts (private beta).  The creator shares the code with a brand, which can then run the post as a Partnership Ad. Instagram shows the code only when it is created. Requires instagram_branded_content_creator permission. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdCreativesApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdCreativesApi apiInstance = new AdCreativesApi(defaultClient);
+        CreatePartnershipAdCodeRequest createPartnershipAdCodeRequest = new CreatePartnershipAdCodeRequest(); // CreatePartnershipAdCodeRequest | 
+        try {
+            ApiResponse<CreatePartnershipAdCode201Response> response = apiInstance.createPartnershipAdCodeWithHttpInfo(createPartnershipAdCodeRequest);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdCreativesApi#createPartnershipAdCode");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **createPartnershipAdCodeRequest** | [**CreatePartnershipAdCodeRequest**](CreatePartnershipAdCodeRequest.md)|  | |
+
+### Return type
+
+ApiResponse<[**CreatePartnershipAdCode201Response**](CreatePartnershipAdCode201Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | The ad code of the post. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required. Partnership operations also require private beta access. |  -  |
+| **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
+| **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
+| **422** | The creator Instagram Business Account could not be resolved. |  -  |
+
+
 ## deleteAdCreative
 
 > DeleteAdCreative200Response deleteAdCreative(creativeId, accountId, stage)
@@ -857,6 +1023,166 @@ ApiResponse<[**DeleteAdVideo200Response**](DeleteAdVideo200Response.md)>
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **501** | Only supported on Meta (facebook/instagram) |  -  |
+
+
+## deletePartnershipAdCode
+
+> DeletePartnershipAdCode200Response deletePartnershipAdCode(accountId, mediaId)
+
+Delete a partnership ad code
+
+Deletes the partnership ad code of one of the creator&#39;s Instagram posts, so brands can no longer use it for new ads (private beta).  Requires instagram_branded_content_creator permission. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdCreativesApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdCreativesApi apiInstance = new AdCreativesApi(defaultClient);
+        String accountId = "accountId_example"; // String | Zernio SocialAccount ID.
+        String mediaId = "mediaId_example"; // String | Instagram media ID of one of the creator account posts.
+        try {
+            DeletePartnershipAdCode200Response result = apiInstance.deletePartnershipAdCode(accountId, mediaId);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdCreativesApi#deletePartnershipAdCode");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **accountId** | **String**| Zernio SocialAccount ID. | |
+| **mediaId** | **String**| Instagram media ID of one of the creator account posts. | |
+
+### Return type
+
+[**DeletePartnershipAdCode200Response**](DeletePartnershipAdCode200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The ad code is deleted. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required. Partnership operations also require private beta access. |  -  |
+| **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
+| **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
+| **422** | The creator Instagram Business Account could not be resolved. |  -  |
+
+## deletePartnershipAdCodeWithHttpInfo
+
+> ApiResponse<DeletePartnershipAdCode200Response> deletePartnershipAdCode deletePartnershipAdCodeWithHttpInfo(accountId, mediaId)
+
+Delete a partnership ad code
+
+Deletes the partnership ad code of one of the creator&#39;s Instagram posts, so brands can no longer use it for new ads (private beta).  Requires instagram_branded_content_creator permission. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdCreativesApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdCreativesApi apiInstance = new AdCreativesApi(defaultClient);
+        String accountId = "accountId_example"; // String | Zernio SocialAccount ID.
+        String mediaId = "mediaId_example"; // String | Instagram media ID of one of the creator account posts.
+        try {
+            ApiResponse<DeletePartnershipAdCode200Response> response = apiInstance.deletePartnershipAdCodeWithHttpInfo(accountId, mediaId);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdCreativesApi#deletePartnershipAdCode");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **accountId** | **String**| Zernio SocialAccount ID. | |
+| **mediaId** | **String**| Instagram media ID of one of the creator account posts. | |
+
+### Return type
+
+ApiResponse<[**DeletePartnershipAdCode200Response**](DeletePartnershipAdCode200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The ad code is deleted. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required. Partnership operations also require private beta access. |  -  |
+| **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
+| **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
+| **422** | The creator Instagram Business Account could not be resolved. |  -  |
 
 
 ## generateAdPreviews
@@ -2679,6 +3005,322 @@ ApiResponse<[**ListPartnershipAdPermissions200Response**](ListPartnershipAdPermi
 | **422** | The advertiser Instagram Business Account could not be resolved. |  -  |
 
 
+## listPartnershipBoostAccess
+
+> ListPartnershipBoostAccess200Response listPartnershipBoostAccess(accountId, mediaId)
+
+List brands allowed to boost a post
+
+Lists the brands a creator allows to boost one of their branded content posts (private beta).  Brands come back as Instagram account IDs. Applies to posts that carry the paid partnership label. Requires instagram_branded_content_creator permission. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdCreativesApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdCreativesApi apiInstance = new AdCreativesApi(defaultClient);
+        String accountId = "accountId_example"; // String | Zernio SocialAccount ID.
+        String mediaId = "mediaId_example"; // String | Instagram media ID of one of the creator account posts.
+        try {
+            ListPartnershipBoostAccess200Response result = apiInstance.listPartnershipBoostAccess(accountId, mediaId);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdCreativesApi#listPartnershipBoostAccess");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **accountId** | **String**| Zernio SocialAccount ID. | |
+| **mediaId** | **String**| Instagram media ID of one of the creator account posts. | |
+
+### Return type
+
+[**ListPartnershipBoostAccess200Response**](ListPartnershipBoostAccess200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The brands allowed to boost the post. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required. Partnership operations also require private beta access. |  -  |
+| **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
+| **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
+| **422** | The creator Instagram Business Account could not be resolved. |  -  |
+
+## listPartnershipBoostAccessWithHttpInfo
+
+> ApiResponse<ListPartnershipBoostAccess200Response> listPartnershipBoostAccess listPartnershipBoostAccessWithHttpInfo(accountId, mediaId)
+
+List brands allowed to boost a post
+
+Lists the brands a creator allows to boost one of their branded content posts (private beta).  Brands come back as Instagram account IDs. Applies to posts that carry the paid partnership label. Requires instagram_branded_content_creator permission. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdCreativesApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdCreativesApi apiInstance = new AdCreativesApi(defaultClient);
+        String accountId = "accountId_example"; // String | Zernio SocialAccount ID.
+        String mediaId = "mediaId_example"; // String | Instagram media ID of one of the creator account posts.
+        try {
+            ApiResponse<ListPartnershipBoostAccess200Response> response = apiInstance.listPartnershipBoostAccessWithHttpInfo(accountId, mediaId);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdCreativesApi#listPartnershipBoostAccess");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **accountId** | **String**| Zernio SocialAccount ID. | |
+| **mediaId** | **String**| Instagram media ID of one of the creator account posts. | |
+
+### Return type
+
+ApiResponse<[**ListPartnershipBoostAccess200Response**](ListPartnershipBoostAccess200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The brands allowed to boost the post. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required. Partnership operations also require private beta access. |  -  |
+| **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
+| **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
+| **422** | The creator Instagram Business Account could not be resolved. |  -  |
+
+
+## listPartnershipCreatorPosts
+
+> ListPartnershipCreatorPosts200Response listPartnershipCreatorPosts(accountId)
+
+List creator posts
+
+Lists the latest posts of a creator&#39;s own Instagram account, to pick the one a brand may run as a Partnership Ad (private beta).  Returns up to 25 posts, newest first. Use a post id with the ad code and boost access endpoints. Requires instagram_branded_content_creator permission. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdCreativesApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdCreativesApi apiInstance = new AdCreativesApi(defaultClient);
+        String accountId = "accountId_example"; // String | Zernio SocialAccount ID.
+        try {
+            ListPartnershipCreatorPosts200Response result = apiInstance.listPartnershipCreatorPosts(accountId);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdCreativesApi#listPartnershipCreatorPosts");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **accountId** | **String**| Zernio SocialAccount ID. | |
+
+### Return type
+
+[**ListPartnershipCreatorPosts200Response**](ListPartnershipCreatorPosts200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The creator account posts. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required. Partnership operations also require private beta access. |  -  |
+| **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
+| **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
+| **422** | The creator Instagram Business Account could not be resolved. |  -  |
+
+## listPartnershipCreatorPostsWithHttpInfo
+
+> ApiResponse<ListPartnershipCreatorPosts200Response> listPartnershipCreatorPosts listPartnershipCreatorPostsWithHttpInfo(accountId)
+
+List creator posts
+
+Lists the latest posts of a creator&#39;s own Instagram account, to pick the one a brand may run as a Partnership Ad (private beta).  Returns up to 25 posts, newest first. Use a post id with the ad code and boost access endpoints. Requires instagram_branded_content_creator permission. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdCreativesApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdCreativesApi apiInstance = new AdCreativesApi(defaultClient);
+        String accountId = "accountId_example"; // String | Zernio SocialAccount ID.
+        try {
+            ApiResponse<ListPartnershipCreatorPosts200Response> response = apiInstance.listPartnershipCreatorPostsWithHttpInfo(accountId);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdCreativesApi#listPartnershipCreatorPosts");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **accountId** | **String**| Zernio SocialAccount ID. | |
+
+### Return type
+
+ApiResponse<[**ListPartnershipCreatorPosts200Response**](ListPartnershipCreatorPosts200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The creator account posts. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required. Partnership operations also require private beta access. |  -  |
+| **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
+| **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
+| **422** | The creator Instagram Business Account could not be resolved. |  -  |
+
+
 ## removePartnershipApprovedCreator
 
 > ApprovePartnershipCreator201Response removePartnershipApprovedCreator(accountId, creatorUsername)
@@ -2995,6 +3637,162 @@ ApiResponse<[**SetPartnershipAdPermission200Response**](SetPartnershipAdPermissi
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
 | **422** | The advertiser Instagram Business Account could not be resolved. |  -  |
+
+
+## setPartnershipBoostAccess
+
+> SetPartnershipBoostAccess200Response setPartnershipBoostAccess(setPartnershipBoostAccessRequest)
+
+Allow or stop a brand boosting a post
+
+Lets a creator allow a brand to boost one of their branded content posts, or withdraw that (private beta).  Applies to posts that carry the paid partnership label. Requires instagram_branded_content_creator permission. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdCreativesApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdCreativesApi apiInstance = new AdCreativesApi(defaultClient);
+        SetPartnershipBoostAccessRequest setPartnershipBoostAccessRequest = new SetPartnershipBoostAccessRequest(); // SetPartnershipBoostAccessRequest | 
+        try {
+            SetPartnershipBoostAccess200Response result = apiInstance.setPartnershipBoostAccess(setPartnershipBoostAccessRequest);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdCreativesApi#setPartnershipBoostAccess");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **setPartnershipBoostAccessRequest** | [**SetPartnershipBoostAccessRequest**](SetPartnershipBoostAccessRequest.md)|  | |
+
+### Return type
+
+[**SetPartnershipBoostAccess200Response**](SetPartnershipBoostAccess200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The boost access now in place. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required. Partnership operations also require private beta access. |  -  |
+| **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
+| **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
+| **422** | The creator Instagram Business Account could not be resolved, or Instagram cannot find a professional account with that brand username. |  -  |
+
+## setPartnershipBoostAccessWithHttpInfo
+
+> ApiResponse<SetPartnershipBoostAccess200Response> setPartnershipBoostAccess setPartnershipBoostAccessWithHttpInfo(setPartnershipBoostAccessRequest)
+
+Allow or stop a brand boosting a post
+
+Lets a creator allow a brand to boost one of their branded content posts, or withdraw that (private beta).  Applies to posts that carry the paid partnership label. Requires instagram_branded_content_creator permission. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdCreativesApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdCreativesApi apiInstance = new AdCreativesApi(defaultClient);
+        SetPartnershipBoostAccessRequest setPartnershipBoostAccessRequest = new SetPartnershipBoostAccessRequest(); // SetPartnershipBoostAccessRequest | 
+        try {
+            ApiResponse<SetPartnershipBoostAccess200Response> response = apiInstance.setPartnershipBoostAccessWithHttpInfo(setPartnershipBoostAccessRequest);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdCreativesApi#setPartnershipBoostAccess");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **setPartnershipBoostAccessRequest** | [**SetPartnershipBoostAccessRequest**](SetPartnershipBoostAccessRequest.md)|  | |
+
+### Return type
+
+ApiResponse<[**SetPartnershipBoostAccess200Response**](SetPartnershipBoostAccess200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The boost access now in place. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required. Partnership operations also require private beta access. |  -  |
+| **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
+| **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
+| **422** | The creator Instagram Business Account could not be resolved, or Instagram cannot find a professional account with that brand username. |  -  |
 
 
 ## updateAdCreative

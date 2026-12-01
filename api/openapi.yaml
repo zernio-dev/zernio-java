@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.897.0
+  version: 1.898.0
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -99385,6 +99385,295 @@ paths:
       security:
       - bearerAuth: []
       summary: Approve a creator
+      tags:
+      - Ad Creatives
+      x-resource-group: ads
+      x-oauth-scopes:
+      - ads:write
+      x-platforms:
+      - meta
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /v1/ads/partnership-creator-posts:
+    get:
+      description: |
+        Lists the latest posts of a creator's own Instagram account, to pick the one a brand may run as a Partnership Ad (private beta).
+
+        Returns up to 25 posts, newest first. Use a post id with the ad code and boost access endpoints. Requires instagram_branded_content_creator permission.
+      operationId: listPartnershipCreatorPosts
+      parameters:
+      - description: Zernio SocialAccount ID.
+        explode: true
+        in: query
+        name: accountId
+        required: true
+        schema:
+          pattern: "^[a-fA-F0-9]{24}$"
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              example:
+                posts: []
+              schema:
+                $ref: "#/components/schemas/listPartnershipCreatorPosts_200_response"
+          description: The creator account posts.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          description: Ads access required. Partnership operations also require private
+            beta access.
+          x-summary: Ads access is missing or the account lacks private beta access
+            for partnership operations.
+        "404":
+          $ref: "#/components/responses/AccountUnavailable"
+        "409":
+          $ref: "#/components/responses/AccountConnectionRequired"
+        "422":
+          description: The creator Instagram Business Account could not be resolved.
+      security:
+      - bearerAuth: []
+      summary: List creator posts
+      tags:
+      - Ad Creatives
+      x-resource-group: ads
+      x-oauth-scopes:
+      - ads:write
+      - ads:read
+      x-platforms:
+      - meta
+      x-accepts:
+      - application/json
+  /v1/ads/partnership-ad-codes:
+    delete:
+      description: |
+        Deletes the partnership ad code of one of the creator's Instagram posts, so brands can no longer use it for new ads (private beta).
+
+        Requires instagram_branded_content_creator permission.
+      operationId: deletePartnershipAdCode
+      parameters:
+      - description: Zernio SocialAccount ID.
+        explode: true
+        in: query
+        name: accountId
+        required: true
+        schema:
+          pattern: "^[a-fA-F0-9]{24}$"
+          type: string
+        style: form
+      - description: Instagram media ID of one of the creator account posts.
+        explode: true
+        in: query
+        name: mediaId
+        required: true
+        schema:
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              example:
+                mediaId: "17900000000000000"
+                deleted: true
+              schema:
+                $ref: "#/components/schemas/deletePartnershipAdCode_200_response"
+          description: The ad code is deleted.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          description: Ads access required. Partnership operations also require private
+            beta access.
+          x-summary: Ads access is missing or the account lacks private beta access
+            for partnership operations.
+        "404":
+          $ref: "#/components/responses/AccountUnavailable"
+        "409":
+          $ref: "#/components/responses/AccountConnectionRequired"
+        "422":
+          description: The creator Instagram Business Account could not be resolved.
+      security:
+      - bearerAuth: []
+      summary: Delete a partnership ad code
+      tags:
+      - Ad Creatives
+      x-resource-group: ads
+      x-oauth-scopes:
+      - ads:write
+      x-platforms:
+      - meta
+      x-accepts:
+      - application/json
+    post:
+      description: |
+        Creates a partnership ad code for one of the creator's Instagram posts (private beta).
+
+        The creator shares the code with a brand, which can then run the post as a Partnership Ad. Instagram shows the code only when it is created. Requires instagram_branded_content_creator permission.
+      operationId: createPartnershipAdCode
+      requestBody:
+        content:
+          application/json:
+            example:
+              accountId: 507f1f77bcf86cd799439011
+              mediaId: "17900000000000000"
+            schema:
+              $ref: "#/components/schemas/createPartnershipAdCode_request"
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              example:
+                mediaId: "17900000000000000"
+                adCode: adcode-example
+              schema:
+                $ref: "#/components/schemas/createPartnershipAdCode_201_response"
+          description: The ad code of the post.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          description: Ads access required. Partnership operations also require private
+            beta access.
+          x-summary: Ads access is missing or the account lacks private beta access
+            for partnership operations.
+        "404":
+          $ref: "#/components/responses/AccountUnavailable"
+        "409":
+          $ref: "#/components/responses/AccountConnectionRequired"
+        "422":
+          description: The creator Instagram Business Account could not be resolved.
+      security:
+      - bearerAuth: []
+      summary: Create a partnership ad code
+      tags:
+      - Ad Creatives
+      x-resource-group: ads
+      x-oauth-scopes:
+      - ads:write
+      x-platforms:
+      - meta
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /v1/ads/partnership-boost-access:
+    get:
+      description: |
+        Lists the brands a creator allows to boost one of their branded content posts (private beta).
+
+        Brands come back as Instagram account IDs. Applies to posts that carry the paid partnership label. Requires instagram_branded_content_creator permission.
+      operationId: listPartnershipBoostAccess
+      parameters:
+      - description: Zernio SocialAccount ID.
+        explode: true
+        in: query
+        name: accountId
+        required: true
+        schema:
+          pattern: "^[a-fA-F0-9]{24}$"
+          type: string
+        style: form
+      - description: Instagram media ID of one of the creator account posts.
+        explode: true
+        in: query
+        name: mediaId
+        required: true
+        schema:
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              example:
+                mediaId: "17900000000000000"
+                sponsorIds: []
+              schema:
+                $ref: "#/components/schemas/listPartnershipBoostAccess_200_response"
+          description: The brands allowed to boost the post.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          description: Ads access required. Partnership operations also require private
+            beta access.
+          x-summary: Ads access is missing or the account lacks private beta access
+            for partnership operations.
+        "404":
+          $ref: "#/components/responses/AccountUnavailable"
+        "409":
+          $ref: "#/components/responses/AccountConnectionRequired"
+        "422":
+          description: The creator Instagram Business Account could not be resolved.
+      security:
+      - bearerAuth: []
+      summary: List brands allowed to boost a post
+      tags:
+      - Ad Creatives
+      x-resource-group: ads
+      x-oauth-scopes:
+      - ads:write
+      - ads:read
+      x-platforms:
+      - meta
+      x-accepts:
+      - application/json
+    post:
+      description: |
+        Lets a creator allow a brand to boost one of their branded content posts, or withdraw that (private beta).
+
+        Applies to posts that carry the paid partnership label. Requires instagram_branded_content_creator permission.
+      operationId: setPartnershipBoostAccess
+      requestBody:
+        content:
+          application/json:
+            example:
+              accountId: 507f1f77bcf86cd799439011
+              mediaId: "17900000000000000"
+              brandUsername: example_brand
+              allowed: true
+            schema:
+              $ref: "#/components/schemas/setPartnershipBoostAccess_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              example:
+                mediaId: "17900000000000000"
+                sponsorId: "17841400000000000"
+                allowed: true
+              schema:
+                $ref: "#/components/schemas/setPartnershipBoostAccess_200_response"
+          description: The boost access now in place.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          description: Ads access required. Partnership operations also require private
+            beta access.
+          x-summary: Ads access is missing or the account lacks private beta access
+            for partnership operations.
+        "404":
+          $ref: "#/components/responses/AccountUnavailable"
+        "409":
+          $ref: "#/components/responses/AccountConnectionRequired"
+        "422":
+          description: "The creator Instagram Business Account could not be resolved,\
+            \ or Instagram cannot find a professional account with that brand username."
+      security:
+      - bearerAuth: []
+      summary: Allow or stop a brand boosting a post
       tags:
       - Ad Creatives
       x-resource-group: ads
@@ -245950,6 +246239,122 @@ components:
       properties:
         creator:
           $ref: "#/components/schemas/checkPartnershipApprovedCreators_200_response_creators_inner"
+    listPartnershipCreatorPosts_200_response_posts_inner:
+      example:
+        publishedAt: 2000-01-23T04:56:07.000+00:00
+        caption: caption
+        mediaType: mediaType
+        id: id
+        permalink: permalink
+        thumbnailUrl: thumbnailUrl
+      properties:
+        id:
+          type: string
+        permalink:
+          type: string
+        caption:
+          type: string
+        mediaType:
+          type: string
+        thumbnailUrl:
+          type: string
+        publishedAt:
+          format: date-time
+          type: string
+    listPartnershipCreatorPosts_200_response:
+      example:
+        posts:
+        - publishedAt: 2000-01-23T04:56:07.000+00:00
+          caption: caption
+          mediaType: mediaType
+          id: id
+          permalink: permalink
+          thumbnailUrl: thumbnailUrl
+        - publishedAt: 2000-01-23T04:56:07.000+00:00
+          caption: caption
+          mediaType: mediaType
+          id: id
+          permalink: permalink
+          thumbnailUrl: thumbnailUrl
+      properties:
+        posts:
+          items:
+            $ref: "#/components/schemas/listPartnershipCreatorPosts_200_response_posts_inner"
+          type: array
+    createPartnershipAdCode_request:
+      properties:
+        accountId:
+          pattern: "^[a-fA-F0-9]{24}$"
+          type: string
+        mediaId:
+          description: Instagram media ID of one of the creator account posts.
+          type: string
+      required:
+      - accountId
+      - mediaId
+    createPartnershipAdCode_201_response:
+      example:
+        adCode: adCode
+        mediaId: mediaId
+      properties:
+        mediaId:
+          type: string
+        adCode:
+          type: string
+    deletePartnershipAdCode_200_response:
+      example:
+        deleted: true
+        mediaId: mediaId
+      properties:
+        mediaId:
+          type: string
+        deleted:
+          type: boolean
+    listPartnershipBoostAccess_200_response:
+      example:
+        sponsorIds:
+        - sponsorIds
+        - sponsorIds
+        mediaId: mediaId
+      properties:
+        mediaId:
+          type: string
+        sponsorIds:
+          items:
+            type: string
+          type: array
+    setPartnershipBoostAccess_request:
+      properties:
+        accountId:
+          pattern: "^[a-fA-F0-9]{24}$"
+          type: string
+        mediaId:
+          description: Instagram media ID of one of the creator account posts.
+          type: string
+        brandUsername:
+          minLength: 1
+          type: string
+        allowed:
+          description: "True lets the brand boost the post, false withdraws it."
+          type: boolean
+      required:
+      - accountId
+      - allowed
+      - brandUsername
+      - mediaId
+    setPartnershipBoostAccess_200_response:
+      example:
+        allowed: true
+        sponsorId: sponsorId
+        mediaId: mediaId
+      properties:
+        mediaId:
+          type: string
+        sponsorId:
+          description: Instagram account ID of the brand.
+          type: string
+        allowed:
+          type: boolean
     prepareMedia_request:
       properties:
         url:
