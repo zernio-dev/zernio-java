@@ -33,7 +33,7 @@ All URIs are relative to *https://zernio.com/api*
 
 ## archiveLeadForm
 
-> ArchiveLeadForm200Response archiveLeadForm(formId, accountId, stage)
+> ArchiveLeadForm200Response archiveLeadForm(formId, accountId, stage, pageId)
 
 Archive a lead form
 
@@ -63,8 +63,9 @@ public class Example {
         String formId = "formId_example"; // String | Numeric form id (Meta leadgen_form id or LinkedIn leadForm id).
         String accountId = "accountId_example"; // String | Connected Meta ads, facebook, instagram or linkedin ads account id (selects the platform).  - A Meta ads connection resolves its Page through the Facebook account linked to the same profile. - An Instagram account uses the Page its ads run under: its own linked Page, else the Facebook or business-login Meta ads account on the same profile.
         Boolean stage = true; // Boolean | Send true to store this write as a staged change instead of applying it. The response is `202` with the change, and POST /v1/ads/changes/{changeId}/confirm applies it later.
+        String pageId = "pageId_example"; // String | Meta only. Acts on this Facebook Page instead of the connection's default one, for a Facebook or Meta ads connection that manages several Pages (a business login, for example). Must be a Page the connection manages, else a 400. Omit it to use the default Page.
         try {
-            ArchiveLeadForm200Response result = apiInstance.archiveLeadForm(formId, accountId, stage);
+            ArchiveLeadForm200Response result = apiInstance.archiveLeadForm(formId, accountId, stage, pageId);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling LeadGenApi#archiveLeadForm");
@@ -85,6 +86,7 @@ public class Example {
 | **formId** | **String**| Numeric form id (Meta leadgen_form id or LinkedIn leadForm id). | |
 | **accountId** | **String**| Connected Meta ads, facebook, instagram or linkedin ads account id (selects the platform).  - A Meta ads connection resolves its Page through the Facebook account linked to the same profile. - An Instagram account uses the Page its ads run under: its own linked Page, else the Facebook or business-login Meta ads account on the same profile. | |
 | **stage** | **Boolean**| Send true to store this write as a staged change instead of applying it. The response is &#x60;202&#x60; with the change, and POST /v1/ads/changes/{changeId}/confirm applies it later. | [optional] |
+| **pageId** | **String**| Meta only. Acts on this Facebook Page instead of the connection&#39;s default one, for a Facebook or Meta ads connection that manages several Pages (a business login, for example). Must be a Page the connection manages, else a 400. Omit it to use the default Page. | [optional] |
 
 ### Return type
 
@@ -112,7 +114,7 @@ public class Example {
 
 ## archiveLeadFormWithHttpInfo
 
-> ApiResponse<ArchiveLeadForm200Response> archiveLeadForm archiveLeadFormWithHttpInfo(formId, accountId, stage)
+> ApiResponse<ArchiveLeadForm200Response> archiveLeadForm archiveLeadFormWithHttpInfo(formId, accountId, stage, pageId)
 
 Archive a lead form
 
@@ -143,8 +145,9 @@ public class Example {
         String formId = "formId_example"; // String | Numeric form id (Meta leadgen_form id or LinkedIn leadForm id).
         String accountId = "accountId_example"; // String | Connected Meta ads, facebook, instagram or linkedin ads account id (selects the platform).  - A Meta ads connection resolves its Page through the Facebook account linked to the same profile. - An Instagram account uses the Page its ads run under: its own linked Page, else the Facebook or business-login Meta ads account on the same profile.
         Boolean stage = true; // Boolean | Send true to store this write as a staged change instead of applying it. The response is `202` with the change, and POST /v1/ads/changes/{changeId}/confirm applies it later.
+        String pageId = "pageId_example"; // String | Meta only. Acts on this Facebook Page instead of the connection's default one, for a Facebook or Meta ads connection that manages several Pages (a business login, for example). Must be a Page the connection manages, else a 400. Omit it to use the default Page.
         try {
-            ApiResponse<ArchiveLeadForm200Response> response = apiInstance.archiveLeadFormWithHttpInfo(formId, accountId, stage);
+            ApiResponse<ArchiveLeadForm200Response> response = apiInstance.archiveLeadFormWithHttpInfo(formId, accountId, stage, pageId);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -167,6 +170,7 @@ public class Example {
 | **formId** | **String**| Numeric form id (Meta leadgen_form id or LinkedIn leadForm id). | |
 | **accountId** | **String**| Connected Meta ads, facebook, instagram or linkedin ads account id (selects the platform).  - A Meta ads connection resolves its Page through the Facebook account linked to the same profile. - An Instagram account uses the Page its ads run under: its own linked Page, else the Facebook or business-login Meta ads account on the same profile. | |
 | **stage** | **Boolean**| Send true to store this write as a staged change instead of applying it. The response is &#x60;202&#x60; with the change, and POST /v1/ads/changes/{changeId}/confirm applies it later. | [optional] |
+| **pageId** | **String**| Meta only. Acts on this Facebook Page instead of the connection&#39;s default one, for a Facebook or Meta ads connection that manages several Pages (a business login, for example). Must be a Page the connection manages, else a 400. Omit it to use the default Page. | [optional] |
 
 ### Return type
 
@@ -1127,7 +1131,7 @@ ApiResponse<[**DeleteTestLead200Response**](DeleteTestLead200Response.md)>
 
 ## getLeadForm
 
-> GetLeadForm200Response getLeadForm(formId, accountId, fields)
+> GetLeadForm200Response getLeadForm(formId, accountId, pageId, fields)
 
 Get a lead form
 
@@ -1156,9 +1160,10 @@ public class Example {
         LeadGenApi apiInstance = new LeadGenApi(defaultClient);
         String formId = "formId_example"; // String | Numeric form id (Meta leadgen_form id or LinkedIn leadForm id).
         String accountId = "accountId_example"; // String | Connected Meta ads, facebook, instagram or linkedin ads account id (selects the platform).  - Meta ads connection: resolves its Page through the Facebook account linked to the same profile. - Instagram account: uses the Page its ads run under (its own linked Page, else the Facebook or business-login Meta ads account on the same profile).
+        String pageId = "pageId_example"; // String | Meta only. Acts on this Facebook Page instead of the connection's default one, for a Facebook or Meta ads connection that manages several Pages (a business login, for example). Must be a Page the connection manages, else a 400. Omit it to use the default Page.
         String fields = "name,thank_you_page{title,body,button_type,website_url}"; // String | Meta only. A Graph field selection passed through verbatim to GET /{form-id}, replacing the default projection, so fields Meta adds later are reachable without an API change.  - Field names, commas and {} expansion only. Anything else (Graph field modifiers such as .limit(), or characters that could open another query parameter) is a 400. - Unknown field names are rejected by Meta as a 400. - Ownership of the form is verified before the selection runs, so this cannot reach any Page but the one accountId manages. 
         try {
-            GetLeadForm200Response result = apiInstance.getLeadForm(formId, accountId, fields);
+            GetLeadForm200Response result = apiInstance.getLeadForm(formId, accountId, pageId, fields);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling LeadGenApi#getLeadForm");
@@ -1178,6 +1183,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **formId** | **String**| Numeric form id (Meta leadgen_form id or LinkedIn leadForm id). | |
 | **accountId** | **String**| Connected Meta ads, facebook, instagram or linkedin ads account id (selects the platform).  - Meta ads connection: resolves its Page through the Facebook account linked to the same profile. - Instagram account: uses the Page its ads run under (its own linked Page, else the Facebook or business-login Meta ads account on the same profile). | |
+| **pageId** | **String**| Meta only. Acts on this Facebook Page instead of the connection&#39;s default one, for a Facebook or Meta ads connection that manages several Pages (a business login, for example). Must be a Page the connection manages, else a 400. Omit it to use the default Page. | [optional] |
 | **fields** | **String**| Meta only. A Graph field selection passed through verbatim to GET /{form-id}, replacing the default projection, so fields Meta adds later are reachable without an API change.  - Field names, commas and {} expansion only. Anything else (Graph field modifiers such as .limit(), or characters that could open another query parameter) is a 400. - Unknown field names are rejected by Meta as a 400. - Ownership of the form is verified before the selection runs, so this cannot reach any Page but the one accountId manages.  | [optional] |
 
 ### Return type
@@ -1205,7 +1211,7 @@ public class Example {
 
 ## getLeadFormWithHttpInfo
 
-> ApiResponse<GetLeadForm200Response> getLeadForm getLeadFormWithHttpInfo(formId, accountId, fields)
+> ApiResponse<GetLeadForm200Response> getLeadForm getLeadFormWithHttpInfo(formId, accountId, pageId, fields)
 
 Get a lead form
 
@@ -1235,9 +1241,10 @@ public class Example {
         LeadGenApi apiInstance = new LeadGenApi(defaultClient);
         String formId = "formId_example"; // String | Numeric form id (Meta leadgen_form id or LinkedIn leadForm id).
         String accountId = "accountId_example"; // String | Connected Meta ads, facebook, instagram or linkedin ads account id (selects the platform).  - Meta ads connection: resolves its Page through the Facebook account linked to the same profile. - Instagram account: uses the Page its ads run under (its own linked Page, else the Facebook or business-login Meta ads account on the same profile).
+        String pageId = "pageId_example"; // String | Meta only. Acts on this Facebook Page instead of the connection's default one, for a Facebook or Meta ads connection that manages several Pages (a business login, for example). Must be a Page the connection manages, else a 400. Omit it to use the default Page.
         String fields = "name,thank_you_page{title,body,button_type,website_url}"; // String | Meta only. A Graph field selection passed through verbatim to GET /{form-id}, replacing the default projection, so fields Meta adds later are reachable without an API change.  - Field names, commas and {} expansion only. Anything else (Graph field modifiers such as .limit(), or characters that could open another query parameter) is a 400. - Unknown field names are rejected by Meta as a 400. - Ownership of the form is verified before the selection runs, so this cannot reach any Page but the one accountId manages. 
         try {
-            ApiResponse<GetLeadForm200Response> response = apiInstance.getLeadFormWithHttpInfo(formId, accountId, fields);
+            ApiResponse<GetLeadForm200Response> response = apiInstance.getLeadFormWithHttpInfo(formId, accountId, pageId, fields);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -1259,6 +1266,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **formId** | **String**| Numeric form id (Meta leadgen_form id or LinkedIn leadForm id). | |
 | **accountId** | **String**| Connected Meta ads, facebook, instagram or linkedin ads account id (selects the platform).  - Meta ads connection: resolves its Page through the Facebook account linked to the same profile. - Instagram account: uses the Page its ads run under (its own linked Page, else the Facebook or business-login Meta ads account on the same profile). | |
+| **pageId** | **String**| Meta only. Acts on this Facebook Page instead of the connection&#39;s default one, for a Facebook or Meta ads connection that manages several Pages (a business login, for example). Must be a Page the connection manages, else a 400. Omit it to use the default Page. | [optional] |
 | **fields** | **String**| Meta only. A Graph field selection passed through verbatim to GET /{form-id}, replacing the default projection, so fields Meta adds later are reachable without an API change.  - Field names, commas and {} expansion only. Anything else (Graph field modifiers such as .limit(), or characters that could open another query parameter) is a 400. - Unknown field names are rejected by Meta as a 400. - Ownership of the form is verified before the selection runs, so this cannot reach any Page but the one accountId manages.  | [optional] |
 
 ### Return type
@@ -1287,7 +1295,7 @@ ApiResponse<[**GetLeadForm200Response**](GetLeadForm200Response.md)>
 
 ## listFormLeads
 
-> ListFormLeads200Response listFormLeads(formId, accountId, limit, cursor, since)
+> ListFormLeads200Response listFormLeads(formId, accountId, pageId, limit, cursor, since)
 
 List leads for a single form
 
@@ -1316,11 +1324,12 @@ public class Example {
         LeadGenApi apiInstance = new LeadGenApi(defaultClient);
         String formId = "formId_example"; // String | 
         String accountId = "accountId_example"; // String | 
+        String pageId = "pageId_example"; // String | Meta only. Reads a form on this Facebook Page instead of the connection's default one, with that Page's token. Must be a Page the connection manages, else a 400, and the form must belong to it, else a 404.
         Integer limit = 25; // Integer | 
         String cursor = "cursor_example"; // String | The pagination.cursor of the previous page.
         Integer since = 56; // Integer | Unix seconds.
         try {
-            ListFormLeads200Response result = apiInstance.listFormLeads(formId, accountId, limit, cursor, since);
+            ListFormLeads200Response result = apiInstance.listFormLeads(formId, accountId, pageId, limit, cursor, since);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling LeadGenApi#listFormLeads");
@@ -1340,6 +1349,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **formId** | **String**|  | |
 | **accountId** | **String**|  | |
+| **pageId** | **String**| Meta only. Reads a form on this Facebook Page instead of the connection&#39;s default one, with that Page&#39;s token. Must be a Page the connection manages, else a 400, and the form must belong to it, else a 404. | [optional] |
 | **limit** | **Integer**|  | [optional] [default to 25] |
 | **cursor** | **String**| The pagination.cursor of the previous page. | [optional] |
 | **since** | **Integer**| Unix seconds. | [optional] |
@@ -1369,7 +1379,7 @@ public class Example {
 
 ## listFormLeadsWithHttpInfo
 
-> ApiResponse<ListFormLeads200Response> listFormLeads listFormLeadsWithHttpInfo(formId, accountId, limit, cursor, since)
+> ApiResponse<ListFormLeads200Response> listFormLeads listFormLeadsWithHttpInfo(formId, accountId, pageId, limit, cursor, since)
 
 List leads for a single form
 
@@ -1399,11 +1409,12 @@ public class Example {
         LeadGenApi apiInstance = new LeadGenApi(defaultClient);
         String formId = "formId_example"; // String | 
         String accountId = "accountId_example"; // String | 
+        String pageId = "pageId_example"; // String | Meta only. Reads a form on this Facebook Page instead of the connection's default one, with that Page's token. Must be a Page the connection manages, else a 400, and the form must belong to it, else a 404.
         Integer limit = 25; // Integer | 
         String cursor = "cursor_example"; // String | The pagination.cursor of the previous page.
         Integer since = 56; // Integer | Unix seconds.
         try {
-            ApiResponse<ListFormLeads200Response> response = apiInstance.listFormLeadsWithHttpInfo(formId, accountId, limit, cursor, since);
+            ApiResponse<ListFormLeads200Response> response = apiInstance.listFormLeadsWithHttpInfo(formId, accountId, pageId, limit, cursor, since);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -1425,6 +1436,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **formId** | **String**|  | |
 | **accountId** | **String**|  | |
+| **pageId** | **String**| Meta only. Reads a form on this Facebook Page instead of the connection&#39;s default one, with that Page&#39;s token. Must be a Page the connection manages, else a 400, and the form must belong to it, else a 404. | [optional] |
 | **limit** | **Integer**|  | [optional] [default to 25] |
 | **cursor** | **String**| The pagination.cursor of the previous page. | [optional] |
 | **since** | **Integer**| Unix seconds. | [optional] |
@@ -1455,7 +1467,7 @@ ApiResponse<[**ListFormLeads200Response**](ListFormLeads200Response.md)>
 
 ## listLeadForms
 
-> ListLeadForms200Response listLeadForms(accountId, adAccountId, limit, cursor)
+> ListLeadForms200Response listLeadForms(accountId, adAccountId, pageId, limit, cursor)
 
 List lead forms
 
@@ -1484,10 +1496,11 @@ public class Example {
         LeadGenApi apiInstance = new LeadGenApi(defaultClient);
         String accountId = "accountId_example"; // String | Connected Meta ads, Facebook, Instagram or LinkedIn ads account ID.  - Meta ads connection: resolves its Page through the Facebook account linked to the same profile. - Instagram account: uses the Page its ads run under (its own linked Page, else the Facebook or business-login Meta ads account on the same profile).
         String adAccountId = "adAccountId_example"; // String | LinkedIn only: the LinkedIn ad account id (used to resolve the owning organization). Required for LinkedIn.
+        String pageId = "pageId_example"; // String | Meta only. Acts on this Facebook Page instead of the connection's default one, for a Facebook or Meta ads connection that manages several Pages (a business login, for example). Must be a Page the connection manages, else a 400. Omit it to use the default Page.
         Integer limit = 25; // Integer | 
         String cursor = "cursor_example"; // String | 
         try {
-            ListLeadForms200Response result = apiInstance.listLeadForms(accountId, adAccountId, limit, cursor);
+            ListLeadForms200Response result = apiInstance.listLeadForms(accountId, adAccountId, pageId, limit, cursor);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling LeadGenApi#listLeadForms");
@@ -1507,6 +1520,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **accountId** | **String**| Connected Meta ads, Facebook, Instagram or LinkedIn ads account ID.  - Meta ads connection: resolves its Page through the Facebook account linked to the same profile. - Instagram account: uses the Page its ads run under (its own linked Page, else the Facebook or business-login Meta ads account on the same profile). | |
 | **adAccountId** | **String**| LinkedIn only: the LinkedIn ad account id (used to resolve the owning organization). Required for LinkedIn. | [optional] |
+| **pageId** | **String**| Meta only. Acts on this Facebook Page instead of the connection&#39;s default one, for a Facebook or Meta ads connection that manages several Pages (a business login, for example). Must be a Page the connection manages, else a 400. Omit it to use the default Page. | [optional] |
 | **limit** | **Integer**|  | [optional] [default to 25] |
 | **cursor** | **String**|  | [optional] |
 
@@ -1535,7 +1549,7 @@ public class Example {
 
 ## listLeadFormsWithHttpInfo
 
-> ApiResponse<ListLeadForms200Response> listLeadForms listLeadFormsWithHttpInfo(accountId, adAccountId, limit, cursor)
+> ApiResponse<ListLeadForms200Response> listLeadForms listLeadFormsWithHttpInfo(accountId, adAccountId, pageId, limit, cursor)
 
 List lead forms
 
@@ -1565,10 +1579,11 @@ public class Example {
         LeadGenApi apiInstance = new LeadGenApi(defaultClient);
         String accountId = "accountId_example"; // String | Connected Meta ads, Facebook, Instagram or LinkedIn ads account ID.  - Meta ads connection: resolves its Page through the Facebook account linked to the same profile. - Instagram account: uses the Page its ads run under (its own linked Page, else the Facebook or business-login Meta ads account on the same profile).
         String adAccountId = "adAccountId_example"; // String | LinkedIn only: the LinkedIn ad account id (used to resolve the owning organization). Required for LinkedIn.
+        String pageId = "pageId_example"; // String | Meta only. Acts on this Facebook Page instead of the connection's default one, for a Facebook or Meta ads connection that manages several Pages (a business login, for example). Must be a Page the connection manages, else a 400. Omit it to use the default Page.
         Integer limit = 25; // Integer | 
         String cursor = "cursor_example"; // String | 
         try {
-            ApiResponse<ListLeadForms200Response> response = apiInstance.listLeadFormsWithHttpInfo(accountId, adAccountId, limit, cursor);
+            ApiResponse<ListLeadForms200Response> response = apiInstance.listLeadFormsWithHttpInfo(accountId, adAccountId, pageId, limit, cursor);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -1590,6 +1605,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **accountId** | **String**| Connected Meta ads, Facebook, Instagram or LinkedIn ads account ID.  - Meta ads connection: resolves its Page through the Facebook account linked to the same profile. - Instagram account: uses the Page its ads run under (its own linked Page, else the Facebook or business-login Meta ads account on the same profile). | |
 | **adAccountId** | **String**| LinkedIn only: the LinkedIn ad account id (used to resolve the owning organization). Required for LinkedIn. | [optional] |
+| **pageId** | **String**| Meta only. Acts on this Facebook Page instead of the connection&#39;s default one, for a Facebook or Meta ads connection that manages several Pages (a business login, for example). Must be a Page the connection manages, else a 400. Omit it to use the default Page. | [optional] |
 | **limit** | **Integer**|  | [optional] [default to 25] |
 | **cursor** | **String**|  | [optional] |
 

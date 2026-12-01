@@ -2,7 +2,7 @@
 
 # UpdateAdRequestTargeting
 
-Targeting update.  - Meta + TikTok: demographics/interests. - Google: keyword and device bid adjustment edits only. - LinkedIn: locations, B2B facets, audiences. - Pinterest / X: return 501.  **Partial update** on Meta, TikTok and LinkedIn: every targeting setting you do not send is preserved.  - Meta: Advantage+ audience, placements, custom audiences, exclusions, interests, languages. - TikTok: languages, interest keywords, devices, behaviours. - LinkedIn: skills, member traits, interface locales, and any facet set in Campaign Manager.  A field you send replaces its platform counterpart, and an empty or null value (for example `audienceInclude: []`, `industries: []` or `gender: \"all\"`) clears only that field.  Any location field (countries, regions, cities, zips, ...) replaces the whole included location set; an update with no location keeps the current locations. 
+Targeting update.  - Meta + TikTok: demographics/interests. - Google: keyword and device bid adjustment edits only. - LinkedIn: locations, B2B facets, interests, behaviors, age, gender, languages, audiences. `interests` and `behaviors` take `{ id }` or a bare id; a malformed entry is a 400. - Pinterest / X: return 501.  **Partial update** on Meta, TikTok and LinkedIn: every targeting setting you do not send is preserved.  - Meta: Advantage+ audience, placements, custom audiences, exclusions, interests, languages. - TikTok: languages, interest keywords, devices, behaviours. - LinkedIn: skills, member traits, interface locales, and any facet set in Campaign Manager.  A field you send replaces its platform counterpart, and an empty or null value (for example `audienceInclude: []`, `industries: []` or `gender: \"all\"`) clears only that field.  Any location field (countries, regions, cities, zips, ...) replaces the whole included location set; an update with no location keeps the current locations. 
 
 ## Properties
 
@@ -16,7 +16,8 @@ Targeting update.  - Meta + TikTok: demographics/interests. - Google: keyword an
 |**countries** | **List&lt;String&gt;** | ISO 3166-1 alpha-2 codes. On Google this is the FULL new country set for the campaign (same contract as &#x60;locations&#x60;); on LinkedIn it replaces the campaign&#39;s geo criteria. |  [optional] |
 |**locations** | **Object** |  |  [optional] |
 |**languages** | **List&lt;String&gt;** | Google only. The FULL new language set for the campaign, as Google language codes (ISO 639-1, plus variants such as &#x60;zh_CN&#x60;). An unknown code returns 400. |  [optional] |
-|**interests** | [**List&lt;UpdateAdRequestTargetingInterestsInner&gt;**](UpdateAdRequestTargetingInterestsInner.md) | Interest objects from /v1/ads/interests. Each must include id and name. |  [optional] |
+|**interests** | [**List&lt;UpdateAdRequestTargetingInterestsInner&gt;**](UpdateAdRequestTargetingInterestsInner.md) | Interests from GET /v1/ads/targeting/search, as &#x60;{ id, name? }&#x60; or a bare id. Empty or null clears them. A malformed entry returns 400. |  [optional] |
+|**behaviors** | [**List&lt;UpdateAdRequestTargetingInterestsInner&gt;**](UpdateAdRequestTargetingInterestsInner.md) | Behaviors from GET /v1/ads/targeting/search, as &#x60;{ id, name? }&#x60; or a bare id. Empty or null clears them. A malformed entry returns 400. |  [optional] |
 |**advantageAudience** | [**UpdateAdRequestTargetingAdvantageAudience**](UpdateAdRequestTargetingAdvantageAudience.md) |  |  [optional] |
 
 

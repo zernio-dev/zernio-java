@@ -477,6 +477,7 @@ docs/BoostPostRequestTargeting.md
 docs/BoostPostRequestTargetingAdvantageAudience.md
 docs/BoostPostRequestTargetingCitiesInner.md
 docs/BoostPostRequestTargetingCustomLocationsInner.md
+docs/BoostPostRequestTargetingInterestsInner.md
 docs/BoostPostRequestTargetingRegionsInner.md
 docs/BoostPostRequestTracking.md
 docs/BoostPostRequestTrackingUrlTagsInner.md
@@ -3688,6 +3689,7 @@ docs/UpdateAdRequestTargetingAdvantageAudience.md
 docs/UpdateAdRequestTargetingDevicesInner.md
 docs/UpdateAdRequestTargetingDevicesInnerOneOf.md
 docs/UpdateAdRequestTargetingInterestsInner.md
+docs/UpdateAdRequestTargetingInterestsInnerOneOf.md
 docs/UpdateAdRequestTargetingKeywordsInner.md
 docs/UpdateAdRequestTargetingKeywordsInnerOneOf.md
 docs/UpdateAdRuleRequest.md
@@ -4953,6 +4955,7 @@ src/main/java/dev/zernio/model/BoostPostRequestTargeting.java
 src/main/java/dev/zernio/model/BoostPostRequestTargetingAdvantageAudience.java
 src/main/java/dev/zernio/model/BoostPostRequestTargetingCitiesInner.java
 src/main/java/dev/zernio/model/BoostPostRequestTargetingCustomLocationsInner.java
+src/main/java/dev/zernio/model/BoostPostRequestTargetingInterestsInner.java
 src/main/java/dev/zernio/model/BoostPostRequestTargetingRegionsInner.java
 src/main/java/dev/zernio/model/BoostPostRequestTracking.java
 src/main/java/dev/zernio/model/BoostPostRequestTrackingUrlTagsInner.java
@@ -8102,6 +8105,7 @@ src/main/java/dev/zernio/model/UpdateAdRequestTargetingAdvantageAudience.java
 src/main/java/dev/zernio/model/UpdateAdRequestTargetingDevicesInner.java
 src/main/java/dev/zernio/model/UpdateAdRequestTargetingDevicesInnerOneOf.java
 src/main/java/dev/zernio/model/UpdateAdRequestTargetingInterestsInner.java
+src/main/java/dev/zernio/model/UpdateAdRequestTargetingInterestsInnerOneOf.java
 src/main/java/dev/zernio/model/UpdateAdRequestTargetingKeywordsInner.java
 src/main/java/dev/zernio/model/UpdateAdRequestTargetingKeywordsInnerOneOf.java
 src/main/java/dev/zernio/model/UpdateAdRuleRequest.java
@@ -8783,8 +8787,5 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
-src/test/java/dev/zernio/model/GetAdSetTargeting200ResponseCreativesInnerCreativeTest.java
-src/test/java/dev/zernio/model/GetAdSetTargeting200ResponseCreativesInnerTest.java
-src/test/java/dev/zernio/model/GetAdSetTargeting200ResponseUnmappedTargetingIncludeAndInnerTest.java
-src/test/java/dev/zernio/model/GetAdSetTargeting200ResponseUnmappedTargetingIncludeTest.java
-src/test/java/dev/zernio/model/GetAdSetTargeting200ResponseUnmappedTargetingTest.java
+src/test/java/dev/zernio/model/BoostPostRequestTargetingInterestsInnerTest.java
+src/test/java/dev/zernio/model/UpdateAdRequestTargetingInterestsInnerOneOfTest.java
