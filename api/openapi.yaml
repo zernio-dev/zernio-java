@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.905.0
+  version: 1.905.1
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -69137,16 +69137,26 @@ paths:
   /v1/ads/{adId}/preview:
     get:
       description: |
-        Shows how an existing Meta ad looks in each placement, as embeddable previews.
+        Shows how an existing Meta, LinkedIn, Pinterest or X ad looks, as embeddable previews.
 
-        Renders an EXISTING ad per placement via Meta's `/{ad_id}/previews`. Each preview is an HTML
-        `<iframe>` snippet embeddable directly. Unknown `formats` values return Meta's 400 verbatim.
+        Each preview's `html` is an `<iframe>` snippet you can embed directly. Each network renders it with its own preview API:
+
+        | Network | Platform API | `format` values | Notes |
+        |---|---|---|---|
+        | Meta | `/{ad_id}/previews` | the `formats` you ask for (Meta `ad_format`) | Unknown `formats` values return Meta's 400 verbatim. |
+        | LinkedIn | `/rest/adPreviews` (`q=creative`) | `{placementName}_{contentPresentationType}`, e.g. `FEED_DESKTOP_WEBSITE`, `FEED_MOBILE_WEBSITE` | One preview per placement. The iframes expire after 3 hours. |
+        | Pinterest | `/ad_accounts/{id}/ad_previews`, from the ad's Pin | `PIN` | `url` carries the preview page, which expires after 7 days. |
+        | X | `/accounts/{id}/tweet_previews`, from the promoted post | `TWEET` | |
+
+        `formats` applies to Meta only; LinkedIn, Pinterest and X ignore it. Other ad networks (Google, TikTok, ...) answer 501.
 
         **Meta ads that are not synced yet.** Pass `accountId` with a Meta platform ad id that is not in
         Zernio's store to render it live through that connection; the response carries `synced: false`.
+        LinkedIn, Pinterest and X ads must be in Zernio's store.
       operationId: getAdPreviews
       parameters:
-      - description: Zernio ad id (24-char hex) or Meta platform ad id.
+      - description: "Zernio ad id (24-char hex), or a numeric Meta, LinkedIn or Pinterest\
+          \ platform ad id. X ads take the Zernio id."
         explode: false
         in: path
         name: adId
@@ -69155,8 +69165,8 @@ paths:
           type: string
         style: simple
       - $ref: "#/components/parameters/UnsyncedMetaAdAccountId"
-      - description: "Comma-separated Meta ad_format values (max 10), one preview\
-          \ per format. Defaults to DESKTOP_FEED_STANDARD."
+      - description: "Meta only. Comma-separated Meta ad_format values (max 10), one\
+          \ preview per format. Defaults to DESKTOP_FEED_STANDARD."
         explode: true
         in: query
         name: formats
@@ -69164,9 +69174,10 @@ paths:
         schema:
           type: string
         style: form
-      - description: "Comma-separated Meta catalog product item ids or `catalog_id:base64url(retailer_id)`\
-          \ values (max 50) to render in a catalog ad, forwarded as Meta's `product_item_ids`.\
-          \ Without it Meta picks products from the ad's product set."
+      - description: "Meta only. Comma-separated Meta catalog product item ids or\
+          \ `catalog_id:base64url(retailer_id)` values (max 50) to render in a catalog\
+          \ ad, forwarded as Meta's `product_item_ids`. Without it Meta picks products\
+          \ from the ad's product set."
         explode: true
         in: query
         name: productItemIds
@@ -69191,19 +69202,22 @@ paths:
                 $ref: "#/components/schemas/getAdPreviews_200_response"
           description: Rendered previews
         "400":
-          description: "Invalid input, or Meta rejected the ad_format; the message\
-            \ carries Meta's error"
+          description: "Invalid input, an ad not yet created on the platform, or Meta\
+            \ rejected the ad_format; the message carries the platform's error"
         "401":
           $ref: "#/components/responses/Unauthorized"
         "404":
           description: Ad not found
+        "422":
+          description: No active connection can read this ad (code `linked_account_required`).
+            Reconnect the account.
         "429":
           $ref: "#/components/responses/MetaRateLimited"
         "501":
-          description: Only supported on Meta (facebook/instagram). `accountId` naming
-            a connection that is not Meta also answers 501.
-          x-summary: "Only Meta ads support this operation, and a non-Meta `accountId`\
-            \ also fails: use a Meta ad and connection."
+          description: "Not supported on this ad's network (Google, TikTok, ...).\
+            \ `accountId` naming a connection that is not Meta also answers 501."
+          x-summary: "Only Meta, LinkedIn, Pinterest and X ads have previews, and\
+            \ a non-Meta `accountId` also fails."
       security:
       - bearerAuth: []
       summary: Render previews of an existing ad
@@ -69215,6 +69229,9 @@ paths:
       - ads:read
       x-platforms:
       - meta
+      - linkedin
+      - pinterest
+      - x
       x-accepts:
       - application/json
   /v1/ads/{adId}/review:
@@ -122052,8 +122069,8 @@ components:
       - profileId
       - timestamp
     WebhookPayloadLead:
-      description: Webhook payload for lead.received events (Meta Lead Gen / Instant
-        Forms).
+      description: "Webhook payload for lead.received events (Meta, TikTok, Google\
+        \ Ads and LinkedIn lead forms, tracked website forms and POST /v1/leads)."
       example:
         test: true
         profiles:
@@ -155914,7 +155931,7 @@ components:
       example:
         eventId: eventId
         reason: consent_denied
-        eventIndex: 5
+        eventIndex: 2
       properties:
         eventIndex:
           description: "Position of the event in the request's `events` array, counted\
@@ -219997,6 +220014,21 @@ components:
           items:
             $ref: "#/components/schemas/generateAdPreviews_200_response_previews_inner"
           type: array
+    getAdPreviews_200_response_previews_inner:
+      example:
+        format: format
+        html: html
+        url: url
+      properties:
+        format:
+          type: string
+        html:
+          description: The network's <iframe> snippet; null when it returned no preview.
+          nullable: true
+          type: string
+        url:
+          description: "Pinterest only: the preview page the iframe loads."
+          type: string
     getAdPreviews_200_response:
       example:
         adId: adId
@@ -220004,18 +220036,27 @@ components:
         previews:
         - format: format
           html: html
+          url: url
         - format: format
           html: html
+          url: url
+        platform: platform
       properties:
         adId:
+          type: string
+        platform:
+          description: "The ad's platform: facebook, instagram, linkedin, pinterest\
+            \ or twitter (X)."
           type: string
         synced:
           description: False when the ad was read live from Meta because it is not
             in Zernio's store (request made with `accountId`).
           type: boolean
         previews:
+          description: "One entry per Meta format or LinkedIn placement, one entry\
+            \ on Pinterest and X. Empty when the ad has no Pin or post to preview."
           items:
-            $ref: "#/components/schemas/generateAdPreviews_200_response_previews_inner"
+            $ref: "#/components/schemas/getAdPreviews_200_response_previews_inner"
           type: array
     getAdReview_200_response_review_rejections_inner_content:
       description: The content TikTok reviewed.
@@ -234674,6 +234715,26 @@ components:
       - accountId
       - destinationId
       - events
+    sendConversions_200_response_queued_inner_code:
+      oneOf:
+      - type: string
+      - type: integer
+    sendConversions_200_response_queued_inner:
+      example:
+        eventId: eventId
+        code: sendConversions_200_response_queued_inner_code
+        eventIndex: 5
+        message: message
+      properties:
+        eventIndex:
+          description: Index into the submitted events array.
+          type: integer
+        eventId:
+          type: string
+        message:
+          type: string
+        code:
+          $ref: "#/components/schemas/sendConversions_200_response_queued_inner_code"
     sendConversions_200_response_failures_inner_code:
       description: "The platform's error code. For Google Ads and Campaign Manager\
         \ 360, Google's reason for this event (`EVENT_TIME_INVALID`, `REQUIRED_FIELD_MISSING`...)\
@@ -234689,7 +234750,7 @@ components:
         scope: event
         platformError:
           key: ""
-        eventIndex: 5
+        eventIndex: 7
         message: message
       properties:
         eventIndex:
@@ -234733,11 +234794,12 @@ components:
         drops:
         - eventId: eventId
           reason: consent_denied
-          eventIndex: 5
+          eventIndex: 2
         - eventId: eventId
           reason: consent_denied
-          eventIndex: 5
+          eventIndex: 2
         testCode: testCode
+        eventsQueued: 5
         failures:
         - eventId: eventId
           code: sendConversions_200_response_failures_inner_code
@@ -234745,7 +234807,7 @@ components:
           scope: event
           platformError:
             key: ""
-          eventIndex: 5
+          eventIndex: 7
           message: message
         - eventId: eventId
           code: sendConversions_200_response_failures_inner_code
@@ -234753,10 +234815,19 @@ components:
           scope: event
           platformError:
             key: ""
-          eventIndex: 5
+          eventIndex: 7
           message: message
         eventsFailed: 6
         eventsReceived: 0
+        queued:
+        - eventId: eventId
+          code: sendConversions_200_response_queued_inner_code
+          eventIndex: 5
+          message: message
+        - eventId: eventId
+          code: sendConversions_200_response_queued_inner_code
+          eventIndex: 5
+          message: message
         platformMessages:
         - platformMessages
         - platformMessages
@@ -234793,11 +234864,23 @@ components:
           description: Events accepted by the platform.
           type: integer
         eventsFailed:
-          description: Events rejected (see failures).
+          description: Events rejected (see failures). Events the platform refused
+            only for now are queued instead (see `queued`).
           type: integer
         eventsDropped:
           description: Events not sent because the visitor did not consent (see `consent`).
           type: integer
+        eventsQueued:
+          description: "Events the platform refused only for now (rate limit, quota,\
+            \ an outage), which Zernio queued and sends again on its own. Do not resend\
+            \ them: a resend is not sent twice."
+          type: integer
+        queued:
+          description: "The queued events, with the reason the platform gave for now.\
+            \ Their final outcome shows on `GET /v1/events/{id}`."
+          items:
+            $ref: "#/components/schemas/sendConversions_200_response_queued_inner"
+          type: array
         drops:
           items:
             $ref: "#/components/schemas/ConsentDrop"
@@ -234897,13 +234980,9 @@ components:
       - accountId
       - adjustments
       - destinationId
-    adjustConversions_200_response_failures_inner_code:
-      oneOf:
-      - type: string
-      - type: integer
     adjustConversions_200_response_failures_inner:
       example:
-        code: adjustConversions_200_response_failures_inner_code
+        code: sendConversions_200_response_queued_inner_code
         adjustmentIndex: 1
         message: message
       properties:
@@ -234913,15 +234992,15 @@ components:
         message:
           type: string
         code:
-          $ref: "#/components/schemas/adjustConversions_200_response_failures_inner_code"
+          $ref: "#/components/schemas/sendConversions_200_response_queued_inner_code"
     adjustConversions_200_response:
       example:
         traceId: traceId
         failures:
-        - code: adjustConversions_200_response_failures_inner_code
+        - code: sendConversions_200_response_queued_inner_code
           adjustmentIndex: 1
           message: message
-        - code: adjustConversions_200_response_failures_inner_code
+        - code: sendConversions_200_response_queued_inner_code
           adjustmentIndex: 1
           message: message
         adjustmentsFailed: 6
@@ -235850,10 +235929,10 @@ components:
         drops:
         - eventId: eventId
           reason: consent_denied
-          eventIndex: 5
+          eventIndex: 2
         - eventId: eventId
           reason: consent_denied
-          eventIndex: 5
+          eventIndex: 2
         retrying: true
         platformMessages:
         - platformMessages
@@ -235979,10 +236058,10 @@ components:
           drops:
           - eventId: eventId
             reason: consent_denied
-            eventIndex: 5
+            eventIndex: 2
           - eventId: eventId
             reason: consent_denied
-            eventIndex: 5
+            eventIndex: 2
           retrying: true
           platformMessages:
           - platformMessages
@@ -236017,10 +236096,10 @@ components:
           drops:
           - eventId: eventId
             reason: consent_denied
-            eventIndex: 5
+            eventIndex: 2
           - eventId: eventId
             reason: consent_denied
-            eventIndex: 5
+            eventIndex: 2
           retrying: true
           platformMessages:
           - platformMessages
@@ -239523,7 +239602,7 @@ components:
     sendWhatsAppConversion_200_response_failures_inner:
       example:
         eventId: eventId
-        code: adjustConversions_200_response_failures_inner_code
+        code: sendConversions_200_response_queued_inner_code
         platformError:
           key: ""
         eventIndex: 1
@@ -239538,7 +239617,7 @@ components:
         message:
           type: string
         code:
-          $ref: "#/components/schemas/adjustConversions_200_response_failures_inner_code"
+          $ref: "#/components/schemas/sendConversions_200_response_queued_inner_code"
         platformError:
           additionalProperties: {}
           description: |
@@ -239552,13 +239631,13 @@ components:
         testCode: testCode
         failures:
         - eventId: eventId
-          code: adjustConversions_200_response_failures_inner_code
+          code: sendConversions_200_response_queued_inner_code
           platformError:
             key: ""
           eventIndex: 1
           message: message
         - eventId: eventId
-          code: adjustConversions_200_response_failures_inner_code
+          code: sendConversions_200_response_queued_inner_code
           platformError:
             key: ""
           eventIndex: 1
@@ -257221,28 +257300,34 @@ components:
           description: Zernio lead ID (AdLead document ID)
           type: string
         platform:
-          description: The ad network the lead came from.
+          description: "The ad network the lead came from, or `web` for a tracked\
+            \ website form or a lead sent to POST /v1/leads."
           enum:
           - meta
           - google
           - linkedin
           - tiktok
+          - web
           - null
           nullable: true
           type: string
         leadgenId:
-          description: "The network's lead id: Meta's leadgen_id, or the Google lead\
-            \ form submission id"
+          description: "The source's lead id: Meta's leadgen_id, the Google, LinkedIn\
+            \ or TikTok form submission id, or for a web lead the tracking hit id\
+            \ or the leadId sent to POST /v1/leads"
           type: string
         formId:
-          description: Lead Gen form ID the lead was submitted against
+          description: "ID of the form the lead was submitted against: the network's\
+            \ lead form ID, or for a web lead the website form's id (`form` when it\
+            \ has none) or the formId sent to POST /v1/leads (`api` when omitted)"
           type: string
         formName:
           description: Human-readable form name (best-effort; may be null)
           nullable: true
           type: string
         adId:
-          description: Meta ad ID that drove the lead (null for organic/test leads)
+          description: "The network's ad ID that drove the lead (null for organic,\
+            \ test and web leads)"
           nullable: true
           type: string
         adsetId:
@@ -257266,7 +257351,9 @@ components:
             paid ad
           type: boolean
         createdAt:
-          description: Meta's lead creation time (ISO 8601)
+          description: "When the lead was submitted, as the source reports it (ISO\
+            \ 8601). For POST /v1/leads, the submittedAt sent, or when Zernio received\
+            \ the lead."
           format: date-time
           type: string
       required:
@@ -257284,14 +257371,24 @@ components:
         platform: facebook
       properties:
         id:
-          description: Account ID (the facebook account owning the Page)
+          description: "Zernio id of what received the lead: the connected account\
+            \ (the Facebook account owning the Page, or the Google Ads, LinkedIn Ads\
+            \ or TikTok Ads connection), or for a web lead the tracking site, or the\
+            \ profile for POST /v1/leads."
           type: string
         accountId:
           description: Account ID (same as id); canonical field for account filtering.
           type: string
         platform:
+          description: "The connection platform behind `account.id`: `facebook` (Meta),\
+            \ `googleads`, `linkedinads`, `tiktokads`, or `web` for a tracked website\
+            \ form or POST /v1/leads."
           enum:
           - facebook
+          - googleads
+          - linkedinads
+          - tiktokads
+          - web
           type: string
         profileId:
           description: Profile ID of the account that received the lead. Null when
@@ -274395,7 +274492,7 @@ x-documentation:
     - `review.restored` - A review reported by `review.deleted` is returned by Google again. Same payload as `review.new`.
     - `conversion.received` - Zernio stored an event sent to `POST /v1/events`, by the relay or by a connected source (lead forms, stores, HubSpot), new or a newer version. `conversion.campaign` is the campaign it counts for.
     - `tracking_site.ready` - A tracked website's tag is confirmed on it: by its store or Tag Manager install, or by its first real visit for a pasted line. `trackingSite` is the site as `GET /v1/tracking-sites/{siteId}` returns it.
-    - `lead.received` - New lead submitted against a Meta Lead Gen (Instant) Form or a Google Ads lead form (`account.platform` tells them apart). `lead.fields` is the question-key → answer map; `lead.formId`/`lead.adId` give provenance.
+    - `lead.received` - New lead from a Meta, TikTok, Google Ads or LinkedIn lead form, a tracked website form or `POST /v1/leads` (`lead.platform` names the source). `lead.fields` is the question-key → answer map; `lead.formId`/`lead.adId` give provenance.
     - `ad.status_changed` - Ad, ad set, or campaign changed status on the ad platform (Meta: `in_process_ad_objects` entry/exit and `with_issues_ad_objects` violations)
     - `ad.created` - An ad was created through Zernio (`source` is `zernio`) or detected by the sync (`source` is `platform`). Never for history loaded when an account connects, nor for ads older than 7 days
     - `ad.updated` - An ad was edited through Zernio (API, MCP or dashboard) or outside it. `changes` lists the edited fields. `source` is `zernio` for edits through Zernio, `platform` for edits the sync detected outside Zernio, up to one sync interval late. From the sync, `changes` covers only `name` and `status`. Budget, bid, schedule and targeting edits made outside Zernio are not announced on the ad. Never for history loaded when an account connects

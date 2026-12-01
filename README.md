@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.905.0
+- API version: 1.905.1
 
-- Build date: 2026-12-01T11:01:36.430852698Z[Etc/UTC]
+- Build date: 2026-12-01T11:13:39.399923931Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.905.0</version>
+  <version>1.905.1</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.905.0"
+compile "dev.zernio:zernio-sdk:1.905.1"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.905.0.jar`
+- `target/zernio-sdk-1.905.1.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -3160,7 +3160,6 @@ Class | Method | HTTP request | Description
  - [AddWhatsAppGroupParticipantsRequest](docs/AddWhatsAppGroupParticipantsRequest.md)
  - [AdjustConversions200Response](docs/AdjustConversions200Response.md)
  - [AdjustConversions200ResponseFailuresInner](docs/AdjustConversions200ResponseFailuresInner.md)
- - [AdjustConversions200ResponseFailuresInnerCode](docs/AdjustConversions200ResponseFailuresInnerCode.md)
  - [AdjustConversionsRequest](docs/AdjustConversionsRequest.md)
  - [AdjustConversionsRequestAdjustmentsInner](docs/AdjustConversionsRequestAdjustmentsInner.md)
  - [AdjustConversionsRequestAdjustmentsInnerUser](docs/AdjustConversionsRequestAdjustmentsInnerUser.md)
@@ -4557,6 +4556,7 @@ Class | Method | HTTP request | Description
  - [GetAdNegativeKeywordList200Response](docs/GetAdNegativeKeywordList200Response.md)
  - [GetAdNegativeKeywordList200ResponseList](docs/GetAdNegativeKeywordList200ResponseList.md)
  - [GetAdPreviews200Response](docs/GetAdPreviews200Response.md)
+ - [GetAdPreviews200ResponsePreviewsInner](docs/GetAdPreviews200ResponsePreviewsInner.md)
  - [GetAdReview200Response](docs/GetAdReview200Response.md)
  - [GetAdReview200ResponseReview](docs/GetAdReview200ResponseReview.md)
  - [GetAdReview200ResponseReviewAssetGroup](docs/GetAdReview200ResponseReviewAssetGroup.md)
@@ -6229,6 +6229,8 @@ Class | Method | HTTP request | Description
  - [SendConversions200Response](docs/SendConversions200Response.md)
  - [SendConversions200ResponseFailuresInner](docs/SendConversions200ResponseFailuresInner.md)
  - [SendConversions200ResponseFailuresInnerCode](docs/SendConversions200ResponseFailuresInnerCode.md)
+ - [SendConversions200ResponseQueuedInner](docs/SendConversions200ResponseQueuedInner.md)
+ - [SendConversions200ResponseQueuedInnerCode](docs/SendConversions200ResponseQueuedInnerCode.md)
  - [SendConversionsRequest](docs/SendConversionsRequest.md)
  - [SendDiscordDirectMessage200Response](docs/SendDiscordDirectMessage200Response.md)
  - [SendDiscordDirectMessage200ResponseAccount](docs/SendDiscordDirectMessage200ResponseAccount.md)

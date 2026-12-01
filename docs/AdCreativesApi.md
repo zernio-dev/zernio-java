@@ -1681,7 +1681,7 @@ ApiResponse<[**GetAdMedia200Response**](GetAdMedia200Response.md)>
 
 Render previews of an existing ad
 
-Shows how an existing Meta ad looks in each placement, as embeddable previews.  Renders an EXISTING ad per placement via Meta&#39;s &#x60;/{ad_id}/previews&#x60;. Each preview is an HTML &#x60;&lt;iframe&gt;&#x60; snippet embeddable directly. Unknown &#x60;formats&#x60; values return Meta&#39;s 400 verbatim.  **Meta ads that are not synced yet.** Pass &#x60;accountId&#x60; with a Meta platform ad id that is not in Zernio&#39;s store to render it live through that connection; the response carries &#x60;synced: false&#x60;. 
+Shows how an existing Meta, LinkedIn, Pinterest or X ad looks, as embeddable previews.  Each preview&#39;s &#x60;html&#x60; is an &#x60;&lt;iframe&gt;&#x60; snippet you can embed directly. Each network renders it with its own preview API:  | Network | Platform API | &#x60;format&#x60; values | Notes | |---|---|---|---| | Meta | &#x60;/{ad_id}/previews&#x60; | the &#x60;formats&#x60; you ask for (Meta &#x60;ad_format&#x60;) | Unknown &#x60;formats&#x60; values return Meta&#39;s 400 verbatim. | | LinkedIn | &#x60;/rest/adPreviews&#x60; (&#x60;q&#x3D;creative&#x60;) | &#x60;{placementName}_{contentPresentationType}&#x60;, e.g. &#x60;FEED_DESKTOP_WEBSITE&#x60;, &#x60;FEED_MOBILE_WEBSITE&#x60; | One preview per placement. The iframes expire after 3 hours. | | Pinterest | &#x60;/ad_accounts/{id}/ad_previews&#x60;, from the ad&#39;s Pin | &#x60;PIN&#x60; | &#x60;url&#x60; carries the preview page, which expires after 7 days. | | X | &#x60;/accounts/{id}/tweet_previews&#x60;, from the promoted post | &#x60;TWEET&#x60; | |  &#x60;formats&#x60; applies to Meta only; LinkedIn, Pinterest and X ignore it. Other ad networks (Google, TikTok, ...) answer 501.  **Meta ads that are not synced yet.** Pass &#x60;accountId&#x60; with a Meta platform ad id that is not in Zernio&#39;s store to render it live through that connection; the response carries &#x60;synced: false&#x60;. LinkedIn, Pinterest and X ads must be in Zernio&#39;s store. 
 
 ### Example
 
@@ -1704,10 +1704,10 @@ public class Example {
         bearerAuth.setBearerToken("BEARER TOKEN");
 
         AdCreativesApi apiInstance = new AdCreativesApi(defaultClient);
-        String adId = "adId_example"; // String | Zernio ad id (24-char hex) or Meta platform ad id.
+        String adId = "adId_example"; // String | Zernio ad id (24-char hex), or a numeric Meta, LinkedIn or Pinterest platform ad id. X ads take the Zernio id.
         String accountId = "accountId_example"; // String | Meta only. A Zernio connection id (Meta Ads or Facebook connection) used when `{adId}` is a Meta ad not in Zernio's synced store, e.g. an Ads Manager ad on an ad account reached only through a Facebook connection.  The ad is then read live from Meta through that connection, and the response carries `synced: false`. Ads Meta reports as DELETED are returned too, with their status.  Same rules as GET /v1/ads/campaigns/{campaignId}:  - Connection on a profile the API key cannot access: 404. - Ad on an ad account outside the connection's selected ad accounts: 403 `ad_account_not_selected`. - Id Meta cannot read through the connection, or not an ad (e.g. a campaign or ad set id): 404 `ad_not_found`. - Connection that is not Meta: 501.  Ignored when the ad is in the store (its own connection is used). Without it, an unsynced ad answers 404 `ad_not_found`. Writes (PUT, DELETE, status) still need the ad in the store. 
-        String formats = "formats_example"; // String | Comma-separated Meta ad_format values (max 10), one preview per format. Defaults to DESKTOP_FEED_STANDARD.
-        String productItemIds = "productItemIds_example"; // String | Comma-separated Meta catalog product item ids or `catalog_id:base64url(retailer_id)` values (max 50) to render in a catalog ad, forwarded as Meta's `product_item_ids`. Without it Meta picks products from the ad's product set.
+        String formats = "formats_example"; // String | Meta only. Comma-separated Meta ad_format values (max 10), one preview per format. Defaults to DESKTOP_FEED_STANDARD.
+        String productItemIds = "productItemIds_example"; // String | Meta only. Comma-separated Meta catalog product item ids or `catalog_id:base64url(retailer_id)` values (max 50) to render in a catalog ad, forwarded as Meta's `product_item_ids`. Without it Meta picks products from the ad's product set.
         try {
             GetAdPreviews200Response result = apiInstance.getAdPreviews(adId, accountId, formats, productItemIds);
             System.out.println(result);
@@ -1727,10 +1727,10 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **adId** | **String**| Zernio ad id (24-char hex) or Meta platform ad id. | |
+| **adId** | **String**| Zernio ad id (24-char hex), or a numeric Meta, LinkedIn or Pinterest platform ad id. X ads take the Zernio id. | |
 | **accountId** | **String**| Meta only. A Zernio connection id (Meta Ads or Facebook connection) used when &#x60;{adId}&#x60; is a Meta ad not in Zernio&#39;s synced store, e.g. an Ads Manager ad on an ad account reached only through a Facebook connection.  The ad is then read live from Meta through that connection, and the response carries &#x60;synced: false&#x60;. Ads Meta reports as DELETED are returned too, with their status.  Same rules as GET /v1/ads/campaigns/{campaignId}:  - Connection on a profile the API key cannot access: 404. - Ad on an ad account outside the connection&#39;s selected ad accounts: 403 &#x60;ad_account_not_selected&#x60;. - Id Meta cannot read through the connection, or not an ad (e.g. a campaign or ad set id): 404 &#x60;ad_not_found&#x60;. - Connection that is not Meta: 501.  Ignored when the ad is in the store (its own connection is used). Without it, an unsynced ad answers 404 &#x60;ad_not_found&#x60;. Writes (PUT, DELETE, status) still need the ad in the store.  | [optional] |
-| **formats** | **String**| Comma-separated Meta ad_format values (max 10), one preview per format. Defaults to DESKTOP_FEED_STANDARD. | [optional] |
-| **productItemIds** | **String**| Comma-separated Meta catalog product item ids or &#x60;catalog_id:base64url(retailer_id)&#x60; values (max 50) to render in a catalog ad, forwarded as Meta&#39;s &#x60;product_item_ids&#x60;. Without it Meta picks products from the ad&#39;s product set. | [optional] |
+| **formats** | **String**| Meta only. Comma-separated Meta ad_format values (max 10), one preview per format. Defaults to DESKTOP_FEED_STANDARD. | [optional] |
+| **productItemIds** | **String**| Meta only. Comma-separated Meta catalog product item ids or &#x60;catalog_id:base64url(retailer_id)&#x60; values (max 50) to render in a catalog ad, forwarded as Meta&#39;s &#x60;product_item_ids&#x60;. Without it Meta picks products from the ad&#39;s product set. | [optional] |
 
 ### Return type
 
@@ -1752,11 +1752,12 @@ public class Example {
 | **409** | Several active connections on the API key&#39;s profiles reach the ad account of this ad (code &#x60;ambiguous_account&#x60;), so the connection to act with is ambiguous. Keep one of them connected or move the others to a profile this key cannot access. |  -  |
 | **403** | Code &#x60;ad_account_not_selected&#x60;. The connection has selected ad accounts (its ad-account scope, set with the dashboard picker or GET /v1/connect/{platform}/ads with adAccountIds) and the targeted ad account is not among them. The connection may not act on it, even though its token can reach it.  &#x60;details&#x60; carries &#x60;accountId&#x60; (the connection), &#x60;adAccountId&#x60; (the refused ad account) and &#x60;selectedAdAccountIds&#x60;.  Fix: add the ad account to the selection (adAccountIds replaces the whole selection, so pass the ids already selected plus this one) or use a connection that has it selected. Connections without a selection keep reaching every ad account their token can manage.  |  -  |
 | **200** | Rendered previews |  -  |
-| **400** | Invalid input, or Meta rejected the ad_format; the message carries Meta&#39;s error |  -  |
+| **400** | Invalid input, an ad not yet created on the platform, or Meta rejected the ad_format; the message carries the platform&#39;s error |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **404** | Ad not found |  -  |
+| **422** | No active connection can read this ad (code &#x60;linked_account_required&#x60;). Reconnect the account. |  -  |
 | **429** | Meta throttled the request (code &#x60;rate_limited&#x60;, &#x60;platform: meta&#x60;). Every Meta throttle returns 429 here, even when Meta itself answers HTTP 400:  - 4, 17 and 32: app, user and page request limits - 613: per-object call limits - 80000-80014: business-use-case limits per ad account or business (e.g. 80000 ads insights, 80003 custom audiences, 80004 ads management, 80014 catalog batch)  Wait &#x60;Retry-After&#x60; seconds before retrying: Meta&#39;s &#x60;x-business-use-case-usage&#x60; estimate when sent, otherwise Meta&#39;s documented 60-second minimum. Business-use-case limits are scoped to one ad account, so other ad accounts are not affected.  |  * Retry-After - Seconds until card payments are tried again. <br>  |
-| **501** | Only supported on Meta (facebook/instagram). &#x60;accountId&#x60; naming a connection that is not Meta also answers 501. |  -  |
+| **501** | Not supported on this ad&#39;s network (Google, TikTok, ...). &#x60;accountId&#x60; naming a connection that is not Meta also answers 501. |  -  |
 
 ## getAdPreviewsWithHttpInfo
 
@@ -1764,7 +1765,7 @@ public class Example {
 
 Render previews of an existing ad
 
-Shows how an existing Meta ad looks in each placement, as embeddable previews.  Renders an EXISTING ad per placement via Meta&#39;s &#x60;/{ad_id}/previews&#x60;. Each preview is an HTML &#x60;&lt;iframe&gt;&#x60; snippet embeddable directly. Unknown &#x60;formats&#x60; values return Meta&#39;s 400 verbatim.  **Meta ads that are not synced yet.** Pass &#x60;accountId&#x60; with a Meta platform ad id that is not in Zernio&#39;s store to render it live through that connection; the response carries &#x60;synced: false&#x60;. 
+Shows how an existing Meta, LinkedIn, Pinterest or X ad looks, as embeddable previews.  Each preview&#39;s &#x60;html&#x60; is an &#x60;&lt;iframe&gt;&#x60; snippet you can embed directly. Each network renders it with its own preview API:  | Network | Platform API | &#x60;format&#x60; values | Notes | |---|---|---|---| | Meta | &#x60;/{ad_id}/previews&#x60; | the &#x60;formats&#x60; you ask for (Meta &#x60;ad_format&#x60;) | Unknown &#x60;formats&#x60; values return Meta&#39;s 400 verbatim. | | LinkedIn | &#x60;/rest/adPreviews&#x60; (&#x60;q&#x3D;creative&#x60;) | &#x60;{placementName}_{contentPresentationType}&#x60;, e.g. &#x60;FEED_DESKTOP_WEBSITE&#x60;, &#x60;FEED_MOBILE_WEBSITE&#x60; | One preview per placement. The iframes expire after 3 hours. | | Pinterest | &#x60;/ad_accounts/{id}/ad_previews&#x60;, from the ad&#39;s Pin | &#x60;PIN&#x60; | &#x60;url&#x60; carries the preview page, which expires after 7 days. | | X | &#x60;/accounts/{id}/tweet_previews&#x60;, from the promoted post | &#x60;TWEET&#x60; | |  &#x60;formats&#x60; applies to Meta only; LinkedIn, Pinterest and X ignore it. Other ad networks (Google, TikTok, ...) answer 501.  **Meta ads that are not synced yet.** Pass &#x60;accountId&#x60; with a Meta platform ad id that is not in Zernio&#39;s store to render it live through that connection; the response carries &#x60;synced: false&#x60;. LinkedIn, Pinterest and X ads must be in Zernio&#39;s store. 
 
 ### Example
 
@@ -1788,10 +1789,10 @@ public class Example {
         bearerAuth.setBearerToken("BEARER TOKEN");
 
         AdCreativesApi apiInstance = new AdCreativesApi(defaultClient);
-        String adId = "adId_example"; // String | Zernio ad id (24-char hex) or Meta platform ad id.
+        String adId = "adId_example"; // String | Zernio ad id (24-char hex), or a numeric Meta, LinkedIn or Pinterest platform ad id. X ads take the Zernio id.
         String accountId = "accountId_example"; // String | Meta only. A Zernio connection id (Meta Ads or Facebook connection) used when `{adId}` is a Meta ad not in Zernio's synced store, e.g. an Ads Manager ad on an ad account reached only through a Facebook connection.  The ad is then read live from Meta through that connection, and the response carries `synced: false`. Ads Meta reports as DELETED are returned too, with their status.  Same rules as GET /v1/ads/campaigns/{campaignId}:  - Connection on a profile the API key cannot access: 404. - Ad on an ad account outside the connection's selected ad accounts: 403 `ad_account_not_selected`. - Id Meta cannot read through the connection, or not an ad (e.g. a campaign or ad set id): 404 `ad_not_found`. - Connection that is not Meta: 501.  Ignored when the ad is in the store (its own connection is used). Without it, an unsynced ad answers 404 `ad_not_found`. Writes (PUT, DELETE, status) still need the ad in the store. 
-        String formats = "formats_example"; // String | Comma-separated Meta ad_format values (max 10), one preview per format. Defaults to DESKTOP_FEED_STANDARD.
-        String productItemIds = "productItemIds_example"; // String | Comma-separated Meta catalog product item ids or `catalog_id:base64url(retailer_id)` values (max 50) to render in a catalog ad, forwarded as Meta's `product_item_ids`. Without it Meta picks products from the ad's product set.
+        String formats = "formats_example"; // String | Meta only. Comma-separated Meta ad_format values (max 10), one preview per format. Defaults to DESKTOP_FEED_STANDARD.
+        String productItemIds = "productItemIds_example"; // String | Meta only. Comma-separated Meta catalog product item ids or `catalog_id:base64url(retailer_id)` values (max 50) to render in a catalog ad, forwarded as Meta's `product_item_ids`. Without it Meta picks products from the ad's product set.
         try {
             ApiResponse<GetAdPreviews200Response> response = apiInstance.getAdPreviewsWithHttpInfo(adId, accountId, formats, productItemIds);
             System.out.println("Status code: " + response.getStatusCode());
@@ -1813,10 +1814,10 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **adId** | **String**| Zernio ad id (24-char hex) or Meta platform ad id. | |
+| **adId** | **String**| Zernio ad id (24-char hex), or a numeric Meta, LinkedIn or Pinterest platform ad id. X ads take the Zernio id. | |
 | **accountId** | **String**| Meta only. A Zernio connection id (Meta Ads or Facebook connection) used when &#x60;{adId}&#x60; is a Meta ad not in Zernio&#39;s synced store, e.g. an Ads Manager ad on an ad account reached only through a Facebook connection.  The ad is then read live from Meta through that connection, and the response carries &#x60;synced: false&#x60;. Ads Meta reports as DELETED are returned too, with their status.  Same rules as GET /v1/ads/campaigns/{campaignId}:  - Connection on a profile the API key cannot access: 404. - Ad on an ad account outside the connection&#39;s selected ad accounts: 403 &#x60;ad_account_not_selected&#x60;. - Id Meta cannot read through the connection, or not an ad (e.g. a campaign or ad set id): 404 &#x60;ad_not_found&#x60;. - Connection that is not Meta: 501.  Ignored when the ad is in the store (its own connection is used). Without it, an unsynced ad answers 404 &#x60;ad_not_found&#x60;. Writes (PUT, DELETE, status) still need the ad in the store.  | [optional] |
-| **formats** | **String**| Comma-separated Meta ad_format values (max 10), one preview per format. Defaults to DESKTOP_FEED_STANDARD. | [optional] |
-| **productItemIds** | **String**| Comma-separated Meta catalog product item ids or &#x60;catalog_id:base64url(retailer_id)&#x60; values (max 50) to render in a catalog ad, forwarded as Meta&#39;s &#x60;product_item_ids&#x60;. Without it Meta picks products from the ad&#39;s product set. | [optional] |
+| **formats** | **String**| Meta only. Comma-separated Meta ad_format values (max 10), one preview per format. Defaults to DESKTOP_FEED_STANDARD. | [optional] |
+| **productItemIds** | **String**| Meta only. Comma-separated Meta catalog product item ids or &#x60;catalog_id:base64url(retailer_id)&#x60; values (max 50) to render in a catalog ad, forwarded as Meta&#39;s &#x60;product_item_ids&#x60;. Without it Meta picks products from the ad&#39;s product set. | [optional] |
 
 ### Return type
 
@@ -1838,11 +1839,12 @@ ApiResponse<[**GetAdPreviews200Response**](GetAdPreviews200Response.md)>
 | **409** | Several active connections on the API key&#39;s profiles reach the ad account of this ad (code &#x60;ambiguous_account&#x60;), so the connection to act with is ambiguous. Keep one of them connected or move the others to a profile this key cannot access. |  -  |
 | **403** | Code &#x60;ad_account_not_selected&#x60;. The connection has selected ad accounts (its ad-account scope, set with the dashboard picker or GET /v1/connect/{platform}/ads with adAccountIds) and the targeted ad account is not among them. The connection may not act on it, even though its token can reach it.  &#x60;details&#x60; carries &#x60;accountId&#x60; (the connection), &#x60;adAccountId&#x60; (the refused ad account) and &#x60;selectedAdAccountIds&#x60;.  Fix: add the ad account to the selection (adAccountIds replaces the whole selection, so pass the ids already selected plus this one) or use a connection that has it selected. Connections without a selection keep reaching every ad account their token can manage.  |  -  |
 | **200** | Rendered previews |  -  |
-| **400** | Invalid input, or Meta rejected the ad_format; the message carries Meta&#39;s error |  -  |
+| **400** | Invalid input, an ad not yet created on the platform, or Meta rejected the ad_format; the message carries the platform&#39;s error |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **404** | Ad not found |  -  |
+| **422** | No active connection can read this ad (code &#x60;linked_account_required&#x60;). Reconnect the account. |  -  |
 | **429** | Meta throttled the request (code &#x60;rate_limited&#x60;, &#x60;platform: meta&#x60;). Every Meta throttle returns 429 here, even when Meta itself answers HTTP 400:  - 4, 17 and 32: app, user and page request limits - 613: per-object call limits - 80000-80014: business-use-case limits per ad account or business (e.g. 80000 ads insights, 80003 custom audiences, 80004 ads management, 80014 catalog batch)  Wait &#x60;Retry-After&#x60; seconds before retrying: Meta&#39;s &#x60;x-business-use-case-usage&#x60; estimate when sent, otherwise Meta&#39;s documented 60-second minimum. Business-use-case limits are scoped to one ad account, so other ad accounts are not affected.  |  * Retry-After - Seconds until card payments are tried again. <br>  |
-| **501** | Only supported on Meta (facebook/instagram). &#x60;accountId&#x60; naming a connection that is not Meta also answers 501. |  -  |
+| **501** | Not supported on this ad&#39;s network (Google, TikTok, ...). &#x60;accountId&#x60; naming a connection that is not Meta also answers 501. |  -  |
 
 
 ## getAdVideoStatus
