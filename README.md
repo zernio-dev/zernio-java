@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.896.0
+- API version: 1.897.0
 
-- Build date: 2026-12-01T08:00:35.025091845Z[Etc/UTC]
+- Build date: 2026-12-01T08:53:33.245538726Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.896.0</version>
+  <version>1.897.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.896.0"
+compile "dev.zernio:zernio-sdk:1.897.0"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.896.0.jar`
+- `target/zernio-sdk-1.897.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -613,6 +613,10 @@ Class | Method | HTTP request | Description
 *AdChangesApi* | [**restageAdChangeWithHttpInfo**](docs/AdChangesApi.md#restageAdChangeWithHttpInfo) | **POST** /v1/ads/changes/{changeId}/restage | Stage a failed ad change again
 *AdChangesApi* | [**updateAdChange**](docs/AdChangesApi.md#updateAdChange) | **PATCH** /v1/ads/changes/{changeId} | Edit or refresh a staged ad change
 *AdChangesApi* | [**updateAdChangeWithHttpInfo**](docs/AdChangesApi.md#updateAdChangeWithHttpInfo) | **PATCH** /v1/ads/changes/{changeId} | Edit or refresh a staged ad change
+*AdCreativesApi* | [**approvePartnershipCreator**](docs/AdCreativesApi.md#approvePartnershipCreator) | **POST** /v1/ads/partnership-approved-creators | Approve a creator
+*AdCreativesApi* | [**approvePartnershipCreatorWithHttpInfo**](docs/AdCreativesApi.md#approvePartnershipCreatorWithHttpInfo) | **POST** /v1/ads/partnership-approved-creators | Approve a creator
+*AdCreativesApi* | [**checkPartnershipApprovedCreators**](docs/AdCreativesApi.md#checkPartnershipApprovedCreators) | **GET** /v1/ads/partnership-approved-creators | Check approved creators
+*AdCreativesApi* | [**checkPartnershipApprovedCreatorsWithHttpInfo**](docs/AdCreativesApi.md#checkPartnershipApprovedCreatorsWithHttpInfo) | **GET** /v1/ads/partnership-approved-creators | Check approved creators
 *AdCreativesApi* | [**createAdCreative**](docs/AdCreativesApi.md#createAdCreative) | **POST** /v1/ads/creatives | Create a standalone creative
 *AdCreativesApi* | [**createAdCreativeWithHttpInfo**](docs/AdCreativesApi.md#createAdCreativeWithHttpInfo) | **POST** /v1/ads/creatives | Create a standalone creative
 *AdCreativesApi* | [**deleteAdCreative**](docs/AdCreativesApi.md#deleteAdCreative) | **DELETE** /v1/ads/creatives/{creativeId} | Delete a creative
@@ -641,6 +645,8 @@ Class | Method | HTTP request | Description
 *AdCreativesApi* | [**listPartnershipAdContentWithHttpInfo**](docs/AdCreativesApi.md#listPartnershipAdContentWithHttpInfo) | **GET** /v1/ads/partnership-content | List partnership ad content
 *AdCreativesApi* | [**listPartnershipAdPermissions**](docs/AdCreativesApi.md#listPartnershipAdPermissions) | **GET** /v1/ads/partnership-permissions | List partnership permissions
 *AdCreativesApi* | [**listPartnershipAdPermissionsWithHttpInfo**](docs/AdCreativesApi.md#listPartnershipAdPermissionsWithHttpInfo) | **GET** /v1/ads/partnership-permissions | List partnership permissions
+*AdCreativesApi* | [**removePartnershipApprovedCreator**](docs/AdCreativesApi.md#removePartnershipApprovedCreator) | **DELETE** /v1/ads/partnership-approved-creators | Remove an approved creator
+*AdCreativesApi* | [**removePartnershipApprovedCreatorWithHttpInfo**](docs/AdCreativesApi.md#removePartnershipApprovedCreatorWithHttpInfo) | **DELETE** /v1/ads/partnership-approved-creators | Remove an approved creator
 *AdCreativesApi* | [**setPartnershipAdPermission**](docs/AdCreativesApi.md#setPartnershipAdPermission) | **POST** /v1/ads/partnership-permissions | Set partnership permission
 *AdCreativesApi* | [**setPartnershipAdPermissionWithHttpInfo**](docs/AdCreativesApi.md#setPartnershipAdPermissionWithHttpInfo) | **POST** /v1/ads/partnership-permissions | Set partnership permission
 *AdCreativesApi* | [**updateAdCreative**](docs/AdCreativesApi.md#updateAdCreative) | **PUT** /v1/ads/creatives/{creativeId} | Rename a creative
@@ -3223,6 +3229,8 @@ Class | Method | HTTP request | Description
  - [ApproveCampaignDraft200Response](docs/ApproveCampaignDraft200Response.md)
  - [ApproveCampaignSample200Response](docs/ApproveCampaignSample200Response.md)
  - [ApproveCampaignSubmission200Response](docs/ApproveCampaignSubmission200Response.md)
+ - [ApprovePartnershipCreator201Response](docs/ApprovePartnershipCreator201Response.md)
+ - [ApprovePartnershipCreatorRequest](docs/ApprovePartnershipCreatorRequest.md)
  - [ApproveWhatsAppGroupJoinRequestsRequest](docs/ApproveWhatsAppGroupJoinRequestsRequest.md)
  - [ArchiveLeadForm200Response](docs/ArchiveLeadForm200Response.md)
  - [AskSupportQuestion202Response](docs/AskSupportQuestion202Response.md)
@@ -3587,6 +3595,8 @@ Class | Method | HTTP request | Description
  - [ChannelPickerChannelsInner](docs/ChannelPickerChannelsInner.md)
  - [ChannelPickerTeam](docs/ChannelPickerTeam.md)
  - [ChannelType](docs/ChannelType.md)
+ - [CheckPartnershipApprovedCreators200Response](docs/CheckPartnershipApprovedCreators200Response.md)
+ - [CheckPartnershipApprovedCreators200ResponseCreatorsInner](docs/CheckPartnershipApprovedCreators200ResponseCreatorsInner.md)
  - [CheckPhoneNumberAvailability200Response](docs/CheckPhoneNumberAvailability200Response.md)
  - [CheckPhoneNumberAvailability200ResponseAreaAvailability](docs/CheckPhoneNumberAvailability200ResponseAreaAvailability.md)
  - [CheckPhoneNumberAvailability200ResponseAreaAvailabilityInStockInner](docs/CheckPhoneNumberAvailability200ResponseAreaAvailabilityInStockInner.md)

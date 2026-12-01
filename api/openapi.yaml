@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.896.0
+  version: 1.897.0
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -99200,6 +99200,191 @@ paths:
       security:
       - bearerAuth: []
       summary: Set partnership permission
+      tags:
+      - Ad Creatives
+      x-resource-group: ads
+      x-oauth-scopes:
+      - ads:write
+      x-platforms:
+      - meta
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /v1/ads/partnership-approved-creators:
+    delete:
+      description: |
+        Removes a creator from your Instagram account's approved creators list (private beta).
+
+        Requires instagram_branded_content_brand permission.
+      operationId: removePartnershipApprovedCreator
+      parameters:
+      - description: Zernio SocialAccount ID.
+        explode: true
+        in: query
+        name: accountId
+        required: true
+        schema:
+          pattern: "^[a-fA-F0-9]{24}$"
+          type: string
+        style: form
+      - description: Username of the creator to remove.
+        explode: true
+        in: query
+        name: creatorUsername
+        required: true
+        schema:
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              example:
+                creator:
+                  username: example_creator
+                  id: "17841400000000000"
+                  approved: false
+              schema:
+                $ref: "#/components/schemas/approvePartnershipCreator_201_response"
+          description: The creator is no longer approved.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          description: Ads access required. Partnership operations also require private
+            beta access.
+          x-summary: Ads access is missing or the account lacks private beta access
+            for partnership operations.
+        "404":
+          $ref: "#/components/responses/AccountUnavailable"
+        "409":
+          $ref: "#/components/responses/AccountConnectionRequired"
+        "422":
+          description: "The brand Instagram Business Account could not be resolved,\
+            \ or Instagram cannot find a professional account with that username."
+      security:
+      - bearerAuth: []
+      summary: Remove an approved creator
+      tags:
+      - Ad Creatives
+      x-resource-group: ads
+      x-oauth-scopes:
+      - ads:write
+      x-platforms:
+      - meta
+      x-accepts:
+      - application/json
+    get:
+      description: |
+        Tells which of the given creators are on your Instagram account's approved creators list, the creators allowed to tag your brand in branded content (private beta).
+
+        Instagram answers only about the creators you name, so the whole list cannot be read. A creator Instagram cannot find (private, personal or nonexistent account) comes back with a null id. Requires instagram_branded_content_brand permission.
+      operationId: checkPartnershipApprovedCreators
+      parameters:
+      - description: Zernio SocialAccount ID.
+        explode: true
+        in: query
+        name: accountId
+        required: true
+        schema:
+          pattern: "^[a-fA-F0-9]{24}$"
+          type: string
+        style: form
+      - description: "Comma-separated creator usernames, between 1 and 25."
+        explode: true
+        in: query
+        name: creatorUsernames
+        required: true
+        schema:
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              example:
+                creators:
+                - username: example_creator
+                  id: "17841400000000000"
+                  approved: true
+              schema:
+                $ref: "#/components/schemas/checkPartnershipApprovedCreators_200_response"
+          description: The creators asked for and whether each is approved.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          description: Ads access required. Partnership operations also require private
+            beta access.
+          x-summary: Ads access is missing or the account lacks private beta access
+            for partnership operations.
+        "404":
+          $ref: "#/components/responses/AccountUnavailable"
+        "409":
+          $ref: "#/components/responses/AccountConnectionRequired"
+        "422":
+          description: The brand Instagram Business Account could not be resolved.
+      security:
+      - bearerAuth: []
+      summary: Check approved creators
+      tags:
+      - Ad Creatives
+      x-resource-group: ads
+      x-oauth-scopes:
+      - ads:write
+      - ads:read
+      x-platforms:
+      - meta
+      x-accepts:
+      - application/json
+    post:
+      description: |
+        Adds a creator to your Instagram account's approved creators list, so they can tag your brand in branded content (private beta).
+
+        Requires instagram_branded_content_brand permission.
+      operationId: approvePartnershipCreator
+      requestBody:
+        content:
+          application/json:
+            example:
+              accountId: 507f1f77bcf86cd799439011
+              creatorUsername: example_creator
+            schema:
+              $ref: "#/components/schemas/approvePartnershipCreator_request"
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              example:
+                creator:
+                  username: example_creator
+                  id: "17841400000000000"
+                  approved: true
+              schema:
+                $ref: "#/components/schemas/approvePartnershipCreator_201_response"
+          description: The creator is approved.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          description: Ads access required. Partnership operations also require private
+            beta access.
+          x-summary: Ads access is missing or the account lacks private beta access
+            for partnership operations.
+        "404":
+          $ref: "#/components/responses/AccountUnavailable"
+        "409":
+          $ref: "#/components/responses/AccountConnectionRequired"
+        "422":
+          description: "The brand Instagram Business Account could not be resolved,\
+            \ or Instagram cannot find a professional account with that username."
+      security:
+      - bearerAuth: []
+      summary: Approve a creator
       tags:
       - Ad Creatives
       x-resource-group: ads
@@ -245716,6 +245901,55 @@ components:
       properties:
         permission:
           $ref: "#/components/schemas/listPartnershipAdPermissions_200_response_permissions_inner"
+    checkPartnershipApprovedCreators_200_response_creators_inner:
+      example:
+        approved: true
+        id: id
+        username: username
+      properties:
+        username:
+          type: string
+        id:
+          description: Instagram account ID. Null when Instagram cannot find a professional
+            account with that username.
+          nullable: true
+          type: string
+        approved:
+          type: boolean
+    checkPartnershipApprovedCreators_200_response:
+      example:
+        creators:
+        - approved: true
+          id: id
+          username: username
+        - approved: true
+          id: id
+          username: username
+      properties:
+        creators:
+          items:
+            $ref: "#/components/schemas/checkPartnershipApprovedCreators_200_response_creators_inner"
+          type: array
+    approvePartnershipCreator_request:
+      properties:
+        accountId:
+          pattern: "^[a-fA-F0-9]{24}$"
+          type: string
+        creatorUsername:
+          minLength: 1
+          type: string
+      required:
+      - accountId
+      - creatorUsername
+    approvePartnershipCreator_201_response:
+      example:
+        creator:
+          approved: true
+          id: id
+          username: username
+      properties:
+        creator:
+          $ref: "#/components/schemas/checkPartnershipApprovedCreators_200_response_creators_inner"
     prepareMedia_request:
       properties:
         url:

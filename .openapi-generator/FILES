@@ -270,6 +270,8 @@ docs/ApplyGoogleRecommendationsRequestRecommendationsInner.md
 docs/ApproveCampaignDraft200Response.md
 docs/ApproveCampaignSample200Response.md
 docs/ApproveCampaignSubmission200Response.md
+docs/ApprovePartnershipCreator201Response.md
+docs/ApprovePartnershipCreatorRequest.md
 docs/ApproveWhatsAppGroupJoinRequestsRequest.md
 docs/ArchiveLeadForm200Response.md
 docs/AskSupportQuestion202Response.md
@@ -642,6 +644,8 @@ docs/ChannelPicker.md
 docs/ChannelPickerChannelsInner.md
 docs/ChannelPickerTeam.md
 docs/ChannelType.md
+docs/CheckPartnershipApprovedCreators200Response.md
+docs/CheckPartnershipApprovedCreators200ResponseCreatorsInner.md
 docs/CheckPhoneNumberAvailability200Response.md
 docs/CheckPhoneNumberAvailability200ResponseAreaAvailability.md
 docs/CheckPhoneNumberAvailability200ResponseAreaAvailabilityInStockInner.md
@@ -4723,6 +4727,8 @@ src/main/java/dev/zernio/model/ApplyGoogleRecommendationsRequestRecommendationsI
 src/main/java/dev/zernio/model/ApproveCampaignDraft200Response.java
 src/main/java/dev/zernio/model/ApproveCampaignSample200Response.java
 src/main/java/dev/zernio/model/ApproveCampaignSubmission200Response.java
+src/main/java/dev/zernio/model/ApprovePartnershipCreator201Response.java
+src/main/java/dev/zernio/model/ApprovePartnershipCreatorRequest.java
 src/main/java/dev/zernio/model/ApproveWhatsAppGroupJoinRequestsRequest.java
 src/main/java/dev/zernio/model/ArchiveLeadForm200Response.java
 src/main/java/dev/zernio/model/AskSupportQuestion202Response.java
@@ -5087,6 +5093,8 @@ src/main/java/dev/zernio/model/ChannelPicker.java
 src/main/java/dev/zernio/model/ChannelPickerChannelsInner.java
 src/main/java/dev/zernio/model/ChannelPickerTeam.java
 src/main/java/dev/zernio/model/ChannelType.java
+src/main/java/dev/zernio/model/CheckPartnershipApprovedCreators200Response.java
+src/main/java/dev/zernio/model/CheckPartnershipApprovedCreators200ResponseCreatorsInner.java
 src/main/java/dev/zernio/model/CheckPhoneNumberAvailability200Response.java
 src/main/java/dev/zernio/model/CheckPhoneNumberAvailability200ResponseAreaAvailability.java
 src/main/java/dev/zernio/model/CheckPhoneNumberAvailability200ResponseAreaAvailabilityInStockInner.java
@@ -8733,3 +8741,7 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/ApprovePartnershipCreator201ResponseTest.java
+src/test/java/dev/zernio/model/ApprovePartnershipCreatorRequestTest.java
+src/test/java/dev/zernio/model/CheckPartnershipApprovedCreators200ResponseCreatorsInnerTest.java
+src/test/java/dev/zernio/model/CheckPartnershipApprovedCreators200ResponseTest.java
