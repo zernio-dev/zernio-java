@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.919.1
+- API version: 1.920.0
 
-- Build date: 2026-12-01T18:36:56.653525958Z[Etc/UTC]
+- Build date: 2026-12-01T18:47:32.632169252Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.919.1</version>
+  <version>1.920.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.919.1"
+compile "dev.zernio:zernio-sdk:1.920.0"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.919.1.jar`
+- `target/zernio-sdk-1.920.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -445,6 +445,8 @@ Class | Method | HTTP request | Description
 *AdCampaignResultsApi* | [**getCampaignResultsUploadWithHttpInfo**](docs/AdCampaignResultsApi.md#getCampaignResultsUploadWithHttpInfo) | **GET** /v1/ads/campaign-results/uploads/{uploadId} | Check a results upload
 *AdCampaignResultsApi* | [**getTagNewAds**](docs/AdCampaignResultsApi.md#getTagNewAds) | **GET** /v1/ads/campaign-results/tag-new-ads | Get the Tag new ads setting
 *AdCampaignResultsApi* | [**getTagNewAdsWithHttpInfo**](docs/AdCampaignResultsApi.md#getTagNewAdsWithHttpInfo) | **GET** /v1/ads/campaign-results/tag-new-ads | Get the Tag new ads setting
+*AdCampaignResultsApi* | [**listCampaignResultConversionActions**](docs/AdCampaignResultsApi.md#listCampaignResultConversionActions) | **GET** /v1/ads/campaign-results/conversion-actions | List Google conversion actions for formulas
+*AdCampaignResultsApi* | [**listCampaignResultConversionActionsWithHttpInfo**](docs/AdCampaignResultsApi.md#listCampaignResultConversionActionsWithHttpInfo) | **GET** /v1/ads/campaign-results/conversion-actions | List Google conversion actions for formulas
 *AdCampaignResultsApi* | [**listCampaignResultMetrics**](docs/AdCampaignResultsApi.md#listCampaignResultMetrics) | **GET** /v1/ads/campaign-results/metrics | List your result metrics
 *AdCampaignResultsApi* | [**listCampaignResultMetricsWithHttpInfo**](docs/AdCampaignResultsApi.md#listCampaignResultMetricsWithHttpInfo) | **GET** /v1/ads/campaign-results/metrics | List your result metrics
 *AdCampaignResultsApi* | [**listCampaignResults**](docs/AdCampaignResultsApi.md#listCampaignResults) | **GET** /v1/ads/campaign-results | List your results per campaign
@@ -5447,6 +5449,8 @@ Class | Method | HTTP request | Description
  - [ListCampaignParticipants200Response](docs/ListCampaignParticipants200Response.md)
  - [ListCampaignPayables200Response](docs/ListCampaignPayables200Response.md)
  - [ListCampaignPayoutBatches200Response](docs/ListCampaignPayoutBatches200Response.md)
+ - [ListCampaignResultConversionActions200Response](docs/ListCampaignResultConversionActions200Response.md)
+ - [ListCampaignResultConversionActions200ResponseConversionActionsInner](docs/ListCampaignResultConversionActions200ResponseConversionActionsInner.md)
  - [ListCampaignResultMetrics200Response](docs/ListCampaignResultMetrics200Response.md)
  - [ListCampaignResults200Response](docs/ListCampaignResults200Response.md)
  - [ListCampaignResults200ResponseCampaignsInner](docs/ListCampaignResults200ResponseCampaignsInner.md)

@@ -2514,6 +2514,8 @@ docs/ListCampaignOrders200ResponseReferralsInner.md
 docs/ListCampaignParticipants200Response.md
 docs/ListCampaignPayables200Response.md
 docs/ListCampaignPayoutBatches200Response.md
+docs/ListCampaignResultConversionActions200Response.md
+docs/ListCampaignResultConversionActions200ResponseConversionActionsInner.md
 docs/ListCampaignResultMetrics200Response.md
 docs/ListCampaignResults200Response.md
 docs/ListCampaignResults200ResponseCampaignsInner.md
@@ -6954,6 +6956,8 @@ src/main/java/dev/zernio/model/ListCampaignOrders200ResponseReferralsInner.java
 src/main/java/dev/zernio/model/ListCampaignParticipants200Response.java
 src/main/java/dev/zernio/model/ListCampaignPayables200Response.java
 src/main/java/dev/zernio/model/ListCampaignPayoutBatches200Response.java
+src/main/java/dev/zernio/model/ListCampaignResultConversionActions200Response.java
+src/main/java/dev/zernio/model/ListCampaignResultConversionActions200ResponseConversionActionsInner.java
 src/main/java/dev/zernio/model/ListCampaignResultMetrics200Response.java
 src/main/java/dev/zernio/model/ListCampaignResults200Response.java
 src/main/java/dev/zernio/model/ListCampaignResults200ResponseCampaignsInner.java
@@ -8787,3 +8791,5 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/ListCampaignResultConversionActions200ResponseConversionActionsInnerTest.java
+src/test/java/dev/zernio/model/ListCampaignResultConversionActions200ResponseTest.java
