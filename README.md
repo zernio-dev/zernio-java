@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.903.0
+- API version: 1.905.0
 
-- Build date: 2026-12-01T10:52:49.186976238Z[Etc/UTC]
+- Build date: 2026-12-01T11:01:36.430852698Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.903.0</version>
+  <version>1.905.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.903.0"
+compile "dev.zernio:zernio-sdk:1.905.0"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.903.0.jar`
+- `target/zernio-sdk-1.905.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -2149,6 +2149,8 @@ Class | Method | HTTP request | Description
 *LeadGenApi* | [**createLeadFormWithHttpInfo**](docs/LeadGenApi.md#createLeadFormWithHttpInfo) | **POST** /v1/ads/lead-forms | Create a lead form
 *LeadGenApi* | [**createTestLead**](docs/LeadGenApi.md#createTestLead) | **POST** /v1/ads/lead-forms/{formId}/test-leads | Create a test lead
 *LeadGenApi* | [**createTestLeadWithHttpInfo**](docs/LeadGenApi.md#createTestLeadWithHttpInfo) | **POST** /v1/ads/lead-forms/{formId}/test-leads | Create a test lead
+*LeadGenApi* | [**deleteLead**](docs/LeadGenApi.md#deleteLead) | **DELETE** /v1/ads/leads/{id} | Delete a Meta lead
+*LeadGenApi* | [**deleteLeadWithHttpInfo**](docs/LeadGenApi.md#deleteLeadWithHttpInfo) | **DELETE** /v1/ads/leads/{id} | Delete a Meta lead
 *LeadGenApi* | [**deleteTestLead**](docs/LeadGenApi.md#deleteTestLead) | **DELETE** /v1/ads/lead-forms/{formId}/test-leads | Delete a test lead
 *LeadGenApi* | [**deleteTestLeadWithHttpInfo**](docs/LeadGenApi.md#deleteTestLeadWithHttpInfo) | **DELETE** /v1/ads/lead-forms/{formId}/test-leads | Delete a test lead
 *LeadGenApi* | [**getLeadForm**](docs/LeadGenApi.md#getLeadForm) | **GET** /v1/ads/lead-forms/{formId} | Get a lead form
@@ -4303,6 +4305,8 @@ Class | Method | HTTP request | Description
  - [DeleteInboxConversation200ResponseData](docs/DeleteInboxConversation200ResponseData.md)
  - [DeleteInboxReviewReply200Response](docs/DeleteInboxReviewReply200Response.md)
  - [DeleteInboxReviewReplyRequest](docs/DeleteInboxReviewReplyRequest.md)
+ - [DeleteLead200Response](docs/DeleteLead200Response.md)
+ - [DeleteLead200ResponseDeleted](docs/DeleteLead200ResponseDeleted.md)
  - [DeleteOAuthApp200Response](docs/DeleteOAuthApp200Response.md)
  - [DeleteOrgConnection200Response](docs/DeleteOrgConnection200Response.md)
  - [DeleteOrgConnection200ResponseData](docs/DeleteOrgConnection200ResponseData.md)

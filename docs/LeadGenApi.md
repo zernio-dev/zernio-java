@@ -14,6 +14,8 @@ All URIs are relative to *https://zernio.com/api*
 | [**createLeadFormWithHttpInfo**](LeadGenApi.md#createLeadFormWithHttpInfo) | **POST** /v1/ads/lead-forms | Create a lead form |
 | [**createTestLead**](LeadGenApi.md#createTestLead) | **POST** /v1/ads/lead-forms/{formId}/test-leads | Create a test lead |
 | [**createTestLeadWithHttpInfo**](LeadGenApi.md#createTestLeadWithHttpInfo) | **POST** /v1/ads/lead-forms/{formId}/test-leads | Create a test lead |
+| [**deleteLead**](LeadGenApi.md#deleteLead) | **DELETE** /v1/ads/leads/{id} | Delete a Meta lead |
+| [**deleteLeadWithHttpInfo**](LeadGenApi.md#deleteLeadWithHttpInfo) | **DELETE** /v1/ads/leads/{id} | Delete a Meta lead |
 | [**deleteTestLead**](LeadGenApi.md#deleteTestLead) | **DELETE** /v1/ads/lead-forms/{formId}/test-leads | Delete a test lead |
 | [**deleteTestLeadWithHttpInfo**](LeadGenApi.md#deleteTestLeadWithHttpInfo) | **DELETE** /v1/ads/lead-forms/{formId}/test-leads | Delete a test lead |
 | [**getLeadForm**](LeadGenApi.md#getLeadForm) | **GET** /v1/ads/lead-forms/{formId} | Get a lead form |
@@ -805,6 +807,162 @@ ApiResponse<[**CreateTestLead200Response**](CreateTestLead200Response.md)>
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **409** | The account exists but is disconnected (deactivated, or flagged as needing reconnection). Code &#x60;account_disconnected&#x60;.  &#x60;details&#x60; names the account (&#x60;accountId&#x60;, &#x60;platform&#x60;, &#x60;username&#x60;) with its &#x60;disconnectReason&#x60;, &#x60;disconnectionType&#x60;, &#x60;unhealthySince&#x60; and &#x60;action: reconnect&#x60;.  Reconnect the account (its accountId stays the same), then retry. The disconnect is also sent as the &#x60;account.disconnected&#x60; webhook. |  -  |
+
+
+## deleteLead
+
+> DeleteLead200Response deleteLead(id, accountId)
+
+Delete a Meta lead
+
+Permanently erases one Meta lead from Zernio, with its answers, consent responses and status, and asks Meta to delete it too. Use it for a data erasure request.  Zernio&#39;s copy is erased whatever Meta answers. &#x60;metaDeletion&#x60; says what happened on Meta:  - &#x60;deleted&#x60;: Meta removed the lead. - &#x60;not_found&#x60;: Meta no longer has the lead, or the connection can no longer read it. - &#x60;kept&#x60;: Meta refused and still holds the lead. Meta deletes test leads through the API but can keep real ones until its own retention expires them. Delete it in Meta&#39;s Leads Center too. Until then, a lead among the form&#39;s newest can be stored again by the next lead sync. - &#x60;failed&#x60;: Meta could not be reached (an expired token or a disconnected Page, for example). &#x60;metaError&#x60; carries the reason. The lead may still be on Meta, so a later lead sync can store it again, as with &#x60;kept&#x60;.  Contacts, conversations and conversion events created from the lead are not erased. &#x60;lead.received&#x60; webhooks already delivered stay with their receiver.  &#x60;{id}&#x60; is the Zernio lead id or the Meta &#x60;leadgenId&#x60; together with the &#x60;accountId&#x60; query parameter. Only Meta leads (&#x60;platform: facebook&#x60;) can be deleted; any other lead is a 400. Requires the Ads add-on. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.LeadGenApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        LeadGenApi apiInstance = new LeadGenApi(defaultClient);
+        String id = "id_example"; // String | Zernio lead id, or the Meta leadgenId (then accountId is required).
+        String accountId = "accountId_example"; // String | Required when `{id}` is a Meta leadgenId: the facebook or metaads account that received the lead.
+        try {
+            DeleteLead200Response result = apiInstance.deleteLead(id, accountId);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling LeadGenApi#deleteLead");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**| Zernio lead id, or the Meta leadgenId (then accountId is required). | |
+| **accountId** | **String**| Required when &#x60;{id}&#x60; is a Meta leadgenId: the facebook or metaads account that received the lead. | [optional] |
+
+### Return type
+
+[**DeleteLead200Response**](DeleteLead200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The lead was erased from Zernio. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads add-on required. |  -  |
+| **404** | Lead not found or not accessible. |  -  |
+
+## deleteLeadWithHttpInfo
+
+> ApiResponse<DeleteLead200Response> deleteLead deleteLeadWithHttpInfo(id, accountId)
+
+Delete a Meta lead
+
+Permanently erases one Meta lead from Zernio, with its answers, consent responses and status, and asks Meta to delete it too. Use it for a data erasure request.  Zernio&#39;s copy is erased whatever Meta answers. &#x60;metaDeletion&#x60; says what happened on Meta:  - &#x60;deleted&#x60;: Meta removed the lead. - &#x60;not_found&#x60;: Meta no longer has the lead, or the connection can no longer read it. - &#x60;kept&#x60;: Meta refused and still holds the lead. Meta deletes test leads through the API but can keep real ones until its own retention expires them. Delete it in Meta&#39;s Leads Center too. Until then, a lead among the form&#39;s newest can be stored again by the next lead sync. - &#x60;failed&#x60;: Meta could not be reached (an expired token or a disconnected Page, for example). &#x60;metaError&#x60; carries the reason. The lead may still be on Meta, so a later lead sync can store it again, as with &#x60;kept&#x60;.  Contacts, conversations and conversion events created from the lead are not erased. &#x60;lead.received&#x60; webhooks already delivered stay with their receiver.  &#x60;{id}&#x60; is the Zernio lead id or the Meta &#x60;leadgenId&#x60; together with the &#x60;accountId&#x60; query parameter. Only Meta leads (&#x60;platform: facebook&#x60;) can be deleted; any other lead is a 400. Requires the Ads add-on. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.LeadGenApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        LeadGenApi apiInstance = new LeadGenApi(defaultClient);
+        String id = "id_example"; // String | Zernio lead id, or the Meta leadgenId (then accountId is required).
+        String accountId = "accountId_example"; // String | Required when `{id}` is a Meta leadgenId: the facebook or metaads account that received the lead.
+        try {
+            ApiResponse<DeleteLead200Response> response = apiInstance.deleteLeadWithHttpInfo(id, accountId);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling LeadGenApi#deleteLead");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**| Zernio lead id, or the Meta leadgenId (then accountId is required). | |
+| **accountId** | **String**| Required when &#x60;{id}&#x60; is a Meta leadgenId: the facebook or metaads account that received the lead. | [optional] |
+
+### Return type
+
+ApiResponse<[**DeleteLead200Response**](DeleteLead200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The lead was erased from Zernio. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads add-on required. |  -  |
+| **404** | Lead not found or not accessible. |  -  |
 
 
 ## deleteTestLead

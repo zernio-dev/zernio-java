@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.903.0
+  version: 1.905.0
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -78099,7 +78099,6 @@ paths:
       - ads:write
       x-platforms:
       - meta
-      - google
       - tiktok
       - linkedin
       - pinterest
@@ -79491,6 +79490,64 @@ paths:
       x-accepts:
       - application/json
   /v1/ads/leads/{id}:
+    delete:
+      description: |
+        Permanently erases one Meta lead from Zernio, with its answers, consent responses and status, and asks Meta to delete it too. Use it for a data erasure request.
+
+        Zernio's copy is erased whatever Meta answers. `metaDeletion` says what happened on Meta:
+
+        - `deleted`: Meta removed the lead.
+        - `not_found`: Meta no longer has the lead, or the connection can no longer read it.
+        - `kept`: Meta refused and still holds the lead. Meta deletes test leads through the API but can keep real ones until its own retention expires them. Delete it in Meta's Leads Center too. Until then, a lead among the form's newest can be stored again by the next lead sync.
+        - `failed`: Meta could not be reached (an expired token or a disconnected Page, for example). `metaError` carries the reason. The lead may still be on Meta, so a later lead sync can store it again, as with `kept`.
+
+        Contacts, conversations and conversion events created from the lead are not erased. `lead.received` webhooks already delivered stay with their receiver.
+
+        `{id}` is the Zernio lead id or the Meta `leadgenId` together with the `accountId` query parameter. Only Meta leads (`platform: facebook`) can be deleted; any other lead is a 400. Requires the Ads add-on.
+      operationId: deleteLead
+      parameters:
+      - description: "Zernio lead id, or the Meta leadgenId (then accountId is required)."
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        style: simple
+      - description: "Required when `{id}` is a Meta leadgenId: the facebook or metaads\
+          \ account that received the lead."
+        explode: true
+        in: query
+        name: accountId
+        required: false
+        schema:
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/deleteLead_200_response"
+          description: The lead was erased from Zernio.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          description: Ads add-on required.
+        "404":
+          description: Lead not found or not accessible.
+      summary: Delete a Meta lead
+      tags:
+      - Lead Gen
+      x-resource-group: contacts
+      x-oauth-scopes:
+      - automations:write
+      x-platforms:
+      - meta
+      x-accepts:
+      - application/json
     patch:
       description: |
         Sets the status of a lead (and optionally its value) so you can track it from lead to sale.
@@ -227218,7 +227275,7 @@ components:
           type: integer
         gender:
           description: "Applied on Meta, TikTok, Pinterest and Reddit. Ignored on\
-            \ Google, LinkedIn and X."
+            \ LinkedIn and X."
           enum:
           - all
           - male
@@ -227453,7 +227510,7 @@ components:
           type: string
         accountId:
           description: |-
-            Zernio account id. Normally the connected posting account (facebook, instagram, tiktok, linkedin, pinterest, twitter), a googleads account or a redditads account.
+            Zernio account id. Normally the connected posting account (facebook, instagram, tiktok, linkedin, pinterest, twitter) or a redditads account. A Google Ads account (googleads) is a 400: a Google ad needs its own images and copy, so create it with POST /v1/ads/create.
 
             TikTok: the TikTok Ads connection (platform tiktokads) is also accepted when the post brings its own authorization (sparkAuthCode or sparkPosts), so Spark ads need no organic TikTok account connected. Such a call cannot use a Zernio postId: send the TikTok item id (as platformPostId, or in postId).
           type: string
@@ -227472,18 +227529,18 @@ components:
           type: string
         adSetName:
           description: "Exact name for the ad-group level this boost provisions. Omitted\
-            \ keeps the default `<name> - Ad Group`. Meta: ad set; TikTok, Pinterest,\
-            \ Google: ad group; X: line item; LinkedIn: the campaign under the campaign\
-            \ group. Ignored on the Meta attach shape."
+            \ keeps the default `<name> - Ad Group`. Meta: ad set; TikTok, Pinterest:\
+            \ ad group; X: line item; LinkedIn: the campaign under the campaign group.\
+            \ Ignored on the Meta attach shape."
           maxLength: 255
           type: string
         goal:
           description: "Available goals vary by platform. Meta (Facebook/Instagram)\
             \ and TikTok support all 7. LinkedIn supports all except app_promotion.\
             \ X supports engagement, traffic, awareness, video_views, app_promotion.\
-            \ Pinterest and Google Ads support only engagement, traffic, awareness,\
-            \ video_views. Reddit supports traffic, awareness, video_views, lead_generation\
-            \ and conversions."
+            \ Pinterest supports only engagement, traffic, awareness, video_views.\
+            \ Reddit supports traffic, awareness, video_views, lead_generation and\
+            \ conversions."
           enum:
           - engagement
           - traffic
@@ -227606,11 +227663,6 @@ components:
           $ref: "#/components/schemas/boostPost_request_schedule"
         targeting:
           $ref: "#/components/schemas/boostPost_request_targeting"
-        locationTargetingType:
-          allOf:
-          - $ref: "#/components/schemas/GoogleLocationTargetingType"
-          description: Google only (400 elsewhere). Written on the campaign the boost
-            creates.
         rawTargeting:
           additionalProperties: {}
           description: |
@@ -227736,7 +227788,7 @@ components:
 
             **Reddit**: the ad's `click_url`, where a click on the promoted post lands.
 
-            Ignored on LinkedIn / Pinterest / X / Google, which infer the destination
+            Ignored on LinkedIn / Pinterest / X, which infer the destination
             from the boosted post.
           format: uri
           type: string
@@ -227861,7 +227913,7 @@ components:
           description: |
             Every platform, same semantics as POST /v1/ads/create. Sets the switch of the new ad set alone and overrides `status` for it. Omitted, it follows `status`.
 
-            The ad set is the ad group on Google, TikTok and Pinterest; the campaign on LinkedIn (it stays DRAFT when held); the line item on X.
+            The ad set is the ad group on TikTok and Pinterest; the campaign on LinkedIn (it stays DRAFT when held); the line item on X.
 
             **Precedence.** A level status (`campaignStatus`, `adSetStatus`, `adStatus`) always wins for its level. `status: PAUSED` then holds the top-most new object without a level status, only when no level status is PAUSED; every other new object is switched on.
 
@@ -231511,6 +231563,48 @@ components:
           $ref: "#/components/schemas/countLeads_200_response_counts"
         total:
           type: integer
+    deleteLead_200_response_deleted:
+      example:
+        id: id
+        leadgenId: leadgenId
+      properties:
+        id:
+          description: Zernio lead id.
+          type: string
+        leadgenId:
+          description: Meta lead id.
+          type: string
+      required:
+      - id
+      - leadgenId
+    deleteLead_200_response:
+      example:
+        deleted:
+          id: id
+          leadgenId: leadgenId
+        metaError: metaError
+        metaDeletion: deleted
+        status: success
+      properties:
+        status:
+          example: success
+          type: string
+        deleted:
+          $ref: "#/components/schemas/deleteLead_200_response_deleted"
+        metaDeletion:
+          enum:
+          - deleted
+          - not_found
+          - kept
+          - failed
+          type: string
+        metaError:
+          description: Why Meta could not be reached. Only when metaDeletion is failed.
+          type: string
+      required:
+      - deleted
+      - metaDeletion
+      - status
     updateLead_request:
       properties:
         status:
