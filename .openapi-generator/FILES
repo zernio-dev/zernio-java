@@ -8757,11 +8757,3 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
-src/test/java/dev/zernio/model/CreatePartnershipAdCode201ResponseTest.java
-src/test/java/dev/zernio/model/CreatePartnershipAdCodeRequestTest.java
-src/test/java/dev/zernio/model/DeletePartnershipAdCode200ResponseTest.java
-src/test/java/dev/zernio/model/ListPartnershipBoostAccess200ResponseTest.java
-src/test/java/dev/zernio/model/ListPartnershipCreatorPosts200ResponsePostsInnerTest.java
-src/test/java/dev/zernio/model/ListPartnershipCreatorPosts200ResponseTest.java
-src/test/java/dev/zernio/model/SetPartnershipBoostAccess200ResponseTest.java
-src/test/java/dev/zernio/model/SetPartnershipBoostAccessRequestTest.java
