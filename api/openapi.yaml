@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.894.0
+  version: 1.895.0
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -99004,7 +99004,7 @@ paths:
       description: |
         Lists a creator's Instagram posts you can run as Partnership Ads, looked up by creator or post link (private beta).
 
-        Lists creator Instagram posts available to the advertiser for Partnership Ads. Supply creatorUsername or postUrl. Requires instagram_branded_content_ads_brand permission and an advertiser Instagram Business Account.
+        Lists creator Instagram posts available to the advertiser for Partnership Ads. Supply creatorUsername or postUrl. Requires instagram_branded_content_ads_brand permission and an advertiser Instagram Business Account whose Facebook Page belongs to a Meta business portfolio. Returns up to 50 posts.
       operationId: listPartnershipAdContent
       parameters:
       - description: Zernio SocialAccount ID.
@@ -99034,7 +99034,8 @@ paths:
           format: uri
           type: string
         style: form
-      - description: Return only creators with account-level permission.
+      - description: "With creatorUsername, return only posts that are ready to run\
+          \ as ads. Ignored with postUrl."
         explode: true
         in: query
         name: onlyAllowlisted
@@ -99065,7 +99066,8 @@ paths:
         "409":
           $ref: "#/components/responses/AccountConnectionRequired"
         "422":
-          description: The advertiser Instagram Business Account could not be resolved.
+          description: "The advertiser Instagram Business Account, its Facebook Page\
+            \ or the business portfolio that owns the Page could not be resolved."
       security:
       - bearerAuth: []
       summary: List partnership ad content
@@ -245609,11 +245611,10 @@ components:
     listPartnershipAdContent_200_response_media_inner:
       example:
         hasPermissionForPartnershipAd: true
-        isCreatorAllowlisted: true
-        recommendedCampaignObjectives:
-        - recommendedCampaignObjectives
-        - recommendedCampaignObjectives
+        permissionType: permissionType
+        adEligibility: adEligibility
         id: id
+        permissionStatus: permissionStatus
         permalink: permalink
         ownerId: ownerId
         eligibilityErrors:
@@ -245627,14 +245628,20 @@ components:
         ownerId:
           type: string
         hasPermissionForPartnershipAd:
+          description: True when Meta reports the post as AD_READY or NEEDS_ATTENTION.
           type: boolean
-        isCreatorAllowlisted:
-          type: boolean
+        adEligibility:
+          description: "Meta's eligibility for the post: AD_READY, NEEDS_ATTENTION,\
+            \ INELIGIBLE or EXCLUDED."
+          type: string
+        permissionType:
+          description: "Meta's permission type for the post, passed through."
+          type: string
+        permissionStatus:
+          description: "Meta's permission status for the post, passed through."
+          type: string
         eligibilityErrors:
-          items:
-            type: string
-          type: array
-        recommendedCampaignObjectives:
+          description: "Why Meta will not run the post, or what needs attention."
           items:
             type: string
           type: array
@@ -245642,22 +245649,20 @@ components:
       example:
         media:
         - hasPermissionForPartnershipAd: true
-          isCreatorAllowlisted: true
-          recommendedCampaignObjectives:
-          - recommendedCampaignObjectives
-          - recommendedCampaignObjectives
+          permissionType: permissionType
+          adEligibility: adEligibility
           id: id
+          permissionStatus: permissionStatus
           permalink: permalink
           ownerId: ownerId
           eligibilityErrors:
           - eligibilityErrors
           - eligibilityErrors
         - hasPermissionForPartnershipAd: true
-          isCreatorAllowlisted: true
-          recommendedCampaignObjectives:
-          - recommendedCampaignObjectives
-          - recommendedCampaignObjectives
+          permissionType: permissionType
+          adEligibility: adEligibility
           id: id
+          permissionStatus: permissionStatus
           permalink: permalink
           ownerId: ownerId
           eligibilityErrors:

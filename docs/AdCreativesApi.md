@@ -2035,7 +2035,7 @@ ApiResponse<[**ListAdsTikTokIdentities200Response**](ListAdsTikTokIdentities200R
 
 List partnership ad content
 
-Lists a creator&#39;s Instagram posts you can run as Partnership Ads, looked up by creator or post link (private beta).  Lists creator Instagram posts available to the advertiser for Partnership Ads. Supply creatorUsername or postUrl. Requires instagram_branded_content_ads_brand permission and an advertiser Instagram Business Account. 
+Lists a creator&#39;s Instagram posts you can run as Partnership Ads, looked up by creator or post link (private beta).  Lists creator Instagram posts available to the advertiser for Partnership Ads. Supply creatorUsername or postUrl. Requires instagram_branded_content_ads_brand permission and an advertiser Instagram Business Account whose Facebook Page belongs to a Meta business portfolio. Returns up to 50 posts. 
 
 ### Example
 
@@ -2061,7 +2061,7 @@ public class Example {
         String accountId = "accountId_example"; // String | Zernio SocialAccount ID.
         String creatorUsername = "creatorUsername_example"; // String | Creator username. Required unless postUrl is supplied.
         URI postUrl = new URI(); // URI | Instagram post permalink. Required unless creatorUsername is supplied.
-        Boolean onlyAllowlisted = true; // Boolean | Return only creators with account-level permission.
+        Boolean onlyAllowlisted = true; // Boolean | With creatorUsername, return only posts that are ready to run as ads. Ignored with postUrl.
         try {
             ListPartnershipAdContent200Response result = apiInstance.listPartnershipAdContent(accountId, creatorUsername, postUrl, onlyAllowlisted);
             System.out.println(result);
@@ -2084,7 +2084,7 @@ public class Example {
 | **accountId** | **String**| Zernio SocialAccount ID. | |
 | **creatorUsername** | **String**| Creator username. Required unless postUrl is supplied. | [optional] |
 | **postUrl** | **URI**| Instagram post permalink. Required unless creatorUsername is supplied. | [optional] |
-| **onlyAllowlisted** | **Boolean**| Return only creators with account-level permission. | [optional] |
+| **onlyAllowlisted** | **Boolean**| With creatorUsername, return only posts that are ready to run as ads. Ignored with postUrl. | [optional] |
 
 ### Return type
 
@@ -2109,7 +2109,7 @@ public class Example {
 | **403** | Ads access required. Partnership operations also require private beta access. |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
-| **422** | The advertiser Instagram Business Account could not be resolved. |  -  |
+| **422** | The advertiser Instagram Business Account, its Facebook Page or the business portfolio that owns the Page could not be resolved. |  -  |
 
 ## listPartnershipAdContentWithHttpInfo
 
@@ -2117,7 +2117,7 @@ public class Example {
 
 List partnership ad content
 
-Lists a creator&#39;s Instagram posts you can run as Partnership Ads, looked up by creator or post link (private beta).  Lists creator Instagram posts available to the advertiser for Partnership Ads. Supply creatorUsername or postUrl. Requires instagram_branded_content_ads_brand permission and an advertiser Instagram Business Account. 
+Lists a creator&#39;s Instagram posts you can run as Partnership Ads, looked up by creator or post link (private beta).  Lists creator Instagram posts available to the advertiser for Partnership Ads. Supply creatorUsername or postUrl. Requires instagram_branded_content_ads_brand permission and an advertiser Instagram Business Account whose Facebook Page belongs to a Meta business portfolio. Returns up to 50 posts. 
 
 ### Example
 
@@ -2144,7 +2144,7 @@ public class Example {
         String accountId = "accountId_example"; // String | Zernio SocialAccount ID.
         String creatorUsername = "creatorUsername_example"; // String | Creator username. Required unless postUrl is supplied.
         URI postUrl = new URI(); // URI | Instagram post permalink. Required unless creatorUsername is supplied.
-        Boolean onlyAllowlisted = true; // Boolean | Return only creators with account-level permission.
+        Boolean onlyAllowlisted = true; // Boolean | With creatorUsername, return only posts that are ready to run as ads. Ignored with postUrl.
         try {
             ApiResponse<ListPartnershipAdContent200Response> response = apiInstance.listPartnershipAdContentWithHttpInfo(accountId, creatorUsername, postUrl, onlyAllowlisted);
             System.out.println("Status code: " + response.getStatusCode());
@@ -2169,7 +2169,7 @@ public class Example {
 | **accountId** | **String**| Zernio SocialAccount ID. | |
 | **creatorUsername** | **String**| Creator username. Required unless postUrl is supplied. | [optional] |
 | **postUrl** | **URI**| Instagram post permalink. Required unless creatorUsername is supplied. | [optional] |
-| **onlyAllowlisted** | **Boolean**| Return only creators with account-level permission. | [optional] |
+| **onlyAllowlisted** | **Boolean**| With creatorUsername, return only posts that are ready to run as ads. Ignored with postUrl. | [optional] |
 
 ### Return type
 
@@ -2194,7 +2194,7 @@ ApiResponse<[**ListPartnershipAdContent200Response**](ListPartnershipAdContent20
 | **403** | Ads access required. Partnership operations also require private beta access. |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
-| **422** | The advertiser Instagram Business Account could not be resolved. |  -  |
+| **422** | The advertiser Instagram Business Account, its Facebook Page or the business portfolio that owns the Page could not be resolved. |  -  |
 
 
 ## listPartnershipAdPermissions
