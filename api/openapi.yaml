@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.910.0
+  version: 1.911.0
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -497,7 +497,7 @@ tags:
 
     - Posts: `post.scheduled`, `post.published`, `post.failed`, `post.partial`, `post.cancelled`, `post.recycled`, `post.platform.published`, `post.platform.failed`, `post.platform.deleted`, `post.tiktok.url_resolved`, `post.external.created`, `post.external.updated`, `post.external.deleted`, `post.tracking_completed`, `post.authenticity_changed`
     - Accounts and analytics: `account.connected`, `account.disconnected`, `account.permissions_changed`, `account.ads.initial_sync_completed`, `account.ads.sync_failed`, `account.ads.sync_recovered`, `account.rate_limited`, `account.restricted`, `account.recovered`, `account.privacy_request`, `analytics.synced`
-    - Messages: `message.received`, `message.sent`, `message.edited`, `message.deleted`, `message.delivered`, `message.read`, `message.played`, `message.failed`, `reaction.received`, `referral.received`, `conversation.started`, `conversation.control_changed`
+    - Messages: `message.received`, `message.sent`, `message.edited`, `message.deleted`, `message.delivered`, `message.read`, `message.played`, `message.held`, `message.failed`, `reaction.received`, `referral.received`, `conversation.started`, `conversation.control_changed`
     - Calls: `call.received`, `call.ended`, `call.failed`, `call.permission_request`, `call.transcript_segment`, `call.recording_ready`
     - Engagement and leads: `comment.received`, `mention.received`, `review.new`, `review.updated`, `review.deleted`, `review.restored`, `lead.received`
     - Ads: `ad.status_changed`, `ad.created`, `ad.updated`, `campaign.created`, `campaign.updated`, `ad_set.created`, `ad_set.updated`, `ad.review.approved`, `ad.review.rejected`, `ad.delivery_issue`, `campaign.budget.depleted`, `ad_account.status_changed`, `campaign.status_changed`, `ad.video.processed`, `ad_rule.triggered`, `tracking_site.ready`
@@ -117112,6 +117112,7 @@ components:
             - message.delivered
             - message.read
             - message.played
+            - message.held
             - message.failed
             - reaction.received
             - referral.received
@@ -124135,13 +124136,14 @@ components:
       - timestamp
     WebhookPayloadMessageDeliveryStatus:
       description: |
-        Shared payload for message.delivered, message.read, message.played and message.failed events. Fires when the platform reports a new delivery state for an outgoing message.
+        Shared payload for message.delivered, message.read, message.played, message.held and message.failed events. Fires when the platform reports a new delivery state for an outgoing message.
 
         **Platform support:**
 
         - message.delivered: WhatsApp, Facebook Messenger, SMS, RCS, iMessage.
         - message.read: WhatsApp, Facebook Messenger, Instagram, RCS. Not SMS (carriers report delivery, never read).
         - message.played: WhatsApp only, voice messages.
+        - message.held: WhatsApp only. Meta is holding the message for quality assessment (pacing); message.delivered or message.failed (code 135000 when Meta drops it) follows.
         - message.failed: WhatsApp, SMS, RCS and iMessage (other platforms don't expose per-message failure via webhook). On SMS, `error.code` is the carrier's numeric code and `error.message` its reason.
         - On iMessage, message.failed can follow message.delivered for the same message: the provider delivered it on iMessage, then reported its SMS or RCS fallback failed. The failure is final.
       example:
@@ -124244,6 +124246,7 @@ components:
           - message.delivered
           - message.read
           - message.played
+          - message.held
           - message.failed
           type: string
         message:
@@ -180070,6 +180073,7 @@ components:
             - message.delivered
             - message.read
             - message.played
+            - message.held
             - message.failed
             - reaction.received
             - referral.received
@@ -180325,6 +180329,7 @@ components:
             - message.delivered
             - message.read
             - message.played
+            - message.held
             - message.failed
             - reaction.received
             - referral.received
@@ -180637,6 +180642,7 @@ components:
           - message.delivered
           - message.read
           - message.played
+          - message.held
           - message.failed
           - reaction.received
           - referral.received

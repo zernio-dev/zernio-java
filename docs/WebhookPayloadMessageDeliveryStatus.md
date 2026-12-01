@@ -2,7 +2,7 @@
 
 # WebhookPayloadMessageDeliveryStatus
 
-Shared payload for message.delivered, message.read, message.played and message.failed events. Fires when the platform reports a new delivery state for an outgoing message.  **Platform support:**  - message.delivered: WhatsApp, Facebook Messenger, SMS, RCS, iMessage. - message.read: WhatsApp, Facebook Messenger, Instagram, RCS. Not SMS (carriers report delivery, never read). - message.played: WhatsApp only, voice messages. - message.failed: WhatsApp, SMS, RCS and iMessage (other platforms don't expose per-message failure via webhook). On SMS, `error.code` is the carrier's numeric code and `error.message` its reason. - On iMessage, message.failed can follow message.delivered for the same message: the provider delivered it on iMessage, then reported its SMS or RCS fallback failed. The failure is final. 
+Shared payload for message.delivered, message.read, message.played, message.held and message.failed events. Fires when the platform reports a new delivery state for an outgoing message.  **Platform support:**  - message.delivered: WhatsApp, Facebook Messenger, SMS, RCS, iMessage. - message.read: WhatsApp, Facebook Messenger, Instagram, RCS. Not SMS (carriers report delivery, never read). - message.played: WhatsApp only, voice messages. - message.held: WhatsApp only. Meta is holding the message for quality assessment (pacing); message.delivered or message.failed (code 135000 when Meta drops it) follows. - message.failed: WhatsApp, SMS, RCS and iMessage (other platforms don't expose per-message failure via webhook). On SMS, `error.code` is the carrier's numeric code and `error.message` its reason. - On iMessage, message.failed can follow message.delivered for the same message: the provider delivered it on iMessage, then reported its SMS or RCS fallback failed. The failure is final. 
 
 ## Properties
 
@@ -30,6 +30,7 @@ Shared payload for message.delivered, message.read, message.played and message.f
 | MESSAGE_DELIVERED | &quot;message.delivered&quot; |
 | MESSAGE_READ | &quot;message.read&quot; |
 | MESSAGE_PLAYED | &quot;message.played&quot; |
+| MESSAGE_HELD | &quot;message.held&quot; |
 | MESSAGE_FAILED | &quot;message.failed&quot; |
 
 

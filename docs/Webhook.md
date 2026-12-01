@@ -66,6 +66,7 @@ Individual webhook configuration for receiving real-time notifications
 | MESSAGE_DELIVERED | &quot;message.delivered&quot; |
 | MESSAGE_READ | &quot;message.read&quot; |
 | MESSAGE_PLAYED | &quot;message.played&quot; |
+| MESSAGE_HELD | &quot;message.held&quot; |
 | MESSAGE_FAILED | &quot;message.failed&quot; |
 | REACTION_RECEIVED | &quot;reaction.received&quot; |
 | REFERRAL_RECEIVED | &quot;referral.received&quot; |
