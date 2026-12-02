@@ -8,7 +8,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**id** | **String** |  |  |
-|**tag** | **String** | The HighLevel tag, lowercased. |  |
+|**tag** | **String** | The LeadConnector tag, lowercased. |  |
 |**status** | [**StatusEnum**](#StatusEnum) |  |  |
 |**memberCount** | **Integer** | Contacts with the tag uploaded to the audiences so far. |  |
 |**lastError** | **String** |  |  |

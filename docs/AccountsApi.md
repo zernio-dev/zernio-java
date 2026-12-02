@@ -20,10 +20,10 @@ All URIs are relative to *https://zernio.com/api*
 | [**getChargebeeSettingsWithHttpInfo**](AccountsApi.md#getChargebeeSettingsWithHttpInfo) | **GET** /v1/accounts/{accountId}/chargebee-settings | Get Chargebee sales settings |
 | [**getFollowerStats**](AccountsApi.md#getFollowerStats) | **GET** /v1/accounts/follower-stats | Get follower stats |
 | [**getFollowerStatsWithHttpInfo**](AccountsApi.md#getFollowerStatsWithHttpInfo) | **GET** /v1/accounts/follower-stats | Get follower stats |
-| [**getGohighlevelFunnelTracking**](AccountsApi.md#getGohighlevelFunnelTracking) | **GET** /v1/accounts/{accountId}/gohighlevel-funnel-tracking | Get HighLevel funnel tracking |
-| [**getGohighlevelFunnelTrackingWithHttpInfo**](AccountsApi.md#getGohighlevelFunnelTrackingWithHttpInfo) | **GET** /v1/accounts/{accountId}/gohighlevel-funnel-tracking | Get HighLevel funnel tracking |
-| [**getGohighlevelSettings**](AccountsApi.md#getGohighlevelSettings) | **GET** /v1/accounts/{accountId}/gohighlevel-settings | Get HighLevel account settings |
-| [**getGohighlevelSettingsWithHttpInfo**](AccountsApi.md#getGohighlevelSettingsWithHttpInfo) | **GET** /v1/accounts/{accountId}/gohighlevel-settings | Get HighLevel account settings |
+| [**getGohighlevelFunnelTracking**](AccountsApi.md#getGohighlevelFunnelTracking) | **GET** /v1/accounts/{accountId}/gohighlevel-funnel-tracking | Get LeadConnector funnel tracking |
+| [**getGohighlevelFunnelTrackingWithHttpInfo**](AccountsApi.md#getGohighlevelFunnelTrackingWithHttpInfo) | **GET** /v1/accounts/{accountId}/gohighlevel-funnel-tracking | Get LeadConnector funnel tracking |
+| [**getGohighlevelSettings**](AccountsApi.md#getGohighlevelSettings) | **GET** /v1/accounts/{accountId}/gohighlevel-settings | Get LeadConnector account settings |
+| [**getGohighlevelSettingsWithHttpInfo**](AccountsApi.md#getGohighlevelSettingsWithHttpInfo) | **GET** /v1/accounts/{accountId}/gohighlevel-settings | Get LeadConnector account settings |
 | [**getHubSpotSettings**](AccountsApi.md#getHubSpotSettings) | **GET** /v1/accounts/{accountId}/hubspot-settings | Get HubSpot account settings |
 | [**getHubSpotSettingsWithHttpInfo**](AccountsApi.md#getHubSpotSettingsWithHttpInfo) | **GET** /v1/accounts/{accountId}/hubspot-settings | Get HubSpot account settings |
 | [**getInstagramFollowStatus**](AccountsApi.md#getInstagramFollowStatus) | **GET** /v1/accounts/{accountId}/follow-status/{userId} | Check whether an Instagram user follows the account |
@@ -48,8 +48,8 @@ All URIs are relative to *https://zernio.com/api*
 | [**listAccountsWithHttpInfo**](AccountsApi.md#listAccountsWithHttpInfo) | **GET** /v1/accounts | List accounts |
 | [**listBusinessPartners**](AccountsApi.md#listBusinessPartners) | **GET** /v1/accounts/{accountId}/business-partners | List partner businesses of the Page |
 | [**listBusinessPartnersWithHttpInfo**](AccountsApi.md#listBusinessPartnersWithHttpInfo) | **GET** /v1/accounts/{accountId}/business-partners | List partner businesses of the Page |
-| [**listGohighlevelAudienceSyncs**](AccountsApi.md#listGohighlevelAudienceSyncs) | **GET** /v1/accounts/{accountId}/gohighlevel-audiences | List HighLevel tag audience syncs |
-| [**listGohighlevelAudienceSyncsWithHttpInfo**](AccountsApi.md#listGohighlevelAudienceSyncsWithHttpInfo) | **GET** /v1/accounts/{accountId}/gohighlevel-audiences | List HighLevel tag audience syncs |
+| [**listGohighlevelAudienceSyncs**](AccountsApi.md#listGohighlevelAudienceSyncs) | **GET** /v1/accounts/{accountId}/gohighlevel-audiences | List LeadConnector tag audience syncs |
+| [**listGohighlevelAudienceSyncsWithHttpInfo**](AccountsApi.md#listGohighlevelAudienceSyncsWithHttpInfo) | **GET** /v1/accounts/{accountId}/gohighlevel-audiences | List LeadConnector tag audience syncs |
 | [**listHubSpotContactProperties**](AccountsApi.md#listHubSpotContactProperties) | **GET** /v1/accounts/{accountId}/hubspot-settings/contact-properties | List HubSpot contact properties |
 | [**listHubSpotContactPropertiesWithHttpInfo**](AccountsApi.md#listHubSpotContactPropertiesWithHttpInfo) | **GET** /v1/accounts/{accountId}/hubspot-settings/contact-properties | List HubSpot contact properties |
 | [**listTikTokCommercialMusic**](AccountsApi.md#listTikTokCommercialMusic) | **GET** /v1/accounts/{accountId}/tiktok/commercial-music | List trending commercial music |
@@ -60,20 +60,20 @@ All URIs are relative to *https://zernio.com/api*
 | [**revokeBusinessPartnerWithHttpInfo**](AccountsApi.md#revokeBusinessPartnerWithHttpInfo) | **DELETE** /v1/accounts/{accountId}/business-partners | Revoke a partner business from the Page |
 | [**searchTikTokLocations**](AccountsApi.md#searchTikTokLocations) | **GET** /v1/accounts/{accountId}/tiktok/locations | Search TikTok location tags |
 | [**searchTikTokLocationsWithHttpInfo**](AccountsApi.md#searchTikTokLocationsWithHttpInfo) | **GET** /v1/accounts/{accountId}/tiktok/locations | Search TikTok location tags |
-| [**sendGohighlevelPastWonDeals**](AccountsApi.md#sendGohighlevelPastWonDeals) | **POST** /v1/accounts/{accountId}/gohighlevel-won-deals-backfill | Send past HighLevel won deals as conversions |
-| [**sendGohighlevelPastWonDealsWithHttpInfo**](AccountsApi.md#sendGohighlevelPastWonDealsWithHttpInfo) | **POST** /v1/accounts/{accountId}/gohighlevel-won-deals-backfill | Send past HighLevel won deals as conversions |
-| [**startGohighlevelAudienceSync**](AccountsApi.md#startGohighlevelAudienceSync) | **POST** /v1/accounts/{accountId}/gohighlevel-audiences | Sync a HighLevel tag to ad audiences |
-| [**startGohighlevelAudienceSyncWithHttpInfo**](AccountsApi.md#startGohighlevelAudienceSyncWithHttpInfo) | **POST** /v1/accounts/{accountId}/gohighlevel-audiences | Sync a HighLevel tag to ad audiences |
-| [**stopGohighlevelAudienceSync**](AccountsApi.md#stopGohighlevelAudienceSync) | **DELETE** /v1/accounts/{accountId}/gohighlevel-audiences/{syncId} | Stop a HighLevel tag audience sync |
-| [**stopGohighlevelAudienceSyncWithHttpInfo**](AccountsApi.md#stopGohighlevelAudienceSyncWithHttpInfo) | **DELETE** /v1/accounts/{accountId}/gohighlevel-audiences/{syncId} | Stop a HighLevel tag audience sync |
+| [**sendGohighlevelPastWonDeals**](AccountsApi.md#sendGohighlevelPastWonDeals) | **POST** /v1/accounts/{accountId}/gohighlevel-won-deals-backfill | Send past LeadConnector won deals as conversions |
+| [**sendGohighlevelPastWonDealsWithHttpInfo**](AccountsApi.md#sendGohighlevelPastWonDealsWithHttpInfo) | **POST** /v1/accounts/{accountId}/gohighlevel-won-deals-backfill | Send past LeadConnector won deals as conversions |
+| [**startGohighlevelAudienceSync**](AccountsApi.md#startGohighlevelAudienceSync) | **POST** /v1/accounts/{accountId}/gohighlevel-audiences | Sync a LeadConnector tag to ad audiences |
+| [**startGohighlevelAudienceSyncWithHttpInfo**](AccountsApi.md#startGohighlevelAudienceSyncWithHttpInfo) | **POST** /v1/accounts/{accountId}/gohighlevel-audiences | Sync a LeadConnector tag to ad audiences |
+| [**stopGohighlevelAudienceSync**](AccountsApi.md#stopGohighlevelAudienceSync) | **DELETE** /v1/accounts/{accountId}/gohighlevel-audiences/{syncId} | Stop a LeadConnector tag audience sync |
+| [**stopGohighlevelAudienceSyncWithHttpInfo**](AccountsApi.md#stopGohighlevelAudienceSyncWithHttpInfo) | **DELETE** /v1/accounts/{accountId}/gohighlevel-audiences/{syncId} | Stop a LeadConnector tag audience sync |
 | [**updateAccount**](AccountsApi.md#updateAccount) | **PUT** /v1/accounts/{accountId} | Update account |
 | [**updateAccountWithHttpInfo**](AccountsApi.md#updateAccountWithHttpInfo) | **PUT** /v1/accounts/{accountId} | Update account |
 | [**updateBlueskySettings**](AccountsApi.md#updateBlueskySettings) | **PATCH** /v1/accounts/{accountId}/bluesky-settings | Update Bluesky account settings |
 | [**updateBlueskySettingsWithHttpInfo**](AccountsApi.md#updateBlueskySettingsWithHttpInfo) | **PATCH** /v1/accounts/{accountId}/bluesky-settings | Update Bluesky account settings |
 | [**updateChargebeeSettings**](AccountsApi.md#updateChargebeeSettings) | **PATCH** /v1/accounts/{accountId}/chargebee-settings | Update Chargebee sales settings |
 | [**updateChargebeeSettingsWithHttpInfo**](AccountsApi.md#updateChargebeeSettingsWithHttpInfo) | **PATCH** /v1/accounts/{accountId}/chargebee-settings | Update Chargebee sales settings |
-| [**updateGohighlevelSettings**](AccountsApi.md#updateGohighlevelSettings) | **PATCH** /v1/accounts/{accountId}/gohighlevel-settings | Update HighLevel account settings |
-| [**updateGohighlevelSettingsWithHttpInfo**](AccountsApi.md#updateGohighlevelSettingsWithHttpInfo) | **PATCH** /v1/accounts/{accountId}/gohighlevel-settings | Update HighLevel account settings |
+| [**updateGohighlevelSettings**](AccountsApi.md#updateGohighlevelSettings) | **PATCH** /v1/accounts/{accountId}/gohighlevel-settings | Update LeadConnector account settings |
+| [**updateGohighlevelSettingsWithHttpInfo**](AccountsApi.md#updateGohighlevelSettingsWithHttpInfo) | **PATCH** /v1/accounts/{accountId}/gohighlevel-settings | Update LeadConnector account settings |
 | [**updateHubSpotSettings**](AccountsApi.md#updateHubSpotSettings) | **PATCH** /v1/accounts/{accountId}/hubspot-settings | Update HubSpot account settings |
 | [**updateHubSpotSettingsWithHttpInfo**](AccountsApi.md#updateHubSpotSettingsWithHttpInfo) | **PATCH** /v1/accounts/{accountId}/hubspot-settings | Update HubSpot account settings |
 | [**updatePaddleSettings**](AccountsApi.md#updatePaddleSettings) | **PATCH** /v1/accounts/{accountId}/paddle-settings | Update Paddle sales settings |
@@ -88,8 +88,8 @@ All URIs are relative to *https://zernio.com/api*
 | [**updateStripeSettingsWithHttpInfo**](AccountsApi.md#updateStripeSettingsWithHttpInfo) | **PATCH** /v1/accounts/{accountId}/stripe-settings | Update Stripe account settings |
 | [**updateWhopSettings**](AccountsApi.md#updateWhopSettings) | **PATCH** /v1/accounts/{accountId}/whop-settings | Update Whop sales settings |
 | [**updateWhopSettingsWithHttpInfo**](AccountsApi.md#updateWhopSettingsWithHttpInfo) | **PATCH** /v1/accounts/{accountId}/whop-settings | Update Whop sales settings |
-| [**verifyGohighlevelFunnelTracking**](AccountsApi.md#verifyGohighlevelFunnelTracking) | **POST** /v1/accounts/{accountId}/gohighlevel-funnel-tracking/verify | Check the Zernio tag on a HighLevel funnel page |
-| [**verifyGohighlevelFunnelTrackingWithHttpInfo**](AccountsApi.md#verifyGohighlevelFunnelTrackingWithHttpInfo) | **POST** /v1/accounts/{accountId}/gohighlevel-funnel-tracking/verify | Check the Zernio tag on a HighLevel funnel page |
+| [**verifyGohighlevelFunnelTracking**](AccountsApi.md#verifyGohighlevelFunnelTracking) | **POST** /v1/accounts/{accountId}/gohighlevel-funnel-tracking/verify | Check the Zernio tag on a LeadConnector funnel page |
+| [**verifyGohighlevelFunnelTrackingWithHttpInfo**](AccountsApi.md#verifyGohighlevelFunnelTrackingWithHttpInfo) | **POST** /v1/accounts/{accountId}/gohighlevel-funnel-tracking/verify | Check the Zernio tag on a LeadConnector funnel page |
 
 
 
@@ -1341,9 +1341,9 @@ ApiResponse<[**FollowerStatsResponse**](FollowerStatsResponse.md)>
 
 > GohighlevelFunnelTracking getGohighlevelFunnelTracking(accountId)
 
-Get HighLevel funnel tracking
+Get LeadConnector funnel tracking
 
-Get the Zernio tag for a connected HighLevel sub-account&#39;s funnels and websites, created on the first call, and the line to paste into each funnel&#39;s tracking code (the funnel&#39;s Settings, then Head tracking code).  Each funnel and website says whether it already carries the tag, and &#x60;live&#x60; whether the tag has sent its first visit. Visits on tagged pages tie ad clicks to the leads and sales HighLevel records.
+Get the Zernio tag for a connected LeadConnector sub-account&#39;s funnels and websites, created on the first call, and the line to paste into each funnel&#39;s tracking code (the funnel&#39;s Settings, then Head tracking code).  Each funnel and website says whether it already carries the tag, and &#x60;live&#x60; whether the tag has sent its first visit. Visits on tagged pages tie ad clicks to the leads and sales LeadConnector records.
 
 ### Example
 
@@ -1366,7 +1366,7 @@ public class Example {
         bearerAuth.setBearerToken("BEARER TOKEN");
 
         AccountsApi apiInstance = new AccountsApi(defaultClient);
-        String accountId = "accountId_example"; // String | The HighLevel account id from `listAccounts`.
+        String accountId = "accountId_example"; // String | The LeadConnector account id from `listAccounts`.
         try {
             GohighlevelFunnelTracking result = apiInstance.getGohighlevelFunnelTracking(accountId);
             System.out.println(result);
@@ -1386,7 +1386,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **accountId** | **String**| The HighLevel account id from &#x60;listAccounts&#x60;. | |
+| **accountId** | **String**| The LeadConnector account id from &#x60;listAccounts&#x60;. | |
 
 ### Return type
 
@@ -1414,9 +1414,9 @@ public class Example {
 
 > ApiResponse<GohighlevelFunnelTracking> getGohighlevelFunnelTracking getGohighlevelFunnelTrackingWithHttpInfo(accountId)
 
-Get HighLevel funnel tracking
+Get LeadConnector funnel tracking
 
-Get the Zernio tag for a connected HighLevel sub-account&#39;s funnels and websites, created on the first call, and the line to paste into each funnel&#39;s tracking code (the funnel&#39;s Settings, then Head tracking code).  Each funnel and website says whether it already carries the tag, and &#x60;live&#x60; whether the tag has sent its first visit. Visits on tagged pages tie ad clicks to the leads and sales HighLevel records.
+Get the Zernio tag for a connected LeadConnector sub-account&#39;s funnels and websites, created on the first call, and the line to paste into each funnel&#39;s tracking code (the funnel&#39;s Settings, then Head tracking code).  Each funnel and website says whether it already carries the tag, and &#x60;live&#x60; whether the tag has sent its first visit. Visits on tagged pages tie ad clicks to the leads and sales LeadConnector records.
 
 ### Example
 
@@ -1440,7 +1440,7 @@ public class Example {
         bearerAuth.setBearerToken("BEARER TOKEN");
 
         AccountsApi apiInstance = new AccountsApi(defaultClient);
-        String accountId = "accountId_example"; // String | The HighLevel account id from `listAccounts`.
+        String accountId = "accountId_example"; // String | The LeadConnector account id from `listAccounts`.
         try {
             ApiResponse<GohighlevelFunnelTracking> response = apiInstance.getGohighlevelFunnelTrackingWithHttpInfo(accountId);
             System.out.println("Status code: " + response.getStatusCode());
@@ -1462,7 +1462,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **accountId** | **String**| The HighLevel account id from &#x60;listAccounts&#x60;. | |
+| **accountId** | **String**| The LeadConnector account id from &#x60;listAccounts&#x60;. | |
 
 ### Return type
 
@@ -1491,9 +1491,9 @@ ApiResponse<[**GohighlevelFunnelTracking**](GohighlevelFunnelTracking.md)>
 
 > GetGohighlevelSettings200Response getGohighlevelSettings(accountId)
 
-Get HighLevel account settings
+Get LeadConnector account settings
 
-Read a connected HighLevel sub-account and what Zernio relays from it and writes back to it.
+Read a connected LeadConnector sub-account and what Zernio relays from it and writes back to it.
 
 ### Example
 
@@ -1555,7 +1555,7 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | HighLevel settings |  -  |
+| **200** | LeadConnector settings |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **404** | Account not found |  -  |
@@ -1564,9 +1564,9 @@ public class Example {
 
 > ApiResponse<GetGohighlevelSettings200Response> getGohighlevelSettings getGohighlevelSettingsWithHttpInfo(accountId)
 
-Get HighLevel account settings
+Get LeadConnector account settings
 
-Read a connected HighLevel sub-account and what Zernio relays from it and writes back to it.
+Read a connected LeadConnector sub-account and what Zernio relays from it and writes back to it.
 
 ### Example
 
@@ -1631,7 +1631,7 @@ ApiResponse<[**GetGohighlevelSettings200Response**](GetGohighlevelSettings200Res
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | HighLevel settings |  -  |
+| **200** | LeadConnector settings |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **404** | Account not found |  -  |
@@ -3545,9 +3545,9 @@ ApiResponse<[**ListBusinessPartners200Response**](ListBusinessPartners200Respons
 
 > GohighlevelAudienceSyncOverview listGohighlevelAudienceSyncs(accountId)
 
-List HighLevel tag audience syncs
+List LeadConnector tag audience syncs
 
-List the tags of a connected HighLevel sub-account that Zernio keeps as customer list audiences on Meta and Reddit ad accounts, the ad accounts a tag can sync to (&#x60;targetChoices&#x60;), and the sub-account&#39;s tags. Pass a &#x60;targetChoices&#x60; entry to &#x60;startGohighlevelAudienceSync&#x60; to start a sync.
+List the tags of a connected LeadConnector sub-account that Zernio keeps as customer list audiences on Meta and Reddit ad accounts, the ad accounts a tag can sync to (&#x60;targetChoices&#x60;), and the sub-account&#39;s tags. Pass a &#x60;targetChoices&#x60; entry to &#x60;startGohighlevelAudienceSync&#x60; to start a sync.
 
 ### Example
 
@@ -3570,7 +3570,7 @@ public class Example {
         bearerAuth.setBearerToken("BEARER TOKEN");
 
         AccountsApi apiInstance = new AccountsApi(defaultClient);
-        String accountId = "accountId_example"; // String | The HighLevel account id from `listAccounts`.
+        String accountId = "accountId_example"; // String | The LeadConnector account id from `listAccounts`.
         try {
             GohighlevelAudienceSyncOverview result = apiInstance.listGohighlevelAudienceSyncs(accountId);
             System.out.println(result);
@@ -3590,7 +3590,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **accountId** | **String**| The HighLevel account id from &#x60;listAccounts&#x60;. | |
+| **accountId** | **String**| The LeadConnector account id from &#x60;listAccounts&#x60;. | |
 
 ### Return type
 
@@ -3618,9 +3618,9 @@ public class Example {
 
 > ApiResponse<GohighlevelAudienceSyncOverview> listGohighlevelAudienceSyncs listGohighlevelAudienceSyncsWithHttpInfo(accountId)
 
-List HighLevel tag audience syncs
+List LeadConnector tag audience syncs
 
-List the tags of a connected HighLevel sub-account that Zernio keeps as customer list audiences on Meta and Reddit ad accounts, the ad accounts a tag can sync to (&#x60;targetChoices&#x60;), and the sub-account&#39;s tags. Pass a &#x60;targetChoices&#x60; entry to &#x60;startGohighlevelAudienceSync&#x60; to start a sync.
+List the tags of a connected LeadConnector sub-account that Zernio keeps as customer list audiences on Meta and Reddit ad accounts, the ad accounts a tag can sync to (&#x60;targetChoices&#x60;), and the sub-account&#39;s tags. Pass a &#x60;targetChoices&#x60; entry to &#x60;startGohighlevelAudienceSync&#x60; to start a sync.
 
 ### Example
 
@@ -3644,7 +3644,7 @@ public class Example {
         bearerAuth.setBearerToken("BEARER TOKEN");
 
         AccountsApi apiInstance = new AccountsApi(defaultClient);
-        String accountId = "accountId_example"; // String | The HighLevel account id from `listAccounts`.
+        String accountId = "accountId_example"; // String | The LeadConnector account id from `listAccounts`.
         try {
             ApiResponse<GohighlevelAudienceSyncOverview> response = apiInstance.listGohighlevelAudienceSyncsWithHttpInfo(accountId);
             System.out.println("Status code: " + response.getStatusCode());
@@ -3666,7 +3666,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **accountId** | **String**| The HighLevel account id from &#x60;listAccounts&#x60;. | |
+| **accountId** | **String**| The LeadConnector account id from &#x60;listAccounts&#x60;. | |
 
 ### Return type
 
@@ -4465,9 +4465,9 @@ ApiResponse<[**SearchTikTokLocations200Response**](SearchTikTokLocations200Respo
 
 > SendGohighlevelPastWonDeals200Response sendGohighlevelPastWonDeals(accountId)
 
-Send past HighLevel won deals as conversions
+Send past LeadConnector won deals as conversions
 
-Send the opportunities a connected HighLevel sub-account won in the last 90 days through the conversion relay. Each is stored as a Purchase conversion and forwarded to the profile&#39;s ad platforms when &#x60;reportToAds&#x60; is on.  Each call sends up to 50 and skips deals Zernio already holds, so calling again goes on with the rest. &#x60;remaining&#x60; says how many are left. A deal that fails is picked again on the next call, so stop when a call sends none.  Returns &#x60;relay_off&#x60; when the conversion relay is off (&#x60;updateGohighlevelSettings&#x60;). Needs a read-write key.
+Send the opportunities a connected LeadConnector sub-account won in the last 90 days through the conversion relay. Each is stored as a Purchase conversion and forwarded to the profile&#39;s ad platforms when &#x60;reportToAds&#x60; is on.  Each call sends up to 50 and skips deals Zernio already holds, so calling again goes on with the rest. &#x60;remaining&#x60; says how many are left. A deal that fails is picked again on the next call, so stop when a call sends none.  Returns &#x60;relay_off&#x60; when the conversion relay is off (&#x60;updateGohighlevelSettings&#x60;). Needs a read-write key.
 
 ### Example
 
@@ -4490,7 +4490,7 @@ public class Example {
         bearerAuth.setBearerToken("BEARER TOKEN");
 
         AccountsApi apiInstance = new AccountsApi(defaultClient);
-        String accountId = "accountId_example"; // String | The HighLevel account id from `listAccounts`.
+        String accountId = "accountId_example"; // String | The LeadConnector account id from `listAccounts`.
         try {
             SendGohighlevelPastWonDeals200Response result = apiInstance.sendGohighlevelPastWonDeals(accountId);
             System.out.println(result);
@@ -4510,7 +4510,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **accountId** | **String**| The HighLevel account id from &#x60;listAccounts&#x60;. | |
+| **accountId** | **String**| The LeadConnector account id from &#x60;listAccounts&#x60;. | |
 
 ### Return type
 
@@ -4540,9 +4540,9 @@ public class Example {
 
 > ApiResponse<SendGohighlevelPastWonDeals200Response> sendGohighlevelPastWonDeals sendGohighlevelPastWonDealsWithHttpInfo(accountId)
 
-Send past HighLevel won deals as conversions
+Send past LeadConnector won deals as conversions
 
-Send the opportunities a connected HighLevel sub-account won in the last 90 days through the conversion relay. Each is stored as a Purchase conversion and forwarded to the profile&#39;s ad platforms when &#x60;reportToAds&#x60; is on.  Each call sends up to 50 and skips deals Zernio already holds, so calling again goes on with the rest. &#x60;remaining&#x60; says how many are left. A deal that fails is picked again on the next call, so stop when a call sends none.  Returns &#x60;relay_off&#x60; when the conversion relay is off (&#x60;updateGohighlevelSettings&#x60;). Needs a read-write key.
+Send the opportunities a connected LeadConnector sub-account won in the last 90 days through the conversion relay. Each is stored as a Purchase conversion and forwarded to the profile&#39;s ad platforms when &#x60;reportToAds&#x60; is on.  Each call sends up to 50 and skips deals Zernio already holds, so calling again goes on with the rest. &#x60;remaining&#x60; says how many are left. A deal that fails is picked again on the next call, so stop when a call sends none.  Returns &#x60;relay_off&#x60; when the conversion relay is off (&#x60;updateGohighlevelSettings&#x60;). Needs a read-write key.
 
 ### Example
 
@@ -4566,7 +4566,7 @@ public class Example {
         bearerAuth.setBearerToken("BEARER TOKEN");
 
         AccountsApi apiInstance = new AccountsApi(defaultClient);
-        String accountId = "accountId_example"; // String | The HighLevel account id from `listAccounts`.
+        String accountId = "accountId_example"; // String | The LeadConnector account id from `listAccounts`.
         try {
             ApiResponse<SendGohighlevelPastWonDeals200Response> response = apiInstance.sendGohighlevelPastWonDealsWithHttpInfo(accountId);
             System.out.println("Status code: " + response.getStatusCode());
@@ -4588,7 +4588,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **accountId** | **String**| The HighLevel account id from &#x60;listAccounts&#x60;. | |
+| **accountId** | **String**| The LeadConnector account id from &#x60;listAccounts&#x60;. | |
 
 ### Return type
 
@@ -4619,9 +4619,9 @@ ApiResponse<[**SendGohighlevelPastWonDeals200Response**](SendGohighlevelPastWonD
 
 > StartGohighlevelAudienceSync201Response startGohighlevelAudienceSync(accountId, startGohighlevelAudienceSyncRequest)
 
-Sync a HighLevel tag to ad audiences
+Sync a LeadConnector tag to ad audiences
 
-Keep every HighLevel contact with a tag as a customer list audience on one or more Meta or Reddit ad accounts of the profile. Take &#x60;targets&#x60; from &#x60;targetChoices&#x60; of &#x60;listGohighlevelAudienceSyncs&#x60;.  Zernio creates one audience per ad account and fills it within a few minutes. A contact joins or leaves as soon as the tag is added to or removed from it, and every 6 hours Zernio re-reads the tag. Emails and phones are hashed before upload.  A tag syncs once per sub-account; stop it to change its ad accounts. Needs a read-write key.
+Keep every LeadConnector contact with a tag as a customer list audience on one or more Meta or Reddit ad accounts of the profile. Take &#x60;targets&#x60; from &#x60;targetChoices&#x60; of &#x60;listGohighlevelAudienceSyncs&#x60;.  Zernio creates one audience per ad account and fills it within a few minutes. A contact joins or leaves as soon as the tag is added to or removed from it, and every 6 hours Zernio re-reads the tag. Emails and phones are hashed before upload.  A tag syncs once per sub-account; stop it to change its ad accounts. Needs a read-write key.
 
 ### Example
 
@@ -4644,7 +4644,7 @@ public class Example {
         bearerAuth.setBearerToken("BEARER TOKEN");
 
         AccountsApi apiInstance = new AccountsApi(defaultClient);
-        String accountId = "accountId_example"; // String | The HighLevel account id from `listAccounts`.
+        String accountId = "accountId_example"; // String | The LeadConnector account id from `listAccounts`.
         StartGohighlevelAudienceSyncRequest startGohighlevelAudienceSyncRequest = new StartGohighlevelAudienceSyncRequest(); // StartGohighlevelAudienceSyncRequest | 
         try {
             StartGohighlevelAudienceSync201Response result = apiInstance.startGohighlevelAudienceSync(accountId, startGohighlevelAudienceSyncRequest);
@@ -4665,7 +4665,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **accountId** | **String**| The HighLevel account id from &#x60;listAccounts&#x60;. | |
+| **accountId** | **String**| The LeadConnector account id from &#x60;listAccounts&#x60;. | |
 | **startGohighlevelAudienceSyncRequest** | [**StartGohighlevelAudienceSyncRequest**](StartGohighlevelAudienceSyncRequest.md)|  | |
 
 ### Return type
@@ -4696,9 +4696,9 @@ public class Example {
 
 > ApiResponse<StartGohighlevelAudienceSync201Response> startGohighlevelAudienceSync startGohighlevelAudienceSyncWithHttpInfo(accountId, startGohighlevelAudienceSyncRequest)
 
-Sync a HighLevel tag to ad audiences
+Sync a LeadConnector tag to ad audiences
 
-Keep every HighLevel contact with a tag as a customer list audience on one or more Meta or Reddit ad accounts of the profile. Take &#x60;targets&#x60; from &#x60;targetChoices&#x60; of &#x60;listGohighlevelAudienceSyncs&#x60;.  Zernio creates one audience per ad account and fills it within a few minutes. A contact joins or leaves as soon as the tag is added to or removed from it, and every 6 hours Zernio re-reads the tag. Emails and phones are hashed before upload.  A tag syncs once per sub-account; stop it to change its ad accounts. Needs a read-write key.
+Keep every LeadConnector contact with a tag as a customer list audience on one or more Meta or Reddit ad accounts of the profile. Take &#x60;targets&#x60; from &#x60;targetChoices&#x60; of &#x60;listGohighlevelAudienceSyncs&#x60;.  Zernio creates one audience per ad account and fills it within a few minutes. A contact joins or leaves as soon as the tag is added to or removed from it, and every 6 hours Zernio re-reads the tag. Emails and phones are hashed before upload.  A tag syncs once per sub-account; stop it to change its ad accounts. Needs a read-write key.
 
 ### Example
 
@@ -4722,7 +4722,7 @@ public class Example {
         bearerAuth.setBearerToken("BEARER TOKEN");
 
         AccountsApi apiInstance = new AccountsApi(defaultClient);
-        String accountId = "accountId_example"; // String | The HighLevel account id from `listAccounts`.
+        String accountId = "accountId_example"; // String | The LeadConnector account id from `listAccounts`.
         StartGohighlevelAudienceSyncRequest startGohighlevelAudienceSyncRequest = new StartGohighlevelAudienceSyncRequest(); // StartGohighlevelAudienceSyncRequest | 
         try {
             ApiResponse<StartGohighlevelAudienceSync201Response> response = apiInstance.startGohighlevelAudienceSyncWithHttpInfo(accountId, startGohighlevelAudienceSyncRequest);
@@ -4745,7 +4745,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **accountId** | **String**| The HighLevel account id from &#x60;listAccounts&#x60;. | |
+| **accountId** | **String**| The LeadConnector account id from &#x60;listAccounts&#x60;. | |
 | **startGohighlevelAudienceSyncRequest** | [**StartGohighlevelAudienceSyncRequest**](StartGohighlevelAudienceSyncRequest.md)|  | |
 
 ### Return type
@@ -4777,7 +4777,7 @@ ApiResponse<[**StartGohighlevelAudienceSync201Response**](StartGohighlevelAudien
 
 > DeleteAccountGroup200Response stopGohighlevelAudienceSync(accountId, syncId)
 
-Stop a HighLevel tag audience sync
+Stop a LeadConnector tag audience sync
 
 Stop keeping a tag in sync. Its audiences stay on the ad accounts with their current members, so running ads keep their targeting; delete an audience with &#x60;deleteAdAudience&#x60;. Needs a read-write key.
 
@@ -4802,7 +4802,7 @@ public class Example {
         bearerAuth.setBearerToken("BEARER TOKEN");
 
         AccountsApi apiInstance = new AccountsApi(defaultClient);
-        String accountId = "accountId_example"; // String | The HighLevel account id from `listAccounts`.
+        String accountId = "accountId_example"; // String | The LeadConnector account id from `listAccounts`.
         String syncId = "syncId_example"; // String | The sync id from `listGohighlevelAudienceSyncs`.
         try {
             DeleteAccountGroup200Response result = apiInstance.stopGohighlevelAudienceSync(accountId, syncId);
@@ -4823,7 +4823,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **accountId** | **String**| The HighLevel account id from &#x60;listAccounts&#x60;. | |
+| **accountId** | **String**| The LeadConnector account id from &#x60;listAccounts&#x60;. | |
 | **syncId** | **String**| The sync id from &#x60;listGohighlevelAudienceSyncs&#x60;. | |
 
 ### Return type
@@ -4854,7 +4854,7 @@ public class Example {
 
 > ApiResponse<DeleteAccountGroup200Response> stopGohighlevelAudienceSync stopGohighlevelAudienceSyncWithHttpInfo(accountId, syncId)
 
-Stop a HighLevel tag audience sync
+Stop a LeadConnector tag audience sync
 
 Stop keeping a tag in sync. Its audiences stay on the ad accounts with their current members, so running ads keep their targeting; delete an audience with &#x60;deleteAdAudience&#x60;. Needs a read-write key.
 
@@ -4880,7 +4880,7 @@ public class Example {
         bearerAuth.setBearerToken("BEARER TOKEN");
 
         AccountsApi apiInstance = new AccountsApi(defaultClient);
-        String accountId = "accountId_example"; // String | The HighLevel account id from `listAccounts`.
+        String accountId = "accountId_example"; // String | The LeadConnector account id from `listAccounts`.
         String syncId = "syncId_example"; // String | The sync id from `listGohighlevelAudienceSyncs`.
         try {
             ApiResponse<DeleteAccountGroup200Response> response = apiInstance.stopGohighlevelAudienceSyncWithHttpInfo(accountId, syncId);
@@ -4903,7 +4903,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **accountId** | **String**| The HighLevel account id from &#x60;listAccounts&#x60;. | |
+| **accountId** | **String**| The LeadConnector account id from &#x60;listAccounts&#x60;. | |
 | **syncId** | **String**| The sync id from &#x60;listGohighlevelAudienceSyncs&#x60;. | |
 
 ### Return type
@@ -5397,9 +5397,9 @@ ApiResponse<[**UpdatePaddleSettings200Response**](UpdatePaddleSettings200Respons
 
 > UpdateGohighlevelSettings200Response updateGohighlevelSettings(accountId, updateGohighlevelSettingsRequest)
 
-Update HighLevel account settings
+Update LeadConnector account settings
 
-Turn the conversion relay, the write-back to HighLevel contacts, forwarding to the profile&#39;s ad platforms, contact sync, conversation logging, delivery marks or the ad lead sync on or off for a connected HighLevel sub-account. Send at least one field; omitted fields keep their value. Settings survive reconnecting the same sub-account.
+Turn the conversion relay, the write-back to LeadConnector contacts, forwarding to the profile&#39;s ad platforms, contact sync, conversation logging, delivery marks or the ad lead sync on or off for a connected LeadConnector sub-account. Send at least one field; omitted fields keep their value. Settings survive reconnecting the same sub-account.
 
 ### Example
 
@@ -5472,9 +5472,9 @@ public class Example {
 
 > ApiResponse<UpdateGohighlevelSettings200Response> updateGohighlevelSettings updateGohighlevelSettingsWithHttpInfo(accountId, updateGohighlevelSettingsRequest)
 
-Update HighLevel account settings
+Update LeadConnector account settings
 
-Turn the conversion relay, the write-back to HighLevel contacts, forwarding to the profile&#39;s ad platforms, contact sync, conversation logging, delivery marks or the ad lead sync on or off for a connected HighLevel sub-account. Send at least one field; omitted fields keep their value. Settings survive reconnecting the same sub-account.
+Turn the conversion relay, the write-back to LeadConnector contacts, forwarding to the profile&#39;s ad platforms, contact sync, conversation logging, delivery marks or the ad lead sync on or off for a connected LeadConnector sub-account. Send at least one field; omitted fields keep their value. Settings survive reconnecting the same sub-account.
 
 ### Example
 
@@ -6627,7 +6627,7 @@ ApiResponse<[**UpdatePaddleSettings200Response**](UpdatePaddleSettings200Respons
 
 > GohighlevelFunnelTracking verifyGohighlevelFunnelTracking(accountId, verifyGohighlevelFunnelTrackingRequest)
 
-Check the Zernio tag on a HighLevel funnel page
+Check the Zernio tag on a LeadConnector funnel page
 
 Load a live funnel or website page and report whether it carries the sub-account&#39;s Zernio tag. A page that does adds its domain to the tag&#39;s domains, so visits there are tied to the contacts who fill its forms.  Returns the same funnel tracking state as &#x60;getGohighlevelFunnelTracking&#x60;, with &#x60;verified&#x60; set. Needs a read-write key.
 
@@ -6652,7 +6652,7 @@ public class Example {
         bearerAuth.setBearerToken("BEARER TOKEN");
 
         AccountsApi apiInstance = new AccountsApi(defaultClient);
-        String accountId = "accountId_example"; // String | The HighLevel account id from `listAccounts`.
+        String accountId = "accountId_example"; // String | The LeadConnector account id from `listAccounts`.
         VerifyGohighlevelFunnelTrackingRequest verifyGohighlevelFunnelTrackingRequest = new VerifyGohighlevelFunnelTrackingRequest(); // VerifyGohighlevelFunnelTrackingRequest | 
         try {
             GohighlevelFunnelTracking result = apiInstance.verifyGohighlevelFunnelTracking(accountId, verifyGohighlevelFunnelTrackingRequest);
@@ -6673,7 +6673,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **accountId** | **String**| The HighLevel account id from &#x60;listAccounts&#x60;. | |
+| **accountId** | **String**| The LeadConnector account id from &#x60;listAccounts&#x60;. | |
 | **verifyGohighlevelFunnelTrackingRequest** | [**VerifyGohighlevelFunnelTrackingRequest**](VerifyGohighlevelFunnelTrackingRequest.md)|  | |
 
 ### Return type
@@ -6703,7 +6703,7 @@ public class Example {
 
 > ApiResponse<GohighlevelFunnelTracking> verifyGohighlevelFunnelTracking verifyGohighlevelFunnelTrackingWithHttpInfo(accountId, verifyGohighlevelFunnelTrackingRequest)
 
-Check the Zernio tag on a HighLevel funnel page
+Check the Zernio tag on a LeadConnector funnel page
 
 Load a live funnel or website page and report whether it carries the sub-account&#39;s Zernio tag. A page that does adds its domain to the tag&#39;s domains, so visits there are tied to the contacts who fill its forms.  Returns the same funnel tracking state as &#x60;getGohighlevelFunnelTracking&#x60;, with &#x60;verified&#x60; set. Needs a read-write key.
 
@@ -6729,7 +6729,7 @@ public class Example {
         bearerAuth.setBearerToken("BEARER TOKEN");
 
         AccountsApi apiInstance = new AccountsApi(defaultClient);
-        String accountId = "accountId_example"; // String | The HighLevel account id from `listAccounts`.
+        String accountId = "accountId_example"; // String | The LeadConnector account id from `listAccounts`.
         VerifyGohighlevelFunnelTrackingRequest verifyGohighlevelFunnelTrackingRequest = new VerifyGohighlevelFunnelTrackingRequest(); // VerifyGohighlevelFunnelTrackingRequest | 
         try {
             ApiResponse<GohighlevelFunnelTracking> response = apiInstance.verifyGohighlevelFunnelTrackingWithHttpInfo(accountId, verifyGohighlevelFunnelTrackingRequest);
@@ -6752,7 +6752,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **accountId** | **String**| The HighLevel account id from &#x60;listAccounts&#x60;. | |
+| **accountId** | **String**| The LeadConnector account id from &#x60;listAccounts&#x60;. | |
 | **verifyGohighlevelFunnelTrackingRequest** | [**VerifyGohighlevelFunnelTrackingRequest**](VerifyGohighlevelFunnelTrackingRequest.md)|  | |
 
 ### Return type

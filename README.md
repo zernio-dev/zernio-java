@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261202.130152
+- API version: 1.20261202.132548
 
-- Build date: 2026-12-02T13:21:24.911539471Z[Etc/UTC]
+- Build date: 2026-12-02T13:46:09.527656037Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.20261202.130152</version>
+  <version>1.20261202.132548</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.20261202.130152"
+compile "dev.zernio:zernio-sdk:1.20261202.132548"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.20261202.130152.jar`
+- `target/zernio-sdk-1.20261202.132548.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -199,10 +199,10 @@ Class | Method | HTTP request | Description
 *AccountsApi* | [**getChargebeeSettingsWithHttpInfo**](docs/AccountsApi.md#getChargebeeSettingsWithHttpInfo) | **GET** /v1/accounts/{accountId}/chargebee-settings | Get Chargebee sales settings
 *AccountsApi* | [**getFollowerStats**](docs/AccountsApi.md#getFollowerStats) | **GET** /v1/accounts/follower-stats | Get follower stats
 *AccountsApi* | [**getFollowerStatsWithHttpInfo**](docs/AccountsApi.md#getFollowerStatsWithHttpInfo) | **GET** /v1/accounts/follower-stats | Get follower stats
-*AccountsApi* | [**getGohighlevelFunnelTracking**](docs/AccountsApi.md#getGohighlevelFunnelTracking) | **GET** /v1/accounts/{accountId}/gohighlevel-funnel-tracking | Get HighLevel funnel tracking
-*AccountsApi* | [**getGohighlevelFunnelTrackingWithHttpInfo**](docs/AccountsApi.md#getGohighlevelFunnelTrackingWithHttpInfo) | **GET** /v1/accounts/{accountId}/gohighlevel-funnel-tracking | Get HighLevel funnel tracking
-*AccountsApi* | [**getGohighlevelSettings**](docs/AccountsApi.md#getGohighlevelSettings) | **GET** /v1/accounts/{accountId}/gohighlevel-settings | Get HighLevel account settings
-*AccountsApi* | [**getGohighlevelSettingsWithHttpInfo**](docs/AccountsApi.md#getGohighlevelSettingsWithHttpInfo) | **GET** /v1/accounts/{accountId}/gohighlevel-settings | Get HighLevel account settings
+*AccountsApi* | [**getGohighlevelFunnelTracking**](docs/AccountsApi.md#getGohighlevelFunnelTracking) | **GET** /v1/accounts/{accountId}/gohighlevel-funnel-tracking | Get LeadConnector funnel tracking
+*AccountsApi* | [**getGohighlevelFunnelTrackingWithHttpInfo**](docs/AccountsApi.md#getGohighlevelFunnelTrackingWithHttpInfo) | **GET** /v1/accounts/{accountId}/gohighlevel-funnel-tracking | Get LeadConnector funnel tracking
+*AccountsApi* | [**getGohighlevelSettings**](docs/AccountsApi.md#getGohighlevelSettings) | **GET** /v1/accounts/{accountId}/gohighlevel-settings | Get LeadConnector account settings
+*AccountsApi* | [**getGohighlevelSettingsWithHttpInfo**](docs/AccountsApi.md#getGohighlevelSettingsWithHttpInfo) | **GET** /v1/accounts/{accountId}/gohighlevel-settings | Get LeadConnector account settings
 *AccountsApi* | [**getHubSpotSettings**](docs/AccountsApi.md#getHubSpotSettings) | **GET** /v1/accounts/{accountId}/hubspot-settings | Get HubSpot account settings
 *AccountsApi* | [**getHubSpotSettingsWithHttpInfo**](docs/AccountsApi.md#getHubSpotSettingsWithHttpInfo) | **GET** /v1/accounts/{accountId}/hubspot-settings | Get HubSpot account settings
 *AccountsApi* | [**getInstagramFollowStatus**](docs/AccountsApi.md#getInstagramFollowStatus) | **GET** /v1/accounts/{accountId}/follow-status/{userId} | Check whether an Instagram user follows the account
@@ -227,8 +227,8 @@ Class | Method | HTTP request | Description
 *AccountsApi* | [**listAccountsWithHttpInfo**](docs/AccountsApi.md#listAccountsWithHttpInfo) | **GET** /v1/accounts | List accounts
 *AccountsApi* | [**listBusinessPartners**](docs/AccountsApi.md#listBusinessPartners) | **GET** /v1/accounts/{accountId}/business-partners | List partner businesses of the Page
 *AccountsApi* | [**listBusinessPartnersWithHttpInfo**](docs/AccountsApi.md#listBusinessPartnersWithHttpInfo) | **GET** /v1/accounts/{accountId}/business-partners | List partner businesses of the Page
-*AccountsApi* | [**listGohighlevelAudienceSyncs**](docs/AccountsApi.md#listGohighlevelAudienceSyncs) | **GET** /v1/accounts/{accountId}/gohighlevel-audiences | List HighLevel tag audience syncs
-*AccountsApi* | [**listGohighlevelAudienceSyncsWithHttpInfo**](docs/AccountsApi.md#listGohighlevelAudienceSyncsWithHttpInfo) | **GET** /v1/accounts/{accountId}/gohighlevel-audiences | List HighLevel tag audience syncs
+*AccountsApi* | [**listGohighlevelAudienceSyncs**](docs/AccountsApi.md#listGohighlevelAudienceSyncs) | **GET** /v1/accounts/{accountId}/gohighlevel-audiences | List LeadConnector tag audience syncs
+*AccountsApi* | [**listGohighlevelAudienceSyncsWithHttpInfo**](docs/AccountsApi.md#listGohighlevelAudienceSyncsWithHttpInfo) | **GET** /v1/accounts/{accountId}/gohighlevel-audiences | List LeadConnector tag audience syncs
 *AccountsApi* | [**listHubSpotContactProperties**](docs/AccountsApi.md#listHubSpotContactProperties) | **GET** /v1/accounts/{accountId}/hubspot-settings/contact-properties | List HubSpot contact properties
 *AccountsApi* | [**listHubSpotContactPropertiesWithHttpInfo**](docs/AccountsApi.md#listHubSpotContactPropertiesWithHttpInfo) | **GET** /v1/accounts/{accountId}/hubspot-settings/contact-properties | List HubSpot contact properties
 *AccountsApi* | [**listTikTokCommercialMusic**](docs/AccountsApi.md#listTikTokCommercialMusic) | **GET** /v1/accounts/{accountId}/tiktok/commercial-music | List trending commercial music
@@ -239,20 +239,20 @@ Class | Method | HTTP request | Description
 *AccountsApi* | [**revokeBusinessPartnerWithHttpInfo**](docs/AccountsApi.md#revokeBusinessPartnerWithHttpInfo) | **DELETE** /v1/accounts/{accountId}/business-partners | Revoke a partner business from the Page
 *AccountsApi* | [**searchTikTokLocations**](docs/AccountsApi.md#searchTikTokLocations) | **GET** /v1/accounts/{accountId}/tiktok/locations | Search TikTok location tags
 *AccountsApi* | [**searchTikTokLocationsWithHttpInfo**](docs/AccountsApi.md#searchTikTokLocationsWithHttpInfo) | **GET** /v1/accounts/{accountId}/tiktok/locations | Search TikTok location tags
-*AccountsApi* | [**sendGohighlevelPastWonDeals**](docs/AccountsApi.md#sendGohighlevelPastWonDeals) | **POST** /v1/accounts/{accountId}/gohighlevel-won-deals-backfill | Send past HighLevel won deals as conversions
-*AccountsApi* | [**sendGohighlevelPastWonDealsWithHttpInfo**](docs/AccountsApi.md#sendGohighlevelPastWonDealsWithHttpInfo) | **POST** /v1/accounts/{accountId}/gohighlevel-won-deals-backfill | Send past HighLevel won deals as conversions
-*AccountsApi* | [**startGohighlevelAudienceSync**](docs/AccountsApi.md#startGohighlevelAudienceSync) | **POST** /v1/accounts/{accountId}/gohighlevel-audiences | Sync a HighLevel tag to ad audiences
-*AccountsApi* | [**startGohighlevelAudienceSyncWithHttpInfo**](docs/AccountsApi.md#startGohighlevelAudienceSyncWithHttpInfo) | **POST** /v1/accounts/{accountId}/gohighlevel-audiences | Sync a HighLevel tag to ad audiences
-*AccountsApi* | [**stopGohighlevelAudienceSync**](docs/AccountsApi.md#stopGohighlevelAudienceSync) | **DELETE** /v1/accounts/{accountId}/gohighlevel-audiences/{syncId} | Stop a HighLevel tag audience sync
-*AccountsApi* | [**stopGohighlevelAudienceSyncWithHttpInfo**](docs/AccountsApi.md#stopGohighlevelAudienceSyncWithHttpInfo) | **DELETE** /v1/accounts/{accountId}/gohighlevel-audiences/{syncId} | Stop a HighLevel tag audience sync
+*AccountsApi* | [**sendGohighlevelPastWonDeals**](docs/AccountsApi.md#sendGohighlevelPastWonDeals) | **POST** /v1/accounts/{accountId}/gohighlevel-won-deals-backfill | Send past LeadConnector won deals as conversions
+*AccountsApi* | [**sendGohighlevelPastWonDealsWithHttpInfo**](docs/AccountsApi.md#sendGohighlevelPastWonDealsWithHttpInfo) | **POST** /v1/accounts/{accountId}/gohighlevel-won-deals-backfill | Send past LeadConnector won deals as conversions
+*AccountsApi* | [**startGohighlevelAudienceSync**](docs/AccountsApi.md#startGohighlevelAudienceSync) | **POST** /v1/accounts/{accountId}/gohighlevel-audiences | Sync a LeadConnector tag to ad audiences
+*AccountsApi* | [**startGohighlevelAudienceSyncWithHttpInfo**](docs/AccountsApi.md#startGohighlevelAudienceSyncWithHttpInfo) | **POST** /v1/accounts/{accountId}/gohighlevel-audiences | Sync a LeadConnector tag to ad audiences
+*AccountsApi* | [**stopGohighlevelAudienceSync**](docs/AccountsApi.md#stopGohighlevelAudienceSync) | **DELETE** /v1/accounts/{accountId}/gohighlevel-audiences/{syncId} | Stop a LeadConnector tag audience sync
+*AccountsApi* | [**stopGohighlevelAudienceSyncWithHttpInfo**](docs/AccountsApi.md#stopGohighlevelAudienceSyncWithHttpInfo) | **DELETE** /v1/accounts/{accountId}/gohighlevel-audiences/{syncId} | Stop a LeadConnector tag audience sync
 *AccountsApi* | [**updateAccount**](docs/AccountsApi.md#updateAccount) | **PUT** /v1/accounts/{accountId} | Update account
 *AccountsApi* | [**updateAccountWithHttpInfo**](docs/AccountsApi.md#updateAccountWithHttpInfo) | **PUT** /v1/accounts/{accountId} | Update account
 *AccountsApi* | [**updateBlueskySettings**](docs/AccountsApi.md#updateBlueskySettings) | **PATCH** /v1/accounts/{accountId}/bluesky-settings | Update Bluesky account settings
 *AccountsApi* | [**updateBlueskySettingsWithHttpInfo**](docs/AccountsApi.md#updateBlueskySettingsWithHttpInfo) | **PATCH** /v1/accounts/{accountId}/bluesky-settings | Update Bluesky account settings
 *AccountsApi* | [**updateChargebeeSettings**](docs/AccountsApi.md#updateChargebeeSettings) | **PATCH** /v1/accounts/{accountId}/chargebee-settings | Update Chargebee sales settings
 *AccountsApi* | [**updateChargebeeSettingsWithHttpInfo**](docs/AccountsApi.md#updateChargebeeSettingsWithHttpInfo) | **PATCH** /v1/accounts/{accountId}/chargebee-settings | Update Chargebee sales settings
-*AccountsApi* | [**updateGohighlevelSettings**](docs/AccountsApi.md#updateGohighlevelSettings) | **PATCH** /v1/accounts/{accountId}/gohighlevel-settings | Update HighLevel account settings
-*AccountsApi* | [**updateGohighlevelSettingsWithHttpInfo**](docs/AccountsApi.md#updateGohighlevelSettingsWithHttpInfo) | **PATCH** /v1/accounts/{accountId}/gohighlevel-settings | Update HighLevel account settings
+*AccountsApi* | [**updateGohighlevelSettings**](docs/AccountsApi.md#updateGohighlevelSettings) | **PATCH** /v1/accounts/{accountId}/gohighlevel-settings | Update LeadConnector account settings
+*AccountsApi* | [**updateGohighlevelSettingsWithHttpInfo**](docs/AccountsApi.md#updateGohighlevelSettingsWithHttpInfo) | **PATCH** /v1/accounts/{accountId}/gohighlevel-settings | Update LeadConnector account settings
 *AccountsApi* | [**updateHubSpotSettings**](docs/AccountsApi.md#updateHubSpotSettings) | **PATCH** /v1/accounts/{accountId}/hubspot-settings | Update HubSpot account settings
 *AccountsApi* | [**updateHubSpotSettingsWithHttpInfo**](docs/AccountsApi.md#updateHubSpotSettingsWithHttpInfo) | **PATCH** /v1/accounts/{accountId}/hubspot-settings | Update HubSpot account settings
 *AccountsApi* | [**updatePaddleSettings**](docs/AccountsApi.md#updatePaddleSettings) | **PATCH** /v1/accounts/{accountId}/paddle-settings | Update Paddle sales settings
@@ -267,8 +267,8 @@ Class | Method | HTTP request | Description
 *AccountsApi* | [**updateStripeSettingsWithHttpInfo**](docs/AccountsApi.md#updateStripeSettingsWithHttpInfo) | **PATCH** /v1/accounts/{accountId}/stripe-settings | Update Stripe account settings
 *AccountsApi* | [**updateWhopSettings**](docs/AccountsApi.md#updateWhopSettings) | **PATCH** /v1/accounts/{accountId}/whop-settings | Update Whop sales settings
 *AccountsApi* | [**updateWhopSettingsWithHttpInfo**](docs/AccountsApi.md#updateWhopSettingsWithHttpInfo) | **PATCH** /v1/accounts/{accountId}/whop-settings | Update Whop sales settings
-*AccountsApi* | [**verifyGohighlevelFunnelTracking**](docs/AccountsApi.md#verifyGohighlevelFunnelTracking) | **POST** /v1/accounts/{accountId}/gohighlevel-funnel-tracking/verify | Check the Zernio tag on a HighLevel funnel page
-*AccountsApi* | [**verifyGohighlevelFunnelTrackingWithHttpInfo**](docs/AccountsApi.md#verifyGohighlevelFunnelTrackingWithHttpInfo) | **POST** /v1/accounts/{accountId}/gohighlevel-funnel-tracking/verify | Check the Zernio tag on a HighLevel funnel page
+*AccountsApi* | [**verifyGohighlevelFunnelTracking**](docs/AccountsApi.md#verifyGohighlevelFunnelTracking) | **POST** /v1/accounts/{accountId}/gohighlevel-funnel-tracking/verify | Check the Zernio tag on a LeadConnector funnel page
+*AccountsApi* | [**verifyGohighlevelFunnelTrackingWithHttpInfo**](docs/AccountsApi.md#verifyGohighlevelFunnelTrackingWithHttpInfo) | **POST** /v1/accounts/{accountId}/gohighlevel-funnel-tracking/verify | Check the Zernio tag on a LeadConnector funnel page
 *AdAccountsApi* | [**addAccountCallouts**](docs/AdAccountsApi.md#addAccountCallouts) | **POST** /v1/ads/accounts/callouts | Add account callouts
 *AdAccountsApi* | [**addAccountCalloutsWithHttpInfo**](docs/AdAccountsApi.md#addAccountCalloutsWithHttpInfo) | **POST** /v1/ads/accounts/callouts | Add account callouts
 *AdAccountsApi* | [**addAccountSitelinks**](docs/AdAccountsApi.md#addAccountSitelinks) | **POST** /v1/ads/accounts/sitelinks | Add account sitelinks
@@ -1433,8 +1433,8 @@ Class | Method | HTTP request | Description
 *ConnectApi* | [**getFacebookPagesWithHttpInfo**](docs/ConnectApi.md#getFacebookPagesWithHttpInfo) | **GET** /v1/accounts/{accountId}/facebook-page | List Facebook pages
 *ConnectApi* | [**getGmbLocations**](docs/ConnectApi.md#getGmbLocations) | **GET** /v1/accounts/{accountId}/gmb-locations | List Google Business Profile locations
 *ConnectApi* | [**getGmbLocationsWithHttpInfo**](docs/ConnectApi.md#getGmbLocationsWithHttpInfo) | **GET** /v1/accounts/{accountId}/gmb-locations | List Google Business Profile locations
-*ConnectApi* | [**getGohighlevelConnectUrl**](docs/ConnectApi.md#getGohighlevelConnectUrl) | **GET** /v1/connect/gohighlevel | Get HighLevel OAuth connect URL
-*ConnectApi* | [**getGohighlevelConnectUrlWithHttpInfo**](docs/ConnectApi.md#getGohighlevelConnectUrlWithHttpInfo) | **GET** /v1/connect/gohighlevel | Get HighLevel OAuth connect URL
+*ConnectApi* | [**getGohighlevelConnectUrl**](docs/ConnectApi.md#getGohighlevelConnectUrl) | **GET** /v1/connect/gohighlevel | Get LeadConnector OAuth connect URL
+*ConnectApi* | [**getGohighlevelConnectUrlWithHttpInfo**](docs/ConnectApi.md#getGohighlevelConnectUrlWithHttpInfo) | **GET** /v1/connect/gohighlevel | Get LeadConnector OAuth connect URL
 *ConnectApi* | [**getGoogleAnalyticsConnectUrl**](docs/ConnectApi.md#getGoogleAnalyticsConnectUrl) | **GET** /v1/connect/googleanalytics | Get Google Analytics OAuth connect URL
 *ConnectApi* | [**getGoogleAnalyticsConnectUrlWithHttpInfo**](docs/ConnectApi.md#getGoogleAnalyticsConnectUrlWithHttpInfo) | **GET** /v1/connect/googleanalytics | Get Google Analytics OAuth connect URL
 *ConnectApi* | [**getGoogleSearchConsoleConnectUrl**](docs/ConnectApi.md#getGoogleSearchConsoleConnectUrl) | **GET** /v1/connect/googlesearchconsole | Get Google Search Console OAuth connect URL
