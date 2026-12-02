@@ -911,7 +911,7 @@ ApiResponse<[**GetTagNewAds200Response**](GetTagNewAds200Response.md)>
 
 List Google conversion actions for formulas
 
-The Google Ads conversion actions that counted conversions on the ad accounts your key can see, by name. Each &#x60;id&#x60; is the one in the &#x60;google_*_&lt;id&gt;&#x60; keys a formula reads (see &#x60;PUT /v1/ads/campaign-results/metrics/{key}&#x60;).  An action appears after the account&#39;s next sync records a conversion for it. 
+The Google Ads conversion actions on the ad accounts your key can see, sorted by name: each account&#39;s enabled actions, plus any action whose conversions Zernio already synced. Each &#x60;id&#x60; is the one in the &#x60;google_*_&lt;id&gt;&#x60; keys a formula reads (see &#x60;PUT /v1/ads/campaign-results/metrics/{key}&#x60;).  Current actions are read from Google for at most 50 ad accounts and kept for up to 10 minutes. An account Google refuses is skipped. A formula shows an action&#39;s values after the account&#39;s next sync. 
 
 ### Example
 
@@ -978,7 +978,7 @@ This endpoint does not need any parameter.
 
 List Google conversion actions for formulas
 
-The Google Ads conversion actions that counted conversions on the ad accounts your key can see, by name. Each &#x60;id&#x60; is the one in the &#x60;google_*_&lt;id&gt;&#x60; keys a formula reads (see &#x60;PUT /v1/ads/campaign-results/metrics/{key}&#x60;).  An action appears after the account&#39;s next sync records a conversion for it. 
+The Google Ads conversion actions on the ad accounts your key can see, sorted by name: each account&#39;s enabled actions, plus any action whose conversions Zernio already synced. Each &#x60;id&#x60; is the one in the &#x60;google_*_&lt;id&gt;&#x60; keys a formula reads (see &#x60;PUT /v1/ads/campaign-results/metrics/{key}&#x60;).  Current actions are read from Google for at most 50 ad accounts and kept for up to 10 minutes. An account Google refuses is skipped. A formula shows an action&#39;s values after the account&#39;s next sync. 
 
 ### Example
 
