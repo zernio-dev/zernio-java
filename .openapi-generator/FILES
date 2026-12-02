@@ -2596,6 +2596,8 @@ docs/ListEventNames200ResponseNamesInner.md
 docs/ListEvents200Response.md
 docs/ListEvents200ResponseEventsInner.md
 docs/ListEvents200ResponseEventsInnerAllOfDeliveriesInner.md
+docs/ListExternalPosts200Response.md
+docs/ListExternalPosts200ResponsePostsInner.md
 docs/ListFacebookAlbums200Response.md
 docs/ListFacebookBlockedUsers200Response.md
 docs/ListFacebookPages200Response.md
@@ -7054,6 +7056,8 @@ src/main/java/dev/zernio/model/ListEventNames200ResponseNamesInner.java
 src/main/java/dev/zernio/model/ListEvents200Response.java
 src/main/java/dev/zernio/model/ListEvents200ResponseEventsInner.java
 src/main/java/dev/zernio/model/ListEvents200ResponseEventsInnerAllOfDeliveriesInner.java
+src/main/java/dev/zernio/model/ListExternalPosts200Response.java
+src/main/java/dev/zernio/model/ListExternalPosts200ResponsePostsInner.java
 src/main/java/dev/zernio/model/ListFacebookAlbums200Response.java
 src/main/java/dev/zernio/model/ListFacebookBlockedUsers200Response.java
 src/main/java/dev/zernio/model/ListFacebookPages200Response.java
@@ -8823,3 +8827,5 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/ListExternalPosts200ResponsePostsInnerTest.java
+src/test/java/dev/zernio/model/ListExternalPosts200ResponseTest.java

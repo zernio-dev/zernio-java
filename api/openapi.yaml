@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261202.150920
+  version: 1.20261202.154126
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -13210,6 +13210,82 @@ paths:
       x-content-type: application/json
       x-accepts:
       - application/json
+  /v1/external-posts:
+    get:
+      description: |
+        Lists the posts Zernio synced from one connected account, newest first, with each post's platform ids. Deleted posts are left out. About the last 12 months are kept per account.
+
+        Use `platformPostId` wherever an endpoint asks for the platform's post id, such as `platformPostId` on POST /v1/comment-automations. On Instagram it is the media id, not the code in an instagram.com link.
+
+        A post published a moment ago may not be listed yet: call POST /v1/posts/sync-external to fetch it on demand.
+      operationId: listExternalPosts
+      parameters:
+      - description: The connected account to list.
+        explode: true
+        in: query
+        name: accountId
+        required: true
+        schema:
+          type: string
+        style: form
+      - description: Page size. Values above 200 are treated as 200.
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 50
+          minimum: 1
+          type: integer
+        style: form
+      - description: 1-based page number.
+        explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 1
+          minimum: 1
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              example:
+                posts:
+                - _id: 6720b1c4e8a9f0d2c3b4a5e7
+                  platform: instagram
+                  platformPostId: "17912345678901234"
+                  platformPostUrl: https://www.instagram.com/p/C1a2b3c4d5e/
+                  content: Spring collection is live
+                  publishedAt: 2026-11-28T10:00:00.000Z
+                  mediaType: image
+                  thumbnailUrl: https://example.com/thumb.jpg
+                  mediaProductType: FEED
+                pagination:
+                  page: 1
+                  limit: 50
+                  total: 1
+                  pages: 1
+              schema:
+                $ref: "#/components/schemas/listExternalPosts_200_response"
+          description: One page of synced posts
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+      security:
+      - bearerAuth: []
+      summary: List an account's synced posts
+      tags:
+      - Analytics
+      x-resource-group: publishing
+      x-oauth-scopes:
+      - posts:read
+      - posts:write
+      x-accepts:
+      - application/json
   /v1/posts/sync-external:
     post:
       description: |
@@ -14937,6 +15013,8 @@ paths:
         ### Idempotency
 
         Send an Idempotency-Key header to make retries safe. A retried create with the same key and body replays the original 201 (same _id) instead of conflicting.
+
+        While the first request is still running, a retry gets 409 with code idempotency_conflict and a Retry-After header, with no existingProfileId. Wait and retry.
       operationId: createProfile
       parameters:
       - $ref: "#/components/parameters/IdempotencyKeyHeader"
@@ -14982,9 +15060,11 @@ paths:
           description: "A profile with this name (code: profile_name_conflict) or\
             \ this externalId (code: profile_external_id_conflict) already exists;\
             \ details.existingProfileId carries the id of the existing profile. Also\
-            \ returned while a request with the same Idempotency-Key is still processing."
-          x-summary: "A profile with this name or external ID already exists, or the\
-            \ same idempotency key is still processing: use `details.existingProfileId`."
+            \ returned with code idempotency_conflict and Retry-After while a request\
+            \ with the same Idempotency-Key is still processing."
+          x-summary: "A profile with this name or external ID already exists (use\
+            \ `details.existingProfileId`), or the same idempotency key is still processing\
+            \ (`idempotency_conflict`)."
         "422":
           $ref: "#/components/responses/IdempotencyKeyReused"
       summary: Create profile
@@ -81799,7 +81879,7 @@ paths:
 
         **LinkedIn coverage.** Ads served after June 1 2023, worldwide, kept for a year after their last impression. EU-delivered ads carry impression ranges and the disclosed targeting facets.
 
-        Pages are capped at 25 ads (`limit` > 25 is a 400). `after` is the next offset.
+        LinkedIn pages are capped at 25 ads (`limit` > 25 is a 400), and `after` is the next offset. Meta takes up to 100, or 25 with `includeMedia`.
 
         ### Which params apply
 
@@ -81993,7 +82073,8 @@ paths:
           default: false
           type: boolean
         style: form
-      - description: Rows per page. LinkedIn accepts at most 25.
+      - description: "Rows per page, up to 100 on Meta. LinkedIn and `includeMedia=true`\
+          \ accept at most 25 (400 above that)."
         explode: true
         in: query
         name: limit
@@ -114856,35 +114937,6 @@ components:
         through Zernio). Returned by GET /v1/posts?source=external and
         POST /v1/posts/sync-external. Analytics are exposed separately via
         GET /v1/analytics?source=external.
-      example:
-        publishedAt: 2000-01-23T04:56:07.000+00:00
-        mediaType: mediaType
-        platform: platform
-        content: content
-        analytics:
-          shares: 5
-          engagementRate: 7.386281948385884
-          lastUpdated: 2000-01-23T04:56:07.000+00:00
-          comments: 5
-          saves: 2
-          reach: 2
-          clicks: 9
-          impressions: 4
-          views: 3
-          likes: 1
-          sends: 7
-        isSharedToFeed: true
-        mediaItems:
-        - "{}"
-        - "{}"
-        isAiGenerated: true
-        isOwner: true
-        platformPostUrl: platformPostUrl
-        mediaProductType: mediaProductType
-        mediaAudioType: mediaAudioType
-        platformPostId: platformPostId
-        thumbnailUrl: thumbnailUrl
-        upcomingStartAt: 2000-01-23T04:56:07.000+00:00
       properties:
         platform:
           description: "Platform the post belongs to (e.g. instagram, youtube, tiktok)"
@@ -131836,10 +131888,10 @@ components:
           type: string
     Pagination:
       example:
-        total: 2
-        pages: 7
-        limit: 5
-        page: 5
+        total: 1
+        pages: 1
+        limit: 7
+        page: 4
       properties:
         page:
           type: integer
@@ -139995,14 +140047,14 @@ components:
       example:
         hasAnalyticsAccess: true
         profileTotals:
-          key: 9
+          key: 5
         pagination:
-          total: 2
-          pages: 7
-          limit: 5
-          page: 5
+          total: 1
+          pages: 1
+          limit: 7
+          page: 4
         statusCounts:
-          all: 3
+          all: 5
           disconnected: 2
         warning: warning
         accounts:
@@ -140882,10 +140934,10 @@ components:
           platformAdAccountId: platformAdAccountId
           status: ""
         pagination:
-          total: 2
-          pages: 7
-          limit: 5
-          page: 5
+          total: 1
+          pages: 1
+          limit: 7
+          page: 4
         backfillPending: true
       properties:
         ads:
@@ -140985,10 +141037,10 @@ components:
           label: Qualified leads
           key: qualified_leads
         pagination:
-          total: 2
-          pages: 7
-          limit: 5
-          page: 5
+          total: 1
+          pages: 1
+          limit: 7
+          page: 4
         campaigns:
         - bidStrategy: ""
           platformCampaignId: platformCampaignId
@@ -166232,6 +166284,123 @@ components:
         details:
           description: Additional context about the rate limit
           type: object
+    listExternalPosts_200_response_posts_inner:
+      allOf:
+      - $ref: "#/components/schemas/ExternalPostSummary"
+      - properties:
+          _id:
+            description: Zernio id of the synced post.
+            type: string
+          contentNotRetained:
+            description: "True when the team does not retain content, so `content`\
+              \ is null."
+            type: boolean
+      example:
+        publishedAt: 2000-01-23T04:56:07.000+00:00
+        mediaType: mediaType
+        platform: platform
+        content: content
+        contentNotRetained: true
+        analytics:
+          shares: 1
+          engagementRate: 2.027123023002322
+          lastUpdated: 2000-01-23T04:56:07.000+00:00
+          comments: 6
+          saves: 5
+          reach: 9
+          clicks: 2
+          impressions: 3
+          views: 7
+          likes: 0
+          sends: 5
+        isSharedToFeed: true
+        mediaItems:
+        - "{}"
+        - "{}"
+        isAiGenerated: true
+        isOwner: true
+        platformPostUrl: platformPostUrl
+        mediaProductType: mediaProductType
+        _id: _id
+        mediaAudioType: mediaAudioType
+        platformPostId: platformPostId
+        thumbnailUrl: thumbnailUrl
+        upcomingStartAt: 2000-01-23T04:56:07.000+00:00
+    listExternalPosts_200_response:
+      example:
+        pagination:
+          total: 1
+          pages: 1
+          limit: 7
+          page: 4
+        posts:
+        - publishedAt: 2000-01-23T04:56:07.000+00:00
+          mediaType: mediaType
+          platform: platform
+          content: content
+          contentNotRetained: true
+          analytics:
+            shares: 1
+            engagementRate: 2.027123023002322
+            lastUpdated: 2000-01-23T04:56:07.000+00:00
+            comments: 6
+            saves: 5
+            reach: 9
+            clicks: 2
+            impressions: 3
+            views: 7
+            likes: 0
+            sends: 5
+          isSharedToFeed: true
+          mediaItems:
+          - "{}"
+          - "{}"
+          isAiGenerated: true
+          isOwner: true
+          platformPostUrl: platformPostUrl
+          mediaProductType: mediaProductType
+          _id: _id
+          mediaAudioType: mediaAudioType
+          platformPostId: platformPostId
+          thumbnailUrl: thumbnailUrl
+          upcomingStartAt: 2000-01-23T04:56:07.000+00:00
+        - publishedAt: 2000-01-23T04:56:07.000+00:00
+          mediaType: mediaType
+          platform: platform
+          content: content
+          contentNotRetained: true
+          analytics:
+            shares: 1
+            engagementRate: 2.027123023002322
+            lastUpdated: 2000-01-23T04:56:07.000+00:00
+            comments: 6
+            saves: 5
+            reach: 9
+            clicks: 2
+            impressions: 3
+            views: 7
+            likes: 0
+            sends: 5
+          isSharedToFeed: true
+          mediaItems:
+          - "{}"
+          - "{}"
+          isAiGenerated: true
+          isOwner: true
+          platformPostUrl: platformPostUrl
+          mediaProductType: mediaProductType
+          _id: _id
+          mediaAudioType: mediaAudioType
+          platformPostId: platformPostId
+          thumbnailUrl: thumbnailUrl
+          upcomingStartAt: 2000-01-23T04:56:07.000+00:00
+      properties:
+        posts:
+          items:
+            $ref: "#/components/schemas/listExternalPosts_200_response_posts_inner"
+          type: array
+        pagination:
+          $ref: "#/components/schemas/Pagination"
     syncExternalPosts_request:
       properties:
         accountId:
@@ -166277,62 +166446,8 @@ components:
         found: true
         post: ""
         posts:
-        - publishedAt: 2000-01-23T04:56:07.000+00:00
-          mediaType: mediaType
-          platform: platform
-          content: content
-          analytics:
-            shares: 5
-            engagementRate: 7.386281948385884
-            lastUpdated: 2000-01-23T04:56:07.000+00:00
-            comments: 5
-            saves: 2
-            reach: 2
-            clicks: 9
-            impressions: 4
-            views: 3
-            likes: 1
-            sends: 7
-          isSharedToFeed: true
-          mediaItems:
-          - "{}"
-          - "{}"
-          isAiGenerated: true
-          isOwner: true
-          platformPostUrl: platformPostUrl
-          mediaProductType: mediaProductType
-          mediaAudioType: mediaAudioType
-          platformPostId: platformPostId
-          thumbnailUrl: thumbnailUrl
-          upcomingStartAt: 2000-01-23T04:56:07.000+00:00
-        - publishedAt: 2000-01-23T04:56:07.000+00:00
-          mediaType: mediaType
-          platform: platform
-          content: content
-          analytics:
-            shares: 5
-            engagementRate: 7.386281948385884
-            lastUpdated: 2000-01-23T04:56:07.000+00:00
-            comments: 5
-            saves: 2
-            reach: 2
-            clicks: 9
-            impressions: 4
-            views: 3
-            likes: 1
-            sends: 7
-          isSharedToFeed: true
-          mediaItems:
-          - "{}"
-          - "{}"
-          isAiGenerated: true
-          isOwner: true
-          platformPostUrl: platformPostUrl
-          mediaProductType: mediaProductType
-          mediaAudioType: mediaAudioType
-          platformPostId: platformPostId
-          thumbnailUrl: thumbnailUrl
-          upcomingStartAt: 2000-01-23T04:56:07.000+00:00
+        - ""
+        - ""
       properties:
         synced:
           $ref: "#/components/schemas/syncExternalPosts_200_response_synced"
@@ -166348,7 +166463,9 @@ components:
           description: The account's recent external posts. Present only when no locator
             was provided.
           items:
-            $ref: "#/components/schemas/ExternalPostSummary"
+            allOf:
+            - $ref: "#/components/schemas/ExternalPostSummary"
+            nullable: true
           type: array
     updatePost_request_platforms_inner:
       properties:
@@ -187318,7 +187435,8 @@ components:
         replyMarkup:
           $ref: "#/components/schemas/sendInboxMessage_request_replyMarkup"
         messagingType:
-          description: Facebook messaging type. Required when using messageTag.
+          description: Facebook messaging type. Send MESSAGE_TAG with messageTag on
+            Facebook. Instagram ignores it and needs only messageTag.
           enum:
           - RESPONSE
           - UPDATE
@@ -187388,10 +187506,22 @@ components:
             body)
           type: string
         messagingType:
-          description: "Messaging type (Facebook only). RESPONSE, UPDATE, or MESSAGE_TAG."
+          description: Facebook messaging type. Send MESSAGE_TAG with messageTag on
+            Facebook. Instagram ignores it and needs only messageTag.
+          enum:
+          - RESPONSE
+          - UPDATE
+          - MESSAGE_TAG
           type: string
         messageTag:
-          description: Message tag (requires messagingType MESSAGE_TAG)
+          description: "Facebook and Instagram. HUMAN_AGENT replies after the 24h\
+            \ window, up to 7 days after the last message, for replies typed by a\
+            \ person only. Same as the application/json field."
+          enum:
+          - CONFIRMED_EVENT_UPDATE
+          - POST_PURCHASE_UPDATE
+          - ACCOUNT_UPDATE
+          - HUMAN_AGENT
           type: string
         replyTo:
           description: |
@@ -205588,9 +205718,19 @@ components:
             hideComment: true
           platformPostId: platformPostId
         success: true
+        warnings:
+        - warnings
+        - warnings
       properties:
         success:
           type: boolean
+        warnings:
+          description: "Settings saved on the automation that will not take effect,\
+            \ such as actions.likeComment on Instagram, where Meta keeps liking comments\
+            \ in limited release. Present only when there is one."
+          items:
+            type: string
+          type: array
         automation:
           $ref: "#/components/schemas/createCommentAutomation_200_response_automation"
     getCommentAutomation_200_response_automation:
@@ -206379,9 +206519,19 @@ components:
           matchMode: exact
           updatedAt: 2000-01-23T04:56:07.000+00:00
         success: true
+        warnings:
+        - warnings
+        - warnings
       properties:
         success:
           type: boolean
+        warnings:
+          description: "Settings saved on the automation that will not take effect,\
+            \ such as actions.likeComment on Instagram, where Meta keeps liking comments\
+            \ in limited release. Present only when there is one."
+          items:
+            type: string
+          type: array
         automation:
           $ref: "#/components/schemas/updateCommentAutomation_200_response_automation"
     listCommentAutomationLogs_200_response_misses_samples_inner:
@@ -206876,10 +207026,10 @@ components:
           platformAdAccountId: platformAdAccountId
           status: ""
         pagination:
-          total: 2
-          pages: 7
-          limit: 5
-          page: 5
+          total: 1
+          pages: 1
+          limit: 7
+          page: 4
         backfillPending: true
     getAdsSearchTerms_200_response_data_inner:
       example:
@@ -207671,10 +207821,10 @@ components:
     listAdKeywords_200_response:
       example:
         pagination:
-          total: 2
-          pages: 7
-          limit: 5
-          page: 5
+          total: 1
+          pages: 1
+          limit: 7
+          page: 4
         keywords:
         - adSetName: adSetName
           adAccountId: adAccountId
@@ -212948,10 +213098,10 @@ components:
     listAdCampaigns_200_response:
       example:
         pagination:
-          total: 2
-          pages: 7
-          limit: 5
-          page: 5
+          total: 1
+          pages: 1
+          limit: 7
+          page: 4
         campaigns:
         - bidStrategy: ""
           platformCampaignId: platformCampaignId
@@ -215145,10 +215295,10 @@ components:
     listAdSets_200_response:
       example:
         pagination:
-          total: 2
-          pages: 7
-          limit: 5
-          page: 5
+          total: 1
+          pages: 1
+          limit: 7
+          page: 4
         adSets:
         - bidStrategy: bidStrategy
           adSetName: adSetName
@@ -216392,10 +216542,10 @@ components:
           label: Qualified leads
           key: qualified_leads
         pagination:
-          total: 2
-          pages: 7
-          limit: 5
-          page: 5
+          total: 1
+          pages: 1
+          limit: 7
+          page: 4
         campaigns:
         - bidStrategy: ""
           platformCampaignId: platformCampaignId
@@ -255876,17 +256026,17 @@ components:
           the values just fetched. A LinkedIn re-import of the same post
           within about 15 seconds returns the stored record without metrics.
       example:
-        shares: 5
-        engagementRate: 7.386281948385884
+        shares: 1
+        engagementRate: 2.027123023002322
         lastUpdated: 2000-01-23T04:56:07.000+00:00
-        comments: 5
-        saves: 2
-        reach: 2
-        clicks: 9
-        impressions: 4
-        views: 3
-        likes: 1
-        sends: 7
+        comments: 6
+        saves: 5
+        reach: 9
+        clicks: 2
+        impressions: 3
+        views: 7
+        likes: 0
+        sends: 5
       properties:
         likes:
           type: integer
@@ -267417,7 +267567,7 @@ components:
       description: Only with includeStatusCounts=true. Counts over every filter of
         the request except status.
       example:
-        all: 3
+        all: 5
         disconnected: 2
       properties:
         all:

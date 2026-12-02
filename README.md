@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261202.150920
+- API version: 1.20261202.154126
 
-- Build date: 2026-12-02T15:35:35.219384635Z[Etc/UTC]
+- Build date: 2026-12-02T16:00:26.458128546Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.20261202.150920</version>
+  <version>1.20261202.154126</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.20261202.150920"
+compile "dev.zernio:zernio-sdk:1.20261202.154126"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.20261202.150920.jar`
+- `target/zernio-sdk-1.20261202.154126.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -813,6 +813,8 @@ Class | Method | HTTP request | Description
 *AnalyticsApi* | [**getYouTubeVideoRetentionWithHttpInfo**](docs/AnalyticsApi.md#getYouTubeVideoRetentionWithHttpInfo) | **GET** /v1/analytics/youtube/video-retention | Get YouTube video retention curve
 *AnalyticsApi* | [**inspectGoogleSearchConsoleUrl**](docs/AnalyticsApi.md#inspectGoogleSearchConsoleUrl) | **POST** /v1/analytics/googlesearchconsole/url-inspection | Inspect a URL in Google Search Console
 *AnalyticsApi* | [**inspectGoogleSearchConsoleUrlWithHttpInfo**](docs/AnalyticsApi.md#inspectGoogleSearchConsoleUrlWithHttpInfo) | **POST** /v1/analytics/googlesearchconsole/url-inspection | Inspect a URL in Google Search Console
+*AnalyticsApi* | [**listExternalPosts**](docs/AnalyticsApi.md#listExternalPosts) | **GET** /v1/external-posts | List an account&#39;s synced posts
+*AnalyticsApi* | [**listExternalPostsWithHttpInfo**](docs/AnalyticsApi.md#listExternalPostsWithHttpInfo) | **GET** /v1/external-posts | List an account&#39;s synced posts
 *AnalyticsApi* | [**listFacebookTaggedPosts**](docs/AnalyticsApi.md#listFacebookTaggedPosts) | **GET** /v1/accounts/{accountId}/facebook-tagged-posts | List the posts a Facebook Page is tagged in
 *AnalyticsApi* | [**listFacebookTaggedPostsWithHttpInfo**](docs/AnalyticsApi.md#listFacebookTaggedPostsWithHttpInfo) | **GET** /v1/accounts/{accountId}/facebook-tagged-posts | List the posts a Facebook Page is tagged in
 *AnalyticsApi* | [**listFacebookVisitorPosts**](docs/AnalyticsApi.md#listFacebookVisitorPosts) | **GET** /v1/accounts/{accountId}/facebook-visitor-posts | List visitor posts on a Facebook Page
@@ -5541,6 +5543,8 @@ Class | Method | HTTP request | Description
  - [ListEvents200Response](docs/ListEvents200Response.md)
  - [ListEvents200ResponseEventsInner](docs/ListEvents200ResponseEventsInner.md)
  - [ListEvents200ResponseEventsInnerAllOfDeliveriesInner](docs/ListEvents200ResponseEventsInnerAllOfDeliveriesInner.md)
+ - [ListExternalPosts200Response](docs/ListExternalPosts200Response.md)
+ - [ListExternalPosts200ResponsePostsInner](docs/ListExternalPosts200ResponsePostsInner.md)
  - [ListFacebookAlbums200Response](docs/ListFacebookAlbums200Response.md)
  - [ListFacebookBlockedUsers200Response](docs/ListFacebookBlockedUsers200Response.md)
  - [ListFacebookPages200Response](docs/ListFacebookPages200Response.md)
