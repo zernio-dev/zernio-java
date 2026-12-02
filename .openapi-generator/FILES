@@ -8835,7 +8835,3 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
-src/test/java/dev/zernio/model/InstagramCollaborationInviteTest.java
-src/test/java/dev/zernio/model/ListInstagramCollaborationInvites200ResponseTest.java
-src/test/java/dev/zernio/model/RespondToInstagramCollaborationInvite200ResponseTest.java
-src/test/java/dev/zernio/model/RespondToInstagramCollaborationInviteRequestTest.java
