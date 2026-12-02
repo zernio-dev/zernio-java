@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261202.193127
+  version: 1.20261202.195857
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -28700,6 +28700,186 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      x-accepts:
+      - application/json
+  /v1/accounts/{accountId}/instagram/collaboration-invites:
+    get:
+      description: |
+        Returns the pending invites to co-author other accounts' feed posts, Reels and carousels. Stories are not supported.
+
+        Cursor-paginated: pass `nextCursor` as `cursor` to read the next page.
+
+        Requires Facebook Login. Instagram Login accounts get a 400 (`instagram_collaboration_invites_require_facebook_login`).
+      operationId: listInstagramCollaborationInvites
+      parameters:
+      - description: The ID of a connected Instagram account (Facebook Login).
+        explode: false
+        in: path
+        name: accountId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - description: Page size.
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 25
+          maximum: 50
+          minimum: 1
+          type: integer
+        style: form
+      - description: The `nextCursor` of the previous page.
+        explode: true
+        in: query
+        name: cursor
+        required: false
+        schema:
+          maxLength: 1000
+          minLength: 1
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/listInstagramCollaborationInvites_200_response"
+          description: One page of pending collaboration invites
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: "Invalid accountId, limit or cursor, an account on another\
+            \ platform (`platform_not_supported`) or an account connected with Instagram\
+            \ Login (`instagram_collaboration_invites_require_facebook_login`)."
+          x-summary: "A parameter is invalid, the account is on another platform,\
+            \ or it uses Instagram Login: fix the request or use Facebook Login."
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: "The API key is not scoped to this account, or Meta refused\
+            \ the call for a missing permission (`reconnect_required`, with `details.requiredPermissions`).\
+            \ Reconnect the account with Facebook Login."
+          x-summary: "The API key is not scoped to this account, or the connection\
+            \ lacks instagram_basic: reconnect the account with Facebook Login."
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: The account is not reachable by the caller (`account_not_found`).
+        "409":
+          $ref: "#/components/responses/AccountConnectionRequired"
+      summary: List the collaboration invites an Instagram account received
+      tags:
+      - Instagram
+      x-resource-group: publishing
+      x-oauth-scopes:
+      - posts:read
+      - posts:write
+      x-accepts:
+      - application/json
+  /v1/accounts/{accountId}/instagram/collaboration-invites/{mediaId}:
+    post:
+      description: |
+        Accepts or declines a pending collaboration invite. Accepting shows the post on the account's profile as a co-author.
+
+        Meta allows 50 responses per account every 24 hours.
+
+        Requires Facebook Login. Instagram Login accounts get a 400 (`instagram_collaboration_invites_require_facebook_login`).
+      operationId: respondToInstagramCollaborationInvite
+      parameters:
+      - description: The ID of a connected Instagram account (Facebook Login).
+        explode: false
+        in: path
+        name: accountId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - description: The `mediaId` of a pending invite (digits only).
+        explode: false
+        in: path
+        name: mediaId
+        required: true
+        schema:
+          example: "18063237463112345"
+          maxLength: 32
+          pattern: "^[0-9]+$"
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            example:
+              action: accept
+            schema:
+              $ref: "#/components/schemas/respondToInstagramCollaborationInvite_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/respondToInstagramCollaborationInvite_200_response"
+          description: Meta recorded the response to the invite
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: "Invalid accountId, mediaId or action, an account on another\
+            \ platform (`platform_not_supported`) or an account connected with Instagram\
+            \ Login (`instagram_collaboration_invites_require_facebook_login`)."
+          x-summary: "The mediaId or action is invalid, the account is on another\
+            \ platform, or it uses Instagram Login: fix the request or use Facebook\
+            \ Login."
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: "The API key is not scoped to this account, or Meta refused\
+            \ the call for a missing permission (`reconnect_required`, with `details.requiredPermissions`).\
+            \ Reconnect the account with Facebook Login."
+          x-summary: "The API key is not scoped to this account, or the connection\
+            \ lacks instagram_basic: reconnect the account with Facebook Login."
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: "The account is not reachable by the caller (`account_not_found`),\
+            \ or the media does not exist or has no collaboration invite for this\
+            \ account (`resource_not_found`)."
+          x-summary: "The account is not reachable by the caller, or the media has\
+            \ no invite for this account: check both IDs."
+        "409":
+          $ref: "#/components/responses/AccountConnectionRequired"
+        "502":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Meta did not confirm the response (`platform_api_error`). List
+            the pending invites before retrying.
+      summary: Accept or decline an Instagram collaboration invite
+      tags:
+      - Instagram
+      x-resource-group: publishing
+      x-oauth-scopes:
+      - posts:write
+      x-content-type: application/json
       x-accepts:
       - application/json
   /v1/accounts/{accountId}/instagram/mentions/media/{mediaId}:
@@ -129993,6 +130173,36 @@ components:
       - id
       - inviteStatus
       - username
+    InstagramCollaborationInvite:
+      example:
+        mediaUrl: mediaUrl
+        mediaOwnerUsername: mediaOwnerUsername
+        caption: caption
+        mediaId: "18063237463112345"
+      properties:
+        mediaId:
+          description: Instagram media ID of the post the account is invited to. Pass
+            it to accept or decline.
+          example: "18063237463112345"
+          type: string
+        mediaOwnerUsername:
+          description: Instagram handle of the account that sent the invite.
+          nullable: true
+          type: string
+        caption:
+          description: Caption of the post.
+          nullable: true
+          type: string
+        mediaUrl:
+          description: "URL of the media. Meta omits it for some videos, for example\
+            \ with copyrighted audio."
+          nullable: true
+          type: string
+      required:
+      - caption
+      - mediaId
+      - mediaOwnerUsername
+      - mediaUrl
     InstagramLiveMedia:
       example:
         mediaProductType: LIVE
@@ -177665,6 +177875,62 @@ components:
       required:
       - data
       - nextCursor
+    listInstagramCollaborationInvites_200_response:
+      example:
+        nextCursor: nextCursor
+        data:
+        - mediaUrl: mediaUrl
+          mediaOwnerUsername: mediaOwnerUsername
+          caption: caption
+          mediaId: "18063237463112345"
+        - mediaUrl: mediaUrl
+          mediaOwnerUsername: mediaOwnerUsername
+          caption: caption
+          mediaId: "18063237463112345"
+      properties:
+        data:
+          items:
+            $ref: "#/components/schemas/InstagramCollaborationInvite"
+          type: array
+        nextCursor:
+          description: Pass as `cursor` to read the next page. Null when there are
+            no more pages.
+          nullable: true
+          type: string
+      required:
+      - data
+      - nextCursor
+    respondToInstagramCollaborationInvite_request:
+      properties:
+        action:
+          description: "accept to co-author the post, decline to refuse the invite."
+          enum:
+          - accept
+          - decline
+          type: string
+      required:
+      - action
+    respondToInstagramCollaborationInvite_200_response:
+      example:
+        success: true
+        action: accept
+        mediaId: mediaId
+      properties:
+        success:
+          description: Always true.
+          type: boolean
+        mediaId:
+          description: The media ID of the invite.
+          type: string
+        action:
+          enum:
+          - accept
+          - decline
+          type: string
+      required:
+      - action
+      - mediaId
+      - success
     getInstagramStoryInsights_200_response_data_metrics:
       example:
         tapsBack: 7

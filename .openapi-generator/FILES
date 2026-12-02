@@ -2318,6 +2318,7 @@ docs/InstagramBusinessDiscovery.md
 docs/InstagramBusinessDiscoveryMediaInner.md
 docs/InstagramBusinessDiscoveryMediaInnerChildrenInner.md
 docs/InstagramBusinessDiscoveryProfile.md
+docs/InstagramCollaborationInvite.md
 docs/InstagramDemographicsResponse.md
 docs/InstagramDemographicsResponseDemographicsValueInner.md
 docs/InstagramHashtagMedia.md
@@ -2664,6 +2665,7 @@ docs/ListInboxReviews200ResponseDataInnerReply.md
 docs/ListInboxReviews200ResponseDataInnerReviewer.md
 docs/ListInboxReviews200ResponseMeta.md
 docs/ListInboxReviews200ResponseSummary.md
+docs/ListInstagramCollaborationInvites200Response.md
 docs/ListInstagramLiveMedia200Response.md
 docs/ListInstagramMediaCollaborators200Response.md
 docs/ListInstagramPages200Response.md
@@ -3209,6 +3211,8 @@ docs/ResendSmsRegistrationOtp200Response.md
 docs/ReserveImessageAvailableNumber200Response.md
 docs/ReserveRfPrediction201Response.md
 docs/ReserveRfPredictionRequest.md
+docs/RespondToInstagramCollaborationInvite200Response.md
+docs/RespondToInstagramCollaborationInviteRequest.md
 docs/RespondToPhoneNumberReviewer200Response.md
 docs/RespondToPhoneNumberReviewerRequest.md
 docs/RespondToPhoneNumberReviewerRequestDocumentsInner.md
@@ -6782,6 +6786,7 @@ src/main/java/dev/zernio/model/InstagramBusinessDiscovery.java
 src/main/java/dev/zernio/model/InstagramBusinessDiscoveryMediaInner.java
 src/main/java/dev/zernio/model/InstagramBusinessDiscoveryMediaInnerChildrenInner.java
 src/main/java/dev/zernio/model/InstagramBusinessDiscoveryProfile.java
+src/main/java/dev/zernio/model/InstagramCollaborationInvite.java
 src/main/java/dev/zernio/model/InstagramDemographicsResponse.java
 src/main/java/dev/zernio/model/InstagramDemographicsResponseDemographicsValueInner.java
 src/main/java/dev/zernio/model/InstagramHashtagMedia.java
@@ -7124,6 +7129,7 @@ src/main/java/dev/zernio/model/ListInboxReviews200ResponseDataInnerReply.java
 src/main/java/dev/zernio/model/ListInboxReviews200ResponseDataInnerReviewer.java
 src/main/java/dev/zernio/model/ListInboxReviews200ResponseMeta.java
 src/main/java/dev/zernio/model/ListInboxReviews200ResponseSummary.java
+src/main/java/dev/zernio/model/ListInstagramCollaborationInvites200Response.java
 src/main/java/dev/zernio/model/ListInstagramLiveMedia200Response.java
 src/main/java/dev/zernio/model/ListInstagramMediaCollaborators200Response.java
 src/main/java/dev/zernio/model/ListInstagramPages200Response.java
@@ -7654,6 +7660,8 @@ src/main/java/dev/zernio/model/ResendSmsRegistrationOtp200Response.java
 src/main/java/dev/zernio/model/ReserveImessageAvailableNumber200Response.java
 src/main/java/dev/zernio/model/ReserveRfPrediction201Response.java
 src/main/java/dev/zernio/model/ReserveRfPredictionRequest.java
+src/main/java/dev/zernio/model/RespondToInstagramCollaborationInvite200Response.java
+src/main/java/dev/zernio/model/RespondToInstagramCollaborationInviteRequest.java
 src/main/java/dev/zernio/model/RespondToPhoneNumberReviewer200Response.java
 src/main/java/dev/zernio/model/RespondToPhoneNumberReviewerRequest.java
 src/main/java/dev/zernio/model/RespondToPhoneNumberReviewerRequestDocumentsInner.java
@@ -8827,3 +8835,7 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/InstagramCollaborationInviteTest.java
+src/test/java/dev/zernio/model/ListInstagramCollaborationInvites200ResponseTest.java
+src/test/java/dev/zernio/model/RespondToInstagramCollaborationInvite200ResponseTest.java
+src/test/java/dev/zernio/model/RespondToInstagramCollaborationInviteRequestTest.java

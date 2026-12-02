@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261202.193127
+- API version: 1.20261202.195857
 
-- Build date: 2026-12-02T19:57:30.853719229Z[Etc/UTC]
+- Build date: 2026-12-02T20:25:07.332390623Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.20261202.193127</version>
+  <version>1.20261202.195857</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.20261202.193127"
+compile "dev.zernio:zernio-sdk:1.20261202.195857"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.20261202.193127.jar`
+- `target/zernio-sdk-1.20261202.195857.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -2141,6 +2141,8 @@ Class | Method | HTTP request | Description
 *InstagramApi* | [**getInstagramPublishingLimitWithHttpInfo**](docs/InstagramApi.md#getInstagramPublishingLimitWithHttpInfo) | **GET** /v1/accounts/{accountId}/instagram/publishing-limit | Get Instagram publishing limit
 *InstagramApi* | [**getInstagramStoryInsights**](docs/InstagramApi.md#getInstagramStoryInsights) | **GET** /v1/accounts/{accountId}/instagram/stories/{storyId}/insights | Get Instagram story insights
 *InstagramApi* | [**getInstagramStoryInsightsWithHttpInfo**](docs/InstagramApi.md#getInstagramStoryInsightsWithHttpInfo) | **GET** /v1/accounts/{accountId}/instagram/stories/{storyId}/insights | Get Instagram story insights
+*InstagramApi* | [**listInstagramCollaborationInvites**](docs/InstagramApi.md#listInstagramCollaborationInvites) | **GET** /v1/accounts/{accountId}/instagram/collaboration-invites | List the collaboration invites an Instagram account received
+*InstagramApi* | [**listInstagramCollaborationInvitesWithHttpInfo**](docs/InstagramApi.md#listInstagramCollaborationInvitesWithHttpInfo) | **GET** /v1/accounts/{accountId}/instagram/collaboration-invites | List the collaboration invites an Instagram account received
 *InstagramApi* | [**listInstagramLiveMedia**](docs/InstagramApi.md#listInstagramLiveMedia) | **GET** /v1/accounts/{accountId}/instagram/live-media | List the live broadcasts of an Instagram account
 *InstagramApi* | [**listInstagramLiveMediaWithHttpInfo**](docs/InstagramApi.md#listInstagramLiveMediaWithHttpInfo) | **GET** /v1/accounts/{accountId}/instagram/live-media | List the live broadcasts of an Instagram account
 *InstagramApi* | [**listInstagramMediaCollaborators**](docs/InstagramApi.md#listInstagramMediaCollaborators) | **GET** /v1/accounts/{accountId}/instagram/media/{mediaId}/collaborators | List the collaborators of an Instagram post
@@ -2149,6 +2151,8 @@ Class | Method | HTTP request | Description
 *InstagramApi* | [**listInstagramStoriesWithHttpInfo**](docs/InstagramApi.md#listInstagramStoriesWithHttpInfo) | **GET** /v1/accounts/{accountId}/instagram/stories | List active Instagram stories
 *InstagramApi* | [**listInstagramTaggedMedia**](docs/InstagramApi.md#listInstagramTaggedMedia) | **GET** /v1/accounts/{accountId}/instagram/tags | List the posts an Instagram account is tagged in
 *InstagramApi* | [**listInstagramTaggedMediaWithHttpInfo**](docs/InstagramApi.md#listInstagramTaggedMediaWithHttpInfo) | **GET** /v1/accounts/{accountId}/instagram/tags | List the posts an Instagram account is tagged in
+*InstagramApi* | [**respondToInstagramCollaborationInvite**](docs/InstagramApi.md#respondToInstagramCollaborationInvite) | **POST** /v1/accounts/{accountId}/instagram/collaboration-invites/{mediaId} | Accept or decline an Instagram collaboration invite
+*InstagramApi* | [**respondToInstagramCollaborationInviteWithHttpInfo**](docs/InstagramApi.md#respondToInstagramCollaborationInviteWithHttpInfo) | **POST** /v1/accounts/{accountId}/instagram/collaboration-invites/{mediaId} | Accept or decline an Instagram collaboration invite
 *InstagramApi* | [**searchInstagramAudio**](docs/InstagramApi.md#searchInstagramAudio) | **GET** /v1/accounts/{accountId}/instagram/audio | Search Instagram audio
 *InstagramApi* | [**searchInstagramAudioWithHttpInfo**](docs/InstagramApi.md#searchInstagramAudioWithHttpInfo) | **GET** /v1/accounts/{accountId}/instagram/audio | Search Instagram audio
 *InstagramApi* | [**searchInstagramHashtag**](docs/InstagramApi.md#searchInstagramHashtag) | **GET** /v1/accounts/{accountId}/instagram/hashtag-search | Search public Instagram media by hashtag
@@ -5269,6 +5273,7 @@ Class | Method | HTTP request | Description
  - [InstagramBusinessDiscoveryMediaInner](docs/InstagramBusinessDiscoveryMediaInner.md)
  - [InstagramBusinessDiscoveryMediaInnerChildrenInner](docs/InstagramBusinessDiscoveryMediaInnerChildrenInner.md)
  - [InstagramBusinessDiscoveryProfile](docs/InstagramBusinessDiscoveryProfile.md)
+ - [InstagramCollaborationInvite](docs/InstagramCollaborationInvite.md)
  - [InstagramDemographicsResponse](docs/InstagramDemographicsResponse.md)
  - [InstagramDemographicsResponseDemographicsValueInner](docs/InstagramDemographicsResponseDemographicsValueInner.md)
  - [InstagramHashtagMedia](docs/InstagramHashtagMedia.md)
@@ -5611,6 +5616,7 @@ Class | Method | HTTP request | Description
  - [ListInboxReviews200ResponseDataInnerReviewer](docs/ListInboxReviews200ResponseDataInnerReviewer.md)
  - [ListInboxReviews200ResponseMeta](docs/ListInboxReviews200ResponseMeta.md)
  - [ListInboxReviews200ResponseSummary](docs/ListInboxReviews200ResponseSummary.md)
+ - [ListInstagramCollaborationInvites200Response](docs/ListInstagramCollaborationInvites200Response.md)
  - [ListInstagramLiveMedia200Response](docs/ListInstagramLiveMedia200Response.md)
  - [ListInstagramMediaCollaborators200Response](docs/ListInstagramMediaCollaborators200Response.md)
  - [ListInstagramPages200Response](docs/ListInstagramPages200Response.md)
@@ -6141,6 +6147,8 @@ Class | Method | HTTP request | Description
  - [ReserveImessageAvailableNumber200Response](docs/ReserveImessageAvailableNumber200Response.md)
  - [ReserveRfPrediction201Response](docs/ReserveRfPrediction201Response.md)
  - [ReserveRfPredictionRequest](docs/ReserveRfPredictionRequest.md)
+ - [RespondToInstagramCollaborationInvite200Response](docs/RespondToInstagramCollaborationInvite200Response.md)
+ - [RespondToInstagramCollaborationInviteRequest](docs/RespondToInstagramCollaborationInviteRequest.md)
  - [RespondToPhoneNumberReviewer200Response](docs/RespondToPhoneNumberReviewer200Response.md)
  - [RespondToPhoneNumberReviewerRequest](docs/RespondToPhoneNumberReviewerRequest.md)
  - [RespondToPhoneNumberReviewerRequestDocumentsInner](docs/RespondToPhoneNumberReviewerRequestDocumentsInner.md)

@@ -16,6 +16,8 @@ All URIs are relative to *https://zernio.com/api*
 | [**getInstagramPublishingLimitWithHttpInfo**](InstagramApi.md#getInstagramPublishingLimitWithHttpInfo) | **GET** /v1/accounts/{accountId}/instagram/publishing-limit | Get Instagram publishing limit |
 | [**getInstagramStoryInsights**](InstagramApi.md#getInstagramStoryInsights) | **GET** /v1/accounts/{accountId}/instagram/stories/{storyId}/insights | Get Instagram story insights |
 | [**getInstagramStoryInsightsWithHttpInfo**](InstagramApi.md#getInstagramStoryInsightsWithHttpInfo) | **GET** /v1/accounts/{accountId}/instagram/stories/{storyId}/insights | Get Instagram story insights |
+| [**listInstagramCollaborationInvites**](InstagramApi.md#listInstagramCollaborationInvites) | **GET** /v1/accounts/{accountId}/instagram/collaboration-invites | List the collaboration invites an Instagram account received |
+| [**listInstagramCollaborationInvitesWithHttpInfo**](InstagramApi.md#listInstagramCollaborationInvitesWithHttpInfo) | **GET** /v1/accounts/{accountId}/instagram/collaboration-invites | List the collaboration invites an Instagram account received |
 | [**listInstagramLiveMedia**](InstagramApi.md#listInstagramLiveMedia) | **GET** /v1/accounts/{accountId}/instagram/live-media | List the live broadcasts of an Instagram account |
 | [**listInstagramLiveMediaWithHttpInfo**](InstagramApi.md#listInstagramLiveMediaWithHttpInfo) | **GET** /v1/accounts/{accountId}/instagram/live-media | List the live broadcasts of an Instagram account |
 | [**listInstagramMediaCollaborators**](InstagramApi.md#listInstagramMediaCollaborators) | **GET** /v1/accounts/{accountId}/instagram/media/{mediaId}/collaborators | List the collaborators of an Instagram post |
@@ -24,6 +26,8 @@ All URIs are relative to *https://zernio.com/api*
 | [**listInstagramStoriesWithHttpInfo**](InstagramApi.md#listInstagramStoriesWithHttpInfo) | **GET** /v1/accounts/{accountId}/instagram/stories | List active Instagram stories |
 | [**listInstagramTaggedMedia**](InstagramApi.md#listInstagramTaggedMedia) | **GET** /v1/accounts/{accountId}/instagram/tags | List the posts an Instagram account is tagged in |
 | [**listInstagramTaggedMediaWithHttpInfo**](InstagramApi.md#listInstagramTaggedMediaWithHttpInfo) | **GET** /v1/accounts/{accountId}/instagram/tags | List the posts an Instagram account is tagged in |
+| [**respondToInstagramCollaborationInvite**](InstagramApi.md#respondToInstagramCollaborationInvite) | **POST** /v1/accounts/{accountId}/instagram/collaboration-invites/{mediaId} | Accept or decline an Instagram collaboration invite |
+| [**respondToInstagramCollaborationInviteWithHttpInfo**](InstagramApi.md#respondToInstagramCollaborationInviteWithHttpInfo) | **POST** /v1/accounts/{accountId}/instagram/collaboration-invites/{mediaId} | Accept or decline an Instagram collaboration invite |
 | [**searchInstagramAudio**](InstagramApi.md#searchInstagramAudio) | **GET** /v1/accounts/{accountId}/instagram/audio | Search Instagram audio |
 | [**searchInstagramAudioWithHttpInfo**](InstagramApi.md#searchInstagramAudioWithHttpInfo) | **GET** /v1/accounts/{accountId}/instagram/audio | Search Instagram audio |
 | [**searchInstagramHashtag**](InstagramApi.md#searchInstagramHashtag) | **GET** /v1/accounts/{accountId}/instagram/hashtag-search | Search public Instagram media by hashtag |
@@ -977,6 +981,168 @@ ApiResponse<[**GetInstagramStoryInsights200Response**](GetInstagramStoryInsights
 | **502** | Instagram rejected the request. |  -  |
 
 
+## listInstagramCollaborationInvites
+
+> ListInstagramCollaborationInvites200Response listInstagramCollaborationInvites(accountId, limit, cursor)
+
+List the collaboration invites an Instagram account received
+
+Returns the pending invites to co-author other accounts&#39; feed posts, Reels and carousels. Stories are not supported.  Cursor-paginated: pass &#x60;nextCursor&#x60; as &#x60;cursor&#x60; to read the next page.  Requires Facebook Login. Instagram Login accounts get a 400 (&#x60;instagram_collaboration_invites_require_facebook_login&#x60;). 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.InstagramApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        InstagramApi apiInstance = new InstagramApi(defaultClient);
+        String accountId = "accountId_example"; // String | The ID of a connected Instagram account (Facebook Login).
+        Integer limit = 25; // Integer | Page size.
+        String cursor = "cursor_example"; // String | The `nextCursor` of the previous page.
+        try {
+            ListInstagramCollaborationInvites200Response result = apiInstance.listInstagramCollaborationInvites(accountId, limit, cursor);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling InstagramApi#listInstagramCollaborationInvites");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **accountId** | **String**| The ID of a connected Instagram account (Facebook Login). | |
+| **limit** | **Integer**| Page size. | [optional] [default to 25] |
+| **cursor** | **String**| The &#x60;nextCursor&#x60; of the previous page. | [optional] |
+
+### Return type
+
+[**ListInstagramCollaborationInvites200Response**](ListInstagramCollaborationInvites200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | One page of pending collaboration invites |  -  |
+| **400** | Invalid accountId, limit or cursor, an account on another platform (&#x60;platform_not_supported&#x60;) or an account connected with Instagram Login (&#x60;instagram_collaboration_invites_require_facebook_login&#x60;). |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is not scoped to this account, or Meta refused the call for a missing permission (&#x60;reconnect_required&#x60;, with &#x60;details.requiredPermissions&#x60;). Reconnect the account with Facebook Login. |  -  |
+| **404** | The account is not reachable by the caller (&#x60;account_not_found&#x60;). |  -  |
+| **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
+
+## listInstagramCollaborationInvitesWithHttpInfo
+
+> ApiResponse<ListInstagramCollaborationInvites200Response> listInstagramCollaborationInvites listInstagramCollaborationInvitesWithHttpInfo(accountId, limit, cursor)
+
+List the collaboration invites an Instagram account received
+
+Returns the pending invites to co-author other accounts&#39; feed posts, Reels and carousels. Stories are not supported.  Cursor-paginated: pass &#x60;nextCursor&#x60; as &#x60;cursor&#x60; to read the next page.  Requires Facebook Login. Instagram Login accounts get a 400 (&#x60;instagram_collaboration_invites_require_facebook_login&#x60;). 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.InstagramApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        InstagramApi apiInstance = new InstagramApi(defaultClient);
+        String accountId = "accountId_example"; // String | The ID of a connected Instagram account (Facebook Login).
+        Integer limit = 25; // Integer | Page size.
+        String cursor = "cursor_example"; // String | The `nextCursor` of the previous page.
+        try {
+            ApiResponse<ListInstagramCollaborationInvites200Response> response = apiInstance.listInstagramCollaborationInvitesWithHttpInfo(accountId, limit, cursor);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling InstagramApi#listInstagramCollaborationInvites");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **accountId** | **String**| The ID of a connected Instagram account (Facebook Login). | |
+| **limit** | **Integer**| Page size. | [optional] [default to 25] |
+| **cursor** | **String**| The &#x60;nextCursor&#x60; of the previous page. | [optional] |
+
+### Return type
+
+ApiResponse<[**ListInstagramCollaborationInvites200Response**](ListInstagramCollaborationInvites200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | One page of pending collaboration invites |  -  |
+| **400** | Invalid accountId, limit or cursor, an account on another platform (&#x60;platform_not_supported&#x60;) or an account connected with Instagram Login (&#x60;instagram_collaboration_invites_require_facebook_login&#x60;). |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is not scoped to this account, or Meta refused the call for a missing permission (&#x60;reconnect_required&#x60;, with &#x60;details.requiredPermissions&#x60;). Reconnect the account with Facebook Login. |  -  |
+| **404** | The account is not reachable by the caller (&#x60;account_not_found&#x60;). |  -  |
+| **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
+
+
 ## listInstagramLiveMedia
 
 > ListInstagramLiveMedia200Response listInstagramLiveMedia(accountId)
@@ -1607,6 +1773,170 @@ ApiResponse<[**ListInstagramTaggedMedia200Response**](ListInstagramTaggedMedia20
 | **403** | The API key is not scoped to this account, or Meta refused the request (&#x60;platform_api_error&#x60;, for example a missing permission). |  -  |
 | **404** | The account is not reachable by the caller (&#x60;account_not_found&#x60;). |  -  |
 | **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
+
+
+## respondToInstagramCollaborationInvite
+
+> RespondToInstagramCollaborationInvite200Response respondToInstagramCollaborationInvite(accountId, mediaId, respondToInstagramCollaborationInviteRequest)
+
+Accept or decline an Instagram collaboration invite
+
+Accepts or declines a pending collaboration invite. Accepting shows the post on the account&#39;s profile as a co-author.  Meta allows 50 responses per account every 24 hours.  Requires Facebook Login. Instagram Login accounts get a 400 (&#x60;instagram_collaboration_invites_require_facebook_login&#x60;). 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.InstagramApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        InstagramApi apiInstance = new InstagramApi(defaultClient);
+        String accountId = "accountId_example"; // String | The ID of a connected Instagram account (Facebook Login).
+        String mediaId = "18063237463112345"; // String | The `mediaId` of a pending invite (digits only).
+        RespondToInstagramCollaborationInviteRequest respondToInstagramCollaborationInviteRequest = new RespondToInstagramCollaborationInviteRequest(); // RespondToInstagramCollaborationInviteRequest | 
+        try {
+            RespondToInstagramCollaborationInvite200Response result = apiInstance.respondToInstagramCollaborationInvite(accountId, mediaId, respondToInstagramCollaborationInviteRequest);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling InstagramApi#respondToInstagramCollaborationInvite");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **accountId** | **String**| The ID of a connected Instagram account (Facebook Login). | |
+| **mediaId** | **String**| The &#x60;mediaId&#x60; of a pending invite (digits only). | |
+| **respondToInstagramCollaborationInviteRequest** | [**RespondToInstagramCollaborationInviteRequest**](RespondToInstagramCollaborationInviteRequest.md)|  | |
+
+### Return type
+
+[**RespondToInstagramCollaborationInvite200Response**](RespondToInstagramCollaborationInvite200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Meta recorded the response to the invite |  -  |
+| **400** | Invalid accountId, mediaId or action, an account on another platform (&#x60;platform_not_supported&#x60;) or an account connected with Instagram Login (&#x60;instagram_collaboration_invites_require_facebook_login&#x60;). |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is not scoped to this account, or Meta refused the call for a missing permission (&#x60;reconnect_required&#x60;, with &#x60;details.requiredPermissions&#x60;). Reconnect the account with Facebook Login. |  -  |
+| **404** | The account is not reachable by the caller (&#x60;account_not_found&#x60;), or the media does not exist or has no collaboration invite for this account (&#x60;resource_not_found&#x60;). |  -  |
+| **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
+| **502** | Meta did not confirm the response (&#x60;platform_api_error&#x60;). List the pending invites before retrying. |  -  |
+
+## respondToInstagramCollaborationInviteWithHttpInfo
+
+> ApiResponse<RespondToInstagramCollaborationInvite200Response> respondToInstagramCollaborationInvite respondToInstagramCollaborationInviteWithHttpInfo(accountId, mediaId, respondToInstagramCollaborationInviteRequest)
+
+Accept or decline an Instagram collaboration invite
+
+Accepts or declines a pending collaboration invite. Accepting shows the post on the account&#39;s profile as a co-author.  Meta allows 50 responses per account every 24 hours.  Requires Facebook Login. Instagram Login accounts get a 400 (&#x60;instagram_collaboration_invites_require_facebook_login&#x60;). 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.InstagramApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        InstagramApi apiInstance = new InstagramApi(defaultClient);
+        String accountId = "accountId_example"; // String | The ID of a connected Instagram account (Facebook Login).
+        String mediaId = "18063237463112345"; // String | The `mediaId` of a pending invite (digits only).
+        RespondToInstagramCollaborationInviteRequest respondToInstagramCollaborationInviteRequest = new RespondToInstagramCollaborationInviteRequest(); // RespondToInstagramCollaborationInviteRequest | 
+        try {
+            ApiResponse<RespondToInstagramCollaborationInvite200Response> response = apiInstance.respondToInstagramCollaborationInviteWithHttpInfo(accountId, mediaId, respondToInstagramCollaborationInviteRequest);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling InstagramApi#respondToInstagramCollaborationInvite");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **accountId** | **String**| The ID of a connected Instagram account (Facebook Login). | |
+| **mediaId** | **String**| The &#x60;mediaId&#x60; of a pending invite (digits only). | |
+| **respondToInstagramCollaborationInviteRequest** | [**RespondToInstagramCollaborationInviteRequest**](RespondToInstagramCollaborationInviteRequest.md)|  | |
+
+### Return type
+
+ApiResponse<[**RespondToInstagramCollaborationInvite200Response**](RespondToInstagramCollaborationInvite200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Meta recorded the response to the invite |  -  |
+| **400** | Invalid accountId, mediaId or action, an account on another platform (&#x60;platform_not_supported&#x60;) or an account connected with Instagram Login (&#x60;instagram_collaboration_invites_require_facebook_login&#x60;). |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is not scoped to this account, or Meta refused the call for a missing permission (&#x60;reconnect_required&#x60;, with &#x60;details.requiredPermissions&#x60;). Reconnect the account with Facebook Login. |  -  |
+| **404** | The account is not reachable by the caller (&#x60;account_not_found&#x60;), or the media does not exist or has no collaboration invite for this account (&#x60;resource_not_found&#x60;). |  -  |
+| **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
+| **502** | Meta did not confirm the response (&#x60;platform_api_error&#x60;). List the pending invites before retrying. |  -  |
 
 
 ## searchInstagramAudio

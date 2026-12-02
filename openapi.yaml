@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261202.193127"
+  version: "1.20261202.195857"
   description: |
     API reference for Zernio. Authenticate with a Bearer API key.
     Base URL: https://zernio.com/api
@@ -16476,6 +16476,15 @@ components:
           type: [string, "null"]
           description: 'accepted or pending. Any other value Meta adds later is passed through in lowercase.'
           example: accepted
+
+    InstagramCollaborationInvite:
+      type: object
+      required: [mediaId, mediaOwnerUsername, caption, mediaUrl]
+      properties:
+        mediaId: { type: string, description: Instagram media ID of the post the account is invited to. Pass it to accept or decline., example: '18063237463112345' }
+        mediaOwnerUsername: { type: [string, "null"], description: Instagram handle of the account that sent the invite. }
+        caption: { type: [string, "null"], description: Caption of the post. }
+        mediaUrl: { type: [string, "null"], description: 'URL of the media. Meta omits it for some videos, for example with copyrighted audio.' }
 
     InstagramLiveMedia:
       type: object
@@ -63665,6 +63674,151 @@ paths:
               schema: { $ref: '#/components/schemas/ErrorResponse' }
         '409':
           $ref: '#/components/responses/AccountConnectionRequired'
+  /v1/accounts/{accountId}/instagram/collaboration-invites:
+    get:
+      x-resource-group: "publishing"
+      x-oauth-scopes: ["posts:read", "posts:write"]
+      operationId: listInstagramCollaborationInvites
+      tags: [Instagram]
+      summary: List the collaboration invites an Instagram account received
+      description: |
+        Returns the pending invites to co-author other accounts' feed posts, Reels and carousels. Stories are not supported.
+
+        Cursor-paginated: pass `nextCursor` as `cursor` to read the next page.
+
+        Requires Facebook Login. Instagram Login accounts get a 400 (`instagram_collaboration_invites_require_facebook_login`).
+      parameters:
+        - name: accountId
+          in: path
+          required: true
+          description: The ID of a connected Instagram account (Facebook Login).
+          schema:
+            type: string
+        - name: limit
+          in: query
+          required: false
+          description: Page size.
+          schema: { type: integer, minimum: 1, maximum: 50, default: 25 }
+        - name: cursor
+          in: query
+          required: false
+          description: The `nextCursor` of the previous page.
+          schema: { type: string, minLength: 1, maxLength: 1000 }
+      responses:
+        '200':
+          description: One page of pending collaboration invites
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, nextCursor]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/InstagramCollaborationInvite'
+                  nextCursor:
+                    type: [string, "null"]
+                    description: Pass as `cursor` to read the next page. Null when there are no more pages.
+        '400':
+          x-summary: "A parameter is invalid, the account is on another platform, or it uses Instagram Login: fix the request or use Facebook Login."
+          description: 'Invalid accountId, limit or cursor, an account on another platform (`platform_not_supported`) or an account connected with Instagram Login (`instagram_collaboration_invites_require_facebook_login`).'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorResponse' }
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          x-summary: "The API key is not scoped to this account, or the connection lacks instagram_basic: reconnect the account with Facebook Login."
+          description: 'The API key is not scoped to this account, or Meta refused the call for a missing permission (`reconnect_required`, with `details.requiredPermissions`). Reconnect the account with Facebook Login.'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorResponse' }
+        '404':
+          description: The account is not reachable by the caller (`account_not_found`).
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorResponse' }
+        '409':
+          $ref: '#/components/responses/AccountConnectionRequired'
+  /v1/accounts/{accountId}/instagram/collaboration-invites/{mediaId}:
+    post:
+      x-resource-group: "publishing"
+      x-oauth-scopes: ["posts:write"]
+      operationId: respondToInstagramCollaborationInvite
+      tags: [Instagram]
+      summary: Accept or decline an Instagram collaboration invite
+      description: |
+        Accepts or declines a pending collaboration invite. Accepting shows the post on the account's profile as a co-author.
+
+        Meta allows 50 responses per account every 24 hours.
+
+        Requires Facebook Login. Instagram Login accounts get a 400 (`instagram_collaboration_invites_require_facebook_login`).
+      parameters:
+        - name: accountId
+          in: path
+          required: true
+          description: The ID of a connected Instagram account (Facebook Login).
+          schema:
+            type: string
+        - name: mediaId
+          in: path
+          required: true
+          description: The `mediaId` of a pending invite (digits only).
+          schema: { type: string, pattern: '^[0-9]+$', maxLength: 32, example: '18063237463112345' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [action]
+              properties:
+                action:
+                  type: string
+                  enum: [accept, decline]
+                  description: accept to co-author the post, decline to refuse the invite.
+            example:
+              action: accept
+      responses:
+        '200':
+          description: Meta recorded the response to the invite
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [success, mediaId, action]
+                properties:
+                  success: { type: boolean, description: Always true. }
+                  mediaId: { type: string, description: The media ID of the invite. }
+                  action: { type: string, enum: [accept, decline] }
+        '400':
+          x-summary: "The mediaId or action is invalid, the account is on another platform, or it uses Instagram Login: fix the request or use Facebook Login."
+          description: 'Invalid accountId, mediaId or action, an account on another platform (`platform_not_supported`) or an account connected with Instagram Login (`instagram_collaboration_invites_require_facebook_login`).'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorResponse' }
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          x-summary: "The API key is not scoped to this account, or the connection lacks instagram_basic: reconnect the account with Facebook Login."
+          description: 'The API key is not scoped to this account, or Meta refused the call for a missing permission (`reconnect_required`, with `details.requiredPermissions`). Reconnect the account with Facebook Login.'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorResponse' }
+        '404':
+          x-summary: "The account is not reachable by the caller, or the media has no invite for this account: check both IDs."
+          description: 'The account is not reachable by the caller (`account_not_found`), or the media does not exist or has no collaboration invite for this account (`resource_not_found`).'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorResponse' }
+        '409':
+          $ref: '#/components/responses/AccountConnectionRequired'
+        '502':
+          description: Meta did not confirm the response (`platform_api_error`). List the pending invites before retrying.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorResponse' }
   /v1/accounts/{accountId}/instagram/mentions/media/{mediaId}:
     get:
       x-resource-group: "engagement"
