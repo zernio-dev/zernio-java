@@ -1029,6 +1029,8 @@ docs/CreateEmailSignature201Response.md
 docs/CreateEmailSignatureRequest.md
 docs/CreateEventDestination201Response.md
 docs/CreateEventDestinationRequest.md
+docs/CreateFacebookDataset200Response.md
+docs/CreateFacebookDatasetRequest.md
 docs/CreateFilePickerSession201Response.md
 docs/CreateFilePickerSessionRequest.md
 docs/CreateFolderRequest.md
@@ -5495,6 +5497,8 @@ src/main/java/dev/zernio/model/CreateEmailSignature201Response.java
 src/main/java/dev/zernio/model/CreateEmailSignatureRequest.java
 src/main/java/dev/zernio/model/CreateEventDestination201Response.java
 src/main/java/dev/zernio/model/CreateEventDestinationRequest.java
+src/main/java/dev/zernio/model/CreateFacebookDataset200Response.java
+src/main/java/dev/zernio/model/CreateFacebookDatasetRequest.java
 src/main/java/dev/zernio/model/CreateFilePickerSession201Response.java
 src/main/java/dev/zernio/model/CreateFilePickerSessionRequest.java
 src/main/java/dev/zernio/model/CreateFolderRequest.java
@@ -8793,3 +8797,5 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/CreateFacebookDataset200ResponseTest.java
+src/test/java/dev/zernio/model/CreateFacebookDatasetRequestTest.java

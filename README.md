@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261202.3247
+- API version: 1.20261202.12328
 
-- Build date: 2026-12-02T01:00:16.300607985Z[Etc/UTC]
+- Build date: 2026-12-02T01:48:17.722518188Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.20261202.3247</version>
+  <version>1.20261202.12328</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.20261202.3247"
+compile "dev.zernio:zernio-sdk:1.20261202.12328"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.20261202.3247.jar`
+- `target/zernio-sdk-1.20261202.12328.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -1629,6 +1629,8 @@ Class | Method | HTTP request | Description
 *ConversionsApi* | [**createCustomConversionGoalWithHttpInfo**](docs/ConversionsApi.md#createCustomConversionGoalWithHttpInfo) | **POST** /v1/ads/conversions/custom-goals | Create a custom conversion goal
 *ConversionsApi* | [**createEventDestination**](docs/ConversionsApi.md#createEventDestination) | **POST** /v1/events/destinations | Add an event destination
 *ConversionsApi* | [**createEventDestinationWithHttpInfo**](docs/ConversionsApi.md#createEventDestinationWithHttpInfo) | **POST** /v1/events/destinations | Add an event destination
+*ConversionsApi* | [**createFacebookDataset**](docs/ConversionsApi.md#createFacebookDataset) | **POST** /v1/facebook/dataset | Get the Page dataset for Messenger events
+*ConversionsApi* | [**createFacebookDatasetWithHttpInfo**](docs/ConversionsApi.md#createFacebookDatasetWithHttpInfo) | **POST** /v1/facebook/dataset | Get the Page dataset for Messenger events
 *ConversionsApi* | [**createForwardingRule**](docs/ConversionsApi.md#createForwardingRule) | **POST** /v1/events/forwarding-rules | Add a forwarding rule
 *ConversionsApi* | [**createForwardingRuleWithHttpInfo**](docs/ConversionsApi.md#createForwardingRuleWithHttpInfo) | **POST** /v1/events/forwarding-rules | Add a forwarding rule
 *ConversionsApi* | [**createTrackingSite**](docs/ConversionsApi.md#createTrackingSite) | **POST** /v1/tracking-sites | Turn on server-side tracking for a website
@@ -3987,6 +3989,8 @@ Class | Method | HTTP request | Description
  - [CreateEmailSignatureRequest](docs/CreateEmailSignatureRequest.md)
  - [CreateEventDestination201Response](docs/CreateEventDestination201Response.md)
  - [CreateEventDestinationRequest](docs/CreateEventDestinationRequest.md)
+ - [CreateFacebookDataset200Response](docs/CreateFacebookDataset200Response.md)
+ - [CreateFacebookDatasetRequest](docs/CreateFacebookDatasetRequest.md)
  - [CreateFilePickerSession201Response](docs/CreateFilePickerSession201Response.md)
  - [CreateFilePickerSessionRequest](docs/CreateFilePickerSessionRequest.md)
  - [CreateFolderRequest](docs/CreateFolderRequest.md)

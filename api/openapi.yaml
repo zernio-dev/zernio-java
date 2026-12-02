@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261202.3247
+  version: 1.20261202.12328
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -50381,6 +50381,53 @@ paths:
       x-resource-group: accounts
       x-oauth-scopes:
       - accounts:write
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /v1/facebook/dataset:
+    post:
+      description: |
+        Returns the dataset of a connected Facebook Page (Meta creates it the first time, a Page has one). Messenger
+        conversion events count only on this dataset: send them with `POST /v1/ads/conversions` using the Facebook Page
+        `accountId`, this `datasetId` as `destinationId`, `actionSource` `business_messaging` and `messaging.channel`
+        `messenger`. Requires the Ads add-on.
+
+        The Page must be connected, or reconnected, so it grants the `page_events` permission. Without it the endpoint
+        returns 422 asking the user to reconnect the Page.
+      operationId: createFacebookDataset
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/createFacebookDataset_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/createFacebookDataset_200_response"
+          description: The Page dataset
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          description: Facebook account not found
+        "422":
+          description: The Page connection is missing `page_events`. Reconnect required
+        "502":
+          description: Upstream Meta failure
+      security:
+      - bearerAuth: []
+      summary: Get the Page dataset for Messenger events
+      tags:
+      - Conversions
+      x-resource-group: ads
+      x-oauth-scopes:
+      - ads:write
+      x-platforms:
+      - meta
       x-content-type: application/json
       x-accepts:
       - application/json
@@ -195300,6 +195347,21 @@ components:
           description: True if Meta created a new dataset on this call; false if one
             already existed
           type: boolean
+    createFacebookDataset_request:
+      properties:
+        accountId:
+          description: Facebook Page account ID
+          type: string
+      required:
+      - accountId
+    createFacebookDataset_200_response:
+      example:
+        datasetId: datasetId
+      properties:
+        datasetId:
+          description: Meta dataset ID of the Page. Use it as `destinationId` on `POST
+            /v1/ads/conversions`
+          type: string
     listPhoneNumbers_200_response_connected_inner:
       example:
         accountId: accountId
@@ -235315,7 +235377,10 @@ components:
       properties:
         accountId:
           description: "SocialAccount ID (metaads, googleads, linkedinads, tiktokads,\
-            \ openaiads, pinterestads, or redditads)."
+            \ openaiads, pinterestads, or redditads). For Messenger events (`actionSource`\
+            \ `business_messaging` with `messaging.channel` `messenger`), the connected\
+            \ Facebook Page account instead, with the Page dataset from `POST /v1/facebook/dataset`\
+            \ as `destinationId`."
           type: string
         destinationId:
           description: |
@@ -273884,6 +273949,8 @@ components:
         - Each id lands in Meta's `user_data` unhashed. An id that does not belong to `channel` is ignored.
 
         Meta accepts only its business messaging event names here: `LeadSubmitted`, `QualifiedLead`, `Purchase`, `AddToCart`, `InitiateCheckout`, `ViewContent`, `OrderCreated`, `OrderShipped`, `OrderDelivered`, `OrderCanceled`, `OrderReturned`, `CartAbandoned`, `RatingProvided`, `ReviewProvided`. `eventName` is forwarded unchanged.
+
+        Messenger events count only on the Page's own dataset: send them with the Facebook Page `accountId` and the `datasetId` from `POST /v1/facebook/dataset`. The Page must be connected (or reconnected) so it grants `page_events`.
       properties:
         channel:
           enum:

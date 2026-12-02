@@ -24,6 +24,8 @@ All URIs are relative to *https://zernio.com/api*
 | [**createCustomConversionGoalWithHttpInfo**](ConversionsApi.md#createCustomConversionGoalWithHttpInfo) | **POST** /v1/ads/conversions/custom-goals | Create a custom conversion goal |
 | [**createEventDestination**](ConversionsApi.md#createEventDestination) | **POST** /v1/events/destinations | Add an event destination |
 | [**createEventDestinationWithHttpInfo**](ConversionsApi.md#createEventDestinationWithHttpInfo) | **POST** /v1/events/destinations | Add an event destination |
+| [**createFacebookDataset**](ConversionsApi.md#createFacebookDataset) | **POST** /v1/facebook/dataset | Get the Page dataset for Messenger events |
+| [**createFacebookDatasetWithHttpInfo**](ConversionsApi.md#createFacebookDatasetWithHttpInfo) | **POST** /v1/facebook/dataset | Get the Page dataset for Messenger events |
 | [**createForwardingRule**](ConversionsApi.md#createForwardingRule) | **POST** /v1/events/forwarding-rules | Add a forwarding rule |
 | [**createForwardingRuleWithHttpInfo**](ConversionsApi.md#createForwardingRuleWithHttpInfo) | **POST** /v1/events/forwarding-rules | Add a forwarding rule |
 | [**createTrackingSite**](ConversionsApi.md#createTrackingSite) | **POST** /v1/tracking-sites | Turn on server-side tracking for a website |
@@ -1703,6 +1705,160 @@ ApiResponse<[**CreateEventDestination201Response**](CreateEventDestination201Res
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **404** | Resource not found |  -  |
 | **409** | The profile already sends events to this destination (code &#x60;invalid_resource_state&#x60;). |  -  |
+
+
+## createFacebookDataset
+
+> CreateFacebookDataset200Response createFacebookDataset(createFacebookDatasetRequest)
+
+Get the Page dataset for Messenger events
+
+Returns the dataset of a connected Facebook Page (Meta creates it the first time, a Page has one). Messenger conversion events count only on this dataset: send them with &#x60;POST /v1/ads/conversions&#x60; using the Facebook Page &#x60;accountId&#x60;, this &#x60;datasetId&#x60; as &#x60;destinationId&#x60;, &#x60;actionSource&#x60; &#x60;business_messaging&#x60; and &#x60;messaging.channel&#x60; &#x60;messenger&#x60;. Requires the Ads add-on.  The Page must be connected, or reconnected, so it grants the &#x60;page_events&#x60; permission. Without it the endpoint returns 422 asking the user to reconnect the Page. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.ConversionsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        ConversionsApi apiInstance = new ConversionsApi(defaultClient);
+        CreateFacebookDatasetRequest createFacebookDatasetRequest = new CreateFacebookDatasetRequest(); // CreateFacebookDatasetRequest | 
+        try {
+            CreateFacebookDataset200Response result = apiInstance.createFacebookDataset(createFacebookDatasetRequest);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ConversionsApi#createFacebookDataset");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **createFacebookDatasetRequest** | [**CreateFacebookDatasetRequest**](CreateFacebookDatasetRequest.md)|  | |
+
+### Return type
+
+[**CreateFacebookDataset200Response**](CreateFacebookDataset200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The Page dataset |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **404** | Facebook account not found |  -  |
+| **422** | The Page connection is missing &#x60;page_events&#x60;. Reconnect required |  -  |
+| **502** | Upstream Meta failure |  -  |
+
+## createFacebookDatasetWithHttpInfo
+
+> ApiResponse<CreateFacebookDataset200Response> createFacebookDataset createFacebookDatasetWithHttpInfo(createFacebookDatasetRequest)
+
+Get the Page dataset for Messenger events
+
+Returns the dataset of a connected Facebook Page (Meta creates it the first time, a Page has one). Messenger conversion events count only on this dataset: send them with &#x60;POST /v1/ads/conversions&#x60; using the Facebook Page &#x60;accountId&#x60;, this &#x60;datasetId&#x60; as &#x60;destinationId&#x60;, &#x60;actionSource&#x60; &#x60;business_messaging&#x60; and &#x60;messaging.channel&#x60; &#x60;messenger&#x60;. Requires the Ads add-on.  The Page must be connected, or reconnected, so it grants the &#x60;page_events&#x60; permission. Without it the endpoint returns 422 asking the user to reconnect the Page. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.ConversionsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        ConversionsApi apiInstance = new ConversionsApi(defaultClient);
+        CreateFacebookDatasetRequest createFacebookDatasetRequest = new CreateFacebookDatasetRequest(); // CreateFacebookDatasetRequest | 
+        try {
+            ApiResponse<CreateFacebookDataset200Response> response = apiInstance.createFacebookDatasetWithHttpInfo(createFacebookDatasetRequest);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ConversionsApi#createFacebookDataset");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **createFacebookDatasetRequest** | [**CreateFacebookDatasetRequest**](CreateFacebookDatasetRequest.md)|  | |
+
+### Return type
+
+ApiResponse<[**CreateFacebookDataset200Response**](CreateFacebookDataset200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The Page dataset |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **404** | Facebook account not found |  -  |
+| **422** | The Page connection is missing &#x60;page_events&#x60;. Reconnect required |  -  |
+| **502** | Upstream Meta failure |  -  |
 
 
 ## createForwardingRule
