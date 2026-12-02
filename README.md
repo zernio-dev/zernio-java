@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261202.124036
+- API version: 1.20261202.130152
 
-- Build date: 2026-12-02T13:00:00.580654823Z[Etc/UTC]
+- Build date: 2026-12-02T13:21:24.911539471Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.20261202.124036</version>
+  <version>1.20261202.130152</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.20261202.124036"
+compile "dev.zernio:zernio-sdk:1.20261202.130152"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.20261202.124036.jar`
+- `target/zernio-sdk-1.20261202.130152.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -4035,6 +4035,7 @@ Class | Method | HTTP request | Description
  - [CreateInboxConversation422ResponseAnyOf](docs/CreateInboxConversation422ResponseAnyOf.md)
  - [CreateInboxConversation429Response](docs/CreateInboxConversation429Response.md)
  - [CreateInboxConversation429ResponseAnyOf](docs/CreateInboxConversation429ResponseAnyOf.md)
+ - [CreateInboxConversation502Response](docs/CreateInboxConversation502Response.md)
  - [CreateInboxConversationRequest](docs/CreateInboxConversationRequest.md)
  - [CreateInboxConversationRequest1](docs/CreateInboxConversationRequest1.md)
  - [CreateInboxConversationRequestHeaderLocation](docs/CreateInboxConversationRequestHeaderLocation.md)
@@ -6278,7 +6279,6 @@ Class | Method | HTTP request | Description
  - [SendInboxMessage200ResponseWarningsInner](docs/SendInboxMessage200ResponseWarningsInner.md)
  - [SendInboxMessage400Response](docs/SendInboxMessage400Response.md)
  - [SendInboxMessage400ResponsePlatformError](docs/SendInboxMessage400ResponsePlatformError.md)
- - [SendInboxMessage429Response](docs/SendInboxMessage429Response.md)
  - [SendInboxMessageRequest](docs/SendInboxMessageRequest.md)
  - [SendInboxMessageRequest1](docs/SendInboxMessageRequest1.md)
  - [SendInboxMessageRequestButtonsInner](docs/SendInboxMessageRequestButtonsInner.md)

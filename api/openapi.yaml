@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261202.124036
+  version: 1.20261202.130152
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -38823,12 +38823,15 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/WhatsAppTemplateLookupError"
-          description: "The WhatsApp account has no Business Account ID, so the template\
-            \ definition cannot be looked up (a template with no approved variant\
-            \ in that language is a 400). No message was sent."
-          x-summary: "The WhatsApp account has no Business Account ID, so the template\
-            \ definition cannot be looked up and no message was sent."
+                $ref: "#/components/schemas/createInboxConversation_502_response"
+          description: |
+            Both WhatsApp cases carry code `platform_api_error`; only the lookup failure has `details.phase: template_lookup`:
+
+            - The template definition could not be looked up: the WhatsApp account has no Business Account ID, or Meta's lookup failed upstream (a template with no approved variant in that language is a 400). No message was sent.
+            - No `details.phase`: Meta answered the send with a server error (5xx, e.g. code 131000) and did not say whether the message was delivered, so it may have reached the recipient. Sending it again can deliver the template twice: retry only if a duplicate is acceptable.
+          x-summary: "The WhatsApp template could not be looked up (nothing sent),\
+            \ or Meta answered the send with a server error and the message may have\
+            \ been delivered."
         default:
           content:
             application/json:
@@ -39521,7 +39524,7 @@ paths:
             \ send."
         "500":
           description: |
-            The platform rejected or failed the send. Meta 5xx failures also arrive as a platform_error envelope (code platform_api_error, with platform and platformError set).
+            The platform rejected or failed the send. Meta 5xx failures arrive as a `502` platform_error envelope instead (code platform_api_error, with platform and platformError set).
 
             Zernio does NOT retry a send internally: a message send is not idempotent, and an opaque upstream failure (e.g. WhatsApp 131000) does not say whether the message was delivered. Retrying may deliver the message twice, so retry only if your use case tolerates a duplicate.
           x-summary: "The platform rejected or failed the send: Zernio does not retry,\
@@ -39571,7 +39574,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/sendInboxMessage_429_response"
+                $ref: "#/components/schemas/createInboxConversation_502_response"
           description: "Rate limited. Either the connected account's upstream platform\
             \ quota is exhausted (code rate_limited, see Retry-After; Reddit allows\
             \ 1000 requests per 10 minutes per connected user; TikTok code 40100 also\
@@ -39595,13 +39598,14 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/sendInboxMessage_429_response"
-          description: "The WhatsApp account has no Business Account ID, or the platform\
-            \ returned an upstream failure (a template with no approved variant in\
-            \ that language is a 400). No WhatsApp template message is sent when definition\
-            \ lookup fails."
-          x-summary: "The WhatsApp account has no Business Account ID, or the platform\
-            \ failed upstream, and no template message was sent."
+                $ref: "#/components/schemas/createInboxConversation_502_response"
+          description: |
+            - The WhatsApp account has no Business Account ID, or the platform returned an upstream failure (a template with no approved variant in that language is a 400). No WhatsApp template message is sent when definition lookup fails.
+            - A WhatsApp send that Meta answers with a server error (5xx, e.g. code 131000) is a `502` `platform_api_error` that may have reached the recipient: Meta did not say whether it was delivered.
+            - Sending it again can deliver it twice, so retry only if a duplicate is acceptable. A retry with the same Idempotency-Key replays this `502` without sending, so a resend needs a new key.
+          x-summary: "The WhatsApp template could not be looked up (nothing sent),\
+            \ the platform failed upstream, or Meta answered a WhatsApp send with\
+            \ a server error and the message may have been delivered."
         default:
           content:
             application/json:
@@ -114033,14 +114037,15 @@ components:
           type: string
         type:
           description: |
-            Node kind. The 23 supported types break into four groups:
-              messaging (send_message),
+            Node kind. The 24 supported types break into four groups:
+              messaging (send_message, reply_to_comment),
               control flow (trigger, condition, delay, wait_for_reply, a_b_split, end),
               data ops (set_variable, set_field, add_tag, remove_tag, enroll_sequence),
               integrations (webhook, hubspot_upsert_contact, salesforce_upsert_contact, gohighlevel_upsert_contact, crm_upsert_deal, crm_add_note, crm_create_task, ai, agent, handoff, start_call).
           enum:
           - trigger
           - send_message
+          - reply_to_comment
           - wait_for_reply
           - condition
           - set_variable
@@ -114225,6 +114230,10 @@ components:
             **enroll_sequence**: `{ sequenceId, saveAs }`. Enrolls the run's contact into a Sequence. Edges: `'success'`, `'error'`.
 
             **add_tag** / **remove_tag**: `{ tag }`. Push or pull a tag on the Contact. No-op on `api_call` runs.
+
+            **reply_to_comment**: `{ text, variations? }` (each 1-2200 characters, up to 20 variations). Posts a public reply under the comment that started a comment-triggered run, picking at random among `text` and `variations`.
+
+            A refused reply is recorded on the step and the run continues. On a run not started by a comment the node is skipped. Single output.
 
             **end**: no config. Terminates the run as `completed`.
           type: object
@@ -184945,6 +184954,10 @@ components:
       anyOf:
       - $ref: "#/components/schemas/createInboxConversation_429_response_anyOf"
       - $ref: "#/components/schemas/WhatsAppTemplateLookupError"
+    createInboxConversation_502_response:
+      anyOf:
+      - $ref: "#/components/schemas/ErrorResponse"
+      - $ref: "#/components/schemas/WhatsAppTemplateLookupError"
     getInboxUnreadCount_200_response_data:
       example:
         unreadConversations: 80
@@ -187239,10 +187252,6 @@ components:
           type: string
         platformError:
           $ref: "#/components/schemas/sendInboxMessage_400_response_platformError"
-    sendInboxMessage_429_response:
-      anyOf:
-      - $ref: "#/components/schemas/ErrorResponse"
-      - $ref: "#/components/schemas/WhatsAppTemplateLookupError"
     editInboxMessage_request_replyMarkup_keyboard_inner_inner:
       properties:
         text:

@@ -1075,6 +1075,7 @@ docs/CreateInboxConversation422Response.md
 docs/CreateInboxConversation422ResponseAnyOf.md
 docs/CreateInboxConversation429Response.md
 docs/CreateInboxConversation429ResponseAnyOf.md
+docs/CreateInboxConversation502Response.md
 docs/CreateInboxConversationRequest.md
 docs/CreateInboxConversationRequest1.md
 docs/CreateInboxConversationRequestHeaderLocation.md
@@ -3357,7 +3358,6 @@ docs/SendInboxMessage200ResponseDataPartialFailurePlatformError.md
 docs/SendInboxMessage200ResponseWarningsInner.md
 docs/SendInboxMessage400Response.md
 docs/SendInboxMessage400ResponsePlatformError.md
-docs/SendInboxMessage429Response.md
 docs/SendInboxMessageRequest.md
 docs/SendInboxMessageRequest1.md
 docs/SendInboxMessageRequestButtonsInner.md
@@ -5544,6 +5544,7 @@ src/main/java/dev/zernio/model/CreateInboxConversation422Response.java
 src/main/java/dev/zernio/model/CreateInboxConversation422ResponseAnyOf.java
 src/main/java/dev/zernio/model/CreateInboxConversation429Response.java
 src/main/java/dev/zernio/model/CreateInboxConversation429ResponseAnyOf.java
+src/main/java/dev/zernio/model/CreateInboxConversation502Response.java
 src/main/java/dev/zernio/model/CreateInboxConversationRequest.java
 src/main/java/dev/zernio/model/CreateInboxConversationRequest1.java
 src/main/java/dev/zernio/model/CreateInboxConversationRequestHeaderLocation.java
@@ -7787,7 +7788,6 @@ src/main/java/dev/zernio/model/SendInboxMessage200ResponseDataPartialFailurePlat
 src/main/java/dev/zernio/model/SendInboxMessage200ResponseWarningsInner.java
 src/main/java/dev/zernio/model/SendInboxMessage400Response.java
 src/main/java/dev/zernio/model/SendInboxMessage400ResponsePlatformError.java
-src/main/java/dev/zernio/model/SendInboxMessage429Response.java
 src/main/java/dev/zernio/model/SendInboxMessageRequest.java
 src/main/java/dev/zernio/model/SendInboxMessageRequest1.java
 src/main/java/dev/zernio/model/SendInboxMessageRequestButtonsInner.java
@@ -8799,4 +8799,4 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
-src/test/java/dev/zernio/model/GoogleAssetUpdateSitelinkAssetTest.java
+src/test/java/dev/zernio/model/CreateInboxConversation502ResponseTest.java
