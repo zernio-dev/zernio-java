@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261202.104254
+  version: 1.20261202.110647
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -65890,7 +65890,7 @@ paths:
         - A list cannot be both included and excluded: 400 before anything is written. Moving one between the sides in the same request is atomic.
         - On Search, an included list observes (adjusts bids) rather than restricts.
         - Not available on Performance Max (asset group signals) or Demand Gen (ad group audiences).
-        - Not stageable yet: `stage: true` returns 400 `staging_not_supported`.
+        - GET returns the current sets as `audienceInclude` / `audienceExclude`, so a client can add one list to what is there.
 
         Example: `{ "platform": "google", "targeting": { "audienceExclude": ["9353377531"] } }`.
 
@@ -65898,7 +65898,7 @@ paths:
 
         The removes and the creates go out in ONE Google `googleAds:mutate`, so a failed edit leaves the campaign's previous set intact rather than a half-applied one.
 
-        The response includes the refreshed `devices`/`locations`/`excludedLocations`/`languages` state read back from Google after the edit. It also invalidates the cached copy `GET` on this campaign would otherwise keep serving.
+        The response includes the refreshed `devices`/`locations`/`excludedLocations`/`languages`/`audienceInclude`/`audienceExclude` state read back from Google after the edit. It also invalidates the cached copy `GET` on this campaign would otherwise keep serving.
 
         ### Demand Gen
 
@@ -65914,7 +65914,7 @@ paths:
 
         Send `stage: true` to store the edit as an ad change of type `campaign_targeting` instead of applying it. The answer is `202` with the change.
 
-        Its diff has one entry per value under `targeting`. `before` comes from the campaign's devices, locations, excluded locations, languages and location targeting type, read live from Google.
+        Its diff has one entry per value under `targeting`. `before` comes from the campaign's devices, locations, excluded locations, languages, location targeting type and user lists, read live from Google.
 
         Confirm reads them again and answers `409` if any of them changed.
 
@@ -214097,6 +214097,9 @@ components:
           type: string
     getCampaignTargeting_200_response:
       example:
+        audienceInclude:
+        - audienceInclude
+        - audienceInclude
         excludedLocations:
         - geoTargetId: geoTargetId
           negative: true
@@ -214140,6 +214143,9 @@ components:
           canonicalName: canonicalName
         cachedAt: 2000-01-23T04:56:07.000+00:00
         locationTargetingType: presence
+        audienceExclude:
+        - audienceExclude
+        - audienceExclude
         excludedLocationsEditable: true
       properties:
         devices:
@@ -214174,6 +214180,18 @@ components:
           - null
           nullable: true
           type: string
+        audienceInclude:
+          description: Google Ads user list ids the campaign includes (the value PUT
+            `audienceInclude` replaces).
+          items:
+            type: string
+          type: array
+        audienceExclude:
+          description: Google Ads user list ids the campaign excludes (the value PUT
+            `audienceExclude` replaces).
+          items:
+            type: string
+          type: array
         cachedAt:
           description: When this targeting was fetched from Google. Null when it was
             never served from cache.
@@ -214350,6 +214368,9 @@ components:
           type: string
     updateCampaignTargeting_200_response:
       example:
+        audienceInclude:
+        - audienceInclude
+        - audienceInclude
         excludedLocations:
         - geoTargetId: geoTargetId
           negative: true
@@ -214394,6 +214415,9 @@ components:
         updated:
         - devices
         - devices
+        audienceExclude:
+        - audienceExclude
+        - audienceExclude
         locationTargetingType: presence
         adGroupId: adGroupId
       properties:
@@ -214412,6 +214436,20 @@ components:
             - excludedLocations
             - languages
             - locationTargetingType
+            - audienceInclude
+            - audienceExclude
+            type: string
+          type: array
+        audienceInclude:
+          description: "User list ids the campaign includes, read back from Google\
+            \ after the edit."
+          items:
+            type: string
+          type: array
+        audienceExclude:
+          description: "User list ids the campaign excludes, read back from Google\
+            \ after the edit."
+          items:
             type: string
           type: array
         locationTargetingType:

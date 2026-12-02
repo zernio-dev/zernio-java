@@ -13,6 +13,8 @@
 |**excludedLocationsEditable** | **Boolean** | Whether PUT accepts &#x60;excludedLocations&#x60; for this campaign. False on Demand Gen, which returns 400 for any exclusion. |  [optional] |
 |**languages** | [**List&lt;GetCampaignTargeting200ResponseLanguagesInner&gt;**](GetCampaignTargeting200ResponseLanguagesInner.md) |  |  [optional] |
 |**locationTargetingType** | [**LocationTargetingTypeEnum**](#LocationTargetingTypeEnum) | Who the location targeting reaches, see GoogleLocationTargetingType. Null when Google reports a legacy value (SEARCH_INTEREST) this API does not set. |  [optional] |
+|**audienceInclude** | **List&lt;String&gt;** | Google Ads user list ids the campaign includes (the value PUT &#x60;audienceInclude&#x60; replaces). |  [optional] |
+|**audienceExclude** | **List&lt;String&gt;** | Google Ads user list ids the campaign excludes (the value PUT &#x60;audienceExclude&#x60; replaces). |  [optional] |
 |**cachedAt** | **OffsetDateTime** | When this targeting was fetched from Google. Null when it was never served from cache. |  [optional] |
 |**stale** | **Boolean** | True when Google&#39;s daily API quota was exhausted and this is the last successful fetch, not a live read. |  [optional] |
 
