@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261202.1519
+  version: 1.20261202.3247
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -7142,7 +7142,7 @@ paths:
 
         A bank asking for 3D Secure counts as a decline that is not retried: the charge happens while you are away, so the email asks you to update the card in Billing.
 
-        A pay-per-use request that finds the balance at $0 runs the auto top-up first (with the rule on, a saved card and no retry pending) and goes through when the charge lands, so a new balance at $0 is charged on first use.
+        A pay-per-use request that finds the balance at $0 runs the auto top-up first (with the rule on, a saved card, no retry pending and `awaitsFirstPayment` false) and goes through when the charge lands, so a new balance at $0 is charged on first use.
 
         When this month's auto top-ups plus the next one would pass `monthlyLimitCents`, the card is not charged and you get one email that month. At $0, pay-per-use then answers 402 `usage_limit_reached`.
 
@@ -109969,6 +109969,7 @@ components:
         nextRetryAt: 2000-01-23T04:56:07.000+00:00
         monthRechargedCents: 2
         retryCount: 5
+        awaitsFirstPayment: true
         disabledCause: billing_address
         belowCents: 0
         toCents: 6
@@ -110030,8 +110031,15 @@ components:
           description: "Auto top-ups this calendar month (UTC), paid or being paid,\
             \ before tax."
           type: integer
+        awaitsFirstPayment:
+          description: "True while auto top-up is on but will not charge the saved\
+            \ card until the billing owner adds funds once (paying from the dashboard\
+            \ funding step, which shows the auto top-up line, also counts). Until\
+            \ then a balance at $0 answers 402 `insufficient_balance`."
+          type: boolean
       required:
       - alertBelowCents
+      - awaitsFirstPayment
       - belowCents
       - disabledCause
       - disabledReason
