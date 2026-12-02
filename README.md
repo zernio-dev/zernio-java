@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261202.133813
+- API version: 1.20261202.143141
 
-- Build date: 2026-12-02T14:00:28.298268661Z[Etc/UTC]
+- Build date: 2026-12-02T14:49:16.953959070Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.20261202.133813</version>
+  <version>1.20261202.143141</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.20261202.133813"
+compile "dev.zernio:zernio-sdk:1.20261202.143141"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.20261202.133813.jar`
+- `target/zernio-sdk-1.20261202.143141.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -269,6 +269,8 @@ Class | Method | HTTP request | Description
 *AccountsApi* | [**updateWhopSettingsWithHttpInfo**](docs/AccountsApi.md#updateWhopSettingsWithHttpInfo) | **PATCH** /v1/accounts/{accountId}/whop-settings | Update Whop sales settings
 *AccountsApi* | [**verifyGohighlevelFunnelTracking**](docs/AccountsApi.md#verifyGohighlevelFunnelTracking) | **POST** /v1/accounts/{accountId}/gohighlevel-funnel-tracking/verify | Check the Zernio tag on a LeadConnector funnel page
 *AccountsApi* | [**verifyGohighlevelFunnelTrackingWithHttpInfo**](docs/AccountsApi.md#verifyGohighlevelFunnelTrackingWithHttpInfo) | **POST** /v1/accounts/{accountId}/gohighlevel-funnel-tracking/verify | Check the Zernio tag on a LeadConnector funnel page
+*AdAccountsApi* | [**addAccountCallAssets**](docs/AdAccountsApi.md#addAccountCallAssets) | **POST** /v1/ads/accounts/call-assets | Add account call assets
+*AdAccountsApi* | [**addAccountCallAssetsWithHttpInfo**](docs/AdAccountsApi.md#addAccountCallAssetsWithHttpInfo) | **POST** /v1/ads/accounts/call-assets | Add account call assets
 *AdAccountsApi* | [**addAccountCallouts**](docs/AdAccountsApi.md#addAccountCallouts) | **POST** /v1/ads/accounts/callouts | Add account callouts
 *AdAccountsApi* | [**addAccountCalloutsWithHttpInfo**](docs/AdAccountsApi.md#addAccountCalloutsWithHttpInfo) | **POST** /v1/ads/accounts/callouts | Add account callouts
 *AdAccountsApi* | [**addAccountSitelinks**](docs/AdAccountsApi.md#addAccountSitelinks) | **POST** /v1/ads/accounts/sitelinks | Add account sitelinks
@@ -333,6 +335,8 @@ Class | Method | HTTP request | Description
 *AdAccountsApi* | [**inviteAdAccountToManagerWithHttpInfo**](docs/AdAccountsApi.md#inviteAdAccountToManagerWithHttpInfo) | **POST** /v1/ads/accounts/manager-links | Invite a client account to a manager
 *AdAccountsApi* | [**inviteAdAccountUser**](docs/AdAccountsApi.md#inviteAdAccountUser) | **POST** /v1/ads/accounts/user-invitations | Invite a user to an ad account by email
 *AdAccountsApi* | [**inviteAdAccountUserWithHttpInfo**](docs/AdAccountsApi.md#inviteAdAccountUserWithHttpInfo) | **POST** /v1/ads/accounts/user-invitations | Invite a user to an ad account by email
+*AdAccountsApi* | [**listAccountCallAssets**](docs/AdAccountsApi.md#listAccountCallAssets) | **GET** /v1/ads/accounts/call-assets | List account call assets
+*AdAccountsApi* | [**listAccountCallAssetsWithHttpInfo**](docs/AdAccountsApi.md#listAccountCallAssetsWithHttpInfo) | **GET** /v1/ads/accounts/call-assets | List account call assets
 *AdAccountsApi* | [**listAccountCallouts**](docs/AdAccountsApi.md#listAccountCallouts) | **GET** /v1/ads/accounts/callouts | List account callouts
 *AdAccountsApi* | [**listAccountCalloutsWithHttpInfo**](docs/AdAccountsApi.md#listAccountCalloutsWithHttpInfo) | **GET** /v1/ads/accounts/callouts | List account callouts
 *AdAccountsApi* | [**listAccountSitelinks**](docs/AdAccountsApi.md#listAccountSitelinks) | **GET** /v1/ads/accounts/sitelinks | List account sitelinks
@@ -375,6 +379,8 @@ Class | Method | HTTP request | Description
 *AdAccountsApi* | [**listTikTokAdPixelsWithHttpInfo**](docs/AdAccountsApi.md#listTikTokAdPixelsWithHttpInfo) | **GET** /v1/ads/pixels | List TikTok ad pixels
 *AdAccountsApi* | [**listValueRuleSets**](docs/AdAccountsApi.md#listValueRuleSets) | **GET** /v1/ads/value-rule-sets | List value rule sets
 *AdAccountsApi* | [**listValueRuleSetsWithHttpInfo**](docs/AdAccountsApi.md#listValueRuleSetsWithHttpInfo) | **GET** /v1/ads/value-rule-sets | List value rule sets
+*AdAccountsApi* | [**removeAccountCallAsset**](docs/AdAccountsApi.md#removeAccountCallAsset) | **DELETE** /v1/ads/accounts/call-assets | Remove account call asset
+*AdAccountsApi* | [**removeAccountCallAssetWithHttpInfo**](docs/AdAccountsApi.md#removeAccountCallAssetWithHttpInfo) | **DELETE** /v1/ads/accounts/call-assets | Remove account call asset
 *AdAccountsApi* | [**removeAccountCallout**](docs/AdAccountsApi.md#removeAccountCallout) | **DELETE** /v1/ads/accounts/callouts | Remove account callout
 *AdAccountsApi* | [**removeAccountCalloutWithHttpInfo**](docs/AdAccountsApi.md#removeAccountCalloutWithHttpInfo) | **DELETE** /v1/ads/accounts/callouts | Remove account callout
 *AdAccountsApi* | [**removeAccountSitelink**](docs/AdAccountsApi.md#removeAccountSitelink) | **DELETE** /v1/ads/accounts/sitelinks | Remove account sitelink
@@ -395,6 +401,8 @@ Class | Method | HTTP request | Description
 *AdAccountsApi* | [**revokeAdAccountUserInvitationWithHttpInfo**](docs/AdAccountsApi.md#revokeAdAccountUserInvitationWithHttpInfo) | **DELETE** /v1/ads/accounts/user-invitations | Revoke a user access invitation
 *AdAccountsApi* | [**setUpAdAccountBilling**](docs/AdAccountsApi.md#setUpAdAccountBilling) | **POST** /v1/ads/accounts/billing | Set up ad account billing (monthly invoicing)
 *AdAccountsApi* | [**setUpAdAccountBillingWithHttpInfo**](docs/AdAccountsApi.md#setUpAdAccountBillingWithHttpInfo) | **POST** /v1/ads/accounts/billing | Set up ad account billing (monthly invoicing)
+*AdAccountsApi* | [**updateAccountCallAssets**](docs/AdAccountsApi.md#updateAccountCallAssets) | **PUT** /v1/ads/accounts/call-assets | Update account call assets
+*AdAccountsApi* | [**updateAccountCallAssetsWithHttpInfo**](docs/AdAccountsApi.md#updateAccountCallAssetsWithHttpInfo) | **PUT** /v1/ads/accounts/call-assets | Update account call assets
 *AdAccountsApi* | [**updateAccountCallouts**](docs/AdAccountsApi.md#updateAccountCallouts) | **PUT** /v1/ads/accounts/callouts | Update account callouts
 *AdAccountsApi* | [**updateAccountCalloutsWithHttpInfo**](docs/AdAccountsApi.md#updateAccountCalloutsWithHttpInfo) | **PUT** /v1/ads/accounts/callouts | Update account callouts
 *AdAccountsApi* | [**updateAccountSitelinks**](docs/AdAccountsApi.md#updateAccountSitelinks) | **PUT** /v1/ads/accounts/sitelinks | Update account sitelinks
@@ -3122,6 +3130,9 @@ Class | Method | HTTP request | Description
  - [AdTreeResponsePreviousRange](docs/AdTreeResponsePreviousRange.md)
  - [AdWriteValidation](docs/AdWriteValidation.md)
  - [AdWriteValidationResult](docs/AdWriteValidationResult.md)
+ - [AddAccountCallAssets201Response](docs/AddAccountCallAssets201Response.md)
+ - [AddAccountCallAssets201ResponseCallAssetsInner](docs/AddAccountCallAssets201ResponseCallAssetsInner.md)
+ - [AddAccountCallAssetsRequest](docs/AddAccountCallAssetsRequest.md)
  - [AddAccountCallouts201Response](docs/AddAccountCallouts201Response.md)
  - [AddAccountCallouts201ResponseCalloutsInner](docs/AddAccountCallouts201ResponseCalloutsInner.md)
  - [AddAccountCalloutsRequest](docs/AddAccountCalloutsRequest.md)
@@ -5122,6 +5133,8 @@ Class | Method | HTTP request | Description
  - [GoogleBusinessReview](docs/GoogleBusinessReview.md)
  - [GoogleBusinessReviewReviewReply](docs/GoogleBusinessReviewReviewReply.md)
  - [GoogleBusinessReviewReviewer](docs/GoogleBusinessReviewReviewer.md)
+ - [GoogleCallAsset](docs/GoogleCallAsset.md)
+ - [GoogleCallAssetScheduleWindow](docs/GoogleCallAssetScheduleWindow.md)
  - [GoogleCampaignConversionGoals](docs/GoogleCampaignConversionGoals.md)
  - [GoogleCampaignConversionGoalsGoalsInner](docs/GoogleCampaignConversionGoalsGoalsInner.md)
  - [GoogleCustomConversionGoal](docs/GoogleCustomConversionGoal.md)
@@ -5135,6 +5148,7 @@ Class | Method | HTTP request | Description
  - [GoogleDemandGenInputImages](docs/GoogleDemandGenInputImages.md)
  - [GoogleDemandGenUpdate](docs/GoogleDemandGenUpdate.md)
  - [GoogleDemandGenUpdateImages](docs/GoogleDemandGenUpdateImages.md)
+ - [GoogleListedCallAsset](docs/GoogleListedCallAsset.md)
  - [GoogleListingGroupDimension](docs/GoogleListingGroupDimension.md)
  - [GoogleListingGroupDimensionProductCategory](docs/GoogleListingGroupDimensionProductCategory.md)
  - [GoogleListingGroupDimensionProductChannel](docs/GoogleListingGroupDimensionProductChannel.md)
@@ -5327,6 +5341,8 @@ Class | Method | HTTP request | Description
  - [LinkedInPlatformDataAudience](docs/LinkedInPlatformDataAudience.md)
  - [LinkedInPlatformDataAudienceInterfaceLocalesInner](docs/LinkedInPlatformDataAudienceInterfaceLocalesInner.md)
  - [LinkedInPlatformDataPoll](docs/LinkedInPlatformDataPoll.md)
+ - [ListAccountCallAssets200Response](docs/ListAccountCallAssets200Response.md)
+ - [ListAccountCallAssets200ResponseCallAssetsInner](docs/ListAccountCallAssets200ResponseCallAssetsInner.md)
  - [ListAccountCallouts200Response](docs/ListAccountCallouts200Response.md)
  - [ListAccountCallouts200ResponseCalloutsInner](docs/ListAccountCallouts200ResponseCalloutsInner.md)
  - [ListAccountGroups200Response](docs/ListAccountGroups200Response.md)
@@ -5362,6 +5378,7 @@ Class | Method | HTTP request | Description
  - [ListAdCreatives200Response](docs/ListAdCreatives200Response.md)
  - [ListAdCustomConversions200Response](docs/ListAdCustomConversions200Response.md)
  - [ListAdGroupAssets200Response](docs/ListAdGroupAssets200Response.md)
+ - [ListAdGroupAssets200ResponseCallAssetsInner](docs/ListAdGroupAssets200ResponseCallAssetsInner.md)
  - [ListAdGroupAssets200ResponseCalloutsInner](docs/ListAdGroupAssets200ResponseCalloutsInner.md)
  - [ListAdGroupAssets200ResponseImagesInner](docs/ListAdGroupAssets200ResponseImagesInner.md)
  - [ListAdGroupAssets200ResponseSitelinksInner](docs/ListAdGroupAssets200ResponseSitelinksInner.md)
@@ -5438,6 +5455,7 @@ Class | Method | HTTP request | Description
  - [ListCalls200Response](docs/ListCalls200Response.md)
  - [ListCalls200ResponseCallsInner](docs/ListCalls200ResponseCallsInner.md)
  - [ListCampaignAssets200Response](docs/ListCampaignAssets200Response.md)
+ - [ListCampaignAssets200ResponseCallAssetsInner](docs/ListCampaignAssets200ResponseCallAssetsInner.md)
  - [ListCampaignAssets200ResponseCalloutsInner](docs/ListCampaignAssets200ResponseCalloutsInner.md)
  - [ListCampaignAssets200ResponseImagesInner](docs/ListCampaignAssets200ResponseImagesInner.md)
  - [ListCampaignAssets200ResponseSitelinksInner](docs/ListCampaignAssets200ResponseSitelinksInner.md)
@@ -6557,6 +6575,8 @@ Class | Method | HTTP request | Description
  - [UnpublishPostRequest](docs/UnpublishPostRequest.md)
  - [UpdateAccount200Response](docs/UpdateAccount200Response.md)
  - [UpdateAccount200ResponseXCapabilities](docs/UpdateAccount200ResponseXCapabilities.md)
+ - [UpdateAccountCallAssetsRequest](docs/UpdateAccountCallAssetsRequest.md)
+ - [UpdateAccountCallAssetsRequestUpdatesInner](docs/UpdateAccountCallAssetsRequestUpdatesInner.md)
  - [UpdateAccountCallouts200Response](docs/UpdateAccountCallouts200Response.md)
  - [UpdateAccountCalloutsRequest](docs/UpdateAccountCalloutsRequest.md)
  - [UpdateAccountCalloutsRequestUpdatesInner](docs/UpdateAccountCalloutsRequestUpdatesInner.md)

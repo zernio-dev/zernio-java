@@ -143,6 +143,9 @@ docs/AdTreeResponse.md
 docs/AdTreeResponsePreviousRange.md
 docs/AdWriteValidation.md
 docs/AdWriteValidationResult.md
+docs/AddAccountCallAssets201Response.md
+docs/AddAccountCallAssets201ResponseCallAssetsInner.md
+docs/AddAccountCallAssetsRequest.md
 docs/AddAccountCallouts201Response.md
 docs/AddAccountCallouts201ResponseCalloutsInner.md
 docs/AddAccountCalloutsRequest.md
@@ -2178,6 +2181,8 @@ docs/GoogleBusinessPlatformDataOffer.md
 docs/GoogleBusinessReview.md
 docs/GoogleBusinessReviewReviewReply.md
 docs/GoogleBusinessReviewReviewer.md
+docs/GoogleCallAsset.md
+docs/GoogleCallAssetScheduleWindow.md
 docs/GoogleCampaignConversionGoals.md
 docs/GoogleCampaignConversionGoalsGoalsInner.md
 docs/GoogleCustomConversionGoal.md
@@ -2191,6 +2196,7 @@ docs/GoogleDemandGenInputCarouselCardsInnerImages.md
 docs/GoogleDemandGenInputImages.md
 docs/GoogleDemandGenUpdate.md
 docs/GoogleDemandGenUpdateImages.md
+docs/GoogleListedCallAsset.md
 docs/GoogleListingGroupDimension.md
 docs/GoogleListingGroupDimensionProductCategory.md
 docs/GoogleListingGroupDimensionProductChannel.md
@@ -2390,6 +2396,8 @@ docs/LinkedInPlatformData.md
 docs/LinkedInPlatformDataAudience.md
 docs/LinkedInPlatformDataAudienceInterfaceLocalesInner.md
 docs/LinkedInPlatformDataPoll.md
+docs/ListAccountCallAssets200Response.md
+docs/ListAccountCallAssets200ResponseCallAssetsInner.md
 docs/ListAccountCallouts200Response.md
 docs/ListAccountCallouts200ResponseCalloutsInner.md
 docs/ListAccountGroups200Response.md
@@ -2425,6 +2433,7 @@ docs/ListAdConversionGoals200Response.md
 docs/ListAdCreatives200Response.md
 docs/ListAdCustomConversions200Response.md
 docs/ListAdGroupAssets200Response.md
+docs/ListAdGroupAssets200ResponseCallAssetsInner.md
 docs/ListAdGroupAssets200ResponseCalloutsInner.md
 docs/ListAdGroupAssets200ResponseImagesInner.md
 docs/ListAdGroupAssets200ResponseSitelinksInner.md
@@ -2501,6 +2510,7 @@ docs/ListCalendars200Response.md
 docs/ListCalls200Response.md
 docs/ListCalls200ResponseCallsInner.md
 docs/ListCampaignAssets200Response.md
+docs/ListCampaignAssets200ResponseCallAssetsInner.md
 docs/ListCampaignAssets200ResponseCalloutsInner.md
 docs/ListCampaignAssets200ResponseImagesInner.md
 docs/ListCampaignAssets200ResponseSitelinksInner.md
@@ -3644,6 +3654,8 @@ docs/UnpublishPost200Response.md
 docs/UnpublishPostRequest.md
 docs/UpdateAccount200Response.md
 docs/UpdateAccount200ResponseXCapabilities.md
+docs/UpdateAccountCallAssetsRequest.md
+docs/UpdateAccountCallAssetsRequestUpdatesInner.md
 docs/UpdateAccountCallouts200Response.md
 docs/UpdateAccountCalloutsRequest.md
 docs/UpdateAccountCalloutsRequestUpdatesInner.md
@@ -4631,6 +4643,9 @@ src/main/java/dev/zernio/model/AdTreeResponse.java
 src/main/java/dev/zernio/model/AdTreeResponsePreviousRange.java
 src/main/java/dev/zernio/model/AdWriteValidation.java
 src/main/java/dev/zernio/model/AdWriteValidationResult.java
+src/main/java/dev/zernio/model/AddAccountCallAssets201Response.java
+src/main/java/dev/zernio/model/AddAccountCallAssets201ResponseCallAssetsInner.java
+src/main/java/dev/zernio/model/AddAccountCallAssetsRequest.java
 src/main/java/dev/zernio/model/AddAccountCallouts201Response.java
 src/main/java/dev/zernio/model/AddAccountCallouts201ResponseCalloutsInner.java
 src/main/java/dev/zernio/model/AddAccountCalloutsRequest.java
@@ -6631,6 +6646,8 @@ src/main/java/dev/zernio/model/GoogleBusinessPlatformDataOffer.java
 src/main/java/dev/zernio/model/GoogleBusinessReview.java
 src/main/java/dev/zernio/model/GoogleBusinessReviewReviewReply.java
 src/main/java/dev/zernio/model/GoogleBusinessReviewReviewer.java
+src/main/java/dev/zernio/model/GoogleCallAsset.java
+src/main/java/dev/zernio/model/GoogleCallAssetScheduleWindow.java
 src/main/java/dev/zernio/model/GoogleCampaignConversionGoals.java
 src/main/java/dev/zernio/model/GoogleCampaignConversionGoalsGoalsInner.java
 src/main/java/dev/zernio/model/GoogleCustomConversionGoal.java
@@ -6644,6 +6661,7 @@ src/main/java/dev/zernio/model/GoogleDemandGenInputCarouselCardsInnerImages.java
 src/main/java/dev/zernio/model/GoogleDemandGenInputImages.java
 src/main/java/dev/zernio/model/GoogleDemandGenUpdate.java
 src/main/java/dev/zernio/model/GoogleDemandGenUpdateImages.java
+src/main/java/dev/zernio/model/GoogleListedCallAsset.java
 src/main/java/dev/zernio/model/GoogleListingGroupDimension.java
 src/main/java/dev/zernio/model/GoogleListingGroupDimensionProductCategory.java
 src/main/java/dev/zernio/model/GoogleListingGroupDimensionProductChannel.java
@@ -6836,6 +6854,8 @@ src/main/java/dev/zernio/model/LinkedInPlatformData.java
 src/main/java/dev/zernio/model/LinkedInPlatformDataAudience.java
 src/main/java/dev/zernio/model/LinkedInPlatformDataAudienceInterfaceLocalesInner.java
 src/main/java/dev/zernio/model/LinkedInPlatformDataPoll.java
+src/main/java/dev/zernio/model/ListAccountCallAssets200Response.java
+src/main/java/dev/zernio/model/ListAccountCallAssets200ResponseCallAssetsInner.java
 src/main/java/dev/zernio/model/ListAccountCallouts200Response.java
 src/main/java/dev/zernio/model/ListAccountCallouts200ResponseCalloutsInner.java
 src/main/java/dev/zernio/model/ListAccountGroups200Response.java
@@ -6871,6 +6891,7 @@ src/main/java/dev/zernio/model/ListAdConversionGoals200Response.java
 src/main/java/dev/zernio/model/ListAdCreatives200Response.java
 src/main/java/dev/zernio/model/ListAdCustomConversions200Response.java
 src/main/java/dev/zernio/model/ListAdGroupAssets200Response.java
+src/main/java/dev/zernio/model/ListAdGroupAssets200ResponseCallAssetsInner.java
 src/main/java/dev/zernio/model/ListAdGroupAssets200ResponseCalloutsInner.java
 src/main/java/dev/zernio/model/ListAdGroupAssets200ResponseImagesInner.java
 src/main/java/dev/zernio/model/ListAdGroupAssets200ResponseSitelinksInner.java
@@ -6947,6 +6968,7 @@ src/main/java/dev/zernio/model/ListCalendars200Response.java
 src/main/java/dev/zernio/model/ListCalls200Response.java
 src/main/java/dev/zernio/model/ListCalls200ResponseCallsInner.java
 src/main/java/dev/zernio/model/ListCampaignAssets200Response.java
+src/main/java/dev/zernio/model/ListCampaignAssets200ResponseCallAssetsInner.java
 src/main/java/dev/zernio/model/ListCampaignAssets200ResponseCalloutsInner.java
 src/main/java/dev/zernio/model/ListCampaignAssets200ResponseImagesInner.java
 src/main/java/dev/zernio/model/ListCampaignAssets200ResponseSitelinksInner.java
@@ -8066,6 +8088,8 @@ src/main/java/dev/zernio/model/UnpublishPost200Response.java
 src/main/java/dev/zernio/model/UnpublishPostRequest.java
 src/main/java/dev/zernio/model/UpdateAccount200Response.java
 src/main/java/dev/zernio/model/UpdateAccount200ResponseXCapabilities.java
+src/main/java/dev/zernio/model/UpdateAccountCallAssetsRequest.java
+src/main/java/dev/zernio/model/UpdateAccountCallAssetsRequestUpdatesInner.java
 src/main/java/dev/zernio/model/UpdateAccountCallouts200Response.java
 src/main/java/dev/zernio/model/UpdateAccountCalloutsRequest.java
 src/main/java/dev/zernio/model/UpdateAccountCalloutsRequestUpdatesInner.java
@@ -8799,3 +8823,15 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/AddAccountCallAssets201ResponseCallAssetsInnerTest.java
+src/test/java/dev/zernio/model/AddAccountCallAssets201ResponseTest.java
+src/test/java/dev/zernio/model/AddAccountCallAssetsRequestTest.java
+src/test/java/dev/zernio/model/GoogleCallAssetScheduleWindowTest.java
+src/test/java/dev/zernio/model/GoogleCallAssetTest.java
+src/test/java/dev/zernio/model/GoogleListedCallAssetTest.java
+src/test/java/dev/zernio/model/ListAccountCallAssets200ResponseCallAssetsInnerTest.java
+src/test/java/dev/zernio/model/ListAccountCallAssets200ResponseTest.java
+src/test/java/dev/zernio/model/ListAdGroupAssets200ResponseCallAssetsInnerTest.java
+src/test/java/dev/zernio/model/ListCampaignAssets200ResponseCallAssetsInnerTest.java
+src/test/java/dev/zernio/model/UpdateAccountCallAssetsRequestTest.java
+src/test/java/dev/zernio/model/UpdateAccountCallAssetsRequestUpdatesInnerTest.java

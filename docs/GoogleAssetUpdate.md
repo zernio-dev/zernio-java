@@ -13,6 +13,7 @@ Supply fields for exactly one asset type per update. finalUrls may accompany sit
 |**finalUrls** | **List&lt;URI&gt;** |  |  [optional] |
 |**calloutAsset** | [**UpdateAccountCalloutsRequestUpdatesInnerCalloutAsset**](UpdateAccountCalloutsRequestUpdatesInnerCalloutAsset.md) |  |  [optional] |
 |**structuredSnippetAsset** | [**GoogleStructuredSnippet**](GoogleStructuredSnippet.md) |  |  [optional] |
+|**callAsset** | [**GoogleCallAsset**](GoogleCallAsset.md) |  |  [optional] |
 
 
 

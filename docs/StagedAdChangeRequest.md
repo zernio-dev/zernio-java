@@ -20,6 +20,7 @@ Only with type `operation`: the write that was staged as its request. Confirm se
 
 | Name | Value |
 |---- | -----|
+| ADD_ACCOUNT_CALL_ASSETS | &quot;addAccountCallAssets&quot; |
 | ADD_ACCOUNT_CALLOUTS | &quot;addAccountCallouts&quot; |
 | ADD_ACCOUNT_SITELINKS | &quot;addAccountSitelinks&quot; |
 | ADD_ACCOUNT_STRUCTURED_SNIPPETS | &quot;addAccountStructuredSnippets&quot; |
@@ -67,6 +68,7 @@ Only with type `operation`: the write that was staged as its request. Confirm se
 | EDIT_GOOGLE_ASSET_GROUP_ASSETS | &quot;editGoogleAssetGroupAssets&quot; |
 | INVITE_AD_ACCOUNT_TO_MANAGER | &quot;inviteAdAccountToManager&quot; |
 | INVITE_AD_ACCOUNT_USER | &quot;inviteAdAccountUser&quot; |
+| REMOVE_ACCOUNT_CALL_ASSET | &quot;removeAccountCallAsset&quot; |
 | REMOVE_ACCOUNT_CALLOUT | &quot;removeAccountCallout&quot; |
 | REMOVE_ACCOUNT_SITELINK | &quot;removeAccountSitelink&quot; |
 | REMOVE_ACCOUNT_STRUCTURED_SNIPPET | &quot;removeAccountStructuredSnippet&quot; |
@@ -86,6 +88,7 @@ Only with type `operation`: the write that was staged as its request. Confirm se
 | REVOKE_AD_ACCOUNT_USER_INVITATION | &quot;revokeAdAccountUserInvitation&quot; |
 | SET_PARTNERSHIP_AD_PERMISSION | &quot;setPartnershipAdPermission&quot; |
 | SET_UP_AD_ACCOUNT_BILLING | &quot;setUpAdAccountBilling&quot; |
+| UPDATE_ACCOUNT_CALL_ASSETS | &quot;updateAccountCallAssets&quot; |
 | UPDATE_ACCOUNT_CALLOUTS | &quot;updateAccountCallouts&quot; |
 | UPDATE_ACCOUNT_SITELINKS | &quot;updateAccountSitelinks&quot; |
 | UPDATE_ACCOUNT_STRUCTURED_SNIPPETS | &quot;updateAccountStructuredSnippets&quot; |

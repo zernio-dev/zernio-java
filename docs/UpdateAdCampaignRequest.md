@@ -22,7 +22,7 @@
 |**finalUrlSuffix** | **String** | **Google only.** campaign.final_url_suffix; an empty string clears it. |  [optional] |
 |**sharedBudgetId** | **String** | **Google only.** Move the campaign onto this shared budget (id from GET /v1/ads/shared-budgets), or null to move it back onto a budget of its own sized by &#x60;budget&#x60;. |  [optional] |
 |**budget** | [**UpdateAdCampaignRequestBudget**](UpdateAdCampaignRequestBudget.md) |  |  [optional] |
-|**name** | **String** | **Meta, Reddit and AppLovin.** Rename the campaign. |  [optional] |
+|**name** | **String** | Rename the campaign. Every network except Microsoft and OpenAI (501 there). |  [optional] |
 |**platformSpecificData** | [**UpdateAdCampaignRequestPlatformSpecificData**](UpdateAdCampaignRequestPlatformSpecificData.md) |  |  [optional] |
 
 

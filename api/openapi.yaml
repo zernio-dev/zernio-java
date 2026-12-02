@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261202.133813
+  version: 1.20261202.143141
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -65213,7 +65213,7 @@ paths:
         | `trackingUrlTemplate`, `finalUrlSuffix` | 400 | Yes | 400 |
         | `sharedBudgetId` | 400 | Yes | 400 |
         | `budget` (CBO; ABO returns 409) | Yes | Daily only | OpenAI and Reddit: daily or lifetime; Amazon: daily, or the lifetime type a Sponsored Brands campaign was created with; The Trade Desk: lifetime, on the running flight (or the next one before the campaign starts); others 501 |
-        | `name` | Yes | 501 | Reddit, Amazon and The Trade Desk: Yes; others 501 |
+        | `name` | Yes | Yes | Microsoft and OpenAI: 501; others Yes |
         | `platformSpecificData.spendCap` | Yes | 400 | 400 |
         | `accountId` (empty campaigns) | Yes | - | - |
 
@@ -68582,9 +68582,9 @@ paths:
       - application/json
     post:
       description: |
-        Adds sitelinks, callouts, structured snippets and images to a Google campaign in one step.
+        Adds sitelinks, callouts, structured snippets, call assets (phone numbers) and images to a Google campaign in one step.
 
-        Creates and attaches sitelinks, callouts, structured snippets and image assets in one Google mutation. Google shows images only on accounts it deems eligible (account age, policy history, vertical).
+        Creates and attaches sitelinks, callouts, structured snippets, call assets and image assets in one Google mutation. Google shows images only on accounts it deems eligible (account age, policy history, vertical).
       operationId: attachCampaignAssets
       parameters:
       - description: Numeric Google platform id.
@@ -68937,9 +68937,9 @@ paths:
       - application/json
     post:
       description: |
-        Creates sitelinks, callouts, structured snippets or image assets and attaches them to a Google ad group in one step.
+        Creates sitelinks, callouts, structured snippets, call assets (phone numbers) or image assets and attaches them to a Google ad group in one step.
 
-        Creates and attaches sitelinks, callouts, structured snippets and image assets in one Google mutation. Google shows images only on accounts it deems eligible (account age, policy history, vertical).
+        Creates and attaches sitelinks, callouts, structured snippets, call assets and image assets in one Google mutation. Google shows images only on accounts it deems eligible (account age, policy history, vertical).
       operationId: attachAdGroupAssets
       parameters:
       - description: Numeric Google platform id.
@@ -76283,6 +76283,298 @@ paths:
       security:
       - bearerAuth: []
       summary: Update account snippets
+      tags:
+      - Ad Accounts
+      x-resource-group: ads
+      x-oauth-scopes:
+      - ads:write
+      x-platforms:
+      - google
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /v1/ads/accounts/call-assets:
+    delete:
+      description: |
+        Detaches a call asset from the Google Ads account level, leaving it on any campaigns or ad groups that still use it.
+
+        Removes the customer_asset attachment only. The underlying shared asset and its campaign or ad-group attachments remain. Fields go in the query string. A JSON body with the same fields is also accepted and, when sent, the query string is ignored.
+      operationId: removeAccountCallAsset
+      parameters:
+      - description: "Send true to store this write as a staged change instead of\
+          \ applying it. The response is `202` with the change, and POST /v1/ads/changes/{changeId}/confirm\
+          \ applies it later."
+        explode: true
+        in: query
+        name: stage
+        required: false
+        schema:
+          type: boolean
+        style: form
+      - description: Zernio Google Ads connection id.
+        explode: true
+        in: query
+        name: accountId
+        required: true
+        schema:
+          pattern: "^[a-fA-F0-9]{24}$"
+          type: string
+        style: form
+      - description: "Platform ad account ID (Google customer ID, digits only). Required\
+          \ when the connection has multiple customers."
+        explode: true
+        in: query
+        name: adAccountId
+        required: false
+        schema:
+          pattern: ^\d+$
+          type: string
+        style: form
+      - deprecated: true
+        description: "Alias of adAccountId, kept for existing callers"
+        explode: true
+        in: query
+        name: customerId
+        required: false
+        schema:
+          pattern: ^\d+$
+          type: string
+        style: form
+      - description: Numeric Google Ads asset id.
+        explode: true
+        in: query
+        name: assetId
+        required: true
+        schema:
+          pattern: ^\d+$
+          type: string
+        style: form
+      responses:
+        "409":
+          $ref: "#/components/responses/AccountConnectionRequired"
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/removeAccountCallout_200_response"
+          description: Assets returned.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          description: |
+            Ads access is required.
+
+            Also returned with code `ad_account_not_selected` when the connection has selected ad accounts and the ad account this request targets is not among them. `details` carries `accountId`, `adAccountId` and `selectedAdAccountIds`.
+
+            To fix it, add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection) or use a connection that has it selected.
+          x-summary: "Ads access is missing or the ad account is not selected: add\
+            \ it to the connection's selection or use another connection."
+        "404":
+          $ref: "#/components/responses/AccountUnavailable"
+        "429":
+          description: Google Ads operations budget or platform quota exhausted.
+        "501":
+          description: Only supported on Google Ads.
+      security:
+      - bearerAuth: []
+      summary: Remove account call asset
+      tags:
+      - Ad Accounts
+      x-resource-group: ads
+      x-oauth-scopes:
+      - ads:write
+      x-platforms:
+      - google
+      x-accepts:
+      - application/json
+    get:
+      description: |
+        Lists the call assets (phone numbers) attached at account level in Google Ads, which can show on ads across all campaigns.
+
+        Fresh reads are cached for 10 minutes; exhausted quota may return the last successful read with stale=true. Inherited assets are not included.
+      operationId: listAccountCallAssets
+      parameters:
+      - explode: true
+        in: query
+        name: accountId
+        required: true
+        schema:
+          description: Zernio Google Ads connection id.
+          pattern: "^[a-fA-F0-9]{24}$"
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: adAccountId
+        required: false
+        schema:
+          description: "Platform ad account ID (Google customer ID, digits only).\
+            \ Required when the connection has multiple customers."
+          pattern: ^\d+$
+          type: string
+        style: form
+      - deprecated: true
+        explode: true
+        in: query
+        name: customerId
+        required: false
+        schema:
+          description: "Alias of adAccountId, kept for existing callers"
+          pattern: ^\d+$
+          type: string
+        style: form
+      responses:
+        "409":
+          $ref: "#/components/responses/AccountConnectionRequired"
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/listAccountCallAssets_200_response"
+          description: Assets returned.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          description: Ads access is required.
+        "404":
+          $ref: "#/components/responses/AccountUnavailable"
+        "429":
+          description: Google Ads operations budget or platform quota exhausted.
+        "501":
+          description: Only supported on Google Ads.
+      security:
+      - bearerAuth: []
+      summary: List account call assets
+      tags:
+      - Ad Accounts
+      x-resource-group: ads
+      x-oauth-scopes:
+      - ads:write
+      - ads:read
+      x-platforms:
+      - google
+      x-accepts:
+      - application/json
+    post:
+      description: |
+        Creates call assets (phone numbers) and attaches them at account level in Google Ads so they can show on ads across all campaigns.
+
+        Creates assets and customer_asset links for this Google customer. Links apply at account level.
+      operationId: addAccountCallAssets
+      requestBody:
+        content:
+          application/json:
+            example:
+              accountId: 64b1f0c8a1b2c3d4e5f60718
+              adAccountId: "1234567890"
+              callAssets:
+              - countryCode: US
+                phoneNumber: (555) 123-4567
+                conversionReportingState: USE_RESOURCE_LEVEL_CALL_CONVERSION_ACTION
+                conversionAction: customers/1234567890/conversionActions/987654
+                adSchedule:
+                - dayOfWeek: MONDAY
+                  startHour: 9
+                  endHour: 17
+            schema:
+              $ref: "#/components/schemas/addAccountCallAssets_request"
+        required: true
+      responses:
+        "409":
+          $ref: "#/components/responses/AccountConnectionRequired"
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/addAccountCallAssets_201_response"
+          description: Assets created and attached.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          description: |
+            Ads access is required.
+
+            Also returned with code `ad_account_not_selected` when the connection has selected ad accounts and the targeted ad account is not among them. `details` carries `accountId`, `adAccountId` and `selectedAdAccountIds`.
+
+            Fix: add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection) or use a connection that has it selected.
+          x-summary: "Ads access is missing or the ad account is not selected: add\
+            \ it to the connection's selection or use another connection."
+        "404":
+          $ref: "#/components/responses/AccountUnavailable"
+        "429":
+          description: Google Ads operations budget or platform quota exhausted.
+        "501":
+          description: Only supported on Google Ads.
+      security:
+      - bearerAuth: []
+      summary: Add account call assets
+      tags:
+      - Ad Accounts
+      x-resource-group: ads
+      x-oauth-scopes:
+      - ads:write
+      x-platforms:
+      - google
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+    put:
+      description: |
+        Edits existing Google Ads call assets in place; the change applies everywhere that call asset is used.
+
+        Send updates with assetResourceName and the fields to change. An asset is shared: changes affect every attachment using it. Send countryCode and phoneNumber on every update. Omitted optional fields stay unchanged. The operation consumes the Google operations budget and invalidates affected cached lists.
+      operationId: updateAccountCallAssets
+      requestBody:
+        content:
+          application/json:
+            example:
+              accountId: 64b1f0c8a1b2c3d4e5f60718
+              adAccountId: "1234567890"
+              updates:
+              - assetResourceName: customers/1234567890/assets/123
+                callAsset:
+                  countryCode: US
+                  phoneNumber: (555) 987-6543
+            schema:
+              $ref: "#/components/schemas/updateAccountCallAssets_request"
+        required: true
+      responses:
+        "409":
+          $ref: "#/components/responses/AccountConnectionRequired"
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/updateAccountCallouts_200_response"
+          description: Assets returned.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          description: |
+            Ads access is required.
+
+            Also returned with code `ad_account_not_selected` when the connection has selected ad accounts and the targeted ad account is not among them. `details` carries `accountId`, `adAccountId` and `selectedAdAccountIds`.
+
+            Fix: add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection), or use a connection that has it selected.
+          x-summary: "Ads access is missing or the ad account is not selected: add\
+            \ it to the connection's selection or use another connection."
+        "404":
+          $ref: "#/components/responses/AccountUnavailable"
+        "429":
+          description: Google Ads operations budget or platform quota exhausted.
+        "501":
+          description: Only supported on Google Ads.
+      security:
+      - bearerAuth: []
+      summary: Update account call assets
       tags:
       - Ad Accounts
       x-resource-group: ads
@@ -113583,7 +113875,7 @@ components:
           description: |
             Only with `carouselCards` (a 400 without them). Single-creative shape; for `creatives[]` set it per entry. Sets the creative's `link_data.multi_share_optimized`.
 
-            - `false`: keeps the cards in the order given. Meta then takes at most 5 cards, so `false` with more than 5 `carouselCards` is a 400.
+            - `false`: keeps the cards in the order given (up to 10, as with `true`).
             - `true`: lets Meta pick and reorder the cards for performance (up to 10).
             - Omitted: nothing is sent and Meta's default (`true`) applies.
           type: boolean
@@ -146230,6 +146522,115 @@ components:
       required:
       - header
       - values
+    GoogleCallAssetScheduleWindow:
+      additionalProperties: false
+      description: "A window when the call asset can show, in the ad account's time\
+        \ zone. It must end after it starts. Google accepts at most 6 non-overlapping\
+        \ windows per day."
+      example:
+        endHour: 3
+        dayOfWeek: MONDAY
+        startHour: 1
+        startMinute: 6
+        endMinute: 5
+      properties:
+        dayOfWeek:
+          enum:
+          - MONDAY
+          - TUESDAY
+          - WEDNESDAY
+          - THURSDAY
+          - FRIDAY
+          - SATURDAY
+          - SUNDAY
+          type: string
+        startHour:
+          maximum: 23
+          minimum: 0
+          type: integer
+        startMinute:
+          default: 0
+          enum:
+          - 0
+          - 15
+          - 30
+          - 45
+          type: integer
+        endHour:
+          description: "24 means midnight at the end of the day, and then endMinute\
+            \ must be 0."
+          maximum: 24
+          minimum: 0
+          type: integer
+        endMinute:
+          default: 0
+          enum:
+          - 0
+          - 15
+          - 30
+          - 45
+          type: integer
+      required:
+      - dayOfWeek
+      - endHour
+      - startHour
+    GoogleCallAsset:
+      additionalProperties: false
+      description: "A Google Ads call asset: a phone number shown with your ads."
+      properties:
+        countryCode:
+          description: "Two-letter ISO 3166-1 alpha-2 country code of the phone number,\
+            \ such as US. Sent to Google in upper case."
+          example: US
+          pattern: "^[A-Za-z]{2}$"
+          type: string
+        phoneNumber:
+          description: "The phone number people call, as you would dial it. Digits,\
+            \ spaces, +, -, . and parentheses."
+          example: (555) 123-4567
+          minLength: 1
+          type: string
+        conversionReportingState:
+          description: "How calls from this asset count as conversions: the account's\
+            \ call conversion setting, the conversion action in conversionAction,\
+            \ or not at all. Google uses the account setting when omitted."
+          enum:
+          - USE_ACCOUNT_LEVEL_CALL_CONVERSION_ACTION
+          - USE_RESOURCE_LEVEL_CALL_CONVERSION_ACTION
+          - DISABLED
+          type: string
+        conversionAction:
+          description: "Conversion action resource name that counts calls from this\
+            \ asset. Required when conversionReportingState is USE_RESOURCE_LEVEL_CALL_CONVERSION_ACTION,\
+            \ and only allowed then."
+          pattern: ^customers/\d+/conversionActions/\d+$
+          type: string
+        adSchedule:
+          description: When the call asset can show. It shows at all times when omitted.
+          items:
+            $ref: "#/components/schemas/GoogleCallAssetScheduleWindow"
+          maxItems: 42
+          minItems: 1
+          type: array
+      required:
+      - countryCode
+      - phoneNumber
+    GoogleListedCallAsset:
+      properties:
+        countryCode:
+          type: string
+        phoneNumber:
+          type: string
+        conversionReportingState:
+          description: Empty when Google returned no setting.
+          type: string
+        conversionAction:
+          description: Empty unless the asset uses its own conversion action.
+          type: string
+        adSchedule:
+          items:
+            $ref: "#/components/schemas/GoogleCallAssetScheduleWindow"
+          type: array
     GoogleAssetUpdate:
       additionalProperties: {}
       description: "Supply fields for exactly one asset type per update. finalUrls\
@@ -146255,6 +146656,8 @@ components:
           $ref: "#/components/schemas/updateAccountCallouts_request_updates_inner_calloutAsset"
         structuredSnippetAsset:
           $ref: "#/components/schemas/GoogleStructuredSnippet"
+        callAsset:
+          $ref: "#/components/schemas/GoogleCallAsset"
       required:
       - assetResourceName
     GoogleLocationTargetingType:
@@ -213509,7 +213912,8 @@ components:
         budget:
           $ref: "#/components/schemas/updateAdCampaign_request_budget"
         name:
-          description: "**Meta, Reddit and AppLovin.** Rename the campaign."
+          description: Rename the campaign. Every network except Microsoft and OpenAI
+            (501 there).
           maxLength: 255
           type: string
         platformSpecificData:
@@ -220029,13 +220433,39 @@ components:
           items:
             type: string
           type: array
+    listCampaignAssets_200_response_callAssets_inner:
+      allOf:
+      - properties:
+          assetResourceName:
+            type: string
+          campaignAssetResourceName:
+            type: string
+      - $ref: "#/components/schemas/GoogleListedCallAsset"
+      example:
+        phoneNumber: phoneNumber
+        conversionAction: conversionAction
+        countryCode: countryCode
+        campaignAssetResourceName: campaignAssetResourceName
+        conversionReportingState: conversionReportingState
+        assetResourceName: assetResourceName
+        adSchedule:
+        - endHour: 3
+          dayOfWeek: MONDAY
+          startHour: 1
+          startMinute: 6
+          endMinute: 5
+        - endHour: 3
+          dayOfWeek: MONDAY
+          startHour: 1
+          startMinute: 6
+          endMinute: 5
     listCampaignAssets_200_response_images_inner:
       example:
         campaignAssetResourceName: campaignAssetResourceName
         imageUrl: https://openapi-generator.tech
-        width: 0
+        width: 5
         assetResourceName: assetResourceName
-        height: 6
+        height: 2
       properties:
         assetResourceName:
           type: string
@@ -220061,14 +220491,14 @@ components:
         images:
         - campaignAssetResourceName: campaignAssetResourceName
           imageUrl: https://openapi-generator.tech
-          width: 0
+          width: 5
           assetResourceName: assetResourceName
-          height: 6
+          height: 2
         - campaignAssetResourceName: campaignAssetResourceName
           imageUrl: https://openapi-generator.tech
-          width: 0
+          width: 5
           assetResourceName: assetResourceName
-          height: 6
+          height: 2
         stale: true
         campaignId: campaignId
         sitelinks:
@@ -220084,6 +220514,41 @@ components:
           text: text
           description2: description2
           description1: description1
+        callAssets:
+        - phoneNumber: phoneNumber
+          conversionAction: conversionAction
+          countryCode: countryCode
+          campaignAssetResourceName: campaignAssetResourceName
+          conversionReportingState: conversionReportingState
+          assetResourceName: assetResourceName
+          adSchedule:
+          - endHour: 3
+            dayOfWeek: MONDAY
+            startHour: 1
+            startMinute: 6
+            endMinute: 5
+          - endHour: 3
+            dayOfWeek: MONDAY
+            startHour: 1
+            startMinute: 6
+            endMinute: 5
+        - phoneNumber: phoneNumber
+          conversionAction: conversionAction
+          countryCode: countryCode
+          campaignAssetResourceName: campaignAssetResourceName
+          conversionReportingState: conversionReportingState
+          assetResourceName: assetResourceName
+          adSchedule:
+          - endHour: 3
+            dayOfWeek: MONDAY
+            startHour: 1
+            startMinute: 6
+            endMinute: 5
+          - endHour: 3
+            dayOfWeek: MONDAY
+            startHour: 1
+            startMinute: 6
+            endMinute: 5
         cachedAt: 2000-01-23T04:56:07.000+00:00
         structuredSnippets:
         - campaignAssetResourceName: campaignAssetResourceName
@@ -220112,6 +220577,10 @@ components:
         structuredSnippets:
           items:
             $ref: "#/components/schemas/listCampaignAssets_200_response_structuredSnippets_inner"
+          type: array
+        callAssets:
+          items:
+            $ref: "#/components/schemas/listCampaignAssets_200_response_callAssets_inner"
           type: array
         images:
           items:
@@ -220163,8 +220632,9 @@ components:
         updated:
           type: integer
     attachCampaignAssets_request:
-      description: "Provide at least one of sitelinks, callouts, structuredSnippets\
-        \ or images. Sitelink description1 and description2 must be supplied together."
+      description: "Provide at least one of sitelinks, callouts, structuredSnippets,\
+        \ callAssets or images. Sitelink description1 and description2 must be supplied\
+        \ together."
       properties:
         stage:
           description: "Send true to store this write as a staged change instead of\
@@ -220205,6 +220675,12 @@ components:
           maxItems: 20
           minItems: 1
           type: array
+        callAssets:
+          items:
+            $ref: "#/components/schemas/GoogleCallAsset"
+          maxItems: 20
+          minItems: 1
+          type: array
         images:
           description: "Public image URLs, uploaded to Google as image assets. Landscape\
             \ 1.91:1 (min 600x314) or square 1:1 (min 300x300), up to 5 MB each."
@@ -220222,6 +220698,9 @@ components:
         - sitelinkAssetResourceNames
         - sitelinkAssetResourceNames
         campaignId: campaignId
+        callAssetResourceNames:
+        - callAssetResourceNames
+        - callAssetResourceNames
         imageAssetResourceNames:
         - imageAssetResourceNames
         - imageAssetResourceNames
@@ -220243,6 +220722,10 @@ components:
             type: string
           type: array
         structuredSnippetAssetResourceNames:
+          items:
+            type: string
+          type: array
+        callAssetResourceNames:
           items:
             type: string
           type: array
@@ -220309,6 +220792,32 @@ components:
           items:
             type: string
           type: array
+    listAdGroupAssets_200_response_callAssets_inner:
+      allOf:
+      - properties:
+          assetResourceName:
+            type: string
+          adGroupAssetResourceName:
+            type: string
+      - $ref: "#/components/schemas/GoogleListedCallAsset"
+      example:
+        phoneNumber: phoneNumber
+        conversionAction: conversionAction
+        countryCode: countryCode
+        conversionReportingState: conversionReportingState
+        assetResourceName: assetResourceName
+        adSchedule:
+        - endHour: 3
+          dayOfWeek: MONDAY
+          startHour: 1
+          startMinute: 6
+          endMinute: 5
+        - endHour: 3
+          dayOfWeek: MONDAY
+          startHour: 1
+          startMinute: 6
+          endMinute: 5
+        adGroupAssetResourceName: adGroupAssetResourceName
     listAdGroupAssets_200_response_images_inner:
       example:
         imageUrl: https://openapi-generator.tech
@@ -220363,6 +220872,41 @@ components:
           description2: description2
           adGroupAssetResourceName: adGroupAssetResourceName
           description1: description1
+        callAssets:
+        - phoneNumber: phoneNumber
+          conversionAction: conversionAction
+          countryCode: countryCode
+          conversionReportingState: conversionReportingState
+          assetResourceName: assetResourceName
+          adSchedule:
+          - endHour: 3
+            dayOfWeek: MONDAY
+            startHour: 1
+            startMinute: 6
+            endMinute: 5
+          - endHour: 3
+            dayOfWeek: MONDAY
+            startHour: 1
+            startMinute: 6
+            endMinute: 5
+          adGroupAssetResourceName: adGroupAssetResourceName
+        - phoneNumber: phoneNumber
+          conversionAction: conversionAction
+          countryCode: countryCode
+          conversionReportingState: conversionReportingState
+          assetResourceName: assetResourceName
+          adSchedule:
+          - endHour: 3
+            dayOfWeek: MONDAY
+            startHour: 1
+            startMinute: 6
+            endMinute: 5
+          - endHour: 3
+            dayOfWeek: MONDAY
+            startHour: 1
+            startMinute: 6
+            endMinute: 5
+          adGroupAssetResourceName: adGroupAssetResourceName
         cachedAt: 2000-01-23T04:56:07.000+00:00
         adGroupId: adGroupId
         structuredSnippets:
@@ -220393,6 +220937,10 @@ components:
           items:
             $ref: "#/components/schemas/listAdGroupAssets_200_response_structuredSnippets_inner"
           type: array
+        callAssets:
+          items:
+            $ref: "#/components/schemas/listAdGroupAssets_200_response_callAssets_inner"
+          type: array
         images:
           items:
             $ref: "#/components/schemas/listAdGroupAssets_200_response_images_inner"
@@ -220411,6 +220959,9 @@ components:
         sitelinkAssetResourceNames:
         - sitelinkAssetResourceNames
         - sitelinkAssetResourceNames
+        callAssetResourceNames:
+        - callAssetResourceNames
+        - callAssetResourceNames
         imageAssetResourceNames:
         - imageAssetResourceNames
         - imageAssetResourceNames
@@ -220433,6 +220984,10 @@ components:
             type: string
           type: array
         structuredSnippetAssetResourceNames:
+          items:
+            type: string
+          type: array
+        callAssetResourceNames:
           items:
             type: string
           type: array
@@ -224578,7 +225133,7 @@ components:
           description: |
             Only with `carouselCards` (a 400 without them). Sets `link_data.multi_share_optimized`:
 
-            - `false`: keeps the cards in the order given. Meta then takes at most 5 cards, so `false` with more than 5 cards is a 400.
+            - `false`: keeps the cards in the order given (up to 10).
             - `true`: lets Meta reorder them for performance.
             - Omitted: nothing is sent and Meta's default (`true`) applies.
           type: boolean
@@ -226200,6 +226755,281 @@ components:
         structuredSnippets:
           items:
             $ref: "#/components/schemas/addAccountStructuredSnippets_201_response_structuredSnippets_inner"
+          type: array
+    listAccountCallAssets_200_response_callAssets_inner:
+      allOf:
+      - properties:
+          assetId:
+            type: string
+          status:
+            type: string
+          assetResourceName:
+            type: string
+          customerAssetResourceName:
+            type: string
+      - $ref: "#/components/schemas/GoogleListedCallAsset"
+      example:
+        phoneNumber: phoneNumber
+        conversionAction: conversionAction
+        assetId: assetId
+        countryCode: countryCode
+        conversionReportingState: conversionReportingState
+        assetResourceName: assetResourceName
+        adSchedule:
+        - endHour: 3
+          dayOfWeek: MONDAY
+          startHour: 1
+          startMinute: 6
+          endMinute: 5
+        - endHour: 3
+          dayOfWeek: MONDAY
+          startHour: 1
+          startMinute: 6
+          endMinute: 5
+        customerAssetResourceName: customerAssetResourceName
+        status: status
+    listAccountCallAssets_200_response:
+      example:
+        stale: true
+        customerId: customerId
+        callAssets:
+        - phoneNumber: phoneNumber
+          conversionAction: conversionAction
+          assetId: assetId
+          countryCode: countryCode
+          conversionReportingState: conversionReportingState
+          assetResourceName: assetResourceName
+          adSchedule:
+          - endHour: 3
+            dayOfWeek: MONDAY
+            startHour: 1
+            startMinute: 6
+            endMinute: 5
+          - endHour: 3
+            dayOfWeek: MONDAY
+            startHour: 1
+            startMinute: 6
+            endMinute: 5
+          customerAssetResourceName: customerAssetResourceName
+          status: status
+        - phoneNumber: phoneNumber
+          conversionAction: conversionAction
+          assetId: assetId
+          countryCode: countryCode
+          conversionReportingState: conversionReportingState
+          assetResourceName: assetResourceName
+          adSchedule:
+          - endHour: 3
+            dayOfWeek: MONDAY
+            startHour: 1
+            startMinute: 6
+            endMinute: 5
+          - endHour: 3
+            dayOfWeek: MONDAY
+            startHour: 1
+            startMinute: 6
+            endMinute: 5
+          customerAssetResourceName: customerAssetResourceName
+          status: status
+        cachedAt: 2000-01-23T04:56:07.000+00:00
+      properties:
+        customerId:
+          type: string
+        callAssets:
+          items:
+            $ref: "#/components/schemas/listAccountCallAssets_200_response_callAssets_inner"
+          type: array
+        cachedAt:
+          description: Time of the cached Google read. Null when no cache was used.
+          format: date-time
+          nullable: true
+          type: string
+        stale:
+          description: True when exhausted quota required returning the last successful
+            read.
+          type: boolean
+    updateAccountCallAssets_request_updates_inner:
+      description: Provide at least one field belonging to this asset type.
+      properties:
+        assetResourceName:
+          description: Asset resource name returned by a list operation. Must belong
+            to the selected customer.
+          pattern: ^customers/\d+/assets/\d+$
+          type: string
+        callAsset:
+          $ref: "#/components/schemas/GoogleCallAsset"
+      required:
+      - assetResourceName
+    updateAccountCallAssets_request:
+      properties:
+        stage:
+          description: "Send true to store this write as a staged change instead of\
+            \ applying it. The response is `202` with the change, and POST /v1/ads/changes/{changeId}/confirm\
+            \ applies it later. Cannot be combined with `validateOnly`."
+          type: boolean
+        accountId:
+          description: Zernio Google Ads connection id.
+          pattern: "^[a-fA-F0-9]{24}$"
+          type: string
+        adAccountId:
+          description: "Platform ad account ID (Google customer ID, digits only).\
+            \ Required when the connection has multiple customers."
+          pattern: ^\d+$
+          type: string
+        customerId:
+          deprecated: true
+          description: "Alias of adAccountId, kept for existing callers"
+          pattern: ^\d+$
+          type: string
+        updates:
+          items:
+            $ref: "#/components/schemas/updateAccountCallAssets_request_updates_inner"
+          maxItems: 20
+          minItems: 1
+          type: array
+      required:
+      - accountId
+      - updates
+    addAccountCallAssets_request:
+      properties:
+        stage:
+          description: "Send true to store this write as a staged change instead of\
+            \ applying it. The response is `202` with the change, and POST /v1/ads/changes/{changeId}/confirm\
+            \ applies it later. Cannot be combined with `validateOnly`."
+          type: boolean
+        accountId:
+          description: Zernio Google Ads connection id.
+          pattern: "^[a-fA-F0-9]{24}$"
+          type: string
+        adAccountId:
+          description: "Platform ad account ID (Google customer ID, digits only).\
+            \ Required when the connection has multiple customers."
+          pattern: ^\d+$
+          type: string
+        customerId:
+          deprecated: true
+          description: "Alias of adAccountId, kept for existing callers"
+          pattern: ^\d+$
+          type: string
+        callAssets:
+          items:
+            $ref: "#/components/schemas/GoogleCallAsset"
+          maxItems: 20
+          minItems: 1
+          type: array
+      required:
+      - accountId
+      - callAssets
+    addAccountCallAssets_201_response_callAssets_inner:
+      allOf:
+      - properties:
+          assetId:
+            type: string
+      - $ref: "#/components/schemas/GoogleCallAsset"
+      example:
+        phoneNumber: (555) 123-4567
+        conversionAction: conversionAction
+        assetId: assetId
+        countryCode: US
+        conversionReportingState: USE_ACCOUNT_LEVEL_CALL_CONVERSION_ACTION
+        adSchedule:
+        - endHour: 3
+          dayOfWeek: MONDAY
+          startHour: 1
+          startMinute: 6
+          endMinute: 5
+        - endHour: 3
+          dayOfWeek: MONDAY
+          startHour: 1
+          startMinute: 6
+          endMinute: 5
+        - endHour: 3
+          dayOfWeek: MONDAY
+          startHour: 1
+          startMinute: 6
+          endMinute: 5
+        - endHour: 3
+          dayOfWeek: MONDAY
+          startHour: 1
+          startMinute: 6
+          endMinute: 5
+        - endHour: 3
+          dayOfWeek: MONDAY
+          startHour: 1
+          startMinute: 6
+          endMinute: 5
+    addAccountCallAssets_201_response:
+      example:
+        customerId: customerId
+        callAssets:
+        - phoneNumber: (555) 123-4567
+          conversionAction: conversionAction
+          assetId: assetId
+          countryCode: US
+          conversionReportingState: USE_ACCOUNT_LEVEL_CALL_CONVERSION_ACTION
+          adSchedule:
+          - endHour: 3
+            dayOfWeek: MONDAY
+            startHour: 1
+            startMinute: 6
+            endMinute: 5
+          - endHour: 3
+            dayOfWeek: MONDAY
+            startHour: 1
+            startMinute: 6
+            endMinute: 5
+          - endHour: 3
+            dayOfWeek: MONDAY
+            startHour: 1
+            startMinute: 6
+            endMinute: 5
+          - endHour: 3
+            dayOfWeek: MONDAY
+            startHour: 1
+            startMinute: 6
+            endMinute: 5
+          - endHour: 3
+            dayOfWeek: MONDAY
+            startHour: 1
+            startMinute: 6
+            endMinute: 5
+        - phoneNumber: (555) 123-4567
+          conversionAction: conversionAction
+          assetId: assetId
+          countryCode: US
+          conversionReportingState: USE_ACCOUNT_LEVEL_CALL_CONVERSION_ACTION
+          adSchedule:
+          - endHour: 3
+            dayOfWeek: MONDAY
+            startHour: 1
+            startMinute: 6
+            endMinute: 5
+          - endHour: 3
+            dayOfWeek: MONDAY
+            startHour: 1
+            startMinute: 6
+            endMinute: 5
+          - endHour: 3
+            dayOfWeek: MONDAY
+            startHour: 1
+            startMinute: 6
+            endMinute: 5
+          - endHour: 3
+            dayOfWeek: MONDAY
+            startHour: 1
+            startMinute: 6
+            endMinute: 5
+          - endHour: 3
+            dayOfWeek: MONDAY
+            startHour: 1
+            startMinute: 6
+            endMinute: 5
+      properties:
+        customerId:
+          type: string
+        callAssets:
+          items:
+            $ref: "#/components/schemas/addAccountCallAssets_201_response_callAssets_inner"
           type: array
     getAdAccountHierarchy_200_response_roots_inner_managerLinks_inner:
       example:
@@ -231536,7 +232366,7 @@ components:
           description: |
             Meta only (a 400 on any other platform), and only with `carouselCards` (a 400 without them). Sets the creative's `link_data.multi_share_optimized`.
 
-            - `false`: keeps the cards in the order given. Meta then takes at most 5 cards, so `false` with more than 5 `carouselCards` is a 400.
+            - `false`: keeps the cards in the order given (up to 10, as with `true`).
             - `true`: Meta picks and reorders the cards for performance (up to 10).
             - Omitted: nothing is sent and Meta's default (`true`) applies.
           type: boolean
@@ -273009,6 +273839,7 @@ components:
           description: "The operationId of the staged write. Every write in this list\
             \ accepts `stage: true` in its body, or `?stage=true` when it has no body."
           enum:
+          - addAccountCallAssets
           - addAccountCallouts
           - addAccountSitelinks
           - addAccountStructuredSnippets
@@ -273056,6 +273887,7 @@ components:
           - editGoogleAssetGroupAssets
           - inviteAdAccountToManager
           - inviteAdAccountUser
+          - removeAccountCallAsset
           - removeAccountCallout
           - removeAccountSitelink
           - removeAccountStructuredSnippet
@@ -273075,6 +273907,7 @@ components:
           - revokeAdAccountUserInvitation
           - setPartnershipAdPermission
           - setUpAdAccountBilling
+          - updateAccountCallAssets
           - updateAccountCallouts
           - updateAccountSitelinks
           - updateAccountStructuredSnippets
