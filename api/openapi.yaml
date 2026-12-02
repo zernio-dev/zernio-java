@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261202.112144
+  version: 1.20261202.124036
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -146220,9 +146220,12 @@ components:
       - header
       - values
     GoogleAssetUpdate:
-      description: Supply fields for exactly one asset type per update. finalUrls
-        may accompany sitelinkAsset. Shared asset edits affect every attachment using
-        the asset.
+      additionalProperties: {}
+      description: "Supply fields for exactly one asset type per update. finalUrls\
+        \ may accompany sitelinkAsset. Sitelink text goes inside sitelinkAsset: a\
+        \ top-level linkText, description1, description2 or any other unknown field\
+        \ returns 400 naming where it belongs. Shared asset edits affect every attachment\
+        \ using the asset."
       properties:
         assetResourceName:
           description: Asset resource name returned by a list operation. Must belong
@@ -146230,7 +146233,7 @@ components:
           pattern: ^customers/\d+/assets/\d+$
           type: string
         sitelinkAsset:
-          $ref: "#/components/schemas/updateAccountSitelinks_request_updates_inner_sitelinkAsset"
+          $ref: "#/components/schemas/GoogleAssetUpdate_sitelinkAsset"
         finalUrls:
           items:
             format: uri
@@ -147129,7 +147132,10 @@ components:
     GoogleRsaHeadline:
       properties:
         text:
-          maxLength: 30
+          description: "30 characters at most as Google counts them: a {KeyWord:default},\
+            \ {LOCATION(City):default} or {CUSTOMIZER.name:default} tag counts its\
+            \ default text, an {=IF(...,text):default} function its longer branch,\
+            \ and a {COUNTDOWN(...)} 8 characters."
           minLength: 1
           type: string
         pinnedField:
@@ -147144,7 +147150,10 @@ components:
     GoogleRsaDescription:
       properties:
         text:
-          maxLength: 90
+          description: "90 characters at most as Google counts them: a {KeyWord:default},\
+            \ {LOCATION(City):default} or {CUSTOMIZER.name:default} tag counts its\
+            \ default text, an {=IF(...,text):default} function its longer branch,\
+            \ and a {COUNTDOWN(...)} 8 characters."
           minLength: 1
           type: string
         pinnedField:
@@ -230350,13 +230359,19 @@ components:
       - merchantId
     createStandaloneAd_request_additionalHeadlines_inner:
       oneOf:
-      - maxLength: 30
+      - description: "30 characters at most as Google counts them: a {KeyWord:default},\
+          \ {LOCATION(City):default} or {CUSTOMIZER.name:default} tag counts its default\
+          \ text, an {=IF(...,text):default} function its longer branch, and a {COUNTDOWN(...)}\
+          \ 8 characters."
         minLength: 1
         type: string
       - $ref: "#/components/schemas/GoogleRsaHeadline"
     createStandaloneAd_request_additionalDescriptions_inner:
       oneOf:
-      - maxLength: 90
+      - description: "90 characters at most as Google counts them: a {KeyWord:default},\
+          \ {LOCATION(City):default} or {CUSTOMIZER.name:default} tag counts its default\
+          \ text, an {=IF(...,text):default} function its longer branch, and a {COUNTDOWN(...)}\
+          \ 8 characters."
         minLength: 1
         type: string
       - $ref: "#/components/schemas/GoogleRsaDescription"
@@ -268070,6 +268085,24 @@ components:
           type: string
       required:
       - type
+    GoogleAssetUpdate_sitelinkAsset:
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        linkText:
+          maxLength: 25
+          minLength: 1
+          type: string
+        description1:
+          maxLength: 35
+          type: string
+        description2:
+          maxLength: 35
+          type: string
+        linkUrl:
+          description: Alias for finalUrls with one URL. Do not supply both.
+          format: uri
+          type: string
     GoogleDemandGenInput_images:
       additionalProperties: false
       description: Public image URLs. An image ad needs landscape or square; video

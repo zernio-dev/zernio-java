@@ -2163,6 +2163,7 @@ docs/GoogleAnalyticsReportRowsInnerDimensionValuesInner.md
 docs/GoogleAssetGroupAssetLink.md
 docs/GoogleAssetGroupAssetUnlink.md
 docs/GoogleAssetUpdate.md
+docs/GoogleAssetUpdateSitelinkAsset.md
 docs/GoogleBiddableGoalInput.md
 docs/GoogleBusinessPlatformData.md
 docs/GoogleBusinessPlatformDataCallToAction.md
@@ -6615,6 +6616,7 @@ src/main/java/dev/zernio/model/GoogleAnalyticsReportRowsInnerDimensionValuesInne
 src/main/java/dev/zernio/model/GoogleAssetGroupAssetLink.java
 src/main/java/dev/zernio/model/GoogleAssetGroupAssetUnlink.java
 src/main/java/dev/zernio/model/GoogleAssetUpdate.java
+src/main/java/dev/zernio/model/GoogleAssetUpdateSitelinkAsset.java
 src/main/java/dev/zernio/model/GoogleBiddableGoalInput.java
 src/main/java/dev/zernio/model/GoogleBusinessPlatformData.java
 src/main/java/dev/zernio/model/GoogleBusinessPlatformDataCallToAction.java
@@ -8797,3 +8799,4 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/GoogleAssetUpdateSitelinkAssetTest.java
