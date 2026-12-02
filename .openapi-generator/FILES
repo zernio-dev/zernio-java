@@ -8823,15 +8823,3 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
-src/test/java/dev/zernio/model/AddAccountCallAssets201ResponseCallAssetsInnerTest.java
-src/test/java/dev/zernio/model/AddAccountCallAssets201ResponseTest.java
-src/test/java/dev/zernio/model/AddAccountCallAssetsRequestTest.java
-src/test/java/dev/zernio/model/GoogleCallAssetScheduleWindowTest.java
-src/test/java/dev/zernio/model/GoogleCallAssetTest.java
-src/test/java/dev/zernio/model/GoogleListedCallAssetTest.java
-src/test/java/dev/zernio/model/ListAccountCallAssets200ResponseCallAssetsInnerTest.java
-src/test/java/dev/zernio/model/ListAccountCallAssets200ResponseTest.java
-src/test/java/dev/zernio/model/ListAdGroupAssets200ResponseCallAssetsInnerTest.java
-src/test/java/dev/zernio/model/ListCampaignAssets200ResponseCallAssetsInnerTest.java
-src/test/java/dev/zernio/model/UpdateAccountCallAssetsRequestTest.java
-src/test/java/dev/zernio/model/UpdateAccountCallAssetsRequestUpdatesInnerTest.java
