@@ -61,7 +61,7 @@ All URIs are relative to *https://zernio.com/api*
 
 Appeal a rejected campaign
 
-Appeals a rejected 10DLC campaign with the carrier registry. On success the registration returns to &#x60;pending&#x60;.  Only a registration that reached campaign creation can be appealed. A brand-level rejection should be fixed and re-verified instead.  ### Fixing content in the same call  Content rejections (e.g. an opt-in flow without a verifiable form link, or unrealistic samples) should be FIXED in the same call.  Pass the corrected &#x60;messageFlow&#x60; / &#x60;sample1&#x60; / &#x60;sample2&#x60; and the campaign is updated before the appeal is filed, so the reviewer sees the new content.  The current content is on &#x60;GET /v1/sms/registrations/{id}&#x60; (&#x60;campaignContent&#x60;). 
+Appeals a rejected 10DLC campaign with the carrier registry. On success the registration returns to &#x60;pending&#x60;.  Only a rejected registration that reached campaign creation can be appealed. A brand-level rejection should be fixed and re-verified instead.  ### Fixing content in the same call  Content rejections (e.g. an opt-in flow without a verifiable form link, or unrealistic samples) should be FIXED in the same call.  Pass the corrected &#x60;messageFlow&#x60; / &#x60;sample1&#x60; / &#x60;sample2&#x60; and the campaign is updated before the appeal is filed, so the reviewer sees the new content.  The current content is on &#x60;GET /v1/sms/registrations/{id}&#x60; (&#x60;campaignContent&#x60;). 
 
 ### Example
 
@@ -130,6 +130,7 @@ public class Example {
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | The caller is a team member limited to specific profiles; registrations cover the whole account. |  -  |
 | **404** | Registration not found |  -  |
+| **409** | The registration is not rejected (code &#x60;invalid_resource_state&#x60;). Only a rejected campaign can be appealed. |  -  |
 
 ## appealSmsRegistrationWithHttpInfo
 
@@ -137,7 +138,7 @@ public class Example {
 
 Appeal a rejected campaign
 
-Appeals a rejected 10DLC campaign with the carrier registry. On success the registration returns to &#x60;pending&#x60;.  Only a registration that reached campaign creation can be appealed. A brand-level rejection should be fixed and re-verified instead.  ### Fixing content in the same call  Content rejections (e.g. an opt-in flow without a verifiable form link, or unrealistic samples) should be FIXED in the same call.  Pass the corrected &#x60;messageFlow&#x60; / &#x60;sample1&#x60; / &#x60;sample2&#x60; and the campaign is updated before the appeal is filed, so the reviewer sees the new content.  The current content is on &#x60;GET /v1/sms/registrations/{id}&#x60; (&#x60;campaignContent&#x60;). 
+Appeals a rejected 10DLC campaign with the carrier registry. On success the registration returns to &#x60;pending&#x60;.  Only a rejected registration that reached campaign creation can be appealed. A brand-level rejection should be fixed and re-verified instead.  ### Fixing content in the same call  Content rejections (e.g. an opt-in flow without a verifiable form link, or unrealistic samples) should be FIXED in the same call.  Pass the corrected &#x60;messageFlow&#x60; / &#x60;sample1&#x60; / &#x60;sample2&#x60; and the campaign is updated before the appeal is filed, so the reviewer sees the new content.  The current content is on &#x60;GET /v1/sms/registrations/{id}&#x60; (&#x60;campaignContent&#x60;). 
 
 ### Example
 
@@ -209,6 +210,7 @@ ApiResponse<[**AppealSmsRegistration200Response**](AppealSmsRegistration200Respo
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | The caller is a team member limited to specific profiles; registrations cover the whole account. |  -  |
 | **404** | Registration not found |  -  |
+| **409** | The registration is not rejected (code &#x60;invalid_resource_state&#x60;). Only a rejected campaign can be appealed. |  -  |
 
 
 ## createSmsOptOut

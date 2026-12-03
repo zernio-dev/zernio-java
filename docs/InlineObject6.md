@@ -32,6 +32,7 @@
 | TWITTER_PASSTHROUGH | &quot;twitter_passthrough&quot; |
 | ENTERPRISE_REQUIRED | &quot;enterprise_required&quot; |
 | CARD_VERIFICATION_REQUIRED | &quot;card_verification_required&quot; |
+| WORKSPACE_BILLING_REQUIRED | &quot;workspace_billing_required&quot; |
 
 
 
