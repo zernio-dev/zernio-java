@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261203.91811
+  version: 1.20261203.94049
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -141433,6 +141433,8 @@ components:
             amount: 1.4658129805029452
             type: daily
           platformAdAccountName: platformAdAccountName
+          resultStates:
+            signup_roas: loading
           budgetLevel: campaign
           adCount: 0
           bidAmount: 5.637376656633329
@@ -142882,6 +142884,8 @@ components:
             amount: 1.4658129805029452
             type: daily
           platformAdAccountName: platformAdAccountName
+          resultStates:
+            signup_roas: loading
           budgetLevel: campaign
           adCount: 0
           bidAmount: 5.637376656633329
@@ -149283,6 +149287,8 @@ components:
           amount: 1.4658129805029452
           type: daily
         platformAdAccountName: platformAdAccountName
+        resultStates:
+          signup_roas: loading
         budgetLevel: campaign
         adCount: 0
         bidAmount: 5.637376656633329
@@ -150717,6 +150723,19 @@ components:
             sales: 4
             cac_percent: 31.2
             cost_per_sale: 608.5
+        resultStates:
+          additionalProperties:
+            enum:
+            - loading
+            - before_history
+            type: string
+          description: |
+            Only with `results=true`, on a Google campaign. Why a formula that reads Google Ads per-conversion-action values has no value in `results`, by metric key:
+
+            - `loading`: those values are still syncing for the range. They usually land within minutes of saving the formula.
+            - `before_history`: the range starts more than 90 days ago, and those values are not stored for it.
+          example:
+            signup_roas: loading
         platformCampaignId:
           type: string
         platform:
@@ -217128,6 +217147,8 @@ components:
             amount: 1.4658129805029452
             type: daily
           platformAdAccountName: platformAdAccountName
+          resultStates:
+            signup_roas: loading
           budgetLevel: campaign
           adCount: 0
           bidAmount: 5.637376656633329
@@ -218577,6 +218598,8 @@ components:
             amount: 1.4658129805029452
             type: daily
           platformAdAccountName: platformAdAccountName
+          resultStates:
+            signup_roas: loading
           budgetLevel: campaign
           adCount: 0
           bidAmount: 5.637376656633329

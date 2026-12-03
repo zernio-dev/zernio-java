@@ -9,6 +9,7 @@ Campaign with nested ad sets and rolled-up metrics
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**results** | **Map&lt;String, BigDecimal&gt;** | Only with &#x60;results&#x3D;true&#x60;. The values you sent for this campaign over the range, plus each formula they allow, by metric key. A metric with no value is absent. |  [optional] |
+|**resultStates** | [**Map&lt;String, InnerEnum&gt;**](#Map&lt;String, InnerEnum&gt;) | Only with &#x60;results&#x3D;true&#x60;, on a Google campaign. Why a formula that reads Google Ads per-conversion-action values has no value in &#x60;results&#x60;, by metric key:  - &#x60;loading&#x60;: those values are still syncing for the range. They usually land within minutes of saving the formula. - &#x60;before_history&#x60;: the range starts more than 90 days ago, and those values are not stored for it.  |  [optional] |
 |**platformCampaignId** | **String** |  |  [optional] |
 |**platform** | [**PlatformEnum**](#PlatformEnum) |  |  [optional] |
 |**campaignName** | **String** |  |  [optional] |
@@ -42,6 +43,15 @@ Campaign with nested ad sets and rolled-up metrics
 |**specialAdCategories** | **List&lt;String&gt;** | Special ad categories declared when Zernio created the campaign, read from the ad that created it (its earliest ad), e.g. [\&quot;HOUSING\&quot;]. Absent when none was declared or the campaign was created outside Zernio. |  [optional] |
 |**adSets** | [**List&lt;AdTreeAdSet&gt;**](AdTreeAdSet.md) |  |  [optional] |
 |**daily** | [**List&lt;AdDailyMetrics&gt;**](AdDailyMetrics.md) | Per-day metric series for this campaign. Present only when &#x60;GET /v1/ads/tree&#x60; is called with &#x60;timeIncrement&#x3D;1&#x60; (any &#x60;dailyLevel&#x60;). This is the per-campaign daily trend. Summing its additive fields reproduces the campaign &#x60;metrics&#x60; total, except &#x60;reach&#x60;: on Meta the range total is de-duplicated, so daily reach does not sum to it. |  [optional] |
+
+
+
+## Enum: Map&lt;String, InnerEnum&gt;
+
+| Name | Value |
+|---- | -----|
+| LOADING | &quot;loading&quot; |
+| BEFORE_HISTORY | &quot;before_history&quot; |
 
 
 
