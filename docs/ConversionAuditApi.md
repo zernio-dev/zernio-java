@@ -656,7 +656,7 @@ public class Example {
         ConversionAuditApi apiInstance = new ConversionAuditApi(defaultClient);
         String accountId = "6a10b66d520992756da032cb"; // String | The Meta ads connection to read with.
         String adAccountId = "act_757082720485182"; // String | The ad account whose pixel is audited. Must be selected on the connection.
-        String pixelId = "1729525464415281"; // String | One of the ad account's pixels (`datasets[].id`).
+        String pixelId = "1234567890123456"; // String | One of the ad account's pixels (`datasets[].id`).
         try {
             MetaDatasetAudit result = apiInstance.getMetaConversionAudit(accountId, adAccountId, pixelId);
             System.out.println(result);
@@ -737,7 +737,7 @@ public class Example {
         ConversionAuditApi apiInstance = new ConversionAuditApi(defaultClient);
         String accountId = "6a10b66d520992756da032cb"; // String | The Meta ads connection to read with.
         String adAccountId = "act_757082720485182"; // String | The ad account whose pixel is audited. Must be selected on the connection.
-        String pixelId = "1729525464415281"; // String | One of the ad account's pixels (`datasets[].id`).
+        String pixelId = "1234567890123456"; // String | One of the ad account's pixels (`datasets[].id`).
         try {
             ApiResponse<MetaDatasetAudit> response = apiInstance.getMetaConversionAuditWithHttpInfo(accountId, adAccountId, pixelId);
             System.out.println("Status code: " + response.getStatusCode());
