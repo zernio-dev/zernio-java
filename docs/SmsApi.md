@@ -435,7 +435,7 @@ public class Example {
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **402** | No payment method on file (code &#x60;payment_required&#x60;). Sender-ID sends incur carrier fees, so the billing owner needs a card before one can be created. |  -  |
-| **403** | The team is not on usage-based billing, or already holds the maximum of 1,000 active sender IDs (code &#x60;sender_id_limit_reached&#x60;; raisable via support). |  -  |
+| **403** | The team is not on usage-based billing, already holds the maximum of 1,000 active sender IDs (code &#x60;sender_id_limit_reached&#x60;; raisable via support), or had 5 or more sender IDs rejected as brand impersonation in 7 days (code &#x60;sender_id_creation_paused&#x60;). |  -  |
 | **409** | Billing setup is incomplete for this team (code &#x60;billing_setup_incomplete&#x60;); contact support. |  -  |
 | **422** | Sender ID rejected: it appears to impersonate a protected brand or institution. |  -  |
 
@@ -514,7 +514,7 @@ ApiResponse<[**CreateSmsSenderId200Response**](CreateSmsSenderId200Response.md)>
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **402** | No payment method on file (code &#x60;payment_required&#x60;). Sender-ID sends incur carrier fees, so the billing owner needs a card before one can be created. |  -  |
-| **403** | The team is not on usage-based billing, or already holds the maximum of 1,000 active sender IDs (code &#x60;sender_id_limit_reached&#x60;; raisable via support). |  -  |
+| **403** | The team is not on usage-based billing, already holds the maximum of 1,000 active sender IDs (code &#x60;sender_id_limit_reached&#x60;; raisable via support), or had 5 or more sender IDs rejected as brand impersonation in 7 days (code &#x60;sender_id_creation_paused&#x60;). |  -  |
 | **409** | Billing setup is incomplete for this team (code &#x60;billing_setup_incomplete&#x60;); contact support. |  -  |
 | **422** | Sender ID rejected: it appears to impersonate a protected brand or institution. |  -  |
 
