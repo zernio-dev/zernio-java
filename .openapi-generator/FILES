@@ -2663,6 +2663,8 @@ docs/ListInboxMentions200ResponseMeta.md
 docs/ListInboxReviews200Response.md
 docs/ListInboxReviews200ResponseDataInner.md
 docs/ListInboxReviews200ResponseDataInnerPhotosInner.md
+docs/ListInboxReviews200ResponseDataInnerRepliesInner.md
+docs/ListInboxReviews200ResponseDataInnerRepliesInnerAuthor.md
 docs/ListInboxReviews200ResponseDataInnerReply.md
 docs/ListInboxReviews200ResponseDataInnerReviewer.md
 docs/ListInboxReviews200ResponseMeta.md
@@ -3239,6 +3241,7 @@ docs/ReviewPhoneNumberKycPacket200ResponseAdvisoriesInner.md
 docs/ReviewPhoneNumberKycPacketRequest.md
 docs/ReviewPostRequest.md
 docs/ReviewWebhookReview.md
+docs/ReviewWebhookReviewRepliesInner.md
 docs/ReviewWebhookReviewReply.md
 docs/ReviewWebhookReviewReviewer.md
 docs/ReviewsApi.md
@@ -7130,6 +7133,8 @@ src/main/java/dev/zernio/model/ListInboxMentions200ResponseMeta.java
 src/main/java/dev/zernio/model/ListInboxReviews200Response.java
 src/main/java/dev/zernio/model/ListInboxReviews200ResponseDataInner.java
 src/main/java/dev/zernio/model/ListInboxReviews200ResponseDataInnerPhotosInner.java
+src/main/java/dev/zernio/model/ListInboxReviews200ResponseDataInnerRepliesInner.java
+src/main/java/dev/zernio/model/ListInboxReviews200ResponseDataInnerRepliesInnerAuthor.java
 src/main/java/dev/zernio/model/ListInboxReviews200ResponseDataInnerReply.java
 src/main/java/dev/zernio/model/ListInboxReviews200ResponseDataInnerReviewer.java
 src/main/java/dev/zernio/model/ListInboxReviews200ResponseMeta.java
@@ -7691,6 +7696,7 @@ src/main/java/dev/zernio/model/ReviewPhoneNumberKycPacket200ResponseAdvisoriesIn
 src/main/java/dev/zernio/model/ReviewPhoneNumberKycPacketRequest.java
 src/main/java/dev/zernio/model/ReviewPostRequest.java
 src/main/java/dev/zernio/model/ReviewWebhookReview.java
+src/main/java/dev/zernio/model/ReviewWebhookReviewRepliesInner.java
 src/main/java/dev/zernio/model/ReviewWebhookReviewReply.java
 src/main/java/dev/zernio/model/ReviewWebhookReviewReviewer.java
 src/main/java/dev/zernio/model/RevokeAdAccountUserInvitation200Response.java
@@ -8841,3 +8847,6 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/ListInboxReviews200ResponseDataInnerRepliesInnerAuthorTest.java
+src/test/java/dev/zernio/model/ListInboxReviews200ResponseDataInnerRepliesInnerTest.java
+src/test/java/dev/zernio/model/ReviewWebhookReviewRepliesInnerTest.java

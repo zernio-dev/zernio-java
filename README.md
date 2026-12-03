@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261203.90745
+- API version: 1.20261203.91811
 
-- Build date: 2026-12-03T09:30:30.032156582Z[Etc/UTC]
+- Build date: 2026-12-03T09:43:32.948318056Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.20261203.90745</version>
+  <version>1.20261203.91811</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.20261203.90745"
+compile "dev.zernio:zernio-sdk:1.20261203.91811"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.20261203.90745.jar`
+- `target/zernio-sdk-1.20261203.91811.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -5616,6 +5616,8 @@ Class | Method | HTTP request | Description
  - [ListInboxReviews200Response](docs/ListInboxReviews200Response.md)
  - [ListInboxReviews200ResponseDataInner](docs/ListInboxReviews200ResponseDataInner.md)
  - [ListInboxReviews200ResponseDataInnerPhotosInner](docs/ListInboxReviews200ResponseDataInnerPhotosInner.md)
+ - [ListInboxReviews200ResponseDataInnerRepliesInner](docs/ListInboxReviews200ResponseDataInnerRepliesInner.md)
+ - [ListInboxReviews200ResponseDataInnerRepliesInnerAuthor](docs/ListInboxReviews200ResponseDataInnerRepliesInnerAuthor.md)
  - [ListInboxReviews200ResponseDataInnerReply](docs/ListInboxReviews200ResponseDataInnerReply.md)
  - [ListInboxReviews200ResponseDataInnerReviewer](docs/ListInboxReviews200ResponseDataInnerReviewer.md)
  - [ListInboxReviews200ResponseMeta](docs/ListInboxReviews200ResponseMeta.md)
@@ -6177,6 +6179,7 @@ Class | Method | HTTP request | Description
  - [ReviewPhoneNumberKycPacketRequest](docs/ReviewPhoneNumberKycPacketRequest.md)
  - [ReviewPostRequest](docs/ReviewPostRequest.md)
  - [ReviewWebhookReview](docs/ReviewWebhookReview.md)
+ - [ReviewWebhookReviewRepliesInner](docs/ReviewWebhookReviewRepliesInner.md)
  - [ReviewWebhookReviewReply](docs/ReviewWebhookReviewReply.md)
  - [ReviewWebhookReviewReviewer](docs/ReviewWebhookReviewReviewer.md)
  - [RevokeAdAccountUserInvitation200Response](docs/RevokeAdAccountUserInvitation200Response.md)
