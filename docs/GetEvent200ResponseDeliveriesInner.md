@@ -48,6 +48,7 @@
 | HUBSPOT | &quot;hubspot&quot; |
 | SALESFORCE | &quot;salesforce&quot; |
 | MAILCHIMP | &quot;mailchimp&quot; |
+| CUSTOMENDPOINT | &quot;customendpoint&quot; |
 
 
 

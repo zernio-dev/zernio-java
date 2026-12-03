@@ -79,6 +79,7 @@
 | KLAVIYO | &quot;klaviyo&quot; |
 | ATTENTIVE | &quot;attentive&quot; |
 | MAILCHIMP | &quot;mailchimp&quot; |
+| CUSTOMENDPOINT | &quot;customendpoint&quot; |
 | IMPACT | &quot;impact&quot; |
 | AWIN | &quot;awin&quot; |
 | GOOGLE | &quot;google&quot; |

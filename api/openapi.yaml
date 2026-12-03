@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261203.220125
+  version: 1.20261203.233211
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -16038,6 +16038,7 @@ paths:
           - klaviyo
           - attentive
           - mailchimp
+          - customendpoint
           - impact
           - awin
           - hubspot
@@ -25220,6 +25221,99 @@ paths:
       x-oauth-scopes:
       - accounts:write
       x-content-type: application/json
+      x-accepts:
+      - application/json
+  /v1/connect/custom-endpoint/credentials:
+    post:
+      description: |
+        Connect your own HTTP endpoint as a conversions destination. It then works like any other destination: `GET /v1/ads/conversions/destinations` lists it, forwarding rules send to it with their filters, value rules, dedup and consent, and every send shows in the delivery log.
+
+        The `url` must use https, resolve to a public address (private, loopback, link-local and cloud metadata addresses are refused, on every request) and answer without redirecting: redirects are never followed.
+
+        Before saving, Zernio posts a test event (`test: true`) to the URL. Nothing is saved unless the endpoint answers it with a 2xx.
+
+        Every request is a JSON batch of up to 100 events:
+
+        - Signed the Standard Webhooks way: `webhook-id`, `webhook-timestamp` and `webhook-signature` (`v1,` and the base64 HMAC-SHA256 of `{webhook-id}.{webhook-timestamp}.{body}`, keyed with the signing secret).
+        - Emails, phone numbers, external ids, names and addresses arrive SHA-256 hashed after Meta's and Google's normalization.
+        - A 429, a 5xx or no answer is retried. A 2xx body `{"rejected":[{"eventId":"...","message":"..."}]}` fails just those events.
+
+        One connection per URL in a profile: connecting the same URL again replaces its headers and keeps its signing secret, which the response returns again.
+
+        Requires the Ads add-on.
+      operationId: connectCustomEndpointCredentials
+      requestBody:
+        content:
+          application/json:
+            example:
+              url: https://example.com/zernio/conversions
+              headers:
+                Authorization: Bearer 3f9c1a7b2d4e
+              profileId: 6507a1b2c3d4e5f6a7b8c9d0
+            schema:
+              $ref: "#/components/schemas/connectCustomEndpointCredentials_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/connectCustomEndpointCredentials_200_response"
+          description: Custom endpoint connected
+        "400":
+          description: "Invalid request, or the endpoint did not accept the test event\
+            \ (code invalid_field_value, param url, with the reason)."
+        "401":
+          description: Unauthorized.
+        "402":
+          $ref: "#/components/responses/PaymentRequired"
+        "403":
+          description: Ads add-on required.
+      summary: Connect a custom endpoint
+      tags:
+      - Connect
+      x-resource-group: accounts
+      x-oauth-scopes:
+      - accounts:write
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /v1/accounts/{accountId}/custom-endpoint/test:
+    post:
+      description: |
+        Posts one test event (`test: true`, `testCode: ZERNIO_TEST`) to a custom endpoint connection, signed like every delivery, and returns what the endpoint answered. Nothing is stored.
+      operationId: testCustomEndpoint
+      parameters:
+      - description: The custom endpoint connection's account ID.
+        explode: false
+        in: path
+        name: accountId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/testCustomEndpoint_200_response"
+          description: What the endpoint answered
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          description: "Unauthorized, or the connection has no URL or signing secret\
+            \ (code reconnect_required)."
+        "403":
+          description: Ads add-on required.
+        "404":
+          description: Account not found.
+      summary: Send a test event to a custom endpoint
+      tags:
+      - Conversions
+      x-resource-group: accounts
+      x-oauth-scopes:
+      - accounts:write
       x-accepts:
       - application/json
   /v1/connect/attentive/credentials:
@@ -84416,6 +84510,7 @@ paths:
         - HubSpot (`hubspot`): the contact is found by email (created when new) and the conversion is logged as a note on it
         - Salesforce (`salesforce`): the Lead or Contact is found by email (a Lead is created when new) and the conversion is logged as a completed Task on it
         - Mailchimp (`mailchimp`): the email is added to the audience as a transactional contact (an existing member keeps its status), tagged with the event name, and the conversion is recorded as a contact event
+        - Custom endpoint (`customendpoint`): your own https URL gets a signed JSON batch (Standard Webhooks signature) with identifiers SHA-256 hashed, connected with `POST /v1/connect/custom-endpoint/credentials`
 
         ### `destinationId` per platform
 
@@ -84447,6 +84542,7 @@ paths:
         - Salesforce: the connection's org id. Each event needs an unhashed `email`, searched among Contacts and unconverted Leads; a new person is created the way the connection creates people (a Lead by default).
         - HubSpot and Salesforce never get back events whose source they are, and have no test mode: an event with `testCode` is not sent.
         - Mailchimp: an audience id (`GET /v1/ads/conversions/destinations` lists the key's audiences). Each event needs an unhashed `email`. No test mode: an event with `testCode` is not sent.
+        - Custom endpoint: the connection's endpoint id (`ep_...`). Any event is sent, with or without identifiers. With `testCode`, the batch is sent with `test: true` and `testCode` in its envelope.
         - Mailchimp event names keep letters, digits, `-` and `_` (anything else becomes `_`), cut to 30 characters, with `value`, `currency`, `source` and `event_id` as properties.
 
         Callers can list valid destinations via `GET /v1/ads/conversions/destinations`.
@@ -85523,6 +85619,7 @@ paths:
       - klaviyo
       - attentive
       - mailchimp
+      - customendpoint
       - impact
       - awin
       - campaignmanager360
@@ -85646,6 +85743,7 @@ paths:
       - klaviyo
       - attentive
       - mailchimp
+      - customendpoint
       - impact
       - awin
       - campaignmanager360
@@ -86410,6 +86508,7 @@ paths:
       - klaviyo
       - attentive
       - mailchimp
+      - customendpoint
       - impact
       - awin
       - campaignmanager360
@@ -137226,6 +137325,7 @@ components:
           - klaviyo
           - attentive
           - mailchimp
+          - customendpoint
           - impact
           - awin
           - google
@@ -176792,6 +176892,83 @@ components:
           type: string
         redirectUrl:
           type: string
+    connectCustomEndpointCredentials_request:
+      properties:
+        url:
+          description: "The https URL the conversions are POSTed to, on port 443 (or\
+            \ 8443). No user or password in it."
+          maxLength: 2048
+          type: string
+        headers:
+          additionalProperties:
+            maxLength: 4096
+            type: string
+          description: "Headers sent with every request, such as `Authorization: Bearer\
+            \ <token>` or `X-Api-Key`. Stored encrypted. `Content-Type`, `User-Agent`,\
+            \ `Host` and the `webhook-*` headers are set by Zernio and cannot be replaced."
+          maxProperties: 10
+        signingSecret:
+          description: "The secret requests are signed with: `whsec_` and 24 to 64\
+            \ base64-encoded bytes, the Standard Webhooks format. Leave it out to\
+            \ keep the endpoint's current one, or to have Zernio make one."
+          maxLength: 256
+          type: string
+        name:
+          description: Optional display name. Defaults to the URL's host.
+          maxLength: 100
+          type: string
+        profileId:
+          description: Your Zernio profile ID
+          type: string
+        state:
+          description: Optional state passthrough for the connect flow.
+          type: string
+        redirect_url:
+          description: "Optional URL to redirect to after a successful connection,\
+            \ echoed back as redirectUrl."
+          type: string
+      required:
+      - profileId
+      - url
+    connectCustomEndpointCredentials_200_response:
+      example:
+        accountId: accountId
+        redirectUrl: redirectUrl
+        accountName: accountName
+        signingSecret: signingSecret
+        endpointId: endpointId
+      properties:
+        accountId:
+          type: string
+        endpointId:
+          description: The destination id forwarding rules send to (`ep_...`).
+          type: string
+        accountName:
+          type: string
+        signingSecret:
+          description: The secret every request is signed with.
+          type: string
+        redirectUrl:
+          type: string
+    testCustomEndpoint_200_response:
+      example:
+        delivered: true
+        error: error
+        statusCode: 0
+      properties:
+        delivered:
+          description: The endpoint answered with a 2xx.
+          type: boolean
+        statusCode:
+          description: The HTTP status; null when the endpoint never answered.
+          nullable: true
+          type: integer
+        error:
+          description: Why the test event was not delivered.
+          type: string
+      required:
+      - delivered
+      - statusCode
     connectAttentiveCredentials_request:
       properties:
         apiKey:
@@ -238668,6 +238845,7 @@ components:
           - hubspot
           - salesforce
           - mailchimp
+          - customendpoint
           type: string
         eventsReceived:
           description: Events accepted by the platform.
@@ -239787,6 +239965,7 @@ components:
           - hubspot
           - salesforce
           - mailchimp
+          - customendpoint
           type: string
         eventsSent:
           description: Events the platform accepted.
@@ -241444,6 +241623,7 @@ components:
           - hubspot
           - salesforce
           - mailchimp
+          - customendpoint
           - null
           nullable: true
           type: string
@@ -241918,7 +242098,8 @@ components:
         destinationId:
           description: "The platform destination: a pixel, a conversion action, a\
             \ conversion rule, a GA4 web stream measurement id (`G-…`), a HubSpot\
-            \ portal id, a Salesforce org id or a Mailchimp audience id."
+            \ portal id, a Salesforce org id, a Mailchimp audience id or a custom\
+            \ endpoint id (`ep_...`)."
           type: string
         eventNames:
           items:
@@ -242746,6 +242927,7 @@ components:
           - hubspot
           - salesforce
           - mailchimp
+          - customendpoint
           type: string
         destinations:
           items:

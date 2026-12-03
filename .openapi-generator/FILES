@@ -776,6 +776,8 @@ docs/ConnectChargebeeCredentials200Response.md
 docs/ConnectChargebeeCredentialsRequest.md
 docs/ConnectCustomDomain.md
 docs/ConnectCustomDomainRecordsInner.md
+docs/ConnectCustomEndpointCredentials200Response.md
+docs/ConnectCustomEndpointCredentialsRequest.md
 docs/ConnectDiscordChannelRequest.md
 docs/ConnectHandoff.md
 docs/ConnectHandoffAccountsInner.md
@@ -3597,6 +3599,7 @@ docs/TargetingSpecExcludedLocationsCitiesInner.md
 docs/TelegramPlatformData.md
 docs/TestAutomation200Response.md
 docs/TestAutomationRequest.md
+docs/TestCustomEndpoint200Response.md
 docs/TestWebhookRequest.md
 docs/ThreadsPlatformData.md
 docs/TikTokAdsPlatformData.md
@@ -5286,6 +5289,8 @@ src/main/java/dev/zernio/model/ConnectChargebeeCredentials200Response.java
 src/main/java/dev/zernio/model/ConnectChargebeeCredentialsRequest.java
 src/main/java/dev/zernio/model/ConnectCustomDomain.java
 src/main/java/dev/zernio/model/ConnectCustomDomainRecordsInner.java
+src/main/java/dev/zernio/model/ConnectCustomEndpointCredentials200Response.java
+src/main/java/dev/zernio/model/ConnectCustomEndpointCredentialsRequest.java
 src/main/java/dev/zernio/model/ConnectDiscordChannelRequest.java
 src/main/java/dev/zernio/model/ConnectHandoff.java
 src/main/java/dev/zernio/model/ConnectHandoffAccountsInner.java
@@ -8059,6 +8064,7 @@ src/main/java/dev/zernio/model/TargetingSpecExcludedLocationsCitiesInner.java
 src/main/java/dev/zernio/model/TelegramPlatformData.java
 src/main/java/dev/zernio/model/TestAutomation200Response.java
 src/main/java/dev/zernio/model/TestAutomationRequest.java
+src/main/java/dev/zernio/model/TestCustomEndpoint200Response.java
 src/main/java/dev/zernio/model/TestWebhookRequest.java
 src/main/java/dev/zernio/model/ThreadsPlatformData.java
 src/main/java/dev/zernio/model/TikTokAdsPlatformData.java
@@ -8871,3 +8877,6 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/ConnectCustomEndpointCredentials200ResponseTest.java
+src/test/java/dev/zernio/model/ConnectCustomEndpointCredentialsRequestTest.java
+src/test/java/dev/zernio/model/TestCustomEndpoint200ResponseTest.java

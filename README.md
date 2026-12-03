@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261203.220125
+- API version: 1.20261203.233211
 
-- Build date: 2026-12-03T22:17:53.454347460Z[Etc/UTC]
+- Build date: 2026-12-03T23:55:10.344727515Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.20261203.220125</version>
+  <version>1.20261203.233211</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.20261203.220125"
+compile "dev.zernio:zernio-sdk:1.20261203.233211"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.20261203.220125.jar`
+- `target/zernio-sdk-1.20261203.233211.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -1367,6 +1367,8 @@ Class | Method | HTTP request | Description
 *ConnectApi* | [**connectBlueskyCredentialsWithHttpInfo**](docs/ConnectApi.md#connectBlueskyCredentialsWithHttpInfo) | **POST** /v1/connect/bluesky/credentials | Connect Bluesky account
 *ConnectApi* | [**connectChargebeeCredentials**](docs/ConnectApi.md#connectChargebeeCredentials) | **POST** /v1/connect/chargebee/credentials | Connect a Chargebee site
 *ConnectApi* | [**connectChargebeeCredentialsWithHttpInfo**](docs/ConnectApi.md#connectChargebeeCredentialsWithHttpInfo) | **POST** /v1/connect/chargebee/credentials | Connect a Chargebee site
+*ConnectApi* | [**connectCustomEndpointCredentials**](docs/ConnectApi.md#connectCustomEndpointCredentials) | **POST** /v1/connect/custom-endpoint/credentials | Connect a custom endpoint
+*ConnectApi* | [**connectCustomEndpointCredentialsWithHttpInfo**](docs/ConnectApi.md#connectCustomEndpointCredentialsWithHttpInfo) | **POST** /v1/connect/custom-endpoint/credentials | Connect a custom endpoint
 *ConnectApi* | [**connectDiscordChannel**](docs/ConnectApi.md#connectDiscordChannel) | **POST** /v1/connect/discord | Connect a Discord channel
 *ConnectApi* | [**connectDiscordChannelWithHttpInfo**](docs/ConnectApi.md#connectDiscordChannelWithHttpInfo) | **POST** /v1/connect/discord | Connect a Discord channel
 *ConnectApi* | [**connectImpactCredentials**](docs/ConnectApi.md#connectImpactCredentials) | **POST** /v1/connect/impact/credentials | Connect an Impact program
@@ -1729,6 +1731,8 @@ Class | Method | HTTP request | Description
 *ConversionsApi* | [**sendConversionsWithHttpInfo**](docs/ConversionsApi.md#sendConversionsWithHttpInfo) | **POST** /v1/ads/conversions | Send conversion events to one destination (legacy)
 *ConversionsApi* | [**sendEvents**](docs/ConversionsApi.md#sendEvents) | **POST** /v1/events | Send events to every destination
 *ConversionsApi* | [**sendEventsWithHttpInfo**](docs/ConversionsApi.md#sendEventsWithHttpInfo) | **POST** /v1/events | Send events to every destination
+*ConversionsApi* | [**testCustomEndpoint**](docs/ConversionsApi.md#testCustomEndpoint) | **POST** /v1/accounts/{accountId}/custom-endpoint/test | Send a test event to a custom endpoint
+*ConversionsApi* | [**testCustomEndpointWithHttpInfo**](docs/ConversionsApi.md#testCustomEndpointWithHttpInfo) | **POST** /v1/accounts/{accountId}/custom-endpoint/test | Send a test event to a custom endpoint
 *ConversionsApi* | [**updateAdConversionDestination**](docs/ConversionsApi.md#updateAdConversionDestination) | **PATCH** /v1/ads/conversions/destinations/{destinationId} | Update a conversion destination
 *ConversionsApi* | [**updateAdConversionDestinationWithHttpInfo**](docs/ConversionsApi.md#updateAdConversionDestinationWithHttpInfo) | **PATCH** /v1/ads/conversions/destinations/{destinationId} | Update a conversion destination
 *ConversionsApi* | [**updateAdConversionGoals**](docs/ConversionsApi.md#updateAdConversionGoals) | **PATCH** /v1/ads/conversions/goals | Update account conversion goals
@@ -3761,6 +3765,8 @@ Class | Method | HTTP request | Description
  - [ConnectChargebeeCredentialsRequest](docs/ConnectChargebeeCredentialsRequest.md)
  - [ConnectCustomDomain](docs/ConnectCustomDomain.md)
  - [ConnectCustomDomainRecordsInner](docs/ConnectCustomDomainRecordsInner.md)
+ - [ConnectCustomEndpointCredentials200Response](docs/ConnectCustomEndpointCredentials200Response.md)
+ - [ConnectCustomEndpointCredentialsRequest](docs/ConnectCustomEndpointCredentialsRequest.md)
  - [ConnectDiscordChannelRequest](docs/ConnectDiscordChannelRequest.md)
  - [ConnectHandoff](docs/ConnectHandoff.md)
  - [ConnectHandoffAccountsInner](docs/ConnectHandoffAccountsInner.md)
@@ -6534,6 +6540,7 @@ Class | Method | HTTP request | Description
  - [TelegramPlatformData](docs/TelegramPlatformData.md)
  - [TestAutomation200Response](docs/TestAutomation200Response.md)
  - [TestAutomationRequest](docs/TestAutomationRequest.md)
+ - [TestCustomEndpoint200Response](docs/TestCustomEndpoint200Response.md)
  - [TestWebhookRequest](docs/TestWebhookRequest.md)
  - [ThreadsPlatformData](docs/ThreadsPlatformData.md)
  - [TikTokAdsPlatformData](docs/TikTokAdsPlatformData.md)
