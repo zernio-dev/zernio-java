@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261203.100614"
+  version: "1.20261203.102055"
   description: |
     API reference for Zernio. Authenticate with a Bearer API key.
     Base URL: https://zernio.com/api
@@ -11591,7 +11591,9 @@ components:
 
         On Facebook Pages it fires when the reviewer edits their review and when anyone adds, edits or removes a comment on it (the Page's replies and the reviewer's answers alike), with the review read live from the Page.
 
-        review.replies carries the whole thread. A reply sent through the API produces only the review.updated from Meta's webhook, with no immediate delivery.
+        review.replies carries the whole thread.
+
+        It fires only when the review as sent changed (the reviewer photo, a signed URL, does not count), and its id names that change, so a retried delivery keeps its id. A reply sent through the API produces only the review.updated from Meta's webhook, with no immediate delivery.
       required: [id, event, review, account, timestamp]
       properties:
         id:
@@ -17829,12 +17831,11 @@ components:
         draft:
           type: boolean
           description: |
-            When true, sends the post to the TikTok Creator Inbox as a draft instead of publishing immediately. The creator gets an inbox notification to complete posting via TikTok's editing flow.
+            When true, sends the media to the creator's TikTok inbox (drafts) instead of publishing. The creator finishes the post in the TikTok app.
 
-            - true: maps to TikTok API post_mode: "MEDIA_UPLOAD" (photos) or the dedicated inbox endpoint (videos).
-            - false or omitted: publishes directly via post_mode: "DIRECT_POST".
+            Video drafts carry the video only: TikTok's video draft APIs do not apply the caption, cover, privacy or interaction settings, so the creator adds them in the app.
 
-            publish_type is not a supported field; use this field instead.
+            publish_type is not supported; use this field.
         privacyLevel:
           type: string
           description: 'One of the values returned by the TikTok creator info API for the account. Accounts connected through the TikTok for Business app publish videos as public only: a non-public value on a video post is rejected at creation unless draft is true (photo posts keep every level).'
@@ -32389,6 +32390,8 @@ webhooks:
       summary: Review new event
       description: |
         A new review was posted on a connected Google Business Profile account (in real time through Pub/Sub) or Facebook Page (from the Page ratings webhook).
+
+        On Facebook the review is read from the Page, so it carries the reviewer photo, `recommendationType` and `replies`. While Facebook does not list the new review yet, it comes from the webhook alone, without a photo.
       tags: [Webhook Events]
       requestBody:
         required: true
@@ -32445,7 +32448,9 @@ webhooks:
 
         Fires when the reviewer edits their review and when anyone adds, edits or removes a comment on it (the Page's replies and the reviewer's answers alike), with the review read live from the Page.
 
-        `review.replies` carries the whole thread. A reply sent through the API produces only the review.updated from Meta's webhook, with no immediate delivery.
+        `review.replies` carries the whole thread.
+
+        It fires only when the review as sent changed (the reviewer photo, a signed URL, does not count), and its id names that change, so a retried delivery keeps its id. A reply sent through the API produces only the review.updated from Meta's webhook, with no immediate delivery.
 
         ### Payload notes
 
@@ -51877,7 +51882,7 @@ paths:
                     description: "Display name of the credential's owner."
                   email:
                     type: [string, 'null']
-                    description: "Email of the credential's owner."
+                    description: "Email of the credential's owner. Null for an OAuth token whose grant lacks the email scope, unless the user approved it before 16 December 2026. Use GET /api/oauth/userinfo with the email scope to read it."
                   authType:
                     type: string
                     enum: [api_key, oauth, session]
