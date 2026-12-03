@@ -471,7 +471,7 @@ ApiResponse<[**ApplyGoogleRecommendations200Response**](ApplyGoogleRecommendatio
 
 ## attachAdGroupAssets
 
-> AttachAdGroupAssets201Response attachAdGroupAssets(adSetId, attachCampaignAssetsRequest)
+> AttachAdGroupAssets201Response attachAdGroupAssets(adSetId, attachAdGroupAssetsRequest)
 
 Attach ad-group assets
 
@@ -499,9 +499,9 @@ public class Example {
 
         AdCampaignsApi apiInstance = new AdCampaignsApi(defaultClient);
         String adSetId = "adSetId_example"; // String | Numeric Google platform id.
-        AttachCampaignAssetsRequest attachCampaignAssetsRequest = new AttachCampaignAssetsRequest(); // AttachCampaignAssetsRequest | 
+        AttachAdGroupAssetsRequest attachAdGroupAssetsRequest = new AttachAdGroupAssetsRequest(); // AttachAdGroupAssetsRequest | 
         try {
-            AttachAdGroupAssets201Response result = apiInstance.attachAdGroupAssets(adSetId, attachCampaignAssetsRequest);
+            AttachAdGroupAssets201Response result = apiInstance.attachAdGroupAssets(adSetId, attachAdGroupAssetsRequest);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling AdCampaignsApi#attachAdGroupAssets");
@@ -520,7 +520,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **adSetId** | **String**| Numeric Google platform id. | |
-| **attachCampaignAssetsRequest** | [**AttachCampaignAssetsRequest**](AttachCampaignAssetsRequest.md)|  | |
+| **attachAdGroupAssetsRequest** | [**AttachAdGroupAssetsRequest**](AttachAdGroupAssetsRequest.md)|  | |
 
 ### Return type
 
@@ -550,7 +550,7 @@ public class Example {
 
 ## attachAdGroupAssetsWithHttpInfo
 
-> ApiResponse<AttachAdGroupAssets201Response> attachAdGroupAssets attachAdGroupAssetsWithHttpInfo(adSetId, attachCampaignAssetsRequest)
+> ApiResponse<AttachAdGroupAssets201Response> attachAdGroupAssets attachAdGroupAssetsWithHttpInfo(adSetId, attachAdGroupAssetsRequest)
 
 Attach ad-group assets
 
@@ -579,9 +579,9 @@ public class Example {
 
         AdCampaignsApi apiInstance = new AdCampaignsApi(defaultClient);
         String adSetId = "adSetId_example"; // String | Numeric Google platform id.
-        AttachCampaignAssetsRequest attachCampaignAssetsRequest = new AttachCampaignAssetsRequest(); // AttachCampaignAssetsRequest | 
+        AttachAdGroupAssetsRequest attachAdGroupAssetsRequest = new AttachAdGroupAssetsRequest(); // AttachAdGroupAssetsRequest | 
         try {
-            ApiResponse<AttachAdGroupAssets201Response> response = apiInstance.attachAdGroupAssetsWithHttpInfo(adSetId, attachCampaignAssetsRequest);
+            ApiResponse<AttachAdGroupAssets201Response> response = apiInstance.attachAdGroupAssetsWithHttpInfo(adSetId, attachAdGroupAssetsRequest);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -602,7 +602,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **adSetId** | **String**| Numeric Google platform id. | |
-| **attachCampaignAssetsRequest** | [**AttachCampaignAssetsRequest**](AttachCampaignAssetsRequest.md)|  | |
+| **attachAdGroupAssetsRequest** | [**AttachAdGroupAssetsRequest**](AttachAdGroupAssetsRequest.md)|  | |
 
 ### Return type
 
@@ -637,7 +637,7 @@ ApiResponse<[**AttachAdGroupAssets201Response**](AttachAdGroupAssets201Response.
 
 Attach campaign assets
 
-Adds sitelinks, callouts, structured snippets, call assets (phone numbers) and images to a Google campaign in one step.  Creates and attaches sitelinks, callouts, structured snippets, call assets and image assets in one Google mutation. Google shows images only on accounts it deems eligible (account age, policy history, vertical). 
+Adds sitelinks, callouts, structured snippets, call assets (phone numbers), images, and a Search campaign&#39;s business name and logo to a Google campaign in one step.  Creates and attaches sitelinks, callouts, structured snippets, call assets and image assets in one Google mutation. Google shows images only on accounts it deems eligible (account age, policy history, vertical).  &#x60;businessName&#x60; and &#x60;businessLogo&#x60; are attached after that as the campaign&#39;s &#x60;BUSINESS_NAME&#x60; and &#x60;BUSINESS_LOGO&#x60; assets, with the same checks as &#x60;POST /v1/ads/create&#x60;. Google may refuse them (advertiser verification, policy):  - When anything else in the request was attached, a refused one is listed in &#x60;warnings&#x60; (&#x60;business_name_not_attached:&#x60;, &#x60;business_logo_not_attached:&#x60;). - When nothing was attached, the request answers &#x60;422 invalid_field_value&#x60;. - Read their approval status with GET and remove them with DELETE on this path. 
 
 ### Example
 
@@ -707,6 +707,7 @@ public class Example {
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | Ads access is required.  Also returned with code &#x60;ad_account_not_selected&#x60; when the connection has selected ad accounts and the targeted ad account is not among them. &#x60;details&#x60; carries &#x60;accountId&#x60;, &#x60;adAccountId&#x60; and &#x60;selectedAdAccountIds&#x60;.  To fix it, add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection) or use a connection that has it selected.  |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
+| **422** | Nothing was attached: the business name or logo, the only assets sent, was refused (&#x60;invalid_field_value&#x60;, &#x60;param&#x60; names the field). |  -  |
 | **429** | Google Ads operations budget or platform quota exhausted. |  -  |
 | **501** | Only supported on Google Ads. |  -  |
 
@@ -716,7 +717,7 @@ public class Example {
 
 Attach campaign assets
 
-Adds sitelinks, callouts, structured snippets, call assets (phone numbers) and images to a Google campaign in one step.  Creates and attaches sitelinks, callouts, structured snippets, call assets and image assets in one Google mutation. Google shows images only on accounts it deems eligible (account age, policy history, vertical). 
+Adds sitelinks, callouts, structured snippets, call assets (phone numbers), images, and a Search campaign&#39;s business name and logo to a Google campaign in one step.  Creates and attaches sitelinks, callouts, structured snippets, call assets and image assets in one Google mutation. Google shows images only on accounts it deems eligible (account age, policy history, vertical).  &#x60;businessName&#x60; and &#x60;businessLogo&#x60; are attached after that as the campaign&#39;s &#x60;BUSINESS_NAME&#x60; and &#x60;BUSINESS_LOGO&#x60; assets, with the same checks as &#x60;POST /v1/ads/create&#x60;. Google may refuse them (advertiser verification, policy):  - When anything else in the request was attached, a refused one is listed in &#x60;warnings&#x60; (&#x60;business_name_not_attached:&#x60;, &#x60;business_logo_not_attached:&#x60;). - When nothing was attached, the request answers &#x60;422 invalid_field_value&#x60;. - Read their approval status with GET and remove them with DELETE on this path. 
 
 ### Example
 
@@ -789,6 +790,7 @@ ApiResponse<[**AttachCampaignAssets201Response**](AttachCampaignAssets201Respons
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | Ads access is required.  Also returned with code &#x60;ad_account_not_selected&#x60; when the connection has selected ad accounts and the targeted ad account is not among them. &#x60;details&#x60; carries &#x60;accountId&#x60;, &#x60;adAccountId&#x60; and &#x60;selectedAdAccountIds&#x60;.  To fix it, add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection) or use a connection that has it selected.  |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
+| **422** | Nothing was attached: the business name or logo, the only assets sent, was refused (&#x60;invalid_field_value&#x60;, &#x60;param&#x60; names the field). |  -  |
 | **429** | Google Ads operations budget or platform quota exhausted. |  -  |
 | **501** | Only supported on Google Ads. |  -  |
 

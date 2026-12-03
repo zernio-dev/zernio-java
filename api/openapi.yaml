@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261203.190341
+  version: 1.20261203.191250
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -69070,9 +69070,15 @@ paths:
       - application/json
     post:
       description: |
-        Adds sitelinks, callouts, structured snippets, call assets (phone numbers) and images to a Google campaign in one step.
+        Adds sitelinks, callouts, structured snippets, call assets (phone numbers), images, and a Search campaign's business name and logo to a Google campaign in one step.
 
         Creates and attaches sitelinks, callouts, structured snippets, call assets and image assets in one Google mutation. Google shows images only on accounts it deems eligible (account age, policy history, vertical).
+
+        `businessName` and `businessLogo` are attached after that as the campaign's `BUSINESS_NAME` and `BUSINESS_LOGO` assets, with the same checks as `POST /v1/ads/create`. Google may refuse them (advertiser verification, policy):
+
+        - When anything else in the request was attached, a refused one is listed in `warnings` (`business_name_not_attached:`, `business_logo_not_attached:`).
+        - When nothing was attached, the request answers `422 invalid_field_value`.
+        - Read their approval status with GET and remove them with DELETE on this path.
       operationId: attachCampaignAssets
       parameters:
       - description: Numeric Google platform id.
@@ -69130,6 +69136,9 @@ paths:
             \ it to the connection's selection or use another connection."
         "404":
           $ref: "#/components/responses/AccountUnavailable"
+        "422":
+          description: "Nothing was attached: the business name or logo, the only\
+            \ assets sent, was refused (`invalid_field_value`, `param` names the field)."
         "429":
           description: Google Ads operations budget or platform quota exhausted.
         "501":
@@ -69459,7 +69468,7 @@ paths:
                 - Analytics
                 - Messaging
             schema:
-              $ref: "#/components/schemas/attachCampaignAssets_request"
+              $ref: "#/components/schemas/attachAdGroupAssets_request"
         required: true
       responses:
         "409":
@@ -221881,8 +221890,8 @@ components:
           type: integer
     attachCampaignAssets_request:
       description: "Provide at least one of sitelinks, callouts, structuredSnippets,\
-        \ callAssets or images. Sitelink description1 and description2 must be supplied\
-        \ together."
+        \ callAssets, images, businessName or businessLogo. Sitelink description1\
+        \ and description2 must be supplied together."
       properties:
         stage:
           description: "Send true to store this write as a staged change instead of\
@@ -221938,10 +221947,23 @@ components:
           maxItems: 20
           minItems: 1
           type: array
+        businessName:
+          description: "Search campaigns: the business name Google shows next to the\
+            \ ads (`BUSINESS_NAME` campaign asset)."
+          maxLength: 25
+          minLength: 1
+          type: string
+        businessLogo:
+          description: "Search campaigns: public URL of the business logo (`BUSINESS_LOGO`\
+            \ campaign asset). PNG or JPG, square, at least 128x128 (1200x1200 recommended),\
+            \ up to 5120 KB."
+          format: uri
+          type: string
       required:
       - accountId
     attachCampaignAssets_201_response:
       example:
+        businessLogoAssetResourceName: businessLogoAssetResourceName
         sitelinkAssetResourceNames:
         - sitelinkAssetResourceNames
         - sitelinkAssetResourceNames
@@ -221949,12 +221971,16 @@ components:
         callAssetResourceNames:
         - callAssetResourceNames
         - callAssetResourceNames
+        warnings:
+        - warnings
+        - warnings
         imageAssetResourceNames:
         - imageAssetResourceNames
         - imageAssetResourceNames
         structuredSnippetAssetResourceNames:
         - structuredSnippetAssetResourceNames
         - structuredSnippetAssetResourceNames
+        businessNameAssetResourceName: businessNameAssetResourceName
         calloutAssetResourceNames:
         - calloutAssetResourceNames
         - calloutAssetResourceNames
@@ -221978,6 +222004,18 @@ components:
             type: string
           type: array
         imageAssetResourceNames:
+          items:
+            type: string
+          type: array
+        businessNameAssetResourceName:
+          description: Present when the business name was attached.
+          type: string
+        businessLogoAssetResourceName:
+          description: Present when the business logo was attached.
+          type: string
+        warnings:
+          description: "A business name or logo Google refused, while the rest of\
+            \ the request was attached."
           items:
             type: string
           type: array
@@ -222240,6 +222278,67 @@ components:
           description: True when exhausted quota required returning the last successful
             read.
           type: boolean
+    attachAdGroupAssets_request:
+      description: "Provide at least one of sitelinks, callouts, structuredSnippets,\
+        \ callAssets or images. Sitelink description1 and description2 must be supplied\
+        \ together."
+      properties:
+        stage:
+          description: "Send true to store this write as a staged change instead of\
+            \ applying it. The response is `202` with the change, and POST /v1/ads/changes/{changeId}/confirm\
+            \ applies it later. Cannot be combined with `validateOnly`."
+          type: boolean
+        accountId:
+          description: Zernio Google Ads connection id.
+          pattern: "^[a-fA-F0-9]{24}$"
+          type: string
+        adAccountId:
+          description: "Platform ad account ID (Google customer ID, digits only).\
+            \ Required when the connection has multiple customers."
+          pattern: ^\d+$
+          type: string
+        customerId:
+          deprecated: true
+          description: "Alias of adAccountId, kept for existing callers"
+          pattern: ^\d+$
+          type: string
+        sitelinks:
+          items:
+            $ref: "#/components/schemas/GoogleSitelink"
+          maxItems: 20
+          minItems: 1
+          type: array
+        callouts:
+          items:
+            maxLength: 25
+            minLength: 1
+            type: string
+          maxItems: 20
+          minItems: 1
+          type: array
+        structuredSnippets:
+          items:
+            $ref: "#/components/schemas/GoogleStructuredSnippet"
+          maxItems: 20
+          minItems: 1
+          type: array
+        callAssets:
+          items:
+            $ref: "#/components/schemas/GoogleCallAsset"
+          maxItems: 20
+          minItems: 1
+          type: array
+        images:
+          description: "Public image URLs, uploaded to Google as image assets. Landscape\
+            \ 1.91:1 (min 600x314) or square 1:1 (min 300x300), up to 5 MB each."
+          items:
+            format: uri
+            type: string
+          maxItems: 20
+          minItems: 1
+          type: array
+      required:
+      - accountId
     attachAdGroupAssets_201_response:
       example:
         sitelinkAssetResourceNames:

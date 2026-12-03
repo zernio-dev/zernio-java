@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261203.190341"
+  version: "1.20261203.191250"
   description: |
     API reference for Zernio. Authenticate with a Bearer API key.
     Base URL: https://zernio.com/api
@@ -101070,9 +101070,15 @@ paths:
       x-platforms:
       - google
       description: |
-        Adds sitelinks, callouts, structured snippets, call assets (phone numbers) and images to a Google campaign in one step.
+        Adds sitelinks, callouts, structured snippets, call assets (phone numbers), images, and a Search campaign's business name and logo to a Google campaign in one step.
 
         Creates and attaches sitelinks, callouts, structured snippets, call assets and image assets in one Google mutation. Google shows images only on accounts it deems eligible (account age, policy history, vertical).
+
+        `businessName` and `businessLogo` are attached after that as the campaign's `BUSINESS_NAME` and `BUSINESS_LOGO` assets, with the same checks as `POST /v1/ads/create`. Google may refuse them (advertiser verification, policy):
+
+        - When anything else in the request was attached, a refused one is listed in `warnings` (`business_name_not_attached:`, `business_logo_not_attached:`).
+        - When nothing was attached, the request answers `422 invalid_field_value`.
+        - Read their approval status with GET and remove them with DELETE on this path.
       security:
       - bearerAuth: []
       parameters:
@@ -101141,7 +101147,16 @@ paths:
                   maxItems: 20
                   description: "Public image URLs, uploaded to Google as image assets. Landscape 1.91:1 (min 600x314)\
                     \ or square 1:1 (min 300x300), up to 5 MB each."
-              description: "Provide at least one of sitelinks, callouts, structuredSnippets, callAssets or images. Sitelink description1\
+                businessName:
+                  type: string
+                  minLength: 1
+                  maxLength: 25
+                  description: "Search campaigns: the business name Google shows next to the ads (`BUSINESS_NAME` campaign asset)."
+                businessLogo:
+                  type: string
+                  format: uri
+                  description: "Search campaigns: public URL of the business logo (`BUSINESS_LOGO` campaign asset). PNG or JPG, square, at least 128x128 (1200x1200 recommended), up to 5120 KB."
+              description: "Provide at least one of sitelinks, callouts, structuredSnippets, callAssets, images, businessName or businessLogo. Sitelink description1\
                 \ and description2 must be supplied together."
             example:
               accountId: 64b1f0c8a1b2c3d4e5f60718
@@ -101190,6 +101205,12 @@ paths:
                     type: array
                     items:
                       type: string
+                  businessNameAssetResourceName: { type: string, description: "Present when the business name was attached." }
+                  businessLogoAssetResourceName: { type: string, description: "Present when the business logo was attached." }
+                  warnings:
+                    type: array
+                    items: { type: string }
+                    description: "A business name or logo Google refused, while the rest of the request was attached."
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -101204,6 +101225,8 @@ paths:
             To fix it, add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection) or use a connection that has it selected.
         '404': { $ref: '#/components/responses/AccountUnavailable' }
 
+        '422':
+          description: "Nothing was attached: the business name or logo, the only assets sent, was refused (`invalid_field_value`, `param` names the field)."
         '429':
           description: "Google Ads operations budget or platform quota exhausted."
         '501':
