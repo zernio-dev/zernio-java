@@ -90,7 +90,7 @@ public class Example {
 | **200** | Automation created |  -  |
 | **400** | Validation error, including:  - An account on an unsupported platform such as X (code platform_not_supported). - A DM field (dmMessage, buttons, template, quickReplies, alsoMatchInDms, audience, followGate, a delay, dmMedia, dedupeSameTextHours, actions) sent for a TikTok, Threads, LinkedIn or YouTube account (code invalid_field_value, param names the field). - A missing commentReply on those platforms, or a missing dmMessage on Instagram and Facebook (code missing_required_field). - A live_comment, story_reply or story_mention trigger outside Instagram.  |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **409** | Active per-post automation already exists for this platformPostId. Does not apply to account-wide automations. |  -  |
+| **409** | An active per-post automation already exists for this platformPostId. Account-wide automations never conflict. The body carries &#x60;code: invalid_resource_state&#x60;, &#x60;param: platformPostId&#x60; and &#x60;details.existingAutomationId&#x60;. Treat this answer as \&quot;already exists\&quot;: read or update that automation, or deactivate it first. Retrying the same create returns the same 409.  |  -  |
 | **503** | An upstream service or database is temporarily unavailable. Retry after the indicated delay. A timed-out write may have completed upstream; check its outcome before resubmitting. |  * Retry-After - Minimum delay in seconds before retrying. <br>  |
 
 ## createCommentAutomationWithHttpInfo
@@ -167,7 +167,7 @@ ApiResponse<[**CreateCommentAutomation200Response**](CreateCommentAutomation200R
 | **200** | Automation created |  -  |
 | **400** | Validation error, including:  - An account on an unsupported platform such as X (code platform_not_supported). - A DM field (dmMessage, buttons, template, quickReplies, alsoMatchInDms, audience, followGate, a delay, dmMedia, dedupeSameTextHours, actions) sent for a TikTok, Threads, LinkedIn or YouTube account (code invalid_field_value, param names the field). - A missing commentReply on those platforms, or a missing dmMessage on Instagram and Facebook (code missing_required_field). - A live_comment, story_reply or story_mention trigger outside Instagram.  |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **409** | Active per-post automation already exists for this platformPostId. Does not apply to account-wide automations. |  -  |
+| **409** | An active per-post automation already exists for this platformPostId. Account-wide automations never conflict. The body carries &#x60;code: invalid_resource_state&#x60;, &#x60;param: platformPostId&#x60; and &#x60;details.existingAutomationId&#x60;. Treat this answer as \&quot;already exists\&quot;: read or update that automation, or deactivate it first. Retrying the same create returns the same 409.  |  -  |
 | **503** | An upstream service or database is temporarily unavailable. Retry after the indicated delay. A timed-out write may have completed upstream; check its outcome before resubmitting. |  * Retry-After - Minimum delay in seconds before retrying. <br>  |
 
 

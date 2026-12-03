@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261203.144329
+  version: 1.20261203.153442
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -58636,10 +58636,24 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "409":
-          description: Active per-post automation already exists for this platformPostId.
-            Does not apply to account-wide automations.
-          x-summary: "An active per-post automation already exists for this post,\
-            \ so manage the existing one instead of creating another."
+          content:
+            application/json:
+              example:
+                error: An active automation already exists for this post. Deactivate
+                  it first or edit it.
+                type: invalid_request_error
+                code: invalid_resource_state
+                param: platformPostId
+                details:
+                  existingAutomationId: 6a1f0c2e9b4d7a3f5c8e1d20
+              schema:
+                $ref: "#/components/schemas/createCommentAutomation_409_response"
+          description: |
+            An active per-post automation already exists for this platformPostId. Account-wide automations never conflict.
+            The body carries `code: invalid_resource_state`, `param: platformPostId` and `details.existingAutomationId`.
+            Treat this answer as "already exists": read or update that automation, or deactivate it first. Retrying the same create returns the same 409.
+          x-summary: An active per-post automation already exists for this post. Treat
+            it as already created and manage that automation instead of retrying.
         "503":
           $ref: "#/components/responses/TemporarilyUnavailable"
       security:
@@ -64755,10 +64769,11 @@ paths:
           minimum: 0
           type: number
         style: form
-      - description: "Set `false` to list the campaigns without metrics: no `metrics`\
-          \ field, no metrics read and no reach overlay, newest campaign first. A\
-          \ delivery filter (`hasDelivery=true`, or `minSpend` above 0) needs metrics\
-          \ and answers 400 with it."
+      - description: "Set `false` to skip metrics: no `metrics` field, no metrics\
+          \ read, no reach overlay. Campaigns then sort by their newest ad's creation\
+          \ date, newest first; one with no ads (`includeEmpty`) by its own platform\
+          \ creation date, undated last. A delivery filter (`hasDelivery=true`, or\
+          \ `minSpend` above 0) answers 400."
         explode: true
         in: query
         name: includeMetrics
@@ -206566,6 +206581,37 @@ components:
           type: array
         automation:
           $ref: "#/components/schemas/createCommentAutomation_200_response_automation"
+    createCommentAutomation_409_response_allOf_details:
+      example:
+        existingAutomationId: existingAutomationId
+      properties:
+        existingAutomationId:
+          description: The active automation that already owns this post.
+          type: string
+    createCommentAutomation_409_response:
+      allOf:
+      - $ref: "#/components/schemas/ErrorResponse"
+      - properties:
+          details:
+            $ref: "#/components/schemas/createCommentAutomation_409_response_allOf_details"
+      example:
+        retryable: true
+        code: code
+        error: error
+        type: invalid_request_error
+        platform: platform
+        providerError:
+          code: code
+          message: message
+        param: param
+        provider: provider
+        docsUrl: docsUrl
+        requestId: requestId
+        platformError:
+          key: ""
+        docUrl: docUrl
+        details:
+          existingAutomationId: existingAutomationId
     getCommentAutomation_200_response_automation:
       example:
         template: ""
@@ -214240,6 +214286,9 @@ components:
             OpenAI has no dry-run, so Zernio checks the budget, goal and conversion event itself. `true` on any other platform returns 501 `feature_not_available` (same as POST /v1/ads/create); `false` is ignored.
           type: boolean
         specialAdCategories:
+          description: "Meta and Reddit only (400 elsewhere). Reddit takes HOUSING,\
+            \ EMPLOYMENT and CREDIT, sent as `special_ad_categories: [HOUSING_EMPLOYMENT_CREDIT]`;\
+            \ other values return 400."
           items:
             enum:
             - HOUSING
@@ -230375,6 +230424,7 @@ components:
             - TikTok targeting: a 400 names the field for ZIP codes (`targeting.locations.zips`), gender, ages under 18 (`targeting.ageMin`), interest keywords (`keyword:` ids in `targeting.interests`) and hashtag behaviors.
             - TikTok also refuses Smart Targeting (`smartTargeting`) and lookalike audiences (`targeting.audienceInclude` / `targeting.audienceExclude`). Without an age, the ad group targets 18+.
             - TikTok sets the category when the campaign is created, so it is a 400 with `smartPlus` or `existingCampaignId`.
+            - Reddit: HOUSING, EMPLOYMENT and CREDIT, sent as the new campaign's `special_ad_categories: [HOUSING_EMPLOYMENT_CREDIT]`. Other values return 400.
           items:
             enum:
             - HOUSING
@@ -232530,6 +232580,11 @@ components:
             - Applies to new creatives (single, creatives[] and adSetId attach); rejected with existingCreativeId.
             - Meta rejects it when the campaign uses Website and App conversion locations.
           type: boolean
+        allowComments:
+          description: "Reddit only (400 elsewhere). `false` creates the ad post with\
+            \ comments turned off. Defaults to true. Applies to every Reddit create\
+            \ shape, since each one creates a new ad post."
+          type: boolean
         retryOnServerError:
           description: |
             Meta only. `true` returns a 400 elsewhere, `false` is ignored there.
@@ -233235,6 +233290,9 @@ components:
               targets 18+.
             - TikTok sets the category when the campaign is created, so it is a 400 with `smartPlus`,
               `existingCampaignId` or `adSetId`.
+            - Reddit: HOUSING, EMPLOYMENT and CREDIT, sent as the new campaign's
+              `special_ad_categories: [HOUSING_EMPLOYMENT_CREDIT]`. Other values return 400. Reddit sets it at
+              campaign creation, so it is a 400 with `existingCampaignId` or `adSetId`.
           items:
             enum:
             - HOUSING
@@ -257163,6 +257221,7 @@ components:
         - `invalid_field_value` on `startDate`: an ad set that already started cannot change its start time (subcode 1487057).
         - `invalid_field_value` on `platformSpecificData`: a published ad set cannot change its pixel, conversion event or optimization; create a new ad set with `POST /v1/ads/ad-sets` (subcode 3260011).
         - `invalid_field_value` on `callToAction`: the button is not allowed for the objective in a dynamic creative ad set (subcode 1885396).
+        - `invalid_field_value` on `promotedObject.customEventType`: Meta does not offer this conversion event for the campaign's objective (subcode 2446814).
         - `meta_object_not_accessible`: Meta cannot load an object the request names (wrong ID, deleted, or no access); `platformError.message` names the ID (subcode 33, on ads routes only).
 
         Meta's own error stays in the message and in `platformError`.

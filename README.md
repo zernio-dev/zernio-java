@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261203.144329
+- API version: 1.20261203.153442
 
-- Build date: 2026-12-03T15:02:56.694945472Z[Etc/UTC]
+- Build date: 2026-12-03T15:52:46.663862102Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.20261203.144329</version>
+  <version>1.20261203.153442</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.20261203.144329"
+compile "dev.zernio:zernio-sdk:1.20261203.153442"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.20261203.144329.jar`
+- `target/zernio-sdk-1.20261203.153442.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -3932,6 +3932,8 @@ Class | Method | HTTP request | Description
  - [CreateCampaignPayoutBatchRequest](docs/CreateCampaignPayoutBatchRequest.md)
  - [CreateCommentAutomation200Response](docs/CreateCommentAutomation200Response.md)
  - [CreateCommentAutomation200ResponseAutomation](docs/CreateCommentAutomation200ResponseAutomation.md)
+ - [CreateCommentAutomation409Response](docs/CreateCommentAutomation409Response.md)
+ - [CreateCommentAutomation409ResponseAllOfDetails](docs/CreateCommentAutomation409ResponseAllOfDetails.md)
  - [CreateCommentAutomationRequest](docs/CreateCommentAutomationRequest.md)
  - [CreateCommerceCatalogSync202Response](docs/CreateCommerceCatalogSync202Response.md)
  - [CreateCommerceCatalogSyncRequest](docs/CreateCommerceCatalogSyncRequest.md)
