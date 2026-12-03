@@ -11,6 +11,7 @@
 |**eventsReceived** | **Integer** | Events accepted by the platform. |  [optional] |
 |**eventsFailed** | **Integer** | Events rejected (see failures). Events the platform refused only for now are queued instead (see &#x60;queued&#x60;). |  [optional] |
 |**eventsDropped** | **Integer** | Events not sent because the visitor did not consent (see &#x60;consent&#x60;). |  [optional] |
+|**warnings** | [**List&lt;SendConversions200ResponseWarningsInner&gt;**](SendConversions200ResponseWarningsInner.md) | Left out when there is nothing to warn about. &#x60;consent_missing&#x60;: events whose visitor is in the EEA, UK or Switzerland were not sent because the request carries no consent; send &#x60;consent.adUserData&#x60; \&quot;GRANTED\&quot; when the visitor agreed to ads (&#x60;consent.analyticsStorage&#x60; for Google Analytics). |  [optional] |
 |**eventsQueued** | **Integer** | Events the platform refused only for now (rate limit, quota, an outage), which Zernio queued and sends again on its own. Do not resend them: a resend is not sent twice. |  [optional] |
 |**queued** | [**List&lt;SendConversions200ResponseQueuedInner&gt;**](SendConversions200ResponseQueuedInner.md) | The queued events, with the reason the platform gave for now. Their final outcome shows on &#x60;GET /v1/events/{id}&#x60;. |  [optional] |
 |**drops** | [**List&lt;ConsentDrop&gt;**](ConsentDrop.md) |  |  [optional] |

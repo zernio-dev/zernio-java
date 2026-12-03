@@ -17,6 +17,7 @@
 | Name | Value |
 |---- | -----|
 | NO_DESTINATION | &quot;no_destination&quot; |
+| CONSENT_MISSING | &quot;consent_missing&quot; |
 
 
 

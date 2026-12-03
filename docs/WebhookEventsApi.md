@@ -20511,7 +20511,7 @@ ApiResponse<Void>
 
 Support Assistant finished event
 
-A support run finished with an answer, or handed the question to a person.  ### Payload notes  &#x60;run.status&#x60; is &#x60;completed&#x60;, or &#x60;needs_human&#x60; when Ana handed the question to a person. &#x60;run.answer&#x60; holds the answer; &#x60;run.stopReason&#x60; says why it stopped (&#x60;answered&#x60; or &#x60;human_review&#x60;, among others). 
+A support run finished with an answer, or handed the question to a person.  ### Payload notes  &#x60;run.status&#x60; is &#x60;completed&#x60;, or &#x60;needs_human&#x60; when the Support Assistant handed the question to a person. &#x60;run.answer&#x60; holds the answer; &#x60;run.stopReason&#x60; says why it stopped (&#x60;answered&#x60; or &#x60;human_review&#x60;, among others). 
 
 ### Example
 
@@ -20580,7 +20580,7 @@ null (empty response body)
 
 Support Assistant finished event
 
-A support run finished with an answer, or handed the question to a person.  ### Payload notes  &#x60;run.status&#x60; is &#x60;completed&#x60;, or &#x60;needs_human&#x60; when Ana handed the question to a person. &#x60;run.answer&#x60; holds the answer; &#x60;run.stopReason&#x60; says why it stopped (&#x60;answered&#x60; or &#x60;human_review&#x60;, among others). 
+A support run finished with an answer, or handed the question to a person.  ### Payload notes  &#x60;run.status&#x60; is &#x60;completed&#x60;, or &#x60;needs_human&#x60; when the Support Assistant handed the question to a person. &#x60;run.answer&#x60; holds the answer; &#x60;run.stopReason&#x60; says why it stopped (&#x60;answered&#x60; or &#x60;human_review&#x60;, among others). 
 
 ### Example
 

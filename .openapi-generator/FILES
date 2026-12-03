@@ -3352,6 +3352,7 @@ docs/SendConversions200ResponseFailuresInner.md
 docs/SendConversions200ResponseFailuresInnerCode.md
 docs/SendConversions200ResponseQueuedInner.md
 docs/SendConversions200ResponseQueuedInnerCode.md
+docs/SendConversions200ResponseWarningsInner.md
 docs/SendConversionsRequest.md
 docs/SendDiscordDirectMessage200Response.md
 docs/SendDiscordDirectMessage200ResponseAccount.md
@@ -7808,6 +7809,7 @@ src/main/java/dev/zernio/model/SendConversions200ResponseFailuresInner.java
 src/main/java/dev/zernio/model/SendConversions200ResponseFailuresInnerCode.java
 src/main/java/dev/zernio/model/SendConversions200ResponseQueuedInner.java
 src/main/java/dev/zernio/model/SendConversions200ResponseQueuedInnerCode.java
+src/main/java/dev/zernio/model/SendConversions200ResponseWarningsInner.java
 src/main/java/dev/zernio/model/SendConversionsRequest.java
 src/main/java/dev/zernio/model/SendDiscordDirectMessage200Response.java
 src/main/java/dev/zernio/model/SendDiscordDirectMessage200ResponseAccount.java
@@ -8851,3 +8853,4 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/SendConversions200ResponseWarningsInnerTest.java

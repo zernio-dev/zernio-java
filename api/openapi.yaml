@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261203.124603
+  version: 1.20261203.135129
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -220876,7 +220876,8 @@ components:
         **TikTok**: patch-style. Pass any subset.
 
         - `headline` is ignored (no headline slot).
-        - `body` becomes the in-feed `ad_text`; `linkUrl` becomes `landing_page_url`; `videoUrl` triggers a fresh upload.
+        - `body` becomes the in-feed `ad_text`; `videoUrl` triggers a fresh upload; `platformPostId` swaps the Spark post.
+        - `callToAction`, `linkUrl` and `sparkAuthCode` return 400 `invalid_field_value`: TikTok's update cannot change them on an existing ad, so create a new ad in the same ad group instead.
         - `description`, `videoId` and `existingCreativeId` are Meta-only and return 400.
 
         **LinkedIn**: requires new media (image via `imageUrl` or video via `videoUrl`); a text-only update returns 400.
@@ -237375,6 +237376,17 @@ components:
       - accountId
       - destinationId
       - events
+    sendConversions_200_response_warnings_inner:
+      example:
+        code: consent_missing
+        message: message
+      properties:
+        code:
+          enum:
+          - consent_missing
+          type: string
+        message:
+          type: string
     sendConversions_200_response_queued_inner_code:
       oneOf:
       - type: string
@@ -237479,6 +237491,11 @@ components:
           message: message
         eventsFailed: 6
         eventsReceived: 0
+        warnings:
+        - code: consent_missing
+          message: message
+        - code: consent_missing
+          message: message
         queued:
         - eventId: eventId
           code: sendConversions_200_response_queued_inner_code
@@ -237530,6 +237547,15 @@ components:
         eventsDropped:
           description: Events not sent because the visitor did not consent (see `consent`).
           type: integer
+        warnings:
+          description: "Left out when there is nothing to warn about. `consent_missing`:\
+            \ events whose visitor is in the EEA, UK or Switzerland were not sent\
+            \ because the request carries no consent; send `consent.adUserData` \"\
+            GRANTED\" when the visitor agreed to ads (`consent.analyticsStorage` for\
+            \ Google Analytics)."
+          items:
+            $ref: "#/components/schemas/sendConversions_200_response_warnings_inner"
+          type: array
         eventsQueued:
           description: "Events the platform refused only for now (rate limit, quota,\
             \ an outage), which Zernio queued and sends again on its own. Do not resend\
@@ -238506,6 +238532,7 @@ components:
         code:
           enum:
           - no_destination
+          - consent_missing
           type: string
         message:
           type: string
@@ -238778,9 +238805,11 @@ components:
           nullable: true
           type: string
         warnings:
-          description: "Left out when there is nothing to warn about. `no_destination`:\
-            \ no forwarding rule took the events, so they were stored but sent to\
-            \ no platform."
+          description: |-
+            Left out when there is nothing to warn about.
+
+            - `no_destination`: no forwarding rule took the events, so they were stored but sent to no platform.
+            - `consent_missing`: events whose visitor is in the EEA, UK or Switzerland were not sent to some platforms because the request does not grant consent. Send `consent.adUserData` "GRANTED" (`consent.analyticsStorage` for Google Analytics), on the request or on each event, when the visitor agreed.
           items:
             $ref: "#/components/schemas/sendEvents_200_response_warnings_inner"
           type: array
