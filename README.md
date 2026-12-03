@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261203.163329
+- API version: 1.20261203.171649
 
-- Build date: 2026-12-03T16:52:33.274423069Z[Etc/UTC]
+- Build date: 2026-12-03T17:38:23.209814042Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.20261203.163329</version>
+  <version>1.20261203.171649</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.20261203.163329"
+compile "dev.zernio:zernio-sdk:1.20261203.171649"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.20261203.163329.jar`
+- `target/zernio-sdk-1.20261203.171649.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -5138,6 +5138,7 @@ Class | Method | HTTP request | Description
  - [GoogleAssetUpdate](docs/GoogleAssetUpdate.md)
  - [GoogleAssetUpdateSitelinkAsset](docs/GoogleAssetUpdateSitelinkAsset.md)
  - [GoogleBiddableGoalInput](docs/GoogleBiddableGoalInput.md)
+ - [GoogleBusinessAssetReview](docs/GoogleBusinessAssetReview.md)
  - [GoogleBusinessPlatformData](docs/GoogleBusinessPlatformData.md)
  - [GoogleBusinessPlatformDataCallToAction](docs/GoogleBusinessPlatformDataCallToAction.md)
  - [GoogleBusinessPlatformDataEvent](docs/GoogleBusinessPlatformDataEvent.md)
@@ -5473,6 +5474,8 @@ Class | Method | HTTP request | Description
  - [ListCalls200Response](docs/ListCalls200Response.md)
  - [ListCalls200ResponseCallsInner](docs/ListCalls200ResponseCallsInner.md)
  - [ListCampaignAssets200Response](docs/ListCampaignAssets200Response.md)
+ - [ListCampaignAssets200ResponseBusinessLogosInner](docs/ListCampaignAssets200ResponseBusinessLogosInner.md)
+ - [ListCampaignAssets200ResponseBusinessNamesInner](docs/ListCampaignAssets200ResponseBusinessNamesInner.md)
  - [ListCampaignAssets200ResponseCallAssetsInner](docs/ListCampaignAssets200ResponseCallAssetsInner.md)
  - [ListCampaignAssets200ResponseCalloutsInner](docs/ListCampaignAssets200ResponseCalloutsInner.md)
  - [ListCampaignAssets200ResponseImagesInner](docs/ListCampaignAssets200ResponseImagesInner.md)

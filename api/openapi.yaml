@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261203.163329
+  version: 1.20261203.171649
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -68983,7 +68983,7 @@ paths:
       - application/json
     get:
       description: |
-        Lists the sitelinks, callouts and other assets attached directly to a Google campaign.
+        Lists the sitelinks, callouts and other assets attached directly to a Google campaign, and its business name and logo with their approval status.
 
         Fresh reads are cached for 10 minutes; exhausted quota may return the last successful read with stale=true. Inherited assets are not included.
       operationId: listCampaignAssets
@@ -79773,7 +79773,7 @@ paths:
         - Accepted language codes: sq, bg, hr, cs, da, nl, en, et, fi, fr, de, el, hu, it, ja, lv, lt, mt, no, nb, pl, pt, ro, sk, sl, es, sv, zh-TW and zh-Hant.
         - `excludedLocations` returns 422.
         - Negative keywords match `exact` or `phrase` (a bare string is `phrase`); `broad` returns 422.
-        - Bid fields, sitelinks, callouts, structured snippets, call assets, `businessName`, `longHeadline` and a `campaignType` other than `search` return 422.
+        - Bid fields, sitelinks, callouts, structured snippets, call assets, `businessName`, `longHeadline` and a `campaignType` other than `search` return 422; `images.logo` is ignored.
 
         Without `status`, every level is switched on and the campaign spends once Microsoft approves the ad: send `status: PAUSED` to create it paused. A failed step deletes the campaign the call created.
 
@@ -147323,6 +147323,34 @@ components:
           items:
             $ref: "#/components/schemas/GoogleCallAssetScheduleWindow"
           type: array
+    GoogleBusinessAssetReview:
+      description: "Where Google stands on a campaign's business name or logo. Google\
+        \ reviews them after the create: a new one is usually PENDING with ASSET_UNDER_REVIEW.\
+        \ A disapproved name or logo does not stop the ads: they show the display\
+        \ URL instead."
+      properties:
+        primaryStatus:
+          description: "Serving state of the campaign link (`campaign_asset.primary_status`):\
+            \ ELIGIBLE, LIMITED, NOT_ELIGIBLE, PENDING, PAUSED, REMOVED or UNKNOWN."
+          nullable: true
+          type: string
+        primaryStatusReasons:
+          description: "Why it is not serving at full capacity (`campaign_asset.primary_status_reasons`):\
+            \ ASSET_UNDER_REVIEW, ASSET_DISAPPROVED, ASSET_APPROVED_LABELED, ASSET_LINK_PAUSED\
+            \ or ASSET_LINK_REMOVED."
+          items:
+            type: string
+          type: array
+        approvalStatus:
+          description: "Policy approval of the asset (`asset.policy_summary.approval_status`):\
+            \ APPROVED, APPROVED_LIMITED, AREA_OF_INTEREST_ONLY, DISAPPROVED or UNKNOWN."
+          nullable: true
+          type: string
+        reviewStatus:
+          description: "Policy review progress (`asset.policy_summary.review_status`):\
+            \ REVIEW_IN_PROGRESS, REVIEWED, UNDER_APPEAL, ELIGIBLE_MAY_SERVE or UNKNOWN."
+          nullable: true
+          type: string
     GoogleAssetUpdate:
       additionalProperties: {}
       description: "Supply fields for exactly one asset type per update. finalUrls\
@@ -221531,6 +221559,54 @@ components:
           type: integer
         height:
           type: integer
+    listCampaignAssets_200_response_businessNames_inner:
+      allOf:
+      - properties:
+          assetResourceName:
+            type: string
+          campaignAssetResourceName:
+            type: string
+          text:
+            type: string
+      - $ref: "#/components/schemas/GoogleBusinessAssetReview"
+      example:
+        approvalStatus: approvalStatus
+        campaignAssetResourceName: campaignAssetResourceName
+        assetResourceName: assetResourceName
+        primaryStatusReasons:
+        - primaryStatusReasons
+        - primaryStatusReasons
+        reviewStatus: reviewStatus
+        text: text
+        primaryStatus: primaryStatus
+    listCampaignAssets_200_response_businessLogos_inner:
+      allOf:
+      - properties:
+          assetResourceName:
+            type: string
+          campaignAssetResourceName:
+            type: string
+          imageUrl:
+            description: Google-hosted copy of the logo.
+            format: uri
+            type: string
+          width:
+            type: integer
+          height:
+            type: integer
+      - $ref: "#/components/schemas/GoogleBusinessAssetReview"
+      example:
+        approvalStatus: approvalStatus
+        campaignAssetResourceName: campaignAssetResourceName
+        imageUrl: https://openapi-generator.tech
+        width: 7
+        assetResourceName: assetResourceName
+        primaryStatusReasons:
+        - primaryStatusReasons
+        - primaryStatusReasons
+        reviewStatus: reviewStatus
+        primaryStatus: primaryStatus
+        height: 9
     listCampaignAssets_200_response:
       example:
         callouts:
@@ -221553,6 +221629,29 @@ components:
           height: 2
         stale: true
         campaignId: campaignId
+        businessLogos:
+        - approvalStatus: approvalStatus
+          campaignAssetResourceName: campaignAssetResourceName
+          imageUrl: https://openapi-generator.tech
+          width: 7
+          assetResourceName: assetResourceName
+          primaryStatusReasons:
+          - primaryStatusReasons
+          - primaryStatusReasons
+          reviewStatus: reviewStatus
+          primaryStatus: primaryStatus
+          height: 9
+        - approvalStatus: approvalStatus
+          campaignAssetResourceName: campaignAssetResourceName
+          imageUrl: https://openapi-generator.tech
+          width: 7
+          assetResourceName: assetResourceName
+          primaryStatusReasons:
+          - primaryStatusReasons
+          - primaryStatusReasons
+          reviewStatus: reviewStatus
+          primaryStatus: primaryStatus
+          height: 9
         sitelinks:
         - campaignAssetResourceName: campaignAssetResourceName
           linkUrl: https://openapi-generator.tech
@@ -221602,6 +221701,25 @@ components:
             startMinute: 6
             endMinute: 5
         cachedAt: 2000-01-23T04:56:07.000+00:00
+        businessNames:
+        - approvalStatus: approvalStatus
+          campaignAssetResourceName: campaignAssetResourceName
+          assetResourceName: assetResourceName
+          primaryStatusReasons:
+          - primaryStatusReasons
+          - primaryStatusReasons
+          reviewStatus: reviewStatus
+          text: text
+          primaryStatus: primaryStatus
+        - approvalStatus: approvalStatus
+          campaignAssetResourceName: campaignAssetResourceName
+          assetResourceName: assetResourceName
+          primaryStatusReasons:
+          - primaryStatusReasons
+          - primaryStatusReasons
+          reviewStatus: reviewStatus
+          text: text
+          primaryStatus: primaryStatus
         structuredSnippets:
         - campaignAssetResourceName: campaignAssetResourceName
           values:
@@ -221637,6 +221755,18 @@ components:
         images:
           items:
             $ref: "#/components/schemas/listCampaignAssets_200_response_images_inner"
+          type: array
+        businessNames:
+          description: "The campaign's business name (Search), with its approval.\
+            \ Usually one."
+          items:
+            $ref: "#/components/schemas/listCampaignAssets_200_response_businessNames_inner"
+          type: array
+        businessLogos:
+          description: "The campaign's business logo (Search), with its approval.\
+            \ Usually one."
+          items:
+            $ref: "#/components/schemas/listCampaignAssets_200_response_businessLogos_inner"
           type: array
         cachedAt:
           description: Time of the cached Google read. Null when no cache was used.
@@ -231553,7 +231683,9 @@ components:
       - imageUrl
     createStandaloneAd_request_images:
       description: |
-        Google Display (Responsive Display Ads) only. Google RDA requires both a landscape (1.91:1) and a square (1:1) marketing image; sending only one is rejected upstream as 'Too few.' (NOT_ENOUGH_*_MARKETING_IMAGE_ASSET). Supply both URLs here.
+        Google Display (Responsive Display Ads): `landscape` and `square`. Google RDA requires both a landscape (1.91:1) and a square (1:1) marketing image; sending only one is rejected upstream as 'Too few.' (NOT_ENOUGH_*_MARKETING_IMAGE_ASSET). Supply both URLs here.
+
+        Google Search: `logo` only, the campaign's business logo.
 
         Either this field or the legacy `imageUrl` can provide the landscape, but `square` has no legacy counterpart, so it must be set here for Display.
       properties:
@@ -231565,6 +231697,18 @@ components:
         square:
           description: Square 1:1 marketing image URL (e.g. 1080x1080). Required for
             Google Display.
+          format: uri
+          type: string
+        logo:
+          description: |-
+            Google Search only (ignored on every other campaign type and on Microsoft Ads). The business logo shown with the ads of the new campaign, attached to it after the create as a campaign asset (`field_type` BUSINESS_LOGO) when Google accepts it.
+
+            It never fails the create: when it is not attached, the response carries a `business_logo_not_attached:` (or `business_identity_not_attached:`) entry in `warnings` with the reason.
+
+            - PNG or JPG, square (1:1), at least 128x128 (1200x1200 recommended), at most 5120 KB. Zernio downloads it first and skips it with a warning when it is not.
+            - Google accepts it only for an account that completed Advertiser verification and has recent Search activity, when it matches the verified business and appears on the landing page.
+            - Only a create that makes the campaign attaches it; with `existingCampaignId` or `adSetId` the existing campaign keeps its own.
+            - The response's `creative.businessLogo` echoes the URL with the Google asset `resourceName`. Read its approval with GET /v1/ads/campaigns/{campaignId}/assets (`businessLogos`).
           format: uri
           type: string
     createStandaloneAd_request_video:
@@ -233077,7 +233221,17 @@ components:
             - The creative id used is returned as `creativeId` on the create response.
           type: string
         businessName:
-          description: Google Display only
+          description: |-
+            Google Display: the responsive display ad's business name (required).
+
+            Google Search: the business name shown with the ads of the new campaign, attached to it after the create as a campaign asset (`field_type` BUSINESS_NAME) when Google accepts it.
+
+            It never fails the create: when it is not attached, the response carries a `business_name_not_attached:` (or `business_identity_not_attached:`) entry in `warnings` with the reason.
+
+            - Google takes at most 25 characters.
+            - Google accepts it only for an account that completed Advertiser verification and has recent Search activity, when it exactly matches the verified domain or legal name (or a name covered by brand verification) and appears on the landing page.
+            - Only a create that makes the campaign attaches it; with `existingCampaignId` or `adSetId` the existing campaign keeps its own.
+            - The response's `creative.businessNameAssetResourceName` is the Google asset. Read its approval with GET /v1/ads/campaigns/{campaignId}/assets (`businessNames`).
           maxLength: 25
           type: string
         boardId:
@@ -234112,7 +234266,9 @@ components:
           type: array
         warnings:
           description: |
-            Meta only, present only when needed.
+            Meta and Google Search, present only when needed. The create itself succeeded.
+
+            - Google Search: a `business_name_not_attached:`, `business_logo_not_attached:` or `business_identity_not_attached:` entry names the `businessName` or `images.logo` left off the new campaign and quotes the reason (Google's refusal, a logo that fails the checks, a name over 25 characters, or a create joining an existing campaign).
 
             An `activation_failed:` entry means Meta refused the final switch to ACTIVE. The entry names what was kept PAUSED (the ad, plus its ad set or campaign when Meta refused those) and what was switched ACTIVE, and quotes Meta's error and the status calls that switch the PAUSED ones on later.
           items:

@@ -13,6 +13,8 @@
 |**structuredSnippets** | [**List&lt;ListCampaignAssets200ResponseStructuredSnippetsInner&gt;**](ListCampaignAssets200ResponseStructuredSnippetsInner.md) |  |  [optional] |
 |**callAssets** | [**List&lt;ListCampaignAssets200ResponseCallAssetsInner&gt;**](ListCampaignAssets200ResponseCallAssetsInner.md) |  |  [optional] |
 |**images** | [**List&lt;ListCampaignAssets200ResponseImagesInner&gt;**](ListCampaignAssets200ResponseImagesInner.md) |  |  [optional] |
+|**businessNames** | [**List&lt;ListCampaignAssets200ResponseBusinessNamesInner&gt;**](ListCampaignAssets200ResponseBusinessNamesInner.md) | The campaign&#39;s business name (Search), with its approval. Usually one. |  [optional] |
+|**businessLogos** | [**List&lt;ListCampaignAssets200ResponseBusinessLogosInner&gt;**](ListCampaignAssets200ResponseBusinessLogosInner.md) | The campaign&#39;s business logo (Search), with its approval. Usually one. |  [optional] |
 |**cachedAt** | **OffsetDateTime** | Time of the cached Google read. Null when no cache was used. |  [optional] |
 |**stale** | **Boolean** | True when exhausted quota required returning the last successful read. |  [optional] |
 

@@ -2174,6 +2174,7 @@ docs/GoogleAssetGroupAssetUnlink.md
 docs/GoogleAssetUpdate.md
 docs/GoogleAssetUpdateSitelinkAsset.md
 docs/GoogleBiddableGoalInput.md
+docs/GoogleBusinessAssetReview.md
 docs/GoogleBusinessPlatformData.md
 docs/GoogleBusinessPlatformDataCallToAction.md
 docs/GoogleBusinessPlatformDataEvent.md
@@ -2516,6 +2517,8 @@ docs/ListCalendars200Response.md
 docs/ListCalls200Response.md
 docs/ListCalls200ResponseCallsInner.md
 docs/ListCampaignAssets200Response.md
+docs/ListCampaignAssets200ResponseBusinessLogosInner.md
+docs/ListCampaignAssets200ResponseBusinessNamesInner.md
 docs/ListCampaignAssets200ResponseCallAssetsInner.md
 docs/ListCampaignAssets200ResponseCalloutsInner.md
 docs/ListCampaignAssets200ResponseImagesInner.md
@@ -6656,6 +6659,7 @@ src/main/java/dev/zernio/model/GoogleAssetGroupAssetUnlink.java
 src/main/java/dev/zernio/model/GoogleAssetUpdate.java
 src/main/java/dev/zernio/model/GoogleAssetUpdateSitelinkAsset.java
 src/main/java/dev/zernio/model/GoogleBiddableGoalInput.java
+src/main/java/dev/zernio/model/GoogleBusinessAssetReview.java
 src/main/java/dev/zernio/model/GoogleBusinessPlatformData.java
 src/main/java/dev/zernio/model/GoogleBusinessPlatformDataCallToAction.java
 src/main/java/dev/zernio/model/GoogleBusinessPlatformDataEvent.java
@@ -6991,6 +6995,8 @@ src/main/java/dev/zernio/model/ListCalendars200Response.java
 src/main/java/dev/zernio/model/ListCalls200Response.java
 src/main/java/dev/zernio/model/ListCalls200ResponseCallsInner.java
 src/main/java/dev/zernio/model/ListCampaignAssets200Response.java
+src/main/java/dev/zernio/model/ListCampaignAssets200ResponseBusinessLogosInner.java
+src/main/java/dev/zernio/model/ListCampaignAssets200ResponseBusinessNamesInner.java
 src/main/java/dev/zernio/model/ListCampaignAssets200ResponseCallAssetsInner.java
 src/main/java/dev/zernio/model/ListCampaignAssets200ResponseCalloutsInner.java
 src/main/java/dev/zernio/model/ListCampaignAssets200ResponseImagesInner.java
@@ -8857,3 +8863,6 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/GoogleBusinessAssetReviewTest.java
+src/test/java/dev/zernio/model/ListCampaignAssets200ResponseBusinessLogosInnerTest.java
+src/test/java/dev/zernio/model/ListCampaignAssets200ResponseBusinessNamesInnerTest.java
