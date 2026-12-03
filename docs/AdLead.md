@@ -16,6 +16,7 @@
 |**adId** | **String** |  |  [optional] |
 |**adsetId** | **String** |  |  [optional] |
 |**campaignId** | **String** | On LinkedIn, this is the LinkedIn Campaign id, which corresponds to platformAdSetId on GET /v1/ads (LinkedIn&#39;s Campaign Group is Zernio&#39;s campaign). |  [optional] |
+|**publisherPlatform** | [**PublisherPlatformEnum**](#PublisherPlatformEnum) | Meta leads only: where the lead was submitted, read from the platform field of Meta&#39;s lead (&#x60;fb&#x60; or &#x60;ig&#x60;). Null for other networks, for leads stored before 2026-12-03, and when Meta does not return it. |  [optional] |
 |**isOrganic** | **Boolean** |  |  [optional] |
 |**createdTime** | **String** | ISO 8601. |  [optional] |
 |**fields** | **Map&lt;String, String&gt;** | Question key → answer. On LinkedIn, the key is the lowercased predefinedField, else the question name, else the numeric questionId; multiple-choice values are option labels (unlike Meta, which returns the option key). |  [optional] |
@@ -43,6 +44,15 @@
 | LINKEDIN | &quot;linkedin&quot; |
 | TIKTOK | &quot;tiktok&quot; |
 | WEB | &quot;web&quot; |
+
+
+
+## Enum: PublisherPlatformEnum
+
+| Name | Value |
+|---- | -----|
+| FACEBOOK | &quot;facebook&quot; |
+| INSTAGRAM | &quot;instagram&quot; |
 
 
 
