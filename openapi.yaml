@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261203.181421"
+  version: "1.20261203.182753"
   description: |
     API reference for Zernio. Authenticate with a Bearer API key.
     Base URL: https://zernio.com/api
@@ -23317,6 +23317,28 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/GoogleCallAssetScheduleWindow'
+    GoogleLinkedAsset:
+      type: object
+      description: "A linked asset of a field type without its own list, such as one Google created automatically (LOGO, PROMOTION, PRICE, LEAD_FORM). Remove the link with its resource name."
+      properties:
+        assetResourceName:
+          type: string
+        assetId:
+          type: string
+        fieldType:
+          type: string
+          description: "Google Ads AssetFieldType of the link, e.g. LOGO or PROMOTION."
+        assetType:
+          type: [string, "null"]
+          description: "Google Ads AssetType, e.g. IMAGE or PROMOTION."
+        name:
+          type: [string, "null"]
+        text:
+          type: [string, "null"]
+          description: "Text of a text asset. Null for other asset types."
+        imageUrl:
+          type: [string, "null"]
+          description: "Google-hosted copy of an image asset. Null for other asset types."
     GoogleBusinessAssetReview:
       type: object
       description: "Where Google stands on a campaign's business name or logo. Google reviews them after the create: a new one is usually PENDING with ASSET_UNDER_REVIEW. A disapproved name or logo does not stop the ads: they show the display URL instead."
@@ -100980,6 +101002,16 @@ paths:
                             height:
                               type: integer
                         - $ref: '#/components/schemas/GoogleBusinessAssetReview'
+                  otherAssets:
+                    type: array
+                    description: "Every other linked asset, such as logos or promotions Google added automatically. Detach one with DELETE using its campaignAssetResourceName."
+                    items:
+                      allOf:
+                        - type: object
+                          properties:
+                            campaignAssetResourceName:
+                              type: string
+                        - $ref: '#/components/schemas/GoogleLinkedAsset'
                   cachedAt:
                     type:
                     - string
@@ -101431,6 +101463,16 @@ paths:
                           type: integer
                         height:
                           type: integer
+                  otherAssets:
+                    type: array
+                    description: "Every other linked asset, such as ones Google added automatically. Detach one with DELETE using its adGroupAssetResourceName."
+                    items:
+                      allOf:
+                        - type: object
+                          properties:
+                            adGroupAssetResourceName:
+                              type: string
+                        - $ref: '#/components/schemas/GoogleLinkedAsset'
                   cachedAt:
                     type:
                     - string

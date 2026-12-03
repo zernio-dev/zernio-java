@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261203.181421
+- API version: 1.20261203.182753
 
-- Build date: 2026-12-03T18:31:22.691462328Z[Etc/UTC]
+- Build date: 2026-12-03T18:53:55.201043591Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.20261203.181421</version>
+  <version>1.20261203.182753</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.20261203.181421"
+compile "dev.zernio:zernio-sdk:1.20261203.182753"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.20261203.181421.jar`
+- `target/zernio-sdk-1.20261203.182753.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -5166,6 +5166,7 @@ Class | Method | HTTP request | Description
  - [GoogleDemandGenInputImages](docs/GoogleDemandGenInputImages.md)
  - [GoogleDemandGenUpdate](docs/GoogleDemandGenUpdate.md)
  - [GoogleDemandGenUpdateImages](docs/GoogleDemandGenUpdateImages.md)
+ - [GoogleLinkedAsset](docs/GoogleLinkedAsset.md)
  - [GoogleListedCallAsset](docs/GoogleListedCallAsset.md)
  - [GoogleListingGroupDimension](docs/GoogleListingGroupDimension.md)
  - [GoogleListingGroupDimensionProductCategory](docs/GoogleListingGroupDimensionProductCategory.md)
@@ -5400,6 +5401,7 @@ Class | Method | HTTP request | Description
  - [ListAdGroupAssets200ResponseCallAssetsInner](docs/ListAdGroupAssets200ResponseCallAssetsInner.md)
  - [ListAdGroupAssets200ResponseCalloutsInner](docs/ListAdGroupAssets200ResponseCalloutsInner.md)
  - [ListAdGroupAssets200ResponseImagesInner](docs/ListAdGroupAssets200ResponseImagesInner.md)
+ - [ListAdGroupAssets200ResponseOtherAssetsInner](docs/ListAdGroupAssets200ResponseOtherAssetsInner.md)
  - [ListAdGroupAssets200ResponseSitelinksInner](docs/ListAdGroupAssets200ResponseSitelinksInner.md)
  - [ListAdGroupAssets200ResponseStructuredSnippetsInner](docs/ListAdGroupAssets200ResponseStructuredSnippetsInner.md)
  - [ListAdImages200Response](docs/ListAdImages200Response.md)
@@ -5479,6 +5481,7 @@ Class | Method | HTTP request | Description
  - [ListCampaignAssets200ResponseCallAssetsInner](docs/ListCampaignAssets200ResponseCallAssetsInner.md)
  - [ListCampaignAssets200ResponseCalloutsInner](docs/ListCampaignAssets200ResponseCalloutsInner.md)
  - [ListCampaignAssets200ResponseImagesInner](docs/ListCampaignAssets200ResponseImagesInner.md)
+ - [ListCampaignAssets200ResponseOtherAssetsInner](docs/ListCampaignAssets200ResponseOtherAssetsInner.md)
  - [ListCampaignAssets200ResponseSitelinksInner](docs/ListCampaignAssets200ResponseSitelinksInner.md)
  - [ListCampaignAssets200ResponseStructuredSnippetsInner](docs/ListCampaignAssets200ResponseStructuredSnippetsInner.md)
  - [ListCampaignDrafts200Response](docs/ListCampaignDrafts200Response.md)

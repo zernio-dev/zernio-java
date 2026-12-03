@@ -2202,6 +2202,7 @@ docs/GoogleDemandGenInputCarouselCardsInnerImages.md
 docs/GoogleDemandGenInputImages.md
 docs/GoogleDemandGenUpdate.md
 docs/GoogleDemandGenUpdateImages.md
+docs/GoogleLinkedAsset.md
 docs/GoogleListedCallAsset.md
 docs/GoogleListingGroupDimension.md
 docs/GoogleListingGroupDimensionProductCategory.md
@@ -2443,6 +2444,7 @@ docs/ListAdGroupAssets200Response.md
 docs/ListAdGroupAssets200ResponseCallAssetsInner.md
 docs/ListAdGroupAssets200ResponseCalloutsInner.md
 docs/ListAdGroupAssets200ResponseImagesInner.md
+docs/ListAdGroupAssets200ResponseOtherAssetsInner.md
 docs/ListAdGroupAssets200ResponseSitelinksInner.md
 docs/ListAdGroupAssets200ResponseStructuredSnippetsInner.md
 docs/ListAdImages200Response.md
@@ -2522,6 +2524,7 @@ docs/ListCampaignAssets200ResponseBusinessNamesInner.md
 docs/ListCampaignAssets200ResponseCallAssetsInner.md
 docs/ListCampaignAssets200ResponseCalloutsInner.md
 docs/ListCampaignAssets200ResponseImagesInner.md
+docs/ListCampaignAssets200ResponseOtherAssetsInner.md
 docs/ListCampaignAssets200ResponseSitelinksInner.md
 docs/ListCampaignAssets200ResponseStructuredSnippetsInner.md
 docs/ListCampaignDrafts200Response.md
@@ -6687,6 +6690,7 @@ src/main/java/dev/zernio/model/GoogleDemandGenInputCarouselCardsInnerImages.java
 src/main/java/dev/zernio/model/GoogleDemandGenInputImages.java
 src/main/java/dev/zernio/model/GoogleDemandGenUpdate.java
 src/main/java/dev/zernio/model/GoogleDemandGenUpdateImages.java
+src/main/java/dev/zernio/model/GoogleLinkedAsset.java
 src/main/java/dev/zernio/model/GoogleListedCallAsset.java
 src/main/java/dev/zernio/model/GoogleListingGroupDimension.java
 src/main/java/dev/zernio/model/GoogleListingGroupDimensionProductCategory.java
@@ -6921,6 +6925,7 @@ src/main/java/dev/zernio/model/ListAdGroupAssets200Response.java
 src/main/java/dev/zernio/model/ListAdGroupAssets200ResponseCallAssetsInner.java
 src/main/java/dev/zernio/model/ListAdGroupAssets200ResponseCalloutsInner.java
 src/main/java/dev/zernio/model/ListAdGroupAssets200ResponseImagesInner.java
+src/main/java/dev/zernio/model/ListAdGroupAssets200ResponseOtherAssetsInner.java
 src/main/java/dev/zernio/model/ListAdGroupAssets200ResponseSitelinksInner.java
 src/main/java/dev/zernio/model/ListAdGroupAssets200ResponseStructuredSnippetsInner.java
 src/main/java/dev/zernio/model/ListAdImages200Response.java
@@ -7000,6 +7005,7 @@ src/main/java/dev/zernio/model/ListCampaignAssets200ResponseBusinessNamesInner.j
 src/main/java/dev/zernio/model/ListCampaignAssets200ResponseCallAssetsInner.java
 src/main/java/dev/zernio/model/ListCampaignAssets200ResponseCalloutsInner.java
 src/main/java/dev/zernio/model/ListCampaignAssets200ResponseImagesInner.java
+src/main/java/dev/zernio/model/ListCampaignAssets200ResponseOtherAssetsInner.java
 src/main/java/dev/zernio/model/ListCampaignAssets200ResponseSitelinksInner.java
 src/main/java/dev/zernio/model/ListCampaignAssets200ResponseStructuredSnippetsInner.java
 src/main/java/dev/zernio/model/ListCampaignDrafts200Response.java
@@ -8863,3 +8869,6 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/GoogleLinkedAssetTest.java
+src/test/java/dev/zernio/model/ListAdGroupAssets200ResponseOtherAssetsInnerTest.java
+src/test/java/dev/zernio/model/ListCampaignAssets200ResponseOtherAssetsInnerTest.java
