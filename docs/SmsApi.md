@@ -130,7 +130,7 @@ public class Example {
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | The caller is a team member limited to specific profiles; registrations cover the whole account. |  -  |
 | **404** | Registration not found |  -  |
-| **409** | The registration is not rejected (code &#x60;invalid_resource_state&#x60;). Only a rejected campaign can be appealed. |  -  |
+| **409** | The registration is not rejected, or its campaign is in a state the carriers take no appeal for, such as an expired campaign (code &#x60;invalid_resource_state&#x60;). Only a campaign the carriers rejected in review can be appealed. |  -  |
 
 ## appealSmsRegistrationWithHttpInfo
 
@@ -210,7 +210,7 @@ ApiResponse<[**AppealSmsRegistration200Response**](AppealSmsRegistration200Respo
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | The caller is a team member limited to specific profiles; registrations cover the whole account. |  -  |
 | **404** | Registration not found |  -  |
-| **409** | The registration is not rejected (code &#x60;invalid_resource_state&#x60;). Only a rejected campaign can be appealed. |  -  |
+| **409** | The registration is not rejected, or its campaign is in a state the carriers take no appeal for, such as an expired campaign (code &#x60;invalid_resource_state&#x60;). Only a campaign the carriers rejected in review can be appealed. |  -  |
 
 
 ## createSmsOptOut
