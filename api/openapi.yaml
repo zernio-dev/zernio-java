@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261203.171649
+  version: 1.20261203.181421
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -82622,10 +82622,9 @@ paths:
 
         Returns a normalized pre-flight audience-size estimate for a targeting spec,
         before any campaign is created. Backed by each platform's native reach API
-        (Meta `delivery_estimate`, LinkedIn `audienceCounts`, X `audience_summary`,
-        Pinterest `audience_sizing`).
+        (Meta `delivery_estimate`, LinkedIn `audienceCounts`, Pinterest `audience_sizing`).
 
-        Platforms without a usable pre-flight reach API (Google Search/Display, TikTok)
+        Platforms without a usable pre-flight reach API (Google Search/Display, TikTok, X)
         return `available: false` with no bounds, so clients can hide or grey out the
         estimate rather than treat the absence as an error.
       operationId: estimateAdReach
@@ -82668,7 +82667,6 @@ paths:
       - meta
       - linkedin
       - pinterest
-      - x
       - snapchat
       x-content-type: application/json
       x-accepts:
@@ -235987,8 +235985,8 @@ components:
         adAccountId:
           description: "Required. The platform ad-account ID the reach call runs against\
             \ (Meta act_..., LinkedIn numeric sponsoredAccount ID, Pinterest ad-account\
-            \ ID, X account ID) - every backing reach API is scoped to one ad account.\
-            \ Get it from GET /v1/ads/accounts."
+            \ ID) - every backing reach API is scoped to one ad account. Get it from\
+            \ GET /v1/ads/accounts."
           type: string
         spec:
           allOf:

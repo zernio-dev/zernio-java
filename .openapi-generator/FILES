@@ -8863,6 +8863,3 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
-src/test/java/dev/zernio/model/GoogleBusinessAssetReviewTest.java
-src/test/java/dev/zernio/model/ListCampaignAssets200ResponseBusinessLogosInnerTest.java
-src/test/java/dev/zernio/model/ListCampaignAssets200ResponseBusinessNamesInnerTest.java

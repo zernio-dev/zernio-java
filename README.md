@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261203.171649
+- API version: 1.20261203.181421
 
-- Build date: 2026-12-03T17:38:23.209814042Z[Etc/UTC]
+- Build date: 2026-12-03T18:31:22.691462328Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.20261203.171649</version>
+  <version>1.20261203.181421</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.20261203.171649"
+compile "dev.zernio:zernio-sdk:1.20261203.181421"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.20261203.171649.jar`
+- `target/zernio-sdk-1.20261203.181421.jar`
 - `target/lib/*.jar`
 
 ## Getting Started

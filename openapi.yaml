@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261203.171649"
+  version: "1.20261203.181421"
   description: |
     API reference for Zernio. Authenticate with a Bearer API key.
     Base URL: https://zernio.com/api
@@ -114243,17 +114243,16 @@ paths:
       x-oauth-scopes: ["ads:write"]
       operationId: estimateAdReach
       tags: ["Ad Targeting"]
-      x-platforms: ["meta", "linkedin", "pinterest", "x", "snapchat"]
+      x-platforms: ["meta", "linkedin", "pinterest", "snapchat"]
       summary: Estimate audience reach
       description: |
         Estimates how many people a targeting setup would reach before you create a campaign.
 
         Returns a normalized pre-flight audience-size estimate for a targeting spec,
         before any campaign is created. Backed by each platform's native reach API
-        (Meta `delivery_estimate`, LinkedIn `audienceCounts`, X `audience_summary`,
-        Pinterest `audience_sizing`).
+        (Meta `delivery_estimate`, LinkedIn `audienceCounts`, Pinterest `audience_sizing`).
 
-        Platforms without a usable pre-flight reach API (Google Search/Display, TikTok)
+        Platforms without a usable pre-flight reach API (Google Search/Display, TikTok, X)
         return `available: false` with no bounds, so clients can hide or grey out the
         estimate rather than treat the absence as an error.
       security:
@@ -114267,7 +114266,7 @@ paths:
               required: [accountId, adAccountId]
               properties:
                 accountId: { type: string, description: "Zernio account ID on the target ad platform (the estimate runs against its platform)." }
-                adAccountId: { type: string, description: "Required. The platform ad-account ID the reach call runs against (Meta act_..., LinkedIn numeric sponsoredAccount ID, Pinterest ad-account ID, X account ID) - every backing reach API is scoped to one ad account. Get it from GET /v1/ads/accounts." }
+                adAccountId: { type: string, description: "Required. The platform ad-account ID the reach call runs against (Meta act_..., LinkedIn numeric sponsoredAccount ID, Pinterest ad-account ID) - every backing reach API is scoped to one ad account. Get it from GET /v1/ads/accounts." }
                 spec:
                   allOf: [{ $ref: '#/components/schemas/TargetingSpec' }]
                   description: "The targeting spec to estimate. Same shape used by POST /v1/ads/create. Required unless `rawTargeting` is sent; with `rawTargeting` it can be omitted or minimal."
