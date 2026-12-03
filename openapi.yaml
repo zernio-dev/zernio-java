@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261203.184940"
+  version: "1.20261203.190341"
   description: |
     API reference for Zernio. Authenticate with a Bearer API key.
     Base URL: https://zernio.com/api
@@ -203,8 +203,8 @@ x-documentation:
     - `conversation.started` - A new conversation opened between one of your accounts and a contact, in either direction (any DM platform, and SMS); fires only the first time the thread appears
     - `conversation.control_changed` - Control of a conversation moved (Meta Business Agent on WhatsApp, Meta's conversation routing on Facebook and Instagram). WhatsApp: Meta Business Agent took it over or handed it to you; while `control.owner` is `ai_agent`, inbound messages arrive with `metadata.standby: true` and the agent answers them, and sending a message takes control back. Facebook and Instagram (Meta's conversation routing, which replaced the Handover Protocol for Instagram in October 2025): Meta told Zernio that another app passed the thread to it or took it from it; while you are not the owner, inbound arrive with `metadata.standby: true` and sends fail with `not_thread_owner` unless Meta lets Zernio take control (Facebook Login connections with a conversation routing default app and take-control permission; an Instagram Login connection cannot take and waits for the owner to pass it)
     - `message.sent` - DM sent via the API. `message.sentVia` says which Zernio surface produced it, and `automationId`, `workflowId` / `executionId`, `broadcastId` or `sequenceId` name the automation, workflow run, broadcast or sequence that sent it
-    - `message.edited` - A sender edited a message (Instagram, Messenger, Telegram, WhatsApp)
-    - `message.deleted` - A sender deleted ("unsent") a message (Instagram; WhatsApp in both directions, whether the business deleted a message it sent or the customer deleted one they sent). `message.direction` tells the two apart.
+    - `message.edited` - A sender edited a message (Instagram, Messenger, Telegram, WhatsApp Coexistence numbers)
+    - `message.deleted` - A sender deleted ("unsent") a message (Instagram, LINE; WhatsApp Coexistence numbers in both directions, whether the business deleted a message it sent or the customer deleted one they sent). `message.direction` tells the two apart.
     - `message.delivered` - An outgoing message was delivered (WhatsApp, Messenger, SMS, RCS)
     - `message.read` - An outgoing message was read by the recipient (WhatsApp, Messenger, Instagram, RCS)
     - `message.failed` - An outgoing message failed delivery (WhatsApp, SMS, RCS; on SMS the carrier's error code rides in `error`)
@@ -13210,7 +13210,8 @@ components:
         Webhook payload for message.deleted events. Fires when the sender deletes (unsends) a message. Read `message.direction` to tell the directions apart.
 
         - Instagram: incoming unsend.
-        - WhatsApp, both directions: an outgoing message the business deleted (via the Cloud API, or from the WhatsApp Business app on a Coexistence number), and an incoming message the customer deleted.
+        - LINE: incoming unsend.
+        - WhatsApp (Coexistence numbers), both directions: an outgoing message the business deleted from the WhatsApp Business app, and an incoming message the customer deleted.
 
         message.text and message.attachments retain the content from before the delete. The Zernio dashboard does not show it, but authorized API consumers may access it for moderation, compliance, or archival use.
       required: [id, event, message, deletedAt, conversation, account, timestamp]
@@ -31794,11 +31795,24 @@ webhooks:
       operationId: onMessageEdited
       summary: Message edited event
       description: |
-        A sender edited a previously sent message on Instagram, Facebook Messenger, Telegram or WhatsApp.
+        A sender edited a message Zernio already stored, on WhatsApp, Instagram, Facebook Messenger or Telegram. The example is a WhatsApp customer edit.
+
+        ### Matching the original
+
+        `message.id` and `message.platformMessageId` are the same values `message.received` or `message.sent` carried for that message. On WhatsApp, `platformMessageId` is the original `wamid`.
 
         ### Payload notes
 
-        `editHistory` holds every prior version, oldest first. `message.text` is the latest version.
+        - `message.text` and `message.attachments` are the latest version.
+        - `editHistory` holds every prior version, oldest first. The first entry's `editedAt` is the original send time.
+        - `message.direction` is `incoming` for a customer edit and `outgoing` for a business edit.
+
+        ### Platform notes
+
+        - **WhatsApp:** [Coexistence](/platforms/whatsapp/connect#whatsapp-business-app-coexistence) numbers only, in both directions (customer edits, and business edits from the WhatsApp Business app). A media caption edit fires it too, with the new caption in `message.text`.
+        - **Instagram and Messenger:** either side's edit, when Meta reports it. Meta sends the new text only, so `attachments` keep the stored media.
+        - **Telegram:** edits in the connected group or channel. Edits by bots and in private chats do not fire it.
+        - An edit to a message Zernio never stored fires nothing.
       tags: [Webhook Events]
       requestBody:
         required: true
@@ -31811,16 +31825,16 @@ webhooks:
               message:
                 id: 507f1f77bcf86cd799439015
                 conversationId: 507f1f77bcf86cd799439014
-                platform: instagram
-                platformMessageId: aWdfZAG1zYW1wbGVfbWVzc2FnZQ
+                platform: whatsapp
+                platformMessageId: wamid.SAMPLE1234567890
                 direction: incoming
                 text: Hi! Is this still available in blue?
                 attachments: []
                 sender:
-                  id: '17841400000000001'
+                  id: '15555550101'
                   name: Sample Customer
-                  username: sample_customer
-                sentAt: '2026-01-15T10:00:00.000Z'
+                  contactId: 507f1f77bcf86cd799439016
+                sentAt: '2026-01-14T10:00:00.000Z'
                 isRead: false
               editHistory:
                 - text: Hi! Is this still available?
@@ -31830,18 +31844,16 @@ webhooks:
               editedAt: '2026-01-15T10:00:00.000Z'
               conversation:
                 id: 507f1f77bcf86cd799439014
-                platformConversationId: t_10000000000000001
-                participantId: '17841400000000001'
+                platformConversationId: '15555550101'
+                participantId: '15555550101'
                 participantName: Sample Customer
-                participantUsername: sample_customer
-                participantPicture: https://example.com/sample-avatar.jpg
                 status: active
                 contactId: 507f1f77bcf86cd799439016
               account:
                 id: 507f1f77bcf86cd799439011
                 accountId: 507f1f77bcf86cd799439011
-                platform: instagram
-                username: sample_brand
+                platform: whatsapp
+                username: '+15555550100'
                 displayName: Sample Brand
               profiles:
                 - id: 507f1f77bcf86cd799439012
@@ -31856,15 +31868,25 @@ webhooks:
       operationId: onMessageDeleted
       summary: Message deleted event
       description: |
-        A sender deleted (unsent) a message on Instagram or WhatsApp.
+        A sender deleted (unsent) a message Zernio already stored, on WhatsApp, Instagram or LINE. The example is a WhatsApp customer deletion.
 
-        ### Platform notes
+        ### Matching the original
 
-        Instagram reports incoming unsends. WhatsApp reports both directions, including business deletions through the Cloud API or a Coexistence app. `message.direction` tells them apart.
+        `message.id` and `message.platformMessageId` are the same values `message.received` or `message.sent` carried for that message. On WhatsApp, `platformMessageId` is the original `wamid`.
 
         ### Payload notes
 
-        The payload keeps the pre-delete `text` and `attachments` for moderation, compliance or archival. The Zernio dashboard does not show this content.
+        - `message` is the message as it was before the delete, `text` and `attachments` included. The Zernio dashboard hides that content.
+        - `deletedAt` is when the platform reported the delete. There is no separate deleted flag in the payload: the event itself is the signal.
+        - `message.direction` is `incoming` for a customer deletion and `outgoing` for a business deletion.
+
+        ### Platform notes
+
+        - **WhatsApp:** [Coexistence](/platforms/whatsapp/connect#whatsapp-business-app-coexistence) numbers. Customer deletions arrive as `incoming`. Business deletions from the WhatsApp Business app arrive as `outgoing`, matched by `wamid` whatever sent the message.
+        - **Instagram:** the customer unsent a message.
+        - **LINE:** the user unsent a message.
+        - Messenger and Telegram do not report deletes. Zernio cannot delete a message on WhatsApp, Instagram or Messenger ([Delete message](/messages/delete-inbox-message) returns `400`).
+        - A delete of a message Zernio never stored fires nothing.
       tags: [Webhook Events]
       requestBody:
         required: true
@@ -31877,32 +31899,30 @@ webhooks:
               message:
                 id: 507f1f77bcf86cd799439015
                 conversationId: 507f1f77bcf86cd799439014
-                platform: instagram
-                platformMessageId: aWdfZAG1zYW1wbGVfbWVzc2FnZQ
+                platform: whatsapp
+                platformMessageId: wamid.SAMPLE1234567890
                 direction: incoming
                 text: Hi! Is this still available?
                 attachments: []
                 sender:
-                  id: '17841400000000001'
+                  id: '15555550101'
                   name: Sample Customer
-                  username: sample_customer
-                sentAt: '2026-01-15T10:00:00.000Z'
+                  contactId: 507f1f77bcf86cd799439016
+                sentAt: '2026-01-14T10:00:00.000Z'
                 isRead: false
               deletedAt: '2026-01-15T10:00:00.000Z'
               conversation:
                 id: 507f1f77bcf86cd799439014
-                platformConversationId: t_10000000000000001
-                participantId: '17841400000000001'
+                platformConversationId: '15555550101'
+                participantId: '15555550101'
                 participantName: Sample Customer
-                participantUsername: sample_customer
-                participantPicture: https://example.com/sample-avatar.jpg
                 status: active
                 contactId: 507f1f77bcf86cd799439016
               account:
                 id: 507f1f77bcf86cd799439011
                 accountId: 507f1f77bcf86cd799439011
-                platform: instagram
-                username: sample_brand
+                platform: whatsapp
+                username: '+15555550100'
                 displayName: Sample Brand
               profiles:
                 - id: 507f1f77bcf86cd799439012

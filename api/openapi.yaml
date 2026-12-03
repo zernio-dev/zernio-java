@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261203.184940
+  version: 1.20261203.190341
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -125133,7 +125133,8 @@ components:
         Webhook payload for message.deleted events. Fires when the sender deletes (unsends) a message. Read `message.direction` to tell the directions apart.
 
         - Instagram: incoming unsend.
-        - WhatsApp, both directions: an outgoing message the business deleted (via the Cloud API, or from the WhatsApp Business app on a Coexistence number), and an incoming message the customer deleted.
+        - LINE: incoming unsend.
+        - WhatsApp (Coexistence numbers), both directions: an outgoing message the business deleted from the WhatsApp Business app, and an incoming message the customer deleted.
 
         message.text and message.attachments retain the content from before the delete. The Zernio dashboard does not show it, but authorized API consumers may access it for moderation, compliance, or archival use.
       example:
@@ -277775,8 +277776,8 @@ x-documentation:
     - `conversation.started` - A new conversation opened between one of your accounts and a contact, in either direction (any DM platform, and SMS); fires only the first time the thread appears
     - `conversation.control_changed` - Control of a conversation moved (Meta Business Agent on WhatsApp, Meta's conversation routing on Facebook and Instagram). WhatsApp: Meta Business Agent took it over or handed it to you; while `control.owner` is `ai_agent`, inbound messages arrive with `metadata.standby: true` and the agent answers them, and sending a message takes control back. Facebook and Instagram (Meta's conversation routing, which replaced the Handover Protocol for Instagram in October 2025): Meta told Zernio that another app passed the thread to it or took it from it; while you are not the owner, inbound arrive with `metadata.standby: true` and sends fail with `not_thread_owner` unless Meta lets Zernio take control (Facebook Login connections with a conversation routing default app and take-control permission; an Instagram Login connection cannot take and waits for the owner to pass it)
     - `message.sent` - DM sent via the API. `message.sentVia` says which Zernio surface produced it, and `automationId`, `workflowId` / `executionId`, `broadcastId` or `sequenceId` name the automation, workflow run, broadcast or sequence that sent it
-    - `message.edited` - A sender edited a message (Instagram, Messenger, Telegram, WhatsApp)
-    - `message.deleted` - A sender deleted ("unsent") a message (Instagram; WhatsApp in both directions, whether the business deleted a message it sent or the customer deleted one they sent). `message.direction` tells the two apart.
+    - `message.edited` - A sender edited a message (Instagram, Messenger, Telegram, WhatsApp Coexistence numbers)
+    - `message.deleted` - A sender deleted ("unsent") a message (Instagram, LINE; WhatsApp Coexistence numbers in both directions, whether the business deleted a message it sent or the customer deleted one they sent). `message.direction` tells the two apart.
     - `message.delivered` - An outgoing message was delivered (WhatsApp, Messenger, SMS, RCS)
     - `message.read` - An outgoing message was read by the recipient (WhatsApp, Messenger, Instagram, RCS)
     - `message.failed` - An outgoing message failed delivery (WhatsApp, SMS, RCS; on SMS the carrier's error code rides in `error`)
