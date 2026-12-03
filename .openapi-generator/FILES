@@ -4336,6 +4336,7 @@ docs/WhatsAppCarouselCardComponent.md
 docs/WhatsAppCarouselComponent.md
 docs/WhatsAppCarouselComponentCardsInner.md
 docs/WhatsAppCommerceSettings.md
+docs/WhatsAppConnectWarning.md
 docs/WhatsAppContactIdentity.md
 docs/WhatsAppConversationalAutomation.md
 docs/WhatsAppConversationalAutomationCommandsInner.md
@@ -8767,6 +8768,7 @@ src/main/java/dev/zernio/model/WhatsAppCarouselCardComponent.java
 src/main/java/dev/zernio/model/WhatsAppCarouselComponent.java
 src/main/java/dev/zernio/model/WhatsAppCarouselComponentCardsInner.java
 src/main/java/dev/zernio/model/WhatsAppCommerceSettings.java
+src/main/java/dev/zernio/model/WhatsAppConnectWarning.java
 src/main/java/dev/zernio/model/WhatsAppContactIdentity.java
 src/main/java/dev/zernio/model/WhatsAppConversationalAutomation.java
 src/main/java/dev/zernio/model/WhatsAppConversationalAutomationCommandsInner.java
@@ -8835,3 +8837,4 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/WhatsAppConnectWarningTest.java

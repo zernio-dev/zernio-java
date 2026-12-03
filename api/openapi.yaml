@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261202.204052
+  version: 1.20261202.234348
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -25884,6 +25884,7 @@ paths:
 
             - **WHATSAPP_NUMBER_PINNED_TO_PROFILE:** the number is a Zernio-provisioned number pinned to a different profile. Connect it from that profile, or move it first with PATCH /v1/whatsapp/phone-numbers/{id}/profile.
             - **WHATSAPP_NUMBER_ALREADY_CONNECTED:** the number is already actively connected on another profile or team. Disconnect it there first.
+            - **WHATSAPP_NUMBER_LIVE_ON_ANOTHER_APP:** only when you sent `acknowledgeLiveOnAnotherApp: false`. Meta reports the number live on another app, and connecting it here can stop that app from sending. Nothing was written: confirm with the user and send `true`.
             - **WHATSAPP_COEXISTENCE_NOT_REGISTERED:** for a number connected from the WhatsApp Business app (coexistence), the phone never registered the number on the Cloud API. Meta reported it as platform_type ON_PREMISE and refused the contacts/history sync with error 133010.
 
             In the coexistence case no account is created. The customer opens WhatsApp Business on the phone, keeps it open and updated, and runs the same Embedded Signup again, which in practice succeeds on the second attempt.
@@ -104960,6 +104961,26 @@ components:
       x-summary: "Billing blocked the request: redirect the user to `dashboard_url`\
         \ to add or verify a card or use the enterprise form."
   schemas:
+    WhatsAppConnectWarning:
+      description: "Present when the number is live on another app (Meta reports it\
+        \ CONNECTED on the Cloud API, or another app is subscribed on its WABA). The\
+        \ number is connected; show the message to the user."
+      example:
+        code: WHATSAPP_NUMBER_LIVE_ON_ANOTHER_APP
+        message: This number is live on another app. Connecting it to Zernio can stop
+          that app from sending.
+      properties:
+        code:
+          enum:
+          - WHATSAPP_NUMBER_LIVE_ON_ANOTHER_APP
+          type: string
+        message:
+          example: This number is live on another app. Connecting it to Zernio can
+            stop that app from sending.
+          type: string
+      required:
+      - code
+      - message
     AudienceUploadUser:
       description: One person. Each key is plaintext or its SHA-256 hash (64 hex characters).
         At least one key is required; see the endpoint description for which keys
@@ -176131,6 +176152,11 @@ components:
         redirect_url:
           description: Optional URL to receive the post-connection redirect target
           type: string
+        acknowledgeLiveOnAnotherApp:
+          description: "Omit to connect and get a `warning` when the number is live\
+            \ on another app. Send false to get a 409 WHATSAPP_NUMBER_LIVE_ON_ANOTHER_APP\
+            \ instead, so you can ask the user first, then true once they confirm."
+          type: boolean
       required:
       - phoneNumberId
       - profileId
@@ -176162,6 +176188,10 @@ components:
           type: string
     completeWhatsAppPhoneSelection_200_response:
       example:
+        warning:
+          code: WHATSAPP_NUMBER_LIVE_ON_ANOTHER_APP
+          message: This number is live on another app. Connecting it to Zernio can
+            stop that app from sending.
         message: message
         redirect_url: redirect_url
         account:
@@ -176177,6 +176207,8 @@ components:
         redirect_url:
           description: Present only if redirect_url was provided in the request
           type: string
+        warning:
+          $ref: "#/components/schemas/WhatsAppConnectWarning"
         account:
           $ref: "#/components/schemas/completeWhatsAppPhoneSelection_200_response_account"
     connectWhatsAppEmbeddedSignup_request:
@@ -176238,6 +176270,10 @@ components:
     connectWhatsAppEmbeddedSignup_200_response:
       example:
         redirectUrl: redirectUrl
+        warning:
+          code: WHATSAPP_NUMBER_LIVE_ON_ANOTHER_APP
+          message: This number is live on another app. Connecting it to Zernio can
+            stop that app from sending.
         message: message
         account:
           selectedPhoneNumber: selectedPhoneNumber
@@ -176255,6 +176291,8 @@ components:
           description: Present only when `redirect_url` was sent; also present on
             error responses.
           type: string
+        warning:
+          $ref: "#/components/schemas/WhatsAppConnectWarning"
     getWhatsAppSdkConfig_200_response_branding:
       description: "Skin chosen when the hosted signup session was issued (`brandName`,\
         \ `primaryColor`, `language` on `GET /v1/connect/whatsapp?signup=hosted`).\

@@ -9,6 +9,7 @@
 |------------ | ------------- | ------------- | -------------|
 |**message** | **String** |  |  [optional] |
 |**redirectUrl** | **String** | Present only if redirect_url was provided in the request |  [optional] |
+|**warning** | [**WhatsAppConnectWarning**](WhatsAppConnectWarning.md) |  |  [optional] |
 |**account** | [**CompleteWhatsAppPhoneSelection200ResponseAccount**](CompleteWhatsAppPhoneSelection200ResponseAccount.md) |  |  [optional] |
 
 
