@@ -12,6 +12,8 @@ All URIs are relative to *https://zernio.com/api*
 | [**adjustConversionsWithHttpInfo**](ConversionsApi.md#adjustConversionsWithHttpInfo) | **POST** /v1/ads/conversions/adjustments | Adjust uploaded conversions |
 | [**checkTrackingSiteProxy**](ConversionsApi.md#checkTrackingSiteProxy) | **POST** /v1/tracking-sites/{siteId}/proxy-check | Check a tracking site&#39;s own-domain path |
 | [**checkTrackingSiteProxyWithHttpInfo**](ConversionsApi.md#checkTrackingSiteProxyWithHttpInfo) | **POST** /v1/tracking-sites/{siteId}/proxy-check | Check a tracking site&#39;s own-domain path |
+| [**checkTrackingSiteTag**](ConversionsApi.md#checkTrackingSiteTag) | **POST** /v1/tracking-sites/{siteId}/tag-check | Check the tag on a tracking site&#39;s homepage |
+| [**checkTrackingSiteTagWithHttpInfo**](ConversionsApi.md#checkTrackingSiteTagWithHttpInfo) | **POST** /v1/tracking-sites/{siteId}/tag-check | Check the tag on a tracking site&#39;s homepage |
 | [**createAdConversionDestination**](ConversionsApi.md#createAdConversionDestination) | **POST** /v1/ads/conversions/destinations | Create a conversion destination |
 | [**createAdConversionDestinationWithHttpInfo**](ConversionsApi.md#createAdConversionDestinationWithHttpInfo) | **POST** /v1/ads/conversions/destinations | Create a conversion destination |
 | [**createAdCustomConversion**](ConversionsApi.md#createAdCustomConversion) | **POST** /v1/ads/conversions/custom-conversions | Create custom conversion |
@@ -756,6 +758,156 @@ ApiResponse<[**CreateTrackingSite201Response**](CreateTrackingSite201Response.md
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The site with &#x60;proxy.status&#x60; updated. &#x60;proxy&#x60; is null when the site has no &#x60;proxyPath&#x60;. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **404** | Resource not found |  -  |
+
+
+## checkTrackingSiteTag
+
+> CheckTrackingSiteTag200Response checkTrackingSiteTag(siteId)
+
+Check the tag on a tracking site&#39;s homepage
+
+Loads &#x60;https://&lt;first domain&gt;/&#x60; from Zernio&#39;s servers and says whether the site&#39;s tag is on it, before any visit arrives.  The load stops after 8 seconds and reads the first 2 MB. Redirects are followed only within the site&#39;s domains. A site is loaded at most once every 10 seconds: a call within that window gets the last answer. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.ConversionsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        ConversionsApi apiInstance = new ConversionsApi(defaultClient);
+        String siteId = "siteId_example"; // String | 
+        try {
+            CheckTrackingSiteTag200Response result = apiInstance.checkTrackingSiteTag(siteId);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ConversionsApi#checkTrackingSiteTag");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **siteId** | **String**|  | |
+
+### Return type
+
+[**CheckTrackingSiteTag200Response**](CheckTrackingSiteTag200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | What the homepage shows. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **404** | Resource not found |  -  |
+
+## checkTrackingSiteTagWithHttpInfo
+
+> ApiResponse<CheckTrackingSiteTag200Response> checkTrackingSiteTag checkTrackingSiteTagWithHttpInfo(siteId)
+
+Check the tag on a tracking site&#39;s homepage
+
+Loads &#x60;https://&lt;first domain&gt;/&#x60; from Zernio&#39;s servers and says whether the site&#39;s tag is on it, before any visit arrives.  The load stops after 8 seconds and reads the first 2 MB. Redirects are followed only within the site&#39;s domains. A site is loaded at most once every 10 seconds: a call within that window gets the last answer. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.ConversionsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        ConversionsApi apiInstance = new ConversionsApi(defaultClient);
+        String siteId = "siteId_example"; // String | 
+        try {
+            ApiResponse<CheckTrackingSiteTag200Response> response = apiInstance.checkTrackingSiteTagWithHttpInfo(siteId);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ConversionsApi#checkTrackingSiteTag");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **siteId** | **String**|  | |
+
+### Return type
+
+ApiResponse<[**CheckTrackingSiteTag200Response**](CheckTrackingSiteTag200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | What the homepage shows. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **404** | Resource not found |  -  |

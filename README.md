@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261202.234348
+- API version: 1.20261203.3759
 
-- Build date: 2026-12-03T00:01:24.554091540Z[Etc/UTC]
+- Build date: 2026-12-03T00:56:28.815969756Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.20261202.234348</version>
+  <version>1.20261203.3759</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.20261202.234348"
+compile "dev.zernio:zernio-sdk:1.20261203.3759"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.20261202.234348.jar`
+- `target/zernio-sdk-1.20261203.3759.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -1627,6 +1627,8 @@ Class | Method | HTTP request | Description
 *ConversionsApi* | [**adjustConversionsWithHttpInfo**](docs/ConversionsApi.md#adjustConversionsWithHttpInfo) | **POST** /v1/ads/conversions/adjustments | Adjust uploaded conversions
 *ConversionsApi* | [**checkTrackingSiteProxy**](docs/ConversionsApi.md#checkTrackingSiteProxy) | **POST** /v1/tracking-sites/{siteId}/proxy-check | Check a tracking site&#39;s own-domain path
 *ConversionsApi* | [**checkTrackingSiteProxyWithHttpInfo**](docs/ConversionsApi.md#checkTrackingSiteProxyWithHttpInfo) | **POST** /v1/tracking-sites/{siteId}/proxy-check | Check a tracking site&#39;s own-domain path
+*ConversionsApi* | [**checkTrackingSiteTag**](docs/ConversionsApi.md#checkTrackingSiteTag) | **POST** /v1/tracking-sites/{siteId}/tag-check | Check the tag on a tracking site&#39;s homepage
+*ConversionsApi* | [**checkTrackingSiteTagWithHttpInfo**](docs/ConversionsApi.md#checkTrackingSiteTagWithHttpInfo) | **POST** /v1/tracking-sites/{siteId}/tag-check | Check the tag on a tracking site&#39;s homepage
 *ConversionsApi* | [**createAdConversionDestination**](docs/ConversionsApi.md#createAdConversionDestination) | **POST** /v1/ads/conversions/destinations | Create a conversion destination
 *ConversionsApi* | [**createAdConversionDestinationWithHttpInfo**](docs/ConversionsApi.md#createAdConversionDestinationWithHttpInfo) | **POST** /v1/ads/conversions/destinations | Create a conversion destination
 *ConversionsApi* | [**createAdCustomConversion**](docs/ConversionsApi.md#createAdCustomConversion) | **POST** /v1/ads/conversions/custom-conversions | Create custom conversion
@@ -3642,6 +3644,8 @@ Class | Method | HTTP request | Description
  - [CheckPhoneNumberPortability200Response](docs/CheckPhoneNumberPortability200Response.md)
  - [CheckPhoneNumberPortability200ResponseResultsInner](docs/CheckPhoneNumberPortability200ResponseResultsInner.md)
  - [CheckPhoneNumberPortabilityRequest](docs/CheckPhoneNumberPortabilityRequest.md)
+ - [CheckTrackingSiteTag200Response](docs/CheckTrackingSiteTag200Response.md)
+ - [CheckTrackingSiteTag200ResponseFailure](docs/CheckTrackingSiteTag200ResponseFailure.md)
  - [CheckVerification200Response](docs/CheckVerification200Response.md)
  - [CheckVerificationRequest](docs/CheckVerificationRequest.md)
  - [CheckWhatsAppNumberAvailability200Response](docs/CheckWhatsAppNumberAvailability200Response.md)

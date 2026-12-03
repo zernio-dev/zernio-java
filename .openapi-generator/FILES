@@ -659,6 +659,8 @@ docs/CheckPhoneNumberAvailability200ResponseSoldOutAreasInner.md
 docs/CheckPhoneNumberPortability200Response.md
 docs/CheckPhoneNumberPortability200ResponseResultsInner.md
 docs/CheckPhoneNumberPortabilityRequest.md
+docs/CheckTrackingSiteTag200Response.md
+docs/CheckTrackingSiteTag200ResponseFailure.md
 docs/CheckVerification200Response.md
 docs/CheckVerificationRequest.md
 docs/CheckWhatsAppNumberAvailability200Response.md
@@ -5156,6 +5158,8 @@ src/main/java/dev/zernio/model/CheckPhoneNumberAvailability200ResponseSoldOutAre
 src/main/java/dev/zernio/model/CheckPhoneNumberPortability200Response.java
 src/main/java/dev/zernio/model/CheckPhoneNumberPortability200ResponseResultsInner.java
 src/main/java/dev/zernio/model/CheckPhoneNumberPortabilityRequest.java
+src/main/java/dev/zernio/model/CheckTrackingSiteTag200Response.java
+src/main/java/dev/zernio/model/CheckTrackingSiteTag200ResponseFailure.java
 src/main/java/dev/zernio/model/CheckVerification200Response.java
 src/main/java/dev/zernio/model/CheckVerificationRequest.java
 src/main/java/dev/zernio/model/CheckWhatsAppNumberAvailability200Response.java
@@ -8837,4 +8841,5 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
-src/test/java/dev/zernio/model/WhatsAppConnectWarningTest.java
+src/test/java/dev/zernio/model/CheckTrackingSiteTag200ResponseFailureTest.java
+src/test/java/dev/zernio/model/CheckTrackingSiteTag200ResponseTest.java
