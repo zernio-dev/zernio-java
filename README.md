@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261203.102055
+- API version: 1.20261203.115926
 
-- Build date: 2026-12-03T10:38:46.814751228Z[Etc/UTC]
+- Build date: 2026-12-03T12:20:02.351313441Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.20261203.102055</version>
+  <version>1.20261203.115926</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.20261203.102055"
+compile "dev.zernio:zernio-sdk:1.20261203.115926"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.20261203.102055.jar`
+- `target/zernio-sdk-1.20261203.115926.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -147,6 +147,8 @@ Class | Method | HTTP request | Description
 *AccountSettingsApi* | [**deleteMessengerMenuWithHttpInfo**](docs/AccountSettingsApi.md#deleteMessengerMenuWithHttpInfo) | **DELETE** /v1/accounts/{accountId}/messenger-menu | Delete persistent menu
 *AccountSettingsApi* | [**deleteTelegramCommands**](docs/AccountSettingsApi.md#deleteTelegramCommands) | **DELETE** /v1/accounts/{accountId}/telegram-commands | Delete TG bot commands
 *AccountSettingsApi* | [**deleteTelegramCommandsWithHttpInfo**](docs/AccountSettingsApi.md#deleteTelegramCommandsWithHttpInfo) | **DELETE** /v1/accounts/{accountId}/telegram-commands | Delete TG bot commands
+*AccountSettingsApi* | [**getFacebookPageImages**](docs/AccountSettingsApi.md#getFacebookPageImages) | **GET** /v1/accounts/{accountId}/facebook-page-images | Get a Facebook Page&#39;s profile picture and cover
+*AccountSettingsApi* | [**getFacebookPageImagesWithHttpInfo**](docs/AccountSettingsApi.md#getFacebookPageImagesWithHttpInfo) | **GET** /v1/accounts/{accountId}/facebook-page-images | Get a Facebook Page&#39;s profile picture and cover
 *AccountSettingsApi* | [**getFacebookPageInfo**](docs/AccountSettingsApi.md#getFacebookPageInfo) | **GET** /v1/accounts/{accountId}/facebook-page-info | Get a Facebook Page&#39;s public info
 *AccountSettingsApi* | [**getFacebookPageInfoWithHttpInfo**](docs/AccountSettingsApi.md#getFacebookPageInfoWithHttpInfo) | **GET** /v1/accounts/{accountId}/facebook-page-info | Get a Facebook Page&#39;s public info
 *AccountSettingsApi* | [**getInstagramIceBreakers**](docs/AccountSettingsApi.md#getInstagramIceBreakers) | **GET** /v1/accounts/{accountId}/instagram-ice-breakers | Get IG ice breakers
@@ -181,6 +183,8 @@ Class | Method | HTTP request | Description
 *AccountSettingsApi* | [**setTelegramCommandsWithHttpInfo**](docs/AccountSettingsApi.md#setTelegramCommandsWithHttpInfo) | **PUT** /v1/accounts/{accountId}/telegram-commands | Set TG bot commands
 *AccountSettingsApi* | [**unblockFacebookUser**](docs/AccountSettingsApi.md#unblockFacebookUser) | **DELETE** /v1/accounts/{accountId}/facebook-blocked-users | Unblock a person on a Facebook Page
 *AccountSettingsApi* | [**unblockFacebookUserWithHttpInfo**](docs/AccountSettingsApi.md#unblockFacebookUserWithHttpInfo) | **DELETE** /v1/accounts/{accountId}/facebook-blocked-users | Unblock a person on a Facebook Page
+*AccountSettingsApi* | [**updateFacebookPageImages**](docs/AccountSettingsApi.md#updateFacebookPageImages) | **PATCH** /v1/accounts/{accountId}/facebook-page-images | Set a Facebook Page&#39;s profile picture or cover
+*AccountSettingsApi* | [**updateFacebookPageImagesWithHttpInfo**](docs/AccountSettingsApi.md#updateFacebookPageImagesWithHttpInfo) | **PATCH** /v1/accounts/{accountId}/facebook-page-images | Set a Facebook Page&#39;s profile picture or cover
 *AccountSettingsApi* | [**updateFacebookPageInfo**](docs/AccountSettingsApi.md#updateFacebookPageInfo) | **PATCH** /v1/accounts/{accountId}/facebook-page-info | Update a Facebook Page&#39;s public info
 *AccountSettingsApi* | [**updateFacebookPageInfoWithHttpInfo**](docs/AccountSettingsApi.md#updateFacebookPageInfoWithHttpInfo) | **PATCH** /v1/accounts/{accountId}/facebook-page-info | Update a Facebook Page&#39;s public info
 *AccountsApi* | [**deleteAccount**](docs/AccountsApi.md#deleteAccount) | **DELETE** /v1/accounts/{accountId} | Disconnect account
@@ -4470,6 +4474,7 @@ Class | Method | HTTP request | Description
  - [FacebookBlockedUser](docs/FacebookBlockedUser.md)
  - [FacebookBlockedUserRef](docs/FacebookBlockedUserRef.md)
  - [FacebookOrInstagramPost](docs/FacebookOrInstagramPost.md)
+ - [FacebookPageImages](docs/FacebookPageImages.md)
  - [FacebookPageInfo](docs/FacebookPageInfo.md)
  - [FacebookPlatformData](docs/FacebookPlatformData.md)
  - [FacebookPlatformDataFailedCollaboratorsInner](docs/FacebookPlatformDataFailedCollaboratorsInner.md)
@@ -6749,6 +6754,7 @@ Class | Method | HTTP request | Description
  - [UpdateEmailSignatureRequest](docs/UpdateEmailSignatureRequest.md)
  - [UpdateEmailThread200Response](docs/UpdateEmailThread200Response.md)
  - [UpdateFacebookPage200Response](docs/UpdateFacebookPage200Response.md)
+ - [UpdateFacebookPageImagesRequest](docs/UpdateFacebookPageImagesRequest.md)
  - [UpdateFacebookPageInfoRequest](docs/UpdateFacebookPageInfoRequest.md)
  - [UpdateFacebookPageRequest](docs/UpdateFacebookPageRequest.md)
  - [UpdateFileRequest](docs/UpdateFileRequest.md)

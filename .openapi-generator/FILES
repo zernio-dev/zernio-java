@@ -1500,6 +1500,7 @@ docs/FacebookAlbum.md
 docs/FacebookBlockedUser.md
 docs/FacebookBlockedUserRef.md
 docs/FacebookOrInstagramPost.md
+docs/FacebookPageImages.md
 docs/FacebookPageInfo.md
 docs/FacebookPlatformData.md
 docs/FacebookPlatformDataFailedCollaboratorsInner.md
@@ -3820,6 +3821,7 @@ docs/UpdateEmailDraftRequest.md
 docs/UpdateEmailSignatureRequest.md
 docs/UpdateEmailThread200Response.md
 docs/UpdateFacebookPage200Response.md
+docs/UpdateFacebookPageImagesRequest.md
 docs/UpdateFacebookPageInfoRequest.md
 docs/UpdateFacebookPageRequest.md
 docs/UpdateFileRequest.md
@@ -5987,6 +5989,7 @@ src/main/java/dev/zernio/model/FacebookAlbum.java
 src/main/java/dev/zernio/model/FacebookBlockedUser.java
 src/main/java/dev/zernio/model/FacebookBlockedUserRef.java
 src/main/java/dev/zernio/model/FacebookOrInstagramPost.java
+src/main/java/dev/zernio/model/FacebookPageImages.java
 src/main/java/dev/zernio/model/FacebookPageInfo.java
 src/main/java/dev/zernio/model/FacebookPlatformData.java
 src/main/java/dev/zernio/model/FacebookPlatformDataFailedCollaboratorsInner.java
@@ -8266,6 +8269,7 @@ src/main/java/dev/zernio/model/UpdateEmailDraftRequest.java
 src/main/java/dev/zernio/model/UpdateEmailSignatureRequest.java
 src/main/java/dev/zernio/model/UpdateEmailThread200Response.java
 src/main/java/dev/zernio/model/UpdateFacebookPage200Response.java
+src/main/java/dev/zernio/model/UpdateFacebookPageImagesRequest.java
 src/main/java/dev/zernio/model/UpdateFacebookPageInfoRequest.java
 src/main/java/dev/zernio/model/UpdateFacebookPageRequest.java
 src/main/java/dev/zernio/model/UpdateFileRequest.java
@@ -8847,3 +8851,5 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/FacebookPageImagesTest.java
+src/test/java/dev/zernio/model/UpdateFacebookPageImagesRequestTest.java
