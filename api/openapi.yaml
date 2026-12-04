@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261204.195601
+  version: 1.20261204.231229
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -13097,9 +13097,10 @@ paths:
             - `ACCOUNT_DISCONNECTED`: a target account's platform connection is no longer active (token expired or revoked, or disconnected). Reconnect it, then refresh account IDs from `GET /v1/accounts` (connection state is in `isActive`). The disconnect is also emitted as the `account.disconnected` webhook event.
             - `ACCOUNT_NOT_ENABLED_FOR_POSTING`: a target account was connected for ads only (`enabled: false`). Connect it as a posting account (it then counts as a connected account), then refresh account IDs from `GET /v1/accounts`.
             - `PROFILE_OVER_LIMIT`: a target account belongs to a profile beyond the plan's profile limit.
+            - `account_read_only`: a target account was connected read-only (`scopes=read` on `GET /v1/connect/{platform}`). `details.requiredScope` is `posting`. Reconnect it without `scopes`, or with `posting`, to publish.
             - No `code`: a target `accountId` exists but does not belong to the authenticated user (or is outside the API key's profile scope). A nonexistent `accountId` returns 404 instead.
-          x-summary: "A target account is disconnected, ads-only, over the profile\
-            \ limit or not yours: reconnect it or connect it for posting."
+          x-summary: "A target account is disconnected, ads-only, read-only, over\
+            \ the profile limit or not yours: reconnect it or connect it for posting."
         "404":
           content:
             application/json:
@@ -13796,7 +13797,9 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: "Forbidden. A target `accountId` exists but does not belong\
-            \ to the authenticated user, or is disconnected (`code: ACCOUNT_DISCONNECTED`)."
+            \ to the authenticated user, is disconnected (`code: ACCOUNT_DISCONNECTED`),\
+            \ or was connected read-only (`code: account_read_only`, `details.requiredScope:\
+            \ posting`: reconnect it without `scopes`, or with `posting`)."
         "404":
           content:
             application/json:
@@ -14099,9 +14102,10 @@ paths:
 
             - `ACCOUNT_NOT_ENABLED_FOR_POSTING`: a target account was connected for ads only (`enabled: false`) and cannot be posted to. Connect it as a posting account, then retry.
             - `PROFILE_OVER_LIMIT`: a target account belongs to a profile beyond the plan's profile limit.
+            - `account_read_only`: a target account was connected read-only. `details.requiredScope` is `posting`. Reconnect it without `scopes`, or with `posting`, then retry.
             - `insufficient_permissions`: the post is not accessible to the caller.
-          x-summary: "A target account is ads-only or over the profile limit, or the\
-            \ post is inaccessible: connect the account for posting."
+          x-summary: "A target account is ads-only, read-only or over the profile\
+            \ limit, or the post is inaccessible: connect the account for posting."
         "404":
           $ref: "#/components/responses/NotFound"
         "409":
@@ -18155,7 +18159,7 @@ paths:
       - description: |
           Comma-separated permission areas to request instead of the platform's full permission set.
 
-          **Values:** `posting`, `analytics`, `comments`, `messaging`, `ads`, `ads_read`; on google and microsoft, `email`, `calendar`, `files`, `contacts`, `directory`; on microsoft only, `shared_mailboxes`. `directory` adds people search (Google: `directory.readonly` and `contacts.other.readonly`; Microsoft: `People.Read` and `User.ReadBasic.All`).
+          **Values:** `read` (the read-only preset, below), or `posting`, `analytics`, `comments`, `messaging`, `comments_read`, `messaging_read`, `ads`, `ads_read`; on google and microsoft, `email`, `calendar`, `files`, `contacts`, `directory`; on microsoft only, `shared_mailboxes`. `directory` adds people search (Google: `directory.readonly` and `contacts.other.readonly`; Microsoft: `People.Read` and `User.ReadBasic.All`).
 
           `shared_mailboxes` (Microsoft only) adds `Mail.ReadWrite.Shared` and `Mail.Send.Shared`, so the account can add shared mailboxes it has access to with `POST /v1/email/shared-mailboxes`. Pass it next to `email`. To add it to a connected account, reconnect with `scopes=email,shared_mailboxes`.
 
@@ -18171,7 +18175,20 @@ paths:
 
           **Supported on** facebook, instagram (both login methods), linkedin, twitter, tiktok, youtube, threads, reddit, pinterest, googlebusiness and slack (via `GET /v1/connect/slack`).
 
-          **Rejected** with 400 `INVALID_FIELD_VALUE` (`param: scopes`) on bluesky, telegram, discord, snapchat and whatsapp (their dialog cannot be reduced), and for an empty list or an unknown area.
+          **Rejected** with 400 `INVALID_FIELD_VALUE` (`param: scopes`) on bluesky, telegram, discord, snapchat and whatsapp (their dialog cannot be reduced), and for an empty list or an unknown area. Bluesky, Discord and Snapchat still take `read`, `comments_read` and `messaging_read` (see Read-only accounts); Telegram and WhatsApp have no read-only option yet.
+
+          **Read-only accounts.** `scopes=read` connects the account read-only. It expands to `analytics,comments_read,messaging_read`.
+
+          - `comments_read` and `messaging_read` can also be listed on their own, e.g. `scopes=posting,comments_read`.
+          - A read area asks the platform for the same scopes as its write area where the platform cannot separate read from write (Meta comments and inbox, X, TikTok, Reddit, YouTube). Zernio refuses the writes itself.
+          - Platforms whose dialog cannot be reduced (e.g. discord) show the full consent and store the account read-only.
+          - Analytics, comments and the inbox read as usual.
+          - Publishing (`POST /v1/posts`, `PUT /v1/posts/{postId}`, retry), comment writes (reply, edit, delete, hide, like, pin, private reply) and messages (send, start a conversation) answer 403 `account_read_only` (`permission_error`).
+          - `details.requiredScope` names the missing area: `posting`, `comments` or `messaging`. With `posting,comments_read`, only comment writes get this 403.
+          - Posts already scheduled on the account fail with "This account was connected read-only. Reconnect it with Posting to publish, then reschedule the post."
+          - To give it write access, reconnect it (`reconnectAccountId`) without `scopes` for full access, or with the area it needs.
+          - Rejected with 400 `INVALID_FIELD_VALUE` on google and microsoft: pass their mailbox areas instead.
+          - Accounts connected without `scopes`, or with a list that has no read area (e.g. `scopes=analytics`), keep every write.
 
           What each area asks for, per platform (Google scopes shortened to their last path segment):
 
@@ -18214,7 +18231,8 @@ paths:
         name: scopes
         required: false
         schema:
-          description: "Comma-separated subset of posting, analytics, comments, messaging,\
+          description: "read (the read-only preset), or a comma-separated subset of\
+            \ posting, analytics, comments, messaging, comments_read, messaging_read,\
             \ ads, ads_read, email, shared_mailboxes, calendar, files, contacts, directory."
           example: "posting,analytics"
           type: string
@@ -40002,6 +40020,8 @@ paths:
             Inbox addon required, profile limit reached, or a sandbox send with a template other than the locked sandbox template.
 
             A Bluesky account whose App Password lacks DM access returns code BAD_TOKEN_SCOPE: reconnect it with an App Password that has "Allow access to your direct messages" checked.
+
+            An account connected read-only returns code `account_read_only` (`details.requiredScope: messaging`): reconnect it without `scopes`, or with `messaging`.
         "404":
           content:
             application/json:
@@ -40759,6 +40779,8 @@ paths:
             Inbox addon required, a sandbox send with a template other than the locked sandbox template, or Meta rejected the send outside the messaging window (type platform_error, code platform_api_error, platform, platformError with code/subcode/fbtraceId/type).
 
             A Bluesky account whose App Password lacks DM access returns code BAD_TOKEN_SCOPE: reconnect it with an App Password that has "Allow access to your direct messages" checked.
+
+            An account connected read-only returns code `account_read_only` (`details.requiredScope: messaging`): reconnect it without `scopes`, or with `messaging`.
           x-summary: "The send was refused: enable the Inbox add-on, use the locked\
             \ sandbox template, send inside the messaging window, and give a Bluesky\
             \ App Password DM access."
@@ -43051,9 +43073,11 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: "Inbox addon required, or the connected account is not permitted\
+          description: "Inbox addon required, the connected account is not permitted\
             \ to delete this comment on the platform (code platform_api_error, type\
-            \ platform_error)"
+            \ platform_error), or code `account_read_only` (`details.requiredScope:\
+            \ comments`) when the account was connected read-only: reconnect it without\
+            \ `scopes`, or with `comments`."
           x-summary: "The Inbox addon is required, or the connected account is not\
             \ permitted to delete this comment on the platform."
         "429":
@@ -43291,9 +43315,11 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: "Inbox addon required, or the connected account is not permitted\
+          description: "Inbox addon required, the connected account is not permitted\
             \ to comment on this post on the platform (code platform_api_error, type\
-            \ platform_error)"
+            \ platform_error), or code `account_read_only` (`details.requiredScope:\
+            \ comments`) when the account was connected read-only: reconnect it without\
+            \ `scopes`, or with `comments`."
           x-summary: "The Inbox addon is required, or the connected account is not\
             \ permitted to comment on this post on the platform."
         "409":
@@ -43373,7 +43399,9 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: Inbox addon required
+          description: "Inbox addon required, or code `account_read_only` (`details.requiredScope:\
+            \ comments`) when the account was connected read-only: reconnect it without\
+            \ `scopes`, or with `comments`."
         "404":
           description: Account not found
         "502":
@@ -43580,7 +43608,9 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: Inbox addon required
+          description: "Inbox addon required, or code `account_read_only` (`details.requiredScope:\
+            \ comments`) when the account was connected read-only: reconnect it without\
+            \ `scopes`, or with `comments`."
       security:
       - bearerAuth: []
       summary: Hide comment
@@ -43689,7 +43719,9 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: Inbox addon required
+          description: "Inbox addon required, or code `account_read_only` (`details.requiredScope:\
+            \ comments`) when the account was connected read-only: reconnect it without\
+            \ `scopes`, or with `comments`."
       security:
       - bearerAuth: []
       summary: Pin comment
@@ -43829,8 +43861,10 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: "Inbox addon required, or the account is missing the platform\
-            \ permission"
+          description: "Inbox addon required, the account is missing the platform\
+            \ permission, or code `account_read_only` (`details.requiredScope: comments`)\
+            \ when the account was connected read-only: reconnect it without `scopes`,\
+            \ or with `comments`."
         "409":
           description: "LinkedIn only: the account already holds a reaction on this\
             \ target, either of a different type or one LinkedIn does not let this\
@@ -44210,9 +44244,11 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
-          description: "Inbox addon required, or code `message_allowance_exceeded`\
-            \ when the team has no payment method on file and has used its free monthly\
-            \ messages."
+          description: "Inbox addon required, code `message_allowance_exceeded` when\
+            \ the team has no payment method on file and has used its free monthly\
+            \ messages, or code `account_read_only` (`details.requiredScope: comments`)\
+            \ when the account was connected read-only: reconnect it without `scopes`,\
+            \ or with `comments`."
           x-summary: "The Inbox addon is required, or the team has no payment method\
             \ and used its free monthly messages: add a payment method."
         "404":
@@ -170577,6 +170613,7 @@ components:
           - ACCOUNT_DISCONNECTED
           - ACCOUNT_NOT_ENABLED_FOR_POSTING
           - PROFILE_OVER_LIMIT
+          - account_read_only
           type: string
     createPost_404_response:
       example:
