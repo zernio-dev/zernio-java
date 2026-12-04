@@ -3999,7 +3999,7 @@ ApiResponse<[**ListTikTokCommercialMusic200Response**](ListTikTokCommercialMusic
 
 Move account to another profile
 
-Moves a connected account to a different profile owned by the same user. The target profile must belong to the same user as the account.  For API keys restricted to specific profiles, BOTH the source account&#39;s current profile AND the target profile must be in the key&#39;s allowed set. Calls with a target profile outside the key&#39;s scope return 403. 
+Moves a connected account to a different profile of the same team (in the active workspace, when the request has one). The target profile can be any profile of that team, not only one created by the account&#39;s owner.  For API keys restricted to specific profiles, BOTH the source account&#39;s current profile AND the target profile must be in the key&#39;s allowed set. Calls with a target profile outside the key&#39;s scope return 403. 
 
 ### Example
 
@@ -4075,7 +4075,7 @@ public class Example {
 
 Move account to another profile
 
-Moves a connected account to a different profile owned by the same user. The target profile must belong to the same user as the account.  For API keys restricted to specific profiles, BOTH the source account&#39;s current profile AND the target profile must be in the key&#39;s allowed set. Calls with a target profile outside the key&#39;s scope return 403. 
+Moves a connected account to a different profile of the same team (in the active workspace, when the request has one). The target profile can be any profile of that team, not only one created by the account&#39;s owner.  For API keys restricted to specific profiles, BOTH the source account&#39;s current profile AND the target profile must be in the key&#39;s allowed set. Calls with a target profile outside the key&#39;s scope return 403. 
 
 ### Example
 
