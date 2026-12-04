@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261204.181741
+- API version: 1.20261204.191031
 
-- Build date: 2026-12-04T18:35:21.833904005Z[Etc/UTC]
+- Build date: 2026-12-04T19:29:50.468080159Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.20261204.181741</version>
+  <version>1.20261204.191031</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.20261204.181741"
+compile "dev.zernio:zernio-sdk:1.20261204.191031"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.20261204.181741.jar`
+- `target/zernio-sdk-1.20261204.191031.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -1427,6 +1427,8 @@ Class | Method | HTTP request | Description
 *ConnectApi* | [**connectBlueskyCredentialsWithHttpInfo**](docs/ConnectApi.md#connectBlueskyCredentialsWithHttpInfo) | **POST** /v1/connect/bluesky/credentials | Connect Bluesky account
 *ConnectApi* | [**connectChargebeeCredentials**](docs/ConnectApi.md#connectChargebeeCredentials) | **POST** /v1/connect/chargebee/credentials | Connect a Chargebee site
 *ConnectApi* | [**connectChargebeeCredentialsWithHttpInfo**](docs/ConnectApi.md#connectChargebeeCredentialsWithHttpInfo) | **POST** /v1/connect/chargebee/credentials | Connect a Chargebee site
+*ConnectApi* | [**connectCriteoAdsCredentials**](docs/ConnectApi.md#connectCriteoAdsCredentials) | **POST** /v1/connect/criteo-ads/credentials | Connect a Criteo partner
+*ConnectApi* | [**connectCriteoAdsCredentialsWithHttpInfo**](docs/ConnectApi.md#connectCriteoAdsCredentialsWithHttpInfo) | **POST** /v1/connect/criteo-ads/credentials | Connect a Criteo partner
 *ConnectApi* | [**connectCustomEndpointCredentials**](docs/ConnectApi.md#connectCustomEndpointCredentials) | **POST** /v1/connect/custom-endpoint/credentials | Connect a custom endpoint
 *ConnectApi* | [**connectCustomEndpointCredentialsWithHttpInfo**](docs/ConnectApi.md#connectCustomEndpointCredentialsWithHttpInfo) | **POST** /v1/connect/custom-endpoint/credentials | Connect a custom endpoint
 *ConnectApi* | [**connectDiscordChannel**](docs/ConnectApi.md#connectDiscordChannel) | **POST** /v1/connect/discord | Connect a Discord channel
@@ -3829,6 +3831,8 @@ Class | Method | HTTP request | Description
  - [ConnectBlueskyCredentialsRequest](docs/ConnectBlueskyCredentialsRequest.md)
  - [ConnectChargebeeCredentials200Response](docs/ConnectChargebeeCredentials200Response.md)
  - [ConnectChargebeeCredentialsRequest](docs/ConnectChargebeeCredentialsRequest.md)
+ - [ConnectCriteoAdsCredentials200Response](docs/ConnectCriteoAdsCredentials200Response.md)
+ - [ConnectCriteoAdsCredentialsRequest](docs/ConnectCriteoAdsCredentialsRequest.md)
  - [ConnectCustomDomain](docs/ConnectCustomDomain.md)
  - [ConnectCustomDomainRecordsInner](docs/ConnectCustomDomainRecordsInner.md)
  - [ConnectCustomEndpointCredentials200Response](docs/ConnectCustomEndpointCredentials200Response.md)

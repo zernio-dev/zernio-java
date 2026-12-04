@@ -70,6 +70,7 @@
 | SNAPCHATADS | &quot;snapchatads&quot; |
 | TABOOLAADS | &quot;taboolaads&quot; |
 | OUTBRAINADS | &quot;outbrainads&quot; |
+| CRITEOADS | &quot;criteoads&quot; |
 | KLAVIYO | &quot;klaviyo&quot; |
 | ATTENTIVE | &quot;attentive&quot; |
 | MAILCHIMP | &quot;mailchimp&quot; |

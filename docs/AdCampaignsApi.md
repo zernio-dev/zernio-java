@@ -11759,7 +11759,7 @@ ApiResponse<[**UpdateCampaignAssets200Response**](UpdateCampaignAssets200Respons
 
 Update campaign conversion goals
 
-Changes which conversions a Google campaign bids on, switching between account-default goals, its own goals or a custom goal.  In one mutate, it can:  - set &#x60;biddable&#x60; on campaign goals - switch &#x60;goalConfigLevel&#x60; - point the campaign at a custom conversion goal  &#x60;customConversionGoalId: null&#x60; clears it. Google refuses that (400) while the campaign stays at CAMPAIGN level with no biddable goals, so send &#x60;goalConfigLevel: CUSTOMER&#x60; with it to fall back to the account goals.  Returns the re-read campaign goals. 
+Changes which conversions a Google campaign bids on, switching between account-default goals, its own goals or a custom goal.  In one mutate, it can:  - set &#x60;biddable&#x60; on campaign goals - switch &#x60;goalConfigLevel&#x60; - point the campaign at a custom conversion goal  &#x60;customConversionGoalId: null&#x60; clears it. Google refuses that (400) while the campaign stays at CAMPAIGN level with no biddable goals, so send &#x60;goalConfigLevel: CUSTOMER&#x60; with it to fall back to the account goals.  Google reports a goal &#x60;category&#x60; or &#x60;origin&#x60; newer than the Google Ads API version Zernio uses as &#x60;UNKNOWN&#x60;. Such a goal cannot be changed through the API.  Sending it in &#x60;goals&#x60; (or sending &#x60;UNSPECIFIED&#x60;) is a 400 naming that goal, before Google is called. Leave it out and change it in Google Ads.  Returns the re-read campaign goals. 
 
 ### Example
 
@@ -11837,7 +11837,7 @@ public class Example {
 
 Update campaign conversion goals
 
-Changes which conversions a Google campaign bids on, switching between account-default goals, its own goals or a custom goal.  In one mutate, it can:  - set &#x60;biddable&#x60; on campaign goals - switch &#x60;goalConfigLevel&#x60; - point the campaign at a custom conversion goal  &#x60;customConversionGoalId: null&#x60; clears it. Google refuses that (400) while the campaign stays at CAMPAIGN level with no biddable goals, so send &#x60;goalConfigLevel: CUSTOMER&#x60; with it to fall back to the account goals.  Returns the re-read campaign goals. 
+Changes which conversions a Google campaign bids on, switching between account-default goals, its own goals or a custom goal.  In one mutate, it can:  - set &#x60;biddable&#x60; on campaign goals - switch &#x60;goalConfigLevel&#x60; - point the campaign at a custom conversion goal  &#x60;customConversionGoalId: null&#x60; clears it. Google refuses that (400) while the campaign stays at CAMPAIGN level with no biddable goals, so send &#x60;goalConfigLevel: CUSTOMER&#x60; with it to fall back to the account goals.  Google reports a goal &#x60;category&#x60; or &#x60;origin&#x60; newer than the Google Ads API version Zernio uses as &#x60;UNKNOWN&#x60;. Such a goal cannot be changed through the API.  Sending it in &#x60;goals&#x60; (or sending &#x60;UNSPECIFIED&#x60;) is a 400 naming that goal, before Google is called. Leave it out and change it in Google Ads.  Returns the re-read campaign goals. 
 
 ### Example
 

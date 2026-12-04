@@ -29,6 +29,7 @@
 | SNAPCHATADS | &quot;snapchatads&quot; |
 | TABOOLAADS | &quot;taboolaads&quot; |
 | OUTBRAINADS | &quot;outbrainads&quot; |
+| CRITEOADS | &quot;criteoads&quot; |
 | GOOGLEANALYTICS | &quot;googleanalytics&quot; |
 | KLAVIYO | &quot;klaviyo&quot; |
 | ATTENTIVE | &quot;attentive&quot; |
