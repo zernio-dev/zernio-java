@@ -10,6 +10,7 @@
 |**stage** | **Boolean** | Send true to store this write as a staged change instead of applying it. The response is &#x60;202&#x60; with the change, and POST /v1/ads/changes/{changeId}/confirm applies it later. Cannot be combined with &#x60;validateOnly&#x60;. |  [optional] |
 |**retryOnServerError** | **Boolean** | When Meta answers a create with a 5xx and reading the parent back by name finds no such object, Zernio sends the create again (at most 3 POSTs per object, never for an object created ACTIVE) and reports it in &#x60;recoveredWrites&#x60;.  &#x60;false&#x60; never sends it again: the request fails with 502 and &#x60;details.unconfirmedWrite&#x60;, so you can check the parent yourself. One object found by name is still reused.  |  [optional] |
 |**creativeFeatures** | [**Map&lt;String, InnerEnum&gt;**](#Map&lt;String, InnerEnum&gt;) | Meta enhancement settings for single or attached ads, and defaults for creatives[]. An item replaces the entire map, including with an empty object. |  [optional] |
+|**aiDisclosure** | [**AiDisclosureEnum**](#AiDisclosureEnum) | Meta&#39;s \&quot;Ad includes media created or edited with AI\&quot; disclosure (the Ads Manager checkbox), stored on the creative as &#x60;generative_asset_spec.transparency_metadata.self_disclosure&#x60;, the same as on POST /v1/ads/create.  - OPT_IN: checks it. - OPT_OUT: explicitly declares no AI media. - Omitted: leaves Meta&#39;s default.  Top level only: applied to every creative this request builds (single, creatives[] and &#x60;adSetId&#x60; attach shapes). This sets the disclosure on the ad; whether and when the viewer-facing label renders is Meta&#39;s decision.  |  [optional] |
 |**tracking** | [**AdTracking**](AdTracking.md) |  |  [optional] |
 |**accountId** | **String** | Facebook or Instagram SocialAccount ID. |  |
 |**adAccountId** | **String** | Meta ad account ID, e.g. &#x60;act_123456789&#x60;. |  |
@@ -89,6 +90,15 @@
 
 
 ## Enum: Map&lt;String, InnerEnum&gt;
+
+| Name | Value |
+|---- | -----|
+| OPT_IN | &quot;OPT_IN&quot; |
+| OPT_OUT | &quot;OPT_OUT&quot; |
+
+
+
+## Enum: AiDisclosureEnum
 
 | Name | Value |
 |---- | -----|

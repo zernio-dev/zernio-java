@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261204.175412
+  version: 1.20261204.180337
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -116230,6 +116230,7 @@ components:
           - feed
           - feed
         advantageAudience: 9
+        aiDisclosure: OPT_IN
         video:
           id: id
           url: https://openapi-generator.tech
@@ -116372,6 +116373,19 @@ components:
           description: "Meta enhancement settings for single or attached ads, and\
             \ defaults for creatives[]. An item replaces the entire map, including\
             \ with an empty object."
+        aiDisclosure:
+          description: |
+            Meta's "Ad includes media created or edited with AI" disclosure (the Ads Manager checkbox), stored on the creative as `generative_asset_spec.transparency_metadata.self_disclosure`, the same as on POST /v1/ads/create.
+
+            - OPT_IN: checks it.
+            - OPT_OUT: explicitly declares no AI media.
+            - Omitted: leaves Meta's default.
+
+            Top level only: applied to every creative this request builds (single, creatives[] and `adSetId` attach shapes). This sets the disclosure on the ad; whether and when the viewer-facing label renders is Meta's decision.
+          enum:
+          - OPT_IN
+          - OPT_OUT
+          type: string
         tracking:
           $ref: "#/components/schemas/AdTracking"
         accountId:
@@ -234632,6 +234646,10 @@ components:
             format: date-time
             nullable: true
             type: string
+          createdAt:
+            description: When the account was asked for.
+            format: date-time
+            type: string
         required:
         - accountId
         - id
@@ -234659,6 +234677,7 @@ components:
           message: message
         monthlyCapCents: 3
         accountId: accountId
+        createdAt: 2000-01-23T04:56:07.000+00:00
         canResume: true
         canKeep: true
         profileId: profileId
@@ -234702,6 +234721,7 @@ components:
             message: message
           monthlyCapCents: 3
           accountId: accountId
+          createdAt: 2000-01-23T04:56:07.000+00:00
           canResume: true
           canKeep: true
           profileId: profileId
@@ -234726,6 +234746,7 @@ components:
             message: message
           monthlyCapCents: 3
           accountId: accountId
+          createdAt: 2000-01-23T04:56:07.000+00:00
           canResume: true
           canKeep: true
           profileId: profileId
@@ -234845,6 +234866,7 @@ components:
               message: message
             monthlyCapCents: 3
             accountId: accountId
+            createdAt: 2000-01-23T04:56:07.000+00:00
             canResume: true
             canKeep: true
             profileId: profileId
@@ -234869,6 +234891,7 @@ components:
               message: message
             monthlyCapCents: 3
             accountId: accountId
+            createdAt: 2000-01-23T04:56:07.000+00:00
             canResume: true
             canKeep: true
             profileId: profileId
@@ -238773,10 +238796,10 @@ components:
         demandGen:
           $ref: "#/components/schemas/GoogleDemandGenInput"
         keywords:
-          description: "Google Search, Microsoft Ads, and Amazon Sponsored Products\
-            \ (MANUAL campaigns) and Sponsored Brands. Keywords on the new ad group;\
-            \ entries are strings (BROAD) or { text, matchType }. Editable later via\
-            \ PUT /v1/ads/{adId} targeting.keywords."
+          description: |-
+            Google Search, Microsoft Ads, and Amazon Sponsored Products (MANUAL campaigns) and Sponsored Brands. Keywords on the new ad group; entries are strings (BROAD) or { text, matchType }. Editable later via PUT /v1/ads/{adId} targeting.keywords.
+
+            On Google, start a new campaign with 5 to 15 short, common terms (2 to 3 words) in broad match. Long, very specific phrases get too few searches for a new campaign's ads to show. Add narrower ones once the campaign has impressions.
           items:
             $ref: "#/components/schemas/KeywordEntry"
           maxItems: 1000
