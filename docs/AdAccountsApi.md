@@ -12,12 +12,24 @@ All URIs are relative to *https://zernio.com/api*
 | [**addAccountSitelinksWithHttpInfo**](AdAccountsApi.md#addAccountSitelinksWithHttpInfo) | **POST** /v1/ads/accounts/sitelinks | Add account sitelinks |
 | [**addAccountStructuredSnippets**](AdAccountsApi.md#addAccountStructuredSnippets) | **POST** /v1/ads/accounts/structured-snippets | Add account snippets |
 | [**addAccountStructuredSnippetsWithHttpInfo**](AdAccountsApi.md#addAccountStructuredSnippetsWithHttpInfo) | **POST** /v1/ads/accounts/structured-snippets | Add account snippets |
+| [**askManagedAdsOwner**](AdAccountsApi.md#askManagedAdsOwner) | **POST** /v1/ads/managed/enrollment/ask-owner | Ask an owner to finish the application |
+| [**askManagedAdsOwnerWithHttpInfo**](AdAccountsApi.md#askManagedAdsOwnerWithHttpInfo) | **POST** /v1/ads/managed/enrollment/ask-owner | Ask an owner to finish the application |
 | [**assignAdAccountUser**](AdAccountsApi.md#assignAdAccountUser) | **POST** /v1/ads/accounts/users | Assign a user to an ad account |
 | [**assignAdAccountUserWithHttpInfo**](AdAccountsApi.md#assignAdAccountUserWithHttpInfo) | **POST** /v1/ads/accounts/users | Assign a user to an ad account |
 | [**assignPageUser**](AdAccountsApi.md#assignPageUser) | **POST** /v1/ads/page-users | Assign a user to a Page |
 | [**assignPageUserWithHttpInfo**](AdAccountsApi.md#assignPageUserWithHttpInfo) | **POST** /v1/ads/page-users | Assign a user to a Page |
 | [**attachAdLabel**](AdAccountsApi.md#attachAdLabel) | **POST** /v1/ads/labels/{labelId}/assignments | Attach a Google Ads label |
 | [**attachAdLabelWithHttpInfo**](AdAccountsApi.md#attachAdLabelWithHttpInfo) | **POST** /v1/ads/labels/{labelId}/assignments | Attach a Google Ads label |
+| [**changeManagedAdsContactEmail**](AdAccountsApi.md#changeManagedAdsContactEmail) | **POST** /v1/ads/managed/enrollment/contact-email | Change the application&#39;s contact email |
+| [**changeManagedAdsContactEmailWithHttpInfo**](AdAccountsApi.md#changeManagedAdsContactEmailWithHttpInfo) | **POST** /v1/ads/managed/enrollment/contact-email | Change the application&#39;s contact email |
+| [**checkManagedAdAccountPage**](AdAccountsApi.md#checkManagedAdAccountPage) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page/check | Re-check the Page step now |
+| [**checkManagedAdAccountPageWithHttpInfo**](AdAccountsApi.md#checkManagedAdAccountPageWithHttpInfo) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page/check | Re-check the Page step now |
+| [**checkManagedMerchantCenter**](AdAccountsApi.md#checkManagedMerchantCenter) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/merchant-center/check | Check the Merchant Center website now |
+| [**checkManagedMerchantCenterWithHttpInfo**](AdAccountsApi.md#checkManagedMerchantCenterWithHttpInfo) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/merchant-center/check | Check the Merchant Center website now |
+| [**closeManagedAdAccount**](AdAccountsApi.md#closeManagedAdAccount) | **POST** /v1/ads/accounts/{accountId}/close | Close an ad account by Zernio |
+| [**closeManagedAdAccountWithHttpInfo**](AdAccountsApi.md#closeManagedAdAccountWithHttpInfo) | **POST** /v1/ads/accounts/{accountId}/close | Close an ad account by Zernio |
+| [**connectManagedAdAccountPage**](AdAccountsApi.md#connectManagedAdAccountPage) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page | Connect a Page to a Meta ad account by Zernio |
+| [**connectManagedAdAccountPageWithHttpInfo**](AdAccountsApi.md#connectManagedAdAccountPageWithHttpInfo) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page | Connect a Page to a Meta ad account by Zernio |
 | [**createAdAccount**](AdAccountsApi.md#createAdAccount) | **POST** /v1/ads/accounts | Create ad account |
 | [**createAdAccountWithHttpInfo**](AdAccountsApi.md#createAdAccountWithHttpInfo) | **POST** /v1/ads/accounts | Create ad account |
 | [**createAdLabel**](AdAccountsApi.md#createAdLabel) | **POST** /v1/ads/labels | Create a Google Ads label |
@@ -28,8 +40,16 @@ All URIs are relative to *https://zernio.com/api*
 | [**createCustomConversionWithHttpInfo**](AdAccountsApi.md#createCustomConversionWithHttpInfo) | **POST** /v1/accounts/{accountId}/custom-conversions | Create custom conversion |
 | [**createHighDemandPeriod**](AdAccountsApi.md#createHighDemandPeriod) | **POST** /v1/ads/high-demand-periods | Schedule a budget increase |
 | [**createHighDemandPeriodWithHttpInfo**](AdAccountsApi.md#createHighDemandPeriodWithHttpInfo) | **POST** /v1/ads/high-demand-periods | Schedule a budget increase |
+| [**createManagedAdAccountPagePortfolio**](AdAccountsApi.md#createManagedAdAccountPagePortfolio) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page/portfolio | Create a business portfolio for the Page |
+| [**createManagedAdAccountPagePortfolioWithHttpInfo**](AdAccountsApi.md#createManagedAdAccountPagePortfolioWithHttpInfo) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page/portfolio | Create a business portfolio for the Page |
+| [**createManagedAdsDocumentUpload**](AdAccountsApi.md#createManagedAdsDocumentUpload) | **POST** /v1/ads/managed/enrollment/document | Get an upload link for a verification document |
+| [**createManagedAdsDocumentUploadWithHttpInfo**](AdAccountsApi.md#createManagedAdsDocumentUploadWithHttpInfo) | **POST** /v1/ads/managed/enrollment/document | Get an upload link for a verification document |
+| [**createManagedAdsEnrollment**](AdAccountsApi.md#createManagedAdsEnrollment) | **POST** /v1/ads/managed/enrollment | Apply for ad accounts by Zernio |
+| [**createManagedAdsEnrollmentWithHttpInfo**](AdAccountsApi.md#createManagedAdsEnrollmentWithHttpInfo) | **POST** /v1/ads/managed/enrollment | Apply for ad accounts by Zernio |
 | [**createValueRuleSet**](AdAccountsApi.md#createValueRuleSet) | **POST** /v1/ads/value-rule-sets | Create a value rule set |
 | [**createValueRuleSetWithHttpInfo**](AdAccountsApi.md#createValueRuleSetWithHttpInfo) | **POST** /v1/ads/value-rule-sets | Create a value rule set |
+| [**createZernioManagedAdAccount**](AdAccountsApi.md#createZernioManagedAdAccount) | **POST** /v1/connect/{platform}/zernio-managed | Open an ad account by Zernio |
+| [**createZernioManagedAdAccountWithHttpInfo**](AdAccountsApi.md#createZernioManagedAdAccountWithHttpInfo) | **POST** /v1/connect/{platform}/zernio-managed | Open an ad account by Zernio |
 | [**deleteAdComment**](AdAccountsApi.md#deleteAdComment) | **DELETE** /v1/ads/{adId}/comments/{commentId} | Delete an ad comment |
 | [**deleteAdCommentWithHttpInfo**](AdAccountsApi.md#deleteAdCommentWithHttpInfo) | **DELETE** /v1/ads/{adId}/comments/{commentId} | Delete an ad comment |
 | [**deleteAdNegativeKeywordList**](AdAccountsApi.md#deleteAdNegativeKeywordList) | **DELETE** /v1/ads/accounts/negative-keyword-lists/{listId} | Delete a negative keyword list |
@@ -38,6 +58,8 @@ All URIs are relative to *https://zernio.com/api*
 | [**deleteValueRuleSetWithHttpInfo**](AdAccountsApi.md#deleteValueRuleSetWithHttpInfo) | **DELETE** /v1/ads/value-rule-sets/{valueRuleSetId} | Delete a value rule set |
 | [**detachAdLabel**](AdAccountsApi.md#detachAdLabel) | **DELETE** /v1/ads/labels/{labelId}/assignments | Detach a Google Ads label |
 | [**detachAdLabelWithHttpInfo**](AdAccountsApi.md#detachAdLabelWithHttpInfo) | **DELETE** /v1/ads/labels/{labelId}/assignments | Detach a Google Ads label |
+| [**disputeManagedAdReview**](AdAccountsApi.md#disputeManagedAdReview) | **POST** /v1/ads/managed/reviews/{adId}/dispute | Ask a person to review an ad |
+| [**disputeManagedAdReviewWithHttpInfo**](AdAccountsApi.md#disputeManagedAdReviewWithHttpInfo) | **POST** /v1/ads/managed/reviews/{adId}/dispute | Ask a person to review an ad |
 | [**editAdNegativeKeywordListKeywords**](AdAccountsApi.md#editAdNegativeKeywordListKeywords) | **PATCH** /v1/ads/accounts/negative-keyword-lists/{listId}/keywords | Add or remove negative list keywords |
 | [**editAdNegativeKeywordListKeywordsWithHttpInfo**](AdAccountsApi.md#editAdNegativeKeywordListKeywordsWithHttpInfo) | **PATCH** /v1/ads/accounts/negative-keyword-lists/{listId}/keywords | Add or remove negative list keywords |
 | [**getAdAccountBilling**](AdAccountsApi.md#getAdAccountBilling) | **GET** /v1/ads/accounts/billing | Get ad account billing |
@@ -50,10 +72,14 @@ All URIs are relative to *https://zernio.com/api*
 | [**getAdAccountHierarchyWithHttpInfo**](AdAccountsApi.md#getAdAccountHierarchyWithHttpInfo) | **GET** /v1/ads/accounts/hierarchy | Get manager account hierarchy |
 | [**getAdAccountLiveEntities**](AdAccountsApi.md#getAdAccountLiveEntities) | **GET** /v1/ads/accounts/live | Read an ad account&#39;s campaigns and ad sets live |
 | [**getAdAccountLiveEntitiesWithHttpInfo**](AdAccountsApi.md#getAdAccountLiveEntitiesWithHttpInfo) | **GET** /v1/ads/accounts/live | Read an ad account&#39;s campaigns and ad sets live |
+| [**getAdBudget**](AdAccountsApi.md#getAdBudget) | **GET** /v1/ads/budget | Get the ad budget of ad accounts by Zernio |
+| [**getAdBudgetWithHttpInfo**](AdAccountsApi.md#getAdBudgetWithHttpInfo) | **GET** /v1/ads/budget | Get the ad budget of ad accounts by Zernio |
 | [**getAdComments**](AdAccountsApi.md#getAdComments) | **GET** /v1/ads/{adId}/comments | List comments on an ad |
 | [**getAdCommentsWithHttpInfo**](AdAccountsApi.md#getAdCommentsWithHttpInfo) | **GET** /v1/ads/{adId}/comments | List comments on an ad |
 | [**getAdNegativeKeywordList**](AdAccountsApi.md#getAdNegativeKeywordList) | **GET** /v1/ads/accounts/negative-keyword-lists/{listId} | Get a negative keyword list |
 | [**getAdNegativeKeywordListWithHttpInfo**](AdAccountsApi.md#getAdNegativeKeywordListWithHttpInfo) | **GET** /v1/ads/accounts/negative-keyword-lists/{listId} | Get a negative keyword list |
+| [**getAdSpendStatement**](AdAccountsApi.md#getAdSpendStatement) | **GET** /v1/ads/spend-statement | Get the ad spend statement |
+| [**getAdSpendStatementWithHttpInfo**](AdAccountsApi.md#getAdSpendStatementWithHttpInfo) | **GET** /v1/ads/spend-statement | Get the ad spend statement |
 | [**getAdsActivityLog**](AdAccountsApi.md#getAdsActivityLog) | **GET** /v1/ads/activity | Ad account change / audit log |
 | [**getAdsActivityLogWithHttpInfo**](AdAccountsApi.md#getAdsActivityLogWithHttpInfo) | **GET** /v1/ads/activity | Ad account change / audit log |
 | [**getDsaDefaults**](AdAccountsApi.md#getDsaDefaults) | **GET** /v1/ads/dsa-defaults | Get ad account DSA defaults |
@@ -62,6 +88,16 @@ All URIs are relative to *https://zernio.com/api*
 | [**getDsaRecommendationsWithHttpInfo**](AdAccountsApi.md#getDsaRecommendationsWithHttpInfo) | **GET** /v1/ads/dsa-recommendations | Get DSA recommendations |
 | [**getIosFourteenCampaignLimits**](AdAccountsApi.md#getIosFourteenCampaignLimits) | **GET** /v1/ads/ios-fourteen-campaign-limits | Get iOS 14 campaign limits |
 | [**getIosFourteenCampaignLimitsWithHttpInfo**](AdAccountsApi.md#getIosFourteenCampaignLimitsWithHttpInfo) | **GET** /v1/ads/ios-fourteen-campaign-limits | Get iOS 14 campaign limits |
+| [**getManagedAdAccountPage**](AdAccountsApi.md#getManagedAdAccountPage) | **GET** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page | Get the Page step of a Meta ad account by Zernio |
+| [**getManagedAdAccountPageWithHttpInfo**](AdAccountsApi.md#getManagedAdAccountPageWithHttpInfo) | **GET** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page | Get the Page step of a Meta ad account by Zernio |
+| [**getManagedAdsCapabilities**](AdAccountsApi.md#getManagedAdsCapabilities) | **GET** /v1/ads/managed/capabilities | What ad accounts by Zernio cannot run |
+| [**getManagedAdsCapabilitiesWithHttpInfo**](AdAccountsApi.md#getManagedAdsCapabilitiesWithHttpInfo) | **GET** /v1/ads/managed/capabilities | What ad accounts by Zernio cannot run |
+| [**getManagedAdsEnrollment**](AdAccountsApi.md#getManagedAdsEnrollment) | **GET** /v1/ads/managed/enrollment | Get the application for ad accounts by Zernio |
+| [**getManagedAdsEnrollmentWithHttpInfo**](AdAccountsApi.md#getManagedAdsEnrollmentWithHttpInfo) | **GET** /v1/ads/managed/enrollment | Get the application for ad accounts by Zernio |
+| [**getManagedAppAuthorization**](AdAccountsApi.md#getManagedAppAuthorization) | **GET** /v1/ads/managed/app-authorization | Check a Meta app&#39;s authorization of an ad account by Zernio |
+| [**getManagedAppAuthorizationWithHttpInfo**](AdAccountsApi.md#getManagedAppAuthorizationWithHttpInfo) | **GET** /v1/ads/managed/app-authorization | Check a Meta app&#39;s authorization of an ad account by Zernio |
+| [**getManagedMerchantCenter**](AdAccountsApi.md#getManagedMerchantCenter) | **GET** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/merchant-center | Get the Merchant Center of a Google ad account by Zernio |
+| [**getManagedMerchantCenterWithHttpInfo**](AdAccountsApi.md#getManagedMerchantCenterWithHttpInfo) | **GET** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/merchant-center | Get the Merchant Center of a Google ad account by Zernio |
 | [**getValueRuleSet**](AdAccountsApi.md#getValueRuleSet) | **GET** /v1/ads/value-rule-sets/{valueRuleSetId} | Read a value rule set |
 | [**getValueRuleSetWithHttpInfo**](AdAccountsApi.md#getValueRuleSetWithHttpInfo) | **GET** /v1/ads/value-rule-sets/{valueRuleSetId} | Read a value rule set |
 | [**hideAdComment**](AdAccountsApi.md#hideAdComment) | **POST** /v1/ads/{adId}/comments/{commentId}/hide | Hide or unhide an ad comment |
@@ -70,6 +106,8 @@ All URIs are relative to *https://zernio.com/api*
 | [**inviteAdAccountToManagerWithHttpInfo**](AdAccountsApi.md#inviteAdAccountToManagerWithHttpInfo) | **POST** /v1/ads/accounts/manager-links | Invite a client account to a manager |
 | [**inviteAdAccountUser**](AdAccountsApi.md#inviteAdAccountUser) | **POST** /v1/ads/accounts/user-invitations | Invite a user to an ad account by email |
 | [**inviteAdAccountUserWithHttpInfo**](AdAccountsApi.md#inviteAdAccountUserWithHttpInfo) | **POST** /v1/ads/accounts/user-invitations | Invite a user to an ad account by email |
+| [**keepManagedAdAccount**](AdAccountsApi.md#keepManagedAdAccount) | **POST** /v1/ads/accounts/{accountId}/keep | Keep an unused ad account by Zernio |
+| [**keepManagedAdAccountWithHttpInfo**](AdAccountsApi.md#keepManagedAdAccountWithHttpInfo) | **POST** /v1/ads/accounts/{accountId}/keep | Keep an unused ad account by Zernio |
 | [**listAccountCallAssets**](AdAccountsApi.md#listAccountCallAssets) | **GET** /v1/ads/accounts/call-assets | List account call assets |
 | [**listAccountCallAssetsWithHttpInfo**](AdAccountsApi.md#listAccountCallAssetsWithHttpInfo) | **GET** /v1/ads/accounts/call-assets | List account call assets |
 | [**listAccountCallouts**](AdAccountsApi.md#listAccountCallouts) | **GET** /v1/ads/accounts/callouts | List account callouts |
@@ -104,6 +142,8 @@ All URIs are relative to *https://zernio.com/api*
 | [**listCustomConversionsWithHttpInfo**](AdAccountsApi.md#listCustomConversionsWithHttpInfo) | **GET** /v1/accounts/{accountId}/custom-conversions | List custom conversions |
 | [**listHighDemandPeriods**](AdAccountsApi.md#listHighDemandPeriods) | **GET** /v1/ads/high-demand-periods | List high-demand periods |
 | [**listHighDemandPeriodsWithHttpInfo**](AdAccountsApi.md#listHighDemandPeriodsWithHttpInfo) | **GET** /v1/ads/high-demand-periods | List high-demand periods |
+| [**listManagedAdReviews**](AdAccountsApi.md#listManagedAdReviews) | **GET** /v1/ads/managed/reviews | List the Zernio check of ads |
+| [**listManagedAdReviewsWithHttpInfo**](AdAccountsApi.md#listManagedAdReviewsWithHttpInfo) | **GET** /v1/ads/managed/reviews | List the Zernio check of ads |
 | [**listMetaBusinessUsers**](AdAccountsApi.md#listMetaBusinessUsers) | **GET** /v1/ads/businesses/users | Business users |
 | [**listMetaBusinessUsersWithHttpInfo**](AdAccountsApi.md#listMetaBusinessUsersWithHttpInfo) | **GET** /v1/ads/businesses/users | Business users |
 | [**listMetaBusinesses**](AdAccountsApi.md#listMetaBusinesses) | **GET** /v1/ads/businesses | Businesses list |
@@ -114,6 +154,12 @@ All URIs are relative to *https://zernio.com/api*
 | [**listTikTokAdPixelsWithHttpInfo**](AdAccountsApi.md#listTikTokAdPixelsWithHttpInfo) | **GET** /v1/ads/pixels | List TikTok ad pixels |
 | [**listValueRuleSets**](AdAccountsApi.md#listValueRuleSets) | **GET** /v1/ads/value-rule-sets | List value rule sets |
 | [**listValueRuleSetsWithHttpInfo**](AdAccountsApi.md#listValueRuleSetsWithHttpInfo) | **GET** /v1/ads/value-rule-sets | List value rule sets |
+| [**pauseManagedAdAccount**](AdAccountsApi.md#pauseManagedAdAccount) | **POST** /v1/ads/accounts/{accountId}/pause | Pause an ad account by Zernio |
+| [**pauseManagedAdAccountWithHttpInfo**](AdAccountsApi.md#pauseManagedAdAccountWithHttpInfo) | **POST** /v1/ads/accounts/{accountId}/pause | Pause an ad account by Zernio |
+| [**prefillManagedAdsEnrollment**](AdAccountsApi.md#prefillManagedAdsEnrollment) | **POST** /v1/ads/managed/enrollment/prefill | Look up the business in a public registry |
+| [**prefillManagedAdsEnrollmentWithHttpInfo**](AdAccountsApi.md#prefillManagedAdsEnrollmentWithHttpInfo) | **POST** /v1/ads/managed/enrollment/prefill | Look up the business in a public registry |
+| [**recheckManagedAdReview**](AdAccountsApi.md#recheckManagedAdReview) | **POST** /v1/ads/managed/reviews/{adId}/recheck | Ask for a recheck of a paused ad |
+| [**recheckManagedAdReviewWithHttpInfo**](AdAccountsApi.md#recheckManagedAdReviewWithHttpInfo) | **POST** /v1/ads/managed/reviews/{adId}/recheck | Ask for a recheck of a paused ad |
 | [**removeAccountCallAsset**](AdAccountsApi.md#removeAccountCallAsset) | **DELETE** /v1/ads/accounts/call-assets | Remove account call asset |
 | [**removeAccountCallAssetWithHttpInfo**](AdAccountsApi.md#removeAccountCallAssetWithHttpInfo) | **DELETE** /v1/ads/accounts/call-assets | Remove account call asset |
 | [**removeAccountCallout**](AdAccountsApi.md#removeAccountCallout) | **DELETE** /v1/ads/accounts/callouts | Remove account callout |
@@ -132,10 +178,20 @@ All URIs are relative to *https://zernio.com/api*
 | [**replaceAdNegativeKeywordListKeywordsWithHttpInfo**](AdAccountsApi.md#replaceAdNegativeKeywordListKeywordsWithHttpInfo) | **PUT** /v1/ads/accounts/negative-keyword-lists/{listId}/keywords | Replace negative list keywords |
 | [**replyToAdComment**](AdAccountsApi.md#replyToAdComment) | **POST** /v1/ads/{adId}/comments/{commentId}/reply | Reply to an ad comment |
 | [**replyToAdCommentWithHttpInfo**](AdAccountsApi.md#replyToAdCommentWithHttpInfo) | **POST** /v1/ads/{adId}/comments/{commentId}/reply | Reply to an ad comment |
+| [**resendManagedAdsVerification**](AdAccountsApi.md#resendManagedAdsVerification) | **POST** /v1/ads/managed/enrollment/resend-verification | Resend the contact email code |
+| [**resendManagedAdsVerificationWithHttpInfo**](AdAccountsApi.md#resendManagedAdsVerificationWithHttpInfo) | **POST** /v1/ads/managed/enrollment/resend-verification | Resend the contact email code |
+| [**resumeManagedAdAccount**](AdAccountsApi.md#resumeManagedAdAccount) | **POST** /v1/ads/accounts/{accountId}/resume | Resume an ad account by Zernio |
+| [**resumeManagedAdAccountWithHttpInfo**](AdAccountsApi.md#resumeManagedAdAccountWithHttpInfo) | **POST** /v1/ads/accounts/{accountId}/resume | Resume an ad account by Zernio |
 | [**revokeAdAccountUserInvitation**](AdAccountsApi.md#revokeAdAccountUserInvitation) | **DELETE** /v1/ads/accounts/user-invitations | Revoke a user access invitation |
 | [**revokeAdAccountUserInvitationWithHttpInfo**](AdAccountsApi.md#revokeAdAccountUserInvitationWithHttpInfo) | **DELETE** /v1/ads/accounts/user-invitations | Revoke a user access invitation |
+| [**setManagedAdAccountMonthlyCap**](AdAccountsApi.md#setManagedAdAccountMonthlyCap) | **PUT** /v1/ads/accounts/{accountId}/monthly-cap | Set the monthly cap of an ad account by Zernio |
+| [**setManagedAdAccountMonthlyCapWithHttpInfo**](AdAccountsApi.md#setManagedAdAccountMonthlyCapWithHttpInfo) | **PUT** /v1/ads/accounts/{accountId}/monthly-cap | Set the monthly cap of an ad account by Zernio |
 | [**setUpAdAccountBilling**](AdAccountsApi.md#setUpAdAccountBilling) | **POST** /v1/ads/accounts/billing | Set up ad account billing (monthly invoicing) |
 | [**setUpAdAccountBillingWithHttpInfo**](AdAccountsApi.md#setUpAdAccountBillingWithHttpInfo) | **POST** /v1/ads/accounts/billing | Set up ad account billing (monthly invoicing) |
+| [**startManagedMerchantCenter**](AdAccountsApi.md#startManagedMerchantCenter) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/merchant-center | Set up Merchant Center for a Google ad account by Zernio |
+| [**startManagedMerchantCenterWithHttpInfo**](AdAccountsApi.md#startManagedMerchantCenterWithHttpInfo) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/merchant-center | Set up Merchant Center for a Google ad account by Zernio |
+| [**stopManagedAdAccountSpend**](AdAccountsApi.md#stopManagedAdAccountSpend) | **POST** /v1/ads/accounts/{accountId}/stop-spend | Stop all ad spend on an ad account by Zernio |
+| [**stopManagedAdAccountSpendWithHttpInfo**](AdAccountsApi.md#stopManagedAdAccountSpendWithHttpInfo) | **POST** /v1/ads/accounts/{accountId}/stop-spend | Stop all ad spend on an ad account by Zernio |
 | [**updateAccountCallAssets**](AdAccountsApi.md#updateAccountCallAssets) | **PUT** /v1/ads/accounts/call-assets | Update account call assets |
 | [**updateAccountCallAssetsWithHttpInfo**](AdAccountsApi.md#updateAccountCallAssetsWithHttpInfo) | **PUT** /v1/ads/accounts/call-assets | Update account call assets |
 | [**updateAccountCallouts**](AdAccountsApi.md#updateAccountCallouts) | **PUT** /v1/ads/accounts/callouts | Update account callouts |
@@ -152,8 +208,12 @@ All URIs are relative to *https://zernio.com/api*
 | [**updateAdLabelWithHttpInfo**](AdAccountsApi.md#updateAdLabelWithHttpInfo) | **PATCH** /v1/ads/labels/{labelId} | Update a Google Ads label |
 | [**updateAdNegativeKeywordList**](AdAccountsApi.md#updateAdNegativeKeywordList) | **PUT** /v1/ads/accounts/negative-keyword-lists/{listId} | Rename a negative keyword list |
 | [**updateAdNegativeKeywordListWithHttpInfo**](AdAccountsApi.md#updateAdNegativeKeywordListWithHttpInfo) | **PUT** /v1/ads/accounts/negative-keyword-lists/{listId} | Rename a negative keyword list |
+| [**updateManagedAdsEnrollment**](AdAccountsApi.md#updateManagedAdsEnrollment) | **PATCH** /v1/ads/managed/enrollment | Add verification details to the application |
+| [**updateManagedAdsEnrollmentWithHttpInfo**](AdAccountsApi.md#updateManagedAdsEnrollmentWithHttpInfo) | **PATCH** /v1/ads/managed/enrollment | Add verification details to the application |
 | [**updateValueRuleSet**](AdAccountsApi.md#updateValueRuleSet) | **PUT** /v1/ads/value-rule-sets/{valueRuleSetId} | Replace a value rule set |
 | [**updateValueRuleSetWithHttpInfo**](AdAccountsApi.md#updateValueRuleSetWithHttpInfo) | **PUT** /v1/ads/value-rule-sets/{valueRuleSetId} | Replace a value rule set |
+| [**verifyManagedAdsContactEmail**](AdAccountsApi.md#verifyManagedAdsContactEmail) | **POST** /v1/ads/managed/enrollment/verify-email | Confirm the application&#39;s contact email |
+| [**verifyManagedAdsContactEmailWithHttpInfo**](AdAccountsApi.md#verifyManagedAdsContactEmailWithHttpInfo) | **POST** /v1/ads/managed/enrollment/verify-email | Confirm the application&#39;s contact email |
 | [**withdrawAdAccountUserInvitationApproval**](AdAccountsApi.md#withdrawAdAccountUserInvitationApproval) | **DELETE** /v1/ads/accounts/user-invitations/pending-approvals | Withdraw an invitation awaiting multi-party approval |
 | [**withdrawAdAccountUserInvitationApprovalWithHttpInfo**](AdAccountsApi.md#withdrawAdAccountUserInvitationApprovalWithHttpInfo) | **DELETE** /v1/ads/accounts/user-invitations/pending-approvals | Withdraw an invitation awaiting multi-party approval |
 
@@ -791,6 +851,152 @@ ApiResponse<[**AddAccountStructuredSnippets201Response**](AddAccountStructuredSn
 | **501** | Only supported on Google Ads. |  -  |
 
 
+## askManagedAdsOwner
+
+> AskManagedAdsOwner200Response askManagedAdsOwner()
+
+Ask an owner to finish the application
+
+Emails the workspace&#39;s owner and billing admins a link to finish the application for ad accounts by Zernio, which needs someone who manages billing. Any member may ask (not with a profile-scoped key). &#x60;asked&#x60; is the number of emails sent; a person asked in the last day is skipped.  ### Errors  - 409 &#x60;invalid_resource_state&#x60;: the application is already submitted or approved, or nobody else could be asked (you manage billing, so finish it yourself). - 429 &#x60;rate_limited&#x60;: once an hour per workspace.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        try {
+            AskManagedAdsOwner200Response result = apiInstance.askManagedAdsOwner();
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#askManagedAdsOwner");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**AskManagedAdsOwner200Response**](AskManagedAdsOwner200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The emails were sent |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60;: a profile-scoped key. |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: already submitted or approved, or nobody else to ask. |  -  |
+| **429** | Code &#x60;rate_limited&#x60;: the workspace&#39;s owners were asked less than an hour ago. |  -  |
+
+## askManagedAdsOwnerWithHttpInfo
+
+> ApiResponse<AskManagedAdsOwner200Response> askManagedAdsOwner askManagedAdsOwnerWithHttpInfo()
+
+Ask an owner to finish the application
+
+Emails the workspace&#39;s owner and billing admins a link to finish the application for ad accounts by Zernio, which needs someone who manages billing. Any member may ask (not with a profile-scoped key). &#x60;asked&#x60; is the number of emails sent; a person asked in the last day is skipped.  ### Errors  - 409 &#x60;invalid_resource_state&#x60;: the application is already submitted or approved, or nobody else could be asked (you manage billing, so finish it yourself). - 429 &#x60;rate_limited&#x60;: once an hour per workspace.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        try {
+            ApiResponse<AskManagedAdsOwner200Response> response = apiInstance.askManagedAdsOwnerWithHttpInfo();
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#askManagedAdsOwner");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+ApiResponse<[**AskManagedAdsOwner200Response**](AskManagedAdsOwner200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The emails were sent |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60;: a profile-scoped key. |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: already submitted or approved, or nobody else to ask. |  -  |
+| **429** | Code &#x60;rate_limited&#x60;: the workspace&#39;s owners were asked less than an hour ago. |  -  |
+
+
 ## assignAdAccountUser
 
 > AssignAdAccountUser201Response assignAdAccountUser(assignAdAccountUserRequest)
@@ -1265,6 +1471,794 @@ ApiResponse<[**AttachAdLabel200Response**](AttachAdLabel200Response.md)>
 | **404** | Label not found on this customer, or account unavailable |  -  |
 | **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
 | **501** | Only available on Google Ads accounts |  -  |
+
+
+## changeManagedAdsContactEmail
+
+> UpdateManagedAdsEnrollment200Response changeManagedAdsContactEmail(changeManagedAdsContactEmailRequest)
+
+Change the application&#39;s contact email
+
+Changes the contact email of an application still waiting for its email to be confirmed, and sends a new code to it.  The new email must be on the website&#39;s domain, or be your own verified login (which confirms it at once). Shares the resend limit: once a minute, 5 emails per application.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;contactEmail&#x60;: not on the website&#39;s domain, or already the contact email (ask for a new code instead). - 409 &#x60;invalid_resource_state&#x60;: the application is not waiting for its email to be confirmed. - 429 &#x60;rate_limited&#x60;: wait a minute, or the 5 emails are used up.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        ChangeManagedAdsContactEmailRequest changeManagedAdsContactEmailRequest = new ChangeManagedAdsContactEmailRequest(); // ChangeManagedAdsContactEmailRequest | 
+        try {
+            UpdateManagedAdsEnrollment200Response result = apiInstance.changeManagedAdsContactEmail(changeManagedAdsContactEmailRequest);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#changeManagedAdsContactEmail");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **changeManagedAdsContactEmailRequest** | [**ChangeManagedAdsContactEmailRequest**](ChangeManagedAdsContactEmailRequest.md)|  | |
+
+### Return type
+
+[**UpdateManagedAdsEnrollment200Response**](UpdateManagedAdsEnrollment200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The application with the new contact email |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60; for a profile-scoped key or a caller without access to every profile, &#x60;workspace_billing_forbidden&#x60; for a role that does not manage the workspace&#39;s billing (only an owner or billing admin does). |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: the application is not waiting for its email to be confirmed, or it changed meanwhile. |  -  |
+| **429** | Code &#x60;rate_limited&#x60;: wait a minute, or the 5 emails per application are used up. |  -  |
+
+## changeManagedAdsContactEmailWithHttpInfo
+
+> ApiResponse<UpdateManagedAdsEnrollment200Response> changeManagedAdsContactEmail changeManagedAdsContactEmailWithHttpInfo(changeManagedAdsContactEmailRequest)
+
+Change the application&#39;s contact email
+
+Changes the contact email of an application still waiting for its email to be confirmed, and sends a new code to it.  The new email must be on the website&#39;s domain, or be your own verified login (which confirms it at once). Shares the resend limit: once a minute, 5 emails per application.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;contactEmail&#x60;: not on the website&#39;s domain, or already the contact email (ask for a new code instead). - 409 &#x60;invalid_resource_state&#x60;: the application is not waiting for its email to be confirmed. - 429 &#x60;rate_limited&#x60;: wait a minute, or the 5 emails are used up.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        ChangeManagedAdsContactEmailRequest changeManagedAdsContactEmailRequest = new ChangeManagedAdsContactEmailRequest(); // ChangeManagedAdsContactEmailRequest | 
+        try {
+            ApiResponse<UpdateManagedAdsEnrollment200Response> response = apiInstance.changeManagedAdsContactEmailWithHttpInfo(changeManagedAdsContactEmailRequest);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#changeManagedAdsContactEmail");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **changeManagedAdsContactEmailRequest** | [**ChangeManagedAdsContactEmailRequest**](ChangeManagedAdsContactEmailRequest.md)|  | |
+
+### Return type
+
+ApiResponse<[**UpdateManagedAdsEnrollment200Response**](UpdateManagedAdsEnrollment200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The application with the new contact email |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60; for a profile-scoped key or a caller without access to every profile, &#x60;workspace_billing_forbidden&#x60; for a role that does not manage the workspace&#39;s billing (only an owner or billing admin does). |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: the application is not waiting for its email to be confirmed, or it changed meanwhile. |  -  |
+| **429** | Code &#x60;rate_limited&#x60;: wait a minute, or the 5 emails per application are used up. |  -  |
+
+
+## checkManagedAdAccountPage
+
+> ConnectManagedAdAccountPage200Response checkManagedAdAccountPage(platform, managedAdAccountId)
+
+Re-check the Page step now
+
+Runs a pending Page share again now, after a Facebook reconnect or an approval in Business Settings, instead of waiting for the 15-minute re-check.  - 429 &#x60;rate_limited&#x60;: Zernio checked this Page a moment ago. Try again in a minute.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String platform = "metaads"; // String | 
+        String managedAdAccountId = "managedAdAccountId_example"; // String | The ad account by Zernio's id.
+        try {
+            ConnectManagedAdAccountPage200Response result = apiInstance.checkManagedAdAccountPage(platform, managedAdAccountId);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#checkManagedAdAccountPage");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **platform** | **String**|  | [enum: metaads] |
+| **managedAdAccountId** | **String**| The ad account by Zernio&#39;s id. | |
+
+### Return type
+
+[**ConnectManagedAdAccountPage200Response**](ConnectManagedAdAccountPage200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The Page step |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60;: the caller does not manage the workspace&#39;s billing, lacks access to every profile, or uses a profile-scoped key. |  -  |
+| **404** | Resource not found |  -  |
+| **429** | Code &#x60;rate_limited&#x60;: checked a moment ago. |  -  |
+
+## checkManagedAdAccountPageWithHttpInfo
+
+> ApiResponse<ConnectManagedAdAccountPage200Response> checkManagedAdAccountPage checkManagedAdAccountPageWithHttpInfo(platform, managedAdAccountId)
+
+Re-check the Page step now
+
+Runs a pending Page share again now, after a Facebook reconnect or an approval in Business Settings, instead of waiting for the 15-minute re-check.  - 429 &#x60;rate_limited&#x60;: Zernio checked this Page a moment ago. Try again in a minute.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String platform = "metaads"; // String | 
+        String managedAdAccountId = "managedAdAccountId_example"; // String | The ad account by Zernio's id.
+        try {
+            ApiResponse<ConnectManagedAdAccountPage200Response> response = apiInstance.checkManagedAdAccountPageWithHttpInfo(platform, managedAdAccountId);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#checkManagedAdAccountPage");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **platform** | **String**|  | [enum: metaads] |
+| **managedAdAccountId** | **String**| The ad account by Zernio&#39;s id. | |
+
+### Return type
+
+ApiResponse<[**ConnectManagedAdAccountPage200Response**](ConnectManagedAdAccountPage200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The Page step |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60;: the caller does not manage the workspace&#39;s billing, lacks access to every profile, or uses a profile-scoped key. |  -  |
+| **404** | Resource not found |  -  |
+| **429** | Code &#x60;rate_limited&#x60;: checked a moment ago. |  -  |
+
+
+## checkManagedMerchantCenter
+
+> StartManagedMerchantCenter200Response checkManagedMerchantCenter(platform, managedAdAccountId)
+
+Check the Merchant Center website now
+
+Checks the website now, after you added the meta tag or the DNS record, and finishes the Merchant Center setup as far as it can: verify, claim, product source, link to the ad account. &#x60;lastError&#x60; says what stopped it.  - 404 &#x60;resource_not_found&#x60;: the Merchant Center was not started yet.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String platform = "googleads"; // String | 
+        String managedAdAccountId = "managedAdAccountId_example"; // String | The ad account by Zernio's id.
+        try {
+            StartManagedMerchantCenter200Response result = apiInstance.checkManagedMerchantCenter(platform, managedAdAccountId);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#checkManagedMerchantCenter");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **platform** | **String**|  | [enum: googleads] |
+| **managedAdAccountId** | **String**| The ad account by Zernio&#39;s id. | |
+
+### Return type
+
+[**StartManagedMerchantCenter200Response**](StartManagedMerchantCenter200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The Merchant Center |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60;: the caller does not manage the workspace&#39;s billing, lacks access to every profile, or uses a profile-scoped key. |  -  |
+| **404** | Resource not found |  -  |
+
+## checkManagedMerchantCenterWithHttpInfo
+
+> ApiResponse<StartManagedMerchantCenter200Response> checkManagedMerchantCenter checkManagedMerchantCenterWithHttpInfo(platform, managedAdAccountId)
+
+Check the Merchant Center website now
+
+Checks the website now, after you added the meta tag or the DNS record, and finishes the Merchant Center setup as far as it can: verify, claim, product source, link to the ad account. &#x60;lastError&#x60; says what stopped it.  - 404 &#x60;resource_not_found&#x60;: the Merchant Center was not started yet.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String platform = "googleads"; // String | 
+        String managedAdAccountId = "managedAdAccountId_example"; // String | The ad account by Zernio's id.
+        try {
+            ApiResponse<StartManagedMerchantCenter200Response> response = apiInstance.checkManagedMerchantCenterWithHttpInfo(platform, managedAdAccountId);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#checkManagedMerchantCenter");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **platform** | **String**|  | [enum: googleads] |
+| **managedAdAccountId** | **String**| The ad account by Zernio&#39;s id. | |
+
+### Return type
+
+ApiResponse<[**StartManagedMerchantCenter200Response**](StartManagedMerchantCenter200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The Merchant Center |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60;: the caller does not manage the workspace&#39;s billing, lacks access to every profile, or uses a profile-scoped key. |  -  |
+| **404** | Resource not found |  -  |
+
+
+## closeManagedAdAccount
+
+> SetManagedAdAccountMonthlyCap200Response closeManagedAdAccount(accountId)
+
+Close an ad account by Zernio
+
+Closes an ad account by Zernio: ads stop now, spend the network reports late is charged for about 72 hours (&#x60;state: settling&#x60;, &#x60;settlesAt&#x60;), then the account closes. Unspent money stays in your balance. Repeating it answers the account as it stands.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;accountId&#x60;: not an ad account by Zernio. - 409 &#x60;invalid_resource_state&#x60;: the account is still being created. Close it once it is open.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String accountId = "accountId_example"; // String | The ads account id of the ad account by Zernio.
+        try {
+            SetManagedAdAccountMonthlyCap200Response result = apiInstance.closeManagedAdAccount(accountId);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#closeManagedAdAccount");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **accountId** | **String**| The ads account id of the ad account by Zernio. | |
+
+### Return type
+
+[**SetManagedAdAccountMonthlyCap200Response**](SetManagedAdAccountMonthlyCap200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The account |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60;: the caller does not manage the workspace&#39;s billing, lacks access to every profile, or uses a profile-scoped key. |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: the account is still being created. |  -  |
+
+## closeManagedAdAccountWithHttpInfo
+
+> ApiResponse<SetManagedAdAccountMonthlyCap200Response> closeManagedAdAccount closeManagedAdAccountWithHttpInfo(accountId)
+
+Close an ad account by Zernio
+
+Closes an ad account by Zernio: ads stop now, spend the network reports late is charged for about 72 hours (&#x60;state: settling&#x60;, &#x60;settlesAt&#x60;), then the account closes. Unspent money stays in your balance. Repeating it answers the account as it stands.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;accountId&#x60;: not an ad account by Zernio. - 409 &#x60;invalid_resource_state&#x60;: the account is still being created. Close it once it is open.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String accountId = "accountId_example"; // String | The ads account id of the ad account by Zernio.
+        try {
+            ApiResponse<SetManagedAdAccountMonthlyCap200Response> response = apiInstance.closeManagedAdAccountWithHttpInfo(accountId);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#closeManagedAdAccount");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **accountId** | **String**| The ads account id of the ad account by Zernio. | |
+
+### Return type
+
+ApiResponse<[**SetManagedAdAccountMonthlyCap200Response**](SetManagedAdAccountMonthlyCap200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The account |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60;: the caller does not manage the workspace&#39;s billing, lacks access to every profile, or uses a profile-scoped key. |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: the account is still being created. |  -  |
+
+
+## connectManagedAdAccountPage
+
+> ConnectManagedAdAccountPage200Response connectManagedAdAccountPage(platform, managedAdAccountId, connectManagedAdAccountPageRequest)
+
+Connect a Page to a Meta ad account by Zernio
+
+Shares your Facebook Page with Zernio&#39;s business portfolio through your own Facebook connection, so the account&#39;s ads can run as it.  &#x60;approved&#x60; at once when Meta allows it; otherwise &#x60;pending&#x60; with the one step left in &#x60;nextAction&#x60;. Zernio re-checks a pending share every 15 minutes. &#x60;pageId&#x60; defaults to the profile&#39;s only connected Page.  ### Errors  - 400 &#x60;missing_required_field&#x60; on &#x60;pageId&#x60;: more than one Page is connected; name one. - 409 &#x60;invalid_resource_state&#x60;: the account is still opening or no longer delivers, it already runs ads as another Page or was opened for one (&#x60;endAdvertiserId&#x60;), or Zernio asked for another Page less than a day ago. - 422 &#x60;linked_account_required&#x60;: the Page is not connected (Facebook, or Instagram through Facebook Login) on the account&#39;s profile. &#x60;details.candidates&#x60; lists the Pages that are.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String platform = "metaads"; // String | 
+        String managedAdAccountId = "managedAdAccountId_example"; // String | The ad account by Zernio's id.
+        ConnectManagedAdAccountPageRequest connectManagedAdAccountPageRequest = new ConnectManagedAdAccountPageRequest(); // ConnectManagedAdAccountPageRequest | 
+        try {
+            ConnectManagedAdAccountPage200Response result = apiInstance.connectManagedAdAccountPage(platform, managedAdAccountId, connectManagedAdAccountPageRequest);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#connectManagedAdAccountPage");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **platform** | **String**|  | [enum: metaads] |
+| **managedAdAccountId** | **String**| The ad account by Zernio&#39;s id. | |
+| **connectManagedAdAccountPageRequest** | [**ConnectManagedAdAccountPageRequest**](ConnectManagedAdAccountPageRequest.md)|  | [optional] |
+
+### Return type
+
+[**ConnectManagedAdAccountPage200Response**](ConnectManagedAdAccountPage200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The Page step |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60;: the caller does not manage the workspace&#39;s billing, lacks access to every profile, or uses a profile-scoped key. |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: the account is still opening or no longer delivers, or another Page is set or was asked for. |  -  |
+| **422** | Code &#x60;linked_account_required&#x60;: the Page is not connected on the account&#39;s profile. |  -  |
+
+## connectManagedAdAccountPageWithHttpInfo
+
+> ApiResponse<ConnectManagedAdAccountPage200Response> connectManagedAdAccountPage connectManagedAdAccountPageWithHttpInfo(platform, managedAdAccountId, connectManagedAdAccountPageRequest)
+
+Connect a Page to a Meta ad account by Zernio
+
+Shares your Facebook Page with Zernio&#39;s business portfolio through your own Facebook connection, so the account&#39;s ads can run as it.  &#x60;approved&#x60; at once when Meta allows it; otherwise &#x60;pending&#x60; with the one step left in &#x60;nextAction&#x60;. Zernio re-checks a pending share every 15 minutes. &#x60;pageId&#x60; defaults to the profile&#39;s only connected Page.  ### Errors  - 400 &#x60;missing_required_field&#x60; on &#x60;pageId&#x60;: more than one Page is connected; name one. - 409 &#x60;invalid_resource_state&#x60;: the account is still opening or no longer delivers, it already runs ads as another Page or was opened for one (&#x60;endAdvertiserId&#x60;), or Zernio asked for another Page less than a day ago. - 422 &#x60;linked_account_required&#x60;: the Page is not connected (Facebook, or Instagram through Facebook Login) on the account&#39;s profile. &#x60;details.candidates&#x60; lists the Pages that are.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String platform = "metaads"; // String | 
+        String managedAdAccountId = "managedAdAccountId_example"; // String | The ad account by Zernio's id.
+        ConnectManagedAdAccountPageRequest connectManagedAdAccountPageRequest = new ConnectManagedAdAccountPageRequest(); // ConnectManagedAdAccountPageRequest | 
+        try {
+            ApiResponse<ConnectManagedAdAccountPage200Response> response = apiInstance.connectManagedAdAccountPageWithHttpInfo(platform, managedAdAccountId, connectManagedAdAccountPageRequest);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#connectManagedAdAccountPage");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **platform** | **String**|  | [enum: metaads] |
+| **managedAdAccountId** | **String**| The ad account by Zernio&#39;s id. | |
+| **connectManagedAdAccountPageRequest** | [**ConnectManagedAdAccountPageRequest**](ConnectManagedAdAccountPageRequest.md)|  | [optional] |
+
+### Return type
+
+ApiResponse<[**ConnectManagedAdAccountPage200Response**](ConnectManagedAdAccountPage200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The Page step |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60;: the caller does not manage the workspace&#39;s billing, lacks access to every profile, or uses a profile-scoped key. |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: the account is still opening or no longer delivers, or another Page is set or was asked for. |  -  |
+| **422** | Code &#x60;linked_account_required&#x60;: the Page is not connected on the account&#39;s profile. |  -  |
 
 
 ## createAdAccount
@@ -2071,6 +3065,478 @@ ApiResponse<[**CreateHighDemandPeriod201Response**](CreateHighDemandPeriod201Res
 | **501** | Only supported on Meta (facebook/instagram) |  -  |
 
 
+## createManagedAdAccountPagePortfolio
+
+> ConnectManagedAdAccountPage200Response createManagedAdAccountPagePortfolio(platform, managedAdAccountId, createManagedAdAccountPagePortfolioRequest)
+
+Create a business portfolio for the Page
+
+For a Page outside any business portfolio (&#x60;nextAction.type: create_business_portfolio&#x60;): Zernio creates a portfolio with your own Facebook connection, named after the Page unless &#x60;name&#x60; says otherwise, adds the Page to it and shares it. Meta keeps the portfolio permanently, so send &#x60;consent: true&#x60; only after the person agreed to &#x60;nextAction.consent&#x60;.  - 409 &#x60;invalid_resource_state&#x60;: the Page is not waiting for a business portfolio, your Facebook connection lacks the &#x60;business_management&#x60; permission (reconnect it), or you do not have full control of the Page.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String platform = "metaads"; // String | 
+        String managedAdAccountId = "managedAdAccountId_example"; // String | The ad account by Zernio's id.
+        CreateManagedAdAccountPagePortfolioRequest createManagedAdAccountPagePortfolioRequest = new CreateManagedAdAccountPagePortfolioRequest(); // CreateManagedAdAccountPagePortfolioRequest | 
+        try {
+            ConnectManagedAdAccountPage200Response result = apiInstance.createManagedAdAccountPagePortfolio(platform, managedAdAccountId, createManagedAdAccountPagePortfolioRequest);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#createManagedAdAccountPagePortfolio");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **platform** | **String**|  | [enum: metaads] |
+| **managedAdAccountId** | **String**| The ad account by Zernio&#39;s id. | |
+| **createManagedAdAccountPagePortfolioRequest** | [**CreateManagedAdAccountPagePortfolioRequest**](CreateManagedAdAccountPagePortfolioRequest.md)|  | |
+
+### Return type
+
+[**ConnectManagedAdAccountPage200Response**](ConnectManagedAdAccountPage200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The Page step |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60;: the caller does not manage the workspace&#39;s billing, lacks access to every profile, or uses a profile-scoped key. |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: no portfolio is needed, Facebook must be reconnected, or you lack full control of the Page. |  -  |
+
+## createManagedAdAccountPagePortfolioWithHttpInfo
+
+> ApiResponse<ConnectManagedAdAccountPage200Response> createManagedAdAccountPagePortfolio createManagedAdAccountPagePortfolioWithHttpInfo(platform, managedAdAccountId, createManagedAdAccountPagePortfolioRequest)
+
+Create a business portfolio for the Page
+
+For a Page outside any business portfolio (&#x60;nextAction.type: create_business_portfolio&#x60;): Zernio creates a portfolio with your own Facebook connection, named after the Page unless &#x60;name&#x60; says otherwise, adds the Page to it and shares it. Meta keeps the portfolio permanently, so send &#x60;consent: true&#x60; only after the person agreed to &#x60;nextAction.consent&#x60;.  - 409 &#x60;invalid_resource_state&#x60;: the Page is not waiting for a business portfolio, your Facebook connection lacks the &#x60;business_management&#x60; permission (reconnect it), or you do not have full control of the Page.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String platform = "metaads"; // String | 
+        String managedAdAccountId = "managedAdAccountId_example"; // String | The ad account by Zernio's id.
+        CreateManagedAdAccountPagePortfolioRequest createManagedAdAccountPagePortfolioRequest = new CreateManagedAdAccountPagePortfolioRequest(); // CreateManagedAdAccountPagePortfolioRequest | 
+        try {
+            ApiResponse<ConnectManagedAdAccountPage200Response> response = apiInstance.createManagedAdAccountPagePortfolioWithHttpInfo(platform, managedAdAccountId, createManagedAdAccountPagePortfolioRequest);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#createManagedAdAccountPagePortfolio");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **platform** | **String**|  | [enum: metaads] |
+| **managedAdAccountId** | **String**| The ad account by Zernio&#39;s id. | |
+| **createManagedAdAccountPagePortfolioRequest** | [**CreateManagedAdAccountPagePortfolioRequest**](CreateManagedAdAccountPagePortfolioRequest.md)|  | |
+
+### Return type
+
+ApiResponse<[**ConnectManagedAdAccountPage200Response**](ConnectManagedAdAccountPage200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The Page step |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60;: the caller does not manage the workspace&#39;s billing, lacks access to every profile, or uses a profile-scoped key. |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: no portfolio is needed, Facebook must be reconnected, or you lack full control of the Page. |  -  |
+
+
+## createManagedAdsDocumentUpload
+
+> CreateManagedAdsDocumentUpload201Response createManagedAdsDocumentUpload(createManagedAdsDocumentUploadRequest)
+
+Get an upload link for a verification document
+
+A 15-minute upload link for a document Google&#39;s advertiser verification asks for (a &#x60;googleVerifications&#x60; entry is &#x60;documents_needed&#x60;): the representative&#39;s photo ID or the company registration document, as a PDF, JPEG or PNG of up to 10 MB.  PUT the file to &#x60;uploadUrl&#x60; with exactly &#x60;contentType&#x60;, then send &#x60;documentKey&#x60; as &#x60;representativeIdDocumentKey&#x60; or &#x60;registrationDocumentKey&#x60; to &#x60;PATCH /v1/ads/managed/enrollment&#x60;. Only Zernio staff can read the file. An upload never attached expires after 7 days.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        CreateManagedAdsDocumentUploadRequest createManagedAdsDocumentUploadRequest = new CreateManagedAdsDocumentUploadRequest(); // CreateManagedAdsDocumentUploadRequest | 
+        try {
+            CreateManagedAdsDocumentUpload201Response result = apiInstance.createManagedAdsDocumentUpload(createManagedAdsDocumentUploadRequest);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#createManagedAdsDocumentUpload");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **createManagedAdsDocumentUploadRequest** | [**CreateManagedAdsDocumentUploadRequest**](CreateManagedAdsDocumentUploadRequest.md)|  | |
+
+### Return type
+
+[**CreateManagedAdsDocumentUpload201Response**](CreateManagedAdsDocumentUpload201Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | The upload link |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60; for a profile-scoped key or a caller without access to every profile, &#x60;workspace_billing_forbidden&#x60; for a role that does not manage the workspace&#39;s billing (only an owner or billing admin does). |  -  |
+| **404** | Resource not found |  -  |
+
+## createManagedAdsDocumentUploadWithHttpInfo
+
+> ApiResponse<CreateManagedAdsDocumentUpload201Response> createManagedAdsDocumentUpload createManagedAdsDocumentUploadWithHttpInfo(createManagedAdsDocumentUploadRequest)
+
+Get an upload link for a verification document
+
+A 15-minute upload link for a document Google&#39;s advertiser verification asks for (a &#x60;googleVerifications&#x60; entry is &#x60;documents_needed&#x60;): the representative&#39;s photo ID or the company registration document, as a PDF, JPEG or PNG of up to 10 MB.  PUT the file to &#x60;uploadUrl&#x60; with exactly &#x60;contentType&#x60;, then send &#x60;documentKey&#x60; as &#x60;representativeIdDocumentKey&#x60; or &#x60;registrationDocumentKey&#x60; to &#x60;PATCH /v1/ads/managed/enrollment&#x60;. Only Zernio staff can read the file. An upload never attached expires after 7 days.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        CreateManagedAdsDocumentUploadRequest createManagedAdsDocumentUploadRequest = new CreateManagedAdsDocumentUploadRequest(); // CreateManagedAdsDocumentUploadRequest | 
+        try {
+            ApiResponse<CreateManagedAdsDocumentUpload201Response> response = apiInstance.createManagedAdsDocumentUploadWithHttpInfo(createManagedAdsDocumentUploadRequest);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#createManagedAdsDocumentUpload");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **createManagedAdsDocumentUploadRequest** | [**CreateManagedAdsDocumentUploadRequest**](CreateManagedAdsDocumentUploadRequest.md)|  | |
+
+### Return type
+
+ApiResponse<[**CreateManagedAdsDocumentUpload201Response**](CreateManagedAdsDocumentUpload201Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | The upload link |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60; for a profile-scoped key or a caller without access to every profile, &#x60;workspace_billing_forbidden&#x60; for a role that does not manage the workspace&#39;s billing (only an owner or billing admin does). |  -  |
+| **404** | Resource not found |  -  |
+
+
+## createManagedAdsEnrollment
+
+> CreateManagedAdsEnrollment201Response createManagedAdsEnrollment(createManagedAdsEnrollmentRequest)
+
+Apply for ad accounts by Zernio
+
+Applies for ad accounts by Zernio: Meta and Google ad accounts Zernio opens and pays for, funded from your balance, with a fee on media spend (&#x60;feeBps&#x60;). One live application per workspace.  Unless the contact email is your own verified login, a 6-digit code is emailed to &#x60;contactEmail&#x60; and the application waits (&#x60;status: awaiting_email_verification&#x60;) until you send it to &#x60;POST /v1/ads/managed/enrollment/verify-email&#x60;.  The contact email must be on the website&#39;s domain to approve automatically. A clean application (tax id confirmed, contact email proven, unrestricted industry) is approved at once; any other waits for Zernio&#39;s review (&#x60;pending&#x60;).  Ad accounts by Zernio are paid from the usage balance, so the workspace must be on usage-based billing. Send &#x60;switchBilling: true&#x60; to switch a per-seat workspace in the same request, with the rules and permission of &#x60;POST /v1/billing/upgrade-to-metronome&#x60;.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;industry&#x60;: a restricted industry (crypto, gambling, finance, health, weight loss, political, dating, adult, weapons, tobacco). Connect your own ad account instead. - 402 &#x60;payment_method_required&#x60;: &#x60;switchBilling&#x60; needs a card first. Nothing changed; &#x60;details.switch&#x60; and &#x60;details.pricing&#x60; say so. - 409 &#x60;invalid_resource_state&#x60;: the workspace already applied or is approved. - 409 &#x60;usage_billing_required&#x60;: the workspace pays per seat and &#x60;switchBilling&#x60; was not sent. &#x60;details.pricing&#x60; compares the plan with usage-based billing.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        CreateManagedAdsEnrollmentRequest createManagedAdsEnrollmentRequest = new CreateManagedAdsEnrollmentRequest(); // CreateManagedAdsEnrollmentRequest | 
+        try {
+            CreateManagedAdsEnrollment201Response result = apiInstance.createManagedAdsEnrollment(createManagedAdsEnrollmentRequest);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#createManagedAdsEnrollment");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **createManagedAdsEnrollmentRequest** | [**CreateManagedAdsEnrollmentRequest**](CreateManagedAdsEnrollmentRequest.md)|  | |
+
+### Return type
+
+[**CreateManagedAdsEnrollment201Response**](CreateManagedAdsEnrollment201Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | The application was stored |  -  |
+| **202** | With &#x60;switchBilling: true&#x60;: the switch to usage-based billing is scheduled (&#x60;scheduled&#x60;, at &#x60;migratesAt&#x60;) or being set up (&#x60;pending&#x60;). The application was not stored: apply again once billing is active. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **402** | Code &#x60;payment_method_required&#x60;: switching to usage-based billing needs a card. Add it in Billing, then apply again. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60; for a profile-scoped key or a caller without access to every profile, &#x60;workspace_billing_forbidden&#x60; for a role that does not manage the workspace&#39;s billing (only an owner or billing admin does). |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Already applied or approved (&#x60;invalid_resource_state&#x60;), or the workspace pays per seat (&#x60;usage_billing_required&#x60;, with &#x60;details.pricing&#x60;). |  -  |
+
+## createManagedAdsEnrollmentWithHttpInfo
+
+> ApiResponse<CreateManagedAdsEnrollment201Response> createManagedAdsEnrollment createManagedAdsEnrollmentWithHttpInfo(createManagedAdsEnrollmentRequest)
+
+Apply for ad accounts by Zernio
+
+Applies for ad accounts by Zernio: Meta and Google ad accounts Zernio opens and pays for, funded from your balance, with a fee on media spend (&#x60;feeBps&#x60;). One live application per workspace.  Unless the contact email is your own verified login, a 6-digit code is emailed to &#x60;contactEmail&#x60; and the application waits (&#x60;status: awaiting_email_verification&#x60;) until you send it to &#x60;POST /v1/ads/managed/enrollment/verify-email&#x60;.  The contact email must be on the website&#39;s domain to approve automatically. A clean application (tax id confirmed, contact email proven, unrestricted industry) is approved at once; any other waits for Zernio&#39;s review (&#x60;pending&#x60;).  Ad accounts by Zernio are paid from the usage balance, so the workspace must be on usage-based billing. Send &#x60;switchBilling: true&#x60; to switch a per-seat workspace in the same request, with the rules and permission of &#x60;POST /v1/billing/upgrade-to-metronome&#x60;.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;industry&#x60;: a restricted industry (crypto, gambling, finance, health, weight loss, political, dating, adult, weapons, tobacco). Connect your own ad account instead. - 402 &#x60;payment_method_required&#x60;: &#x60;switchBilling&#x60; needs a card first. Nothing changed; &#x60;details.switch&#x60; and &#x60;details.pricing&#x60; say so. - 409 &#x60;invalid_resource_state&#x60;: the workspace already applied or is approved. - 409 &#x60;usage_billing_required&#x60;: the workspace pays per seat and &#x60;switchBilling&#x60; was not sent. &#x60;details.pricing&#x60; compares the plan with usage-based billing.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        CreateManagedAdsEnrollmentRequest createManagedAdsEnrollmentRequest = new CreateManagedAdsEnrollmentRequest(); // CreateManagedAdsEnrollmentRequest | 
+        try {
+            ApiResponse<CreateManagedAdsEnrollment201Response> response = apiInstance.createManagedAdsEnrollmentWithHttpInfo(createManagedAdsEnrollmentRequest);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#createManagedAdsEnrollment");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **createManagedAdsEnrollmentRequest** | [**CreateManagedAdsEnrollmentRequest**](CreateManagedAdsEnrollmentRequest.md)|  | |
+
+### Return type
+
+ApiResponse<[**CreateManagedAdsEnrollment201Response**](CreateManagedAdsEnrollment201Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | The application was stored |  -  |
+| **202** | With &#x60;switchBilling: true&#x60;: the switch to usage-based billing is scheduled (&#x60;scheduled&#x60;, at &#x60;migratesAt&#x60;) or being set up (&#x60;pending&#x60;). The application was not stored: apply again once billing is active. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **402** | Code &#x60;payment_method_required&#x60;: switching to usage-based billing needs a card. Add it in Billing, then apply again. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60; for a profile-scoped key or a caller without access to every profile, &#x60;workspace_billing_forbidden&#x60; for a role that does not manage the workspace&#39;s billing (only an owner or billing admin does). |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Already applied or approved (&#x60;invalid_resource_state&#x60;), or the workspace pays per seat (&#x60;usage_billing_required&#x60;, with &#x60;details.pricing&#x60;). |  -  |
+
+
 ## createValueRuleSet
 
 > CreateValueRuleSet201Response createValueRuleSet(createValueRuleSetRequest)
@@ -2225,6 +3691,174 @@ ApiResponse<[**CreateValueRuleSet201Response**](CreateValueRuleSet201Response.md
 | **400** | Invalid input, or Meta rejected the create (per-account rule-set cap, ineligible criteria, or an account that is not enabled for value rules) |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **501** | Only supported on Meta (facebook/instagram) |  -  |
+
+
+## createZernioManagedAdAccount
+
+> OpenedManagedAdAccount createZernioManagedAdAccount(platform, createZernioManagedAdAccountRequest, idempotencyKey)
+
+Open an ad account by Zernio
+
+\&quot;Create an ad account with Zernio\&quot;: opens a Meta or Google ad account that Zernio owns and pays for, in the profile, funded from your balance. USD only. Every call opens another account: send an &#x60;Idempotency-Key&#x60; to retry one safely.  - 201 &#x60;state: open&#x60;: the account is open. &#x60;account.accountId&#x60; is the ads account id to use with the other ads endpoints. - 202 &#x60;state: requested&#x60;: it opens on its own. &#x60;waitingFor&#x60; says why: &#x60;enrollment&#x60; (the workspace&#39;s application, &#x60;POST /v1/ads/managed/enrollment&#x60;, is not approved yet), &#x60;capacity&#x60; (the network has no room yet) or &#x60;provisioning&#x60; (being created, usually minutes). Follow it with &#x60;GET /v1/ads/budget&#x60; until its &#x60;state&#x60; is &#x60;open&#x60;.  On Meta, ads run as one of your Facebook Pages shared with Zernio&#39;s portfolio: &#x60;account.pageConnection&#x60; is that step (see &#x60;POST /v1/connect/metaads/zernio-managed/{managedAdAccountId}/page&#x60;).  ### Errors  - 404: the profile is not found, or the network is not offered. - 409 &#x60;usage_billing_required&#x60;: the workspace pays per seat; ad accounts by Zernio are paid from the usage balance. - 409: the profile has no workspace yet, or the workspace has no billing set up.  Answers 404 unless ad accounts by Zernio are enabled for the profile&#39;s workspace and the network (&#x60;platform&#x60;) is offered. Needs an owner or billing admin of the profile&#39;s workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String platform = "metaads"; // String | 
+        CreateZernioManagedAdAccountRequest createZernioManagedAdAccountRequest = new CreateZernioManagedAdAccountRequest(); // CreateZernioManagedAdAccountRequest | 
+        String idempotencyKey = "idempotencyKey_example"; // String | Optional client-generated unique key (e.g. a UUID) that makes retries safe.  - Same key + same body: replays the original response. - Same key + different body: 422. - Key still processing: 409.  A request cut off mid-handler (e.g. by a function timeout) can leave its key in progress, answering 409 until the key expires after 24 hours.  On the Ads create, boost and duplicate endpoints, a same-body retry runs again once the cut-off request started more than 15 minutes ago. 
+        try {
+            OpenedManagedAdAccount result = apiInstance.createZernioManagedAdAccount(platform, createZernioManagedAdAccountRequest, idempotencyKey);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#createZernioManagedAdAccount");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **platform** | **String**|  | [enum: metaads, googleads] |
+| **createZernioManagedAdAccountRequest** | [**CreateZernioManagedAdAccountRequest**](CreateZernioManagedAdAccountRequest.md)|  | |
+| **idempotencyKey** | **String**| Optional client-generated unique key (e.g. a UUID) that makes retries safe.  - Same key + same body: replays the original response. - Same key + different body: 422. - Key still processing: 409.  A request cut off mid-handler (e.g. by a function timeout) can leave its key in progress, answering 409 until the key expires after 24 hours.  On the Ads create, boost and duplicate endpoints, a same-body retry runs again once the cut-off request started more than 15 minutes ago.  | [optional] |
+
+### Return type
+
+[**OpenedManagedAdAccount**](OpenedManagedAdAccount.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | The account is open |  -  |
+| **202** | The account was requested and opens on its own |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60;: the caller does not manage the workspace&#39;s billing, lacks access to every profile, or uses a profile-scoped key or a connect token. |  -  |
+| **404** | Resource not found |  -  |
+| **409** | The workspace pays per seat (&#x60;usage_billing_required&#x60;, with &#x60;details.pricing&#x60;), the profile has no workspace or billing yet, or the same Idempotency-Key is still processing. |  -  |
+| **422** | Idempotency-Key reused with a different request |  -  |
+| **503** | Code &#x60;platform_disabled&#x60;: ad accounts by Zernio are not available on this network yet. |  -  |
+
+## createZernioManagedAdAccountWithHttpInfo
+
+> ApiResponse<OpenedManagedAdAccount> createZernioManagedAdAccount createZernioManagedAdAccountWithHttpInfo(platform, createZernioManagedAdAccountRequest, idempotencyKey)
+
+Open an ad account by Zernio
+
+\&quot;Create an ad account with Zernio\&quot;: opens a Meta or Google ad account that Zernio owns and pays for, in the profile, funded from your balance. USD only. Every call opens another account: send an &#x60;Idempotency-Key&#x60; to retry one safely.  - 201 &#x60;state: open&#x60;: the account is open. &#x60;account.accountId&#x60; is the ads account id to use with the other ads endpoints. - 202 &#x60;state: requested&#x60;: it opens on its own. &#x60;waitingFor&#x60; says why: &#x60;enrollment&#x60; (the workspace&#39;s application, &#x60;POST /v1/ads/managed/enrollment&#x60;, is not approved yet), &#x60;capacity&#x60; (the network has no room yet) or &#x60;provisioning&#x60; (being created, usually minutes). Follow it with &#x60;GET /v1/ads/budget&#x60; until its &#x60;state&#x60; is &#x60;open&#x60;.  On Meta, ads run as one of your Facebook Pages shared with Zernio&#39;s portfolio: &#x60;account.pageConnection&#x60; is that step (see &#x60;POST /v1/connect/metaads/zernio-managed/{managedAdAccountId}/page&#x60;).  ### Errors  - 404: the profile is not found, or the network is not offered. - 409 &#x60;usage_billing_required&#x60;: the workspace pays per seat; ad accounts by Zernio are paid from the usage balance. - 409: the profile has no workspace yet, or the workspace has no billing set up.  Answers 404 unless ad accounts by Zernio are enabled for the profile&#39;s workspace and the network (&#x60;platform&#x60;) is offered. Needs an owner or billing admin of the profile&#39;s workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String platform = "metaads"; // String | 
+        CreateZernioManagedAdAccountRequest createZernioManagedAdAccountRequest = new CreateZernioManagedAdAccountRequest(); // CreateZernioManagedAdAccountRequest | 
+        String idempotencyKey = "idempotencyKey_example"; // String | Optional client-generated unique key (e.g. a UUID) that makes retries safe.  - Same key + same body: replays the original response. - Same key + different body: 422. - Key still processing: 409.  A request cut off mid-handler (e.g. by a function timeout) can leave its key in progress, answering 409 until the key expires after 24 hours.  On the Ads create, boost and duplicate endpoints, a same-body retry runs again once the cut-off request started more than 15 minutes ago. 
+        try {
+            ApiResponse<OpenedManagedAdAccount> response = apiInstance.createZernioManagedAdAccountWithHttpInfo(platform, createZernioManagedAdAccountRequest, idempotencyKey);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#createZernioManagedAdAccount");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **platform** | **String**|  | [enum: metaads, googleads] |
+| **createZernioManagedAdAccountRequest** | [**CreateZernioManagedAdAccountRequest**](CreateZernioManagedAdAccountRequest.md)|  | |
+| **idempotencyKey** | **String**| Optional client-generated unique key (e.g. a UUID) that makes retries safe.  - Same key + same body: replays the original response. - Same key + different body: 422. - Key still processing: 409.  A request cut off mid-handler (e.g. by a function timeout) can leave its key in progress, answering 409 until the key expires after 24 hours.  On the Ads create, boost and duplicate endpoints, a same-body retry runs again once the cut-off request started more than 15 minutes ago.  | [optional] |
+
+### Return type
+
+ApiResponse<[**OpenedManagedAdAccount**](OpenedManagedAdAccount.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | The account is open |  -  |
+| **202** | The account was requested and opens on its own |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60;: the caller does not manage the workspace&#39;s billing, lacks access to every profile, or uses a profile-scoped key or a connect token. |  -  |
+| **404** | Resource not found |  -  |
+| **409** | The workspace pays per seat (&#x60;usage_billing_required&#x60;, with &#x60;details.pricing&#x60;), the profile has no workspace or billing yet, or the same Idempotency-Key is still processing. |  -  |
+| **422** | Idempotency-Key reused with a different request |  -  |
+| **503** | Code &#x60;platform_disabled&#x60;: ad accounts by Zernio are not available on this network yet. |  -  |
 
 
 ## deleteAdComment
@@ -2929,6 +4563,164 @@ ApiResponse<[**DetachAdLabel200Response**](DetachAdLabel200Response.md)>
 | **404** | Label not found on this customer, or account unavailable |  -  |
 | **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
 | **501** | Only available on Google Ads accounts |  -  |
+
+
+## disputeManagedAdReview
+
+> DisputeManagedAdReview200Response disputeManagedAdReview(adId, disputeManagedAdReviewRequest)
+
+Ask a person to review an ad
+
+\&quot;Ask a person to review\&quot;: once per ad that did not pass the Zernio check. Zernio checks it again, usually within 24 hours (&#x60;stage: staff_review&#x60;, &#x60;expectedBy&#x60;). Repeating it answers the review as it stands.  ### Errors  - 404 &#x60;resource_not_found&#x60;: no review of this ad in your workspace. - 409 &#x60;invalid_resource_state&#x60;: only an ad that did not pass (&#x60;status: rejected&#x60;) can be reviewed again.  Answers 404 unless ad accounts by Zernio are enabled for your workspace and Zernio&#39;s reviewers are on. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and a role that manages the workspace&#39;s billing. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String adId = "adId_example"; // String | The Zernio ad id.
+        DisputeManagedAdReviewRequest disputeManagedAdReviewRequest = new DisputeManagedAdReviewRequest(); // DisputeManagedAdReviewRequest | 
+        try {
+            DisputeManagedAdReview200Response result = apiInstance.disputeManagedAdReview(adId, disputeManagedAdReviewRequest);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#disputeManagedAdReview");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **adId** | **String**| The Zernio ad id. | |
+| **disputeManagedAdReviewRequest** | [**DisputeManagedAdReviewRequest**](DisputeManagedAdReviewRequest.md)|  | [optional] |
+
+### Return type
+
+[**DisputeManagedAdReview200Response**](DisputeManagedAdReview200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The review |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | A profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;ads&#x60; resource group, or a role that does not manage the workspace&#39;s billing (&#x60;workspace_billing_forbidden&#x60;). |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: the ad did not fail the check, or the review changed meanwhile. |  -  |
+
+## disputeManagedAdReviewWithHttpInfo
+
+> ApiResponse<DisputeManagedAdReview200Response> disputeManagedAdReview disputeManagedAdReviewWithHttpInfo(adId, disputeManagedAdReviewRequest)
+
+Ask a person to review an ad
+
+\&quot;Ask a person to review\&quot;: once per ad that did not pass the Zernio check. Zernio checks it again, usually within 24 hours (&#x60;stage: staff_review&#x60;, &#x60;expectedBy&#x60;). Repeating it answers the review as it stands.  ### Errors  - 404 &#x60;resource_not_found&#x60;: no review of this ad in your workspace. - 409 &#x60;invalid_resource_state&#x60;: only an ad that did not pass (&#x60;status: rejected&#x60;) can be reviewed again.  Answers 404 unless ad accounts by Zernio are enabled for your workspace and Zernio&#39;s reviewers are on. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and a role that manages the workspace&#39;s billing. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String adId = "adId_example"; // String | The Zernio ad id.
+        DisputeManagedAdReviewRequest disputeManagedAdReviewRequest = new DisputeManagedAdReviewRequest(); // DisputeManagedAdReviewRequest | 
+        try {
+            ApiResponse<DisputeManagedAdReview200Response> response = apiInstance.disputeManagedAdReviewWithHttpInfo(adId, disputeManagedAdReviewRequest);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#disputeManagedAdReview");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **adId** | **String**| The Zernio ad id. | |
+| **disputeManagedAdReviewRequest** | [**DisputeManagedAdReviewRequest**](DisputeManagedAdReviewRequest.md)|  | [optional] |
+
+### Return type
+
+ApiResponse<[**DisputeManagedAdReview200Response**](DisputeManagedAdReview200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The review |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | A profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;ads&#x60; resource group, or a role that does not manage the workspace&#39;s billing (&#x60;workspace_billing_forbidden&#x60;). |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: the ad did not fail the check, or the review changed meanwhile. |  -  |
 
 
 ## editAdNegativeKeywordListKeywords
@@ -3923,6 +5715,148 @@ ApiResponse<[**GetAdAccountLiveEntities200Response**](GetAdAccountLiveEntities20
 | **502** | The platform did not return the ad account or its currency (for example a deleted ad account). |  -  |
 
 
+## getAdBudget
+
+> GetAdBudget200Response getAdBudget()
+
+Get the ad budget of ad accounts by Zernio
+
+Your balance seen from ads: what ad accounts by Zernio spent today and this month, the Zernio fee, the days of spend the balance still covers, and each account with where it stands.  This is how to follow an account you opened with &#x60;POST /v1/connect/{platform}/zernio-managed&#x60;: poll it until the account&#39;s &#x60;state&#x60; is &#x60;open&#x60; (its &#x60;accountId&#x60; is then set), reading &#x60;waitingFor&#x60; and &#x60;message&#x60; while it is &#x60;requested&#x60;.  &#x60;accounts&#x60; lists only accounts in profiles you can see; the totals are the workspace&#39;s.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and a role that manages the workspace&#39;s billing. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        try {
+            GetAdBudget200Response result = apiInstance.getAdBudget();
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#getAdBudget");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**GetAdBudget200Response**](GetAdBudget200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The ad budget |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | A profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;money&#x60; resource group, or a role that does not manage the workspace&#39;s billing (&#x60;workspace_billing_forbidden&#x60;). |  -  |
+| **404** | Resource not found |  -  |
+
+## getAdBudgetWithHttpInfo
+
+> ApiResponse<GetAdBudget200Response> getAdBudget getAdBudgetWithHttpInfo()
+
+Get the ad budget of ad accounts by Zernio
+
+Your balance seen from ads: what ad accounts by Zernio spent today and this month, the Zernio fee, the days of spend the balance still covers, and each account with where it stands.  This is how to follow an account you opened with &#x60;POST /v1/connect/{platform}/zernio-managed&#x60;: poll it until the account&#39;s &#x60;state&#x60; is &#x60;open&#x60; (its &#x60;accountId&#x60; is then set), reading &#x60;waitingFor&#x60; and &#x60;message&#x60; while it is &#x60;requested&#x60;.  &#x60;accounts&#x60; lists only accounts in profiles you can see; the totals are the workspace&#39;s.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and a role that manages the workspace&#39;s billing. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        try {
+            ApiResponse<GetAdBudget200Response> response = apiInstance.getAdBudgetWithHttpInfo();
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#getAdBudget");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+ApiResponse<[**GetAdBudget200Response**](GetAdBudget200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The ad budget |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | A profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;money&#x60; resource group, or a role that does not manage the workspace&#39;s billing (&#x60;workspace_billing_forbidden&#x60;). |  -  |
+| **404** | Resource not found |  -  |
+
+
 ## getAdComments
 
 > GetAdComments200Response getAdComments(adId, placement, limit, since, until, cursor)
@@ -4271,6 +6205,168 @@ ApiResponse<[**GetAdNegativeKeywordList200Response**](GetAdNegativeKeywordList20
 | **422** | Google Ads connection is missing or unavailable. |  -  |
 | **429** | Google Ads operations budget or platform quota exhausted. |  -  |
 | **501** | Available only on Google Ads. |  -  |
+
+
+## getAdSpendStatement
+
+> GetAdSpendStatement200Response getAdSpendStatement(from, to, currency)
+
+Get the ad spend statement
+
+What ad accounts by Zernio charged to your balance over &#x60;[from, to)&#x60;, media spend and the Zernio fee itemized apart, per account and per day.  A day is &#x60;final&#x60; once the networks&#39; late reporting is in; until then a true-up may still adjust it. Not a tax invoice: VAT was invoiced on the top-ups that funded the balance.  With &#x60;currency: usd&#x60;, &#x60;owedCents&#x60; and &#x60;owedExplanation&#x60; say what the balance owes now.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs usage-based billing (403 &#x60;feature_not_available&#x60; otherwise), and a full-access key or a signed-in session (a profile-scoped key answers 403) with a role that manages the workspace&#39;s billing. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        OffsetDateTime from = OffsetDateTime.now(); // OffsetDateTime | Start, included (ISO 8601).
+        OffsetDateTime to = OffsetDateTime.now(); // OffsetDateTime | End, excluded (ISO 8601). After `from`.
+        String currency = "usd"; // String | 
+        try {
+            GetAdSpendStatement200Response result = apiInstance.getAdSpendStatement(from, to, currency);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#getAdSpendStatement");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **from** | **OffsetDateTime**| Start, included (ISO 8601). | |
+| **to** | **OffsetDateTime**| End, excluded (ISO 8601). After &#x60;from&#x60;. | |
+| **currency** | **String**|  | [optional] [default to usd] [enum: usd, eur] |
+
+### Return type
+
+[**GetAdSpendStatement200Response**](GetAdSpendStatement200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The statement |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **402** | Payment method or enterprise contract required: the authenticated account hit a billing gate before the connection could proceed. Switch on &#x60;reason&#x60; to render the right prompt:  - &#x60;free_tier_exceeded&#x60;: the team has connected more accounts than the free tier allows. Add a payment method to continue (billed per additional connected account). - &#x60;twitter_passthrough&#x60;: connecting an X account requires a card on file, even the 1st one, because X API calls are passed through per call. Prepaid-balance accounts never get it: they pay X calls from the balance. - &#x60;enterprise_required&#x60;: the team&#39;s enterprise contract sets a connected-account cap and it has been reached. Self-service teams have NO cap (the $1/account rate continues at any scale). The user already has a card on file; this gate is about contract terms. - &#x60;card_verification_required&#x60;: the card on file was flagged at add time (prepaid, or issued in a different country than the billing address). A one-time verification charge of &#x60;details.verification_amount_cents&#x60; (USD) is pending; it is credited to the team&#39;s usage balance, not a fee. - &#x60;workspace_billing_required&#x60;: the profile belongs to a workspace that has no billing set up yet. &#x60;details.workspace_id&#x60; names it; billing is set up for that workspace in the dashboard.  **What to do:** redirect the end-user to &#x60;dashboard_url&#x60;.  - &#x60;free_tier_exceeded&#x60;, &#x60;twitter_passthrough&#x60;, &#x60;card_verification_required&#x60;: it opens the Zernio billing page (the add-payment-method drawer, or the verification step). The request succeeds once the card is on file (or verified, or paid). - &#x60;enterprise_required&#x60;: it opens the enterprise contact form (not the billing tab), to adjust the contract&#39;s limit.  |  -  |
+| **403** | Not on usage-based billing (&#x60;feature_not_available&#x60;), a profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;money&#x60; resource group, or a role that does not manage the workspace&#39;s billing (&#x60;workspace_billing_forbidden&#x60;). |  -  |
+| **404** | Resource not found |  -  |
+
+## getAdSpendStatementWithHttpInfo
+
+> ApiResponse<GetAdSpendStatement200Response> getAdSpendStatement getAdSpendStatementWithHttpInfo(from, to, currency)
+
+Get the ad spend statement
+
+What ad accounts by Zernio charged to your balance over &#x60;[from, to)&#x60;, media spend and the Zernio fee itemized apart, per account and per day.  A day is &#x60;final&#x60; once the networks&#39; late reporting is in; until then a true-up may still adjust it. Not a tax invoice: VAT was invoiced on the top-ups that funded the balance.  With &#x60;currency: usd&#x60;, &#x60;owedCents&#x60; and &#x60;owedExplanation&#x60; say what the balance owes now.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs usage-based billing (403 &#x60;feature_not_available&#x60; otherwise), and a full-access key or a signed-in session (a profile-scoped key answers 403) with a role that manages the workspace&#39;s billing. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        OffsetDateTime from = OffsetDateTime.now(); // OffsetDateTime | Start, included (ISO 8601).
+        OffsetDateTime to = OffsetDateTime.now(); // OffsetDateTime | End, excluded (ISO 8601). After `from`.
+        String currency = "usd"; // String | 
+        try {
+            ApiResponse<GetAdSpendStatement200Response> response = apiInstance.getAdSpendStatementWithHttpInfo(from, to, currency);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#getAdSpendStatement");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **from** | **OffsetDateTime**| Start, included (ISO 8601). | |
+| **to** | **OffsetDateTime**| End, excluded (ISO 8601). After &#x60;from&#x60;. | |
+| **currency** | **String**|  | [optional] [default to usd] [enum: usd, eur] |
+
+### Return type
+
+ApiResponse<[**GetAdSpendStatement200Response**](GetAdSpendStatement200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The statement |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **402** | Payment method or enterprise contract required: the authenticated account hit a billing gate before the connection could proceed. Switch on &#x60;reason&#x60; to render the right prompt:  - &#x60;free_tier_exceeded&#x60;: the team has connected more accounts than the free tier allows. Add a payment method to continue (billed per additional connected account). - &#x60;twitter_passthrough&#x60;: connecting an X account requires a card on file, even the 1st one, because X API calls are passed through per call. Prepaid-balance accounts never get it: they pay X calls from the balance. - &#x60;enterprise_required&#x60;: the team&#39;s enterprise contract sets a connected-account cap and it has been reached. Self-service teams have NO cap (the $1/account rate continues at any scale). The user already has a card on file; this gate is about contract terms. - &#x60;card_verification_required&#x60;: the card on file was flagged at add time (prepaid, or issued in a different country than the billing address). A one-time verification charge of &#x60;details.verification_amount_cents&#x60; (USD) is pending; it is credited to the team&#39;s usage balance, not a fee. - &#x60;workspace_billing_required&#x60;: the profile belongs to a workspace that has no billing set up yet. &#x60;details.workspace_id&#x60; names it; billing is set up for that workspace in the dashboard.  **What to do:** redirect the end-user to &#x60;dashboard_url&#x60;.  - &#x60;free_tier_exceeded&#x60;, &#x60;twitter_passthrough&#x60;, &#x60;card_verification_required&#x60;: it opens the Zernio billing page (the add-payment-method drawer, or the verification step). The request succeeds once the card is on file (or verified, or paid). - &#x60;enterprise_required&#x60;: it opens the enterprise contact form (not the billing tab), to adjust the contract&#39;s limit.  |  -  |
+| **403** | Not on usage-based billing (&#x60;feature_not_available&#x60;), a profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;money&#x60; resource group, or a role that does not manage the workspace&#39;s billing (&#x60;workspace_billing_forbidden&#x60;). |  -  |
+| **404** | Resource not found |  -  |
 
 
 ## getAdsActivityLog
@@ -4929,6 +7025,758 @@ ApiResponse<[**GetIosFourteenCampaignLimits200Response**](GetIosFourteenCampaign
 | **501** | Only supported on Meta Ads and Facebook accounts. |  -  |
 
 
+## getManagedAdAccountPage
+
+> GetManagedAdAccountPage200Response getManagedAdAccountPage(platform, managedAdAccountId)
+
+Get the Page step of a Meta ad account by Zernio
+
+The Facebook Page step of a Meta ad account by Zernio: where it stands (&#x60;pageConnection&#x60;), the Pages connected in the profile it may run as (&#x60;candidates&#x60;), and the one Zernio would pick (&#x60;suggestedPageId&#x60;).  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String platform = "metaads"; // String | 
+        String managedAdAccountId = "managedAdAccountId_example"; // String | The ad account by Zernio's id (`account.id` of the open call).
+        try {
+            GetManagedAdAccountPage200Response result = apiInstance.getManagedAdAccountPage(platform, managedAdAccountId);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#getManagedAdAccountPage");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **platform** | **String**|  | [enum: metaads] |
+| **managedAdAccountId** | **String**| The ad account by Zernio&#39;s id (&#x60;account.id&#x60; of the open call). | |
+
+### Return type
+
+[**GetManagedAdAccountPage200Response**](GetManagedAdAccountPage200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The Page step |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60;: the caller does not manage the workspace&#39;s billing, lacks access to every profile, or uses a profile-scoped key. |  -  |
+| **404** | Resource not found |  -  |
+
+## getManagedAdAccountPageWithHttpInfo
+
+> ApiResponse<GetManagedAdAccountPage200Response> getManagedAdAccountPage getManagedAdAccountPageWithHttpInfo(platform, managedAdAccountId)
+
+Get the Page step of a Meta ad account by Zernio
+
+The Facebook Page step of a Meta ad account by Zernio: where it stands (&#x60;pageConnection&#x60;), the Pages connected in the profile it may run as (&#x60;candidates&#x60;), and the one Zernio would pick (&#x60;suggestedPageId&#x60;).  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String platform = "metaads"; // String | 
+        String managedAdAccountId = "managedAdAccountId_example"; // String | The ad account by Zernio's id (`account.id` of the open call).
+        try {
+            ApiResponse<GetManagedAdAccountPage200Response> response = apiInstance.getManagedAdAccountPageWithHttpInfo(platform, managedAdAccountId);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#getManagedAdAccountPage");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **platform** | **String**|  | [enum: metaads] |
+| **managedAdAccountId** | **String**| The ad account by Zernio&#39;s id (&#x60;account.id&#x60; of the open call). | |
+
+### Return type
+
+ApiResponse<[**GetManagedAdAccountPage200Response**](GetManagedAdAccountPage200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The Page step |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60;: the caller does not manage the workspace&#39;s billing, lacks access to every profile, or uses a profile-scoped key. |  -  |
+| **404** | Resource not found |  -  |
+
+
+## getManagedAdsCapabilities
+
+> GetManagedAdsCapabilities200Response getManagedAdsCapabilities()
+
+What ad accounts by Zernio cannot run
+
+What an ad account by Zernio refuses before anything is sent, so an ad builder can grey it out.  It covers the special ad categories that need the advertiser&#39;s own verification (credit, financial products, gambling, social issues, elections, politics), targeting Singapore or Taiwan (or a region that includes them, such as Asia), reservation buying, and Merchant Center through your own account. Each comes with the sentence to show.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        try {
+            GetManagedAdsCapabilities200Response result = apiInstance.getManagedAdsCapabilities();
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#getManagedAdsCapabilities");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**GetManagedAdsCapabilities200Response**](GetManagedAdsCapabilities200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The unavailable features |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **404** | Resource not found |  -  |
+
+## getManagedAdsCapabilitiesWithHttpInfo
+
+> ApiResponse<GetManagedAdsCapabilities200Response> getManagedAdsCapabilities getManagedAdsCapabilitiesWithHttpInfo()
+
+What ad accounts by Zernio cannot run
+
+What an ad account by Zernio refuses before anything is sent, so an ad builder can grey it out.  It covers the special ad categories that need the advertiser&#39;s own verification (credit, financial products, gambling, social issues, elections, politics), targeting Singapore or Taiwan (or a region that includes them, such as Asia), reservation buying, and Merchant Center through your own account. Each comes with the sentence to show.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        try {
+            ApiResponse<GetManagedAdsCapabilities200Response> response = apiInstance.getManagedAdsCapabilitiesWithHttpInfo();
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#getManagedAdsCapabilities");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+ApiResponse<[**GetManagedAdsCapabilities200Response**](GetManagedAdsCapabilities200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The unavailable features |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **404** | Resource not found |  -  |
+
+
+## getManagedAdsEnrollment
+
+> GetManagedAdsEnrollment200Response getManagedAdsEnrollment()
+
+Get the application for ad accounts by Zernio
+
+The workspace&#39;s application for ad accounts by Zernio (Zernio-managed ad accounts, paid from your balance), what Google&#39;s advertiser verification still asks for on its Google accounts, and the billing address to suggest as the registered address.  - &#x60;enrollment&#x60;: null until the workspace applies (&#x60;POST /v1/ads/managed/enrollment&#x60;). - &#x60;googleVerifications&#x60;: one entry per Google ad account by Zernio. &#x60;display: documents_needed&#x60; lists the documents to upload (&#x60;needs&#x60;) before &#x60;deadline&#x60;; upload them with &#x60;POST /v1/ads/managed/enrollment/document&#x60;, then attach them with &#x60;PATCH /v1/ads/managed/enrollment&#x60;.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and a role that manages the workspace&#39;s billing. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        try {
+            GetManagedAdsEnrollment200Response result = apiInstance.getManagedAdsEnrollment();
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#getManagedAdsEnrollment");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**GetManagedAdsEnrollment200Response**](GetManagedAdsEnrollment200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The application and the verification follow-ups |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | A profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;ads&#x60; resource group, or a role that does not manage the workspace&#39;s billing (&#x60;workspace_billing_forbidden&#x60;). |  -  |
+| **404** | Resource not found |  -  |
+
+## getManagedAdsEnrollmentWithHttpInfo
+
+> ApiResponse<GetManagedAdsEnrollment200Response> getManagedAdsEnrollment getManagedAdsEnrollmentWithHttpInfo()
+
+Get the application for ad accounts by Zernio
+
+The workspace&#39;s application for ad accounts by Zernio (Zernio-managed ad accounts, paid from your balance), what Google&#39;s advertiser verification still asks for on its Google accounts, and the billing address to suggest as the registered address.  - &#x60;enrollment&#x60;: null until the workspace applies (&#x60;POST /v1/ads/managed/enrollment&#x60;). - &#x60;googleVerifications&#x60;: one entry per Google ad account by Zernio. &#x60;display: documents_needed&#x60; lists the documents to upload (&#x60;needs&#x60;) before &#x60;deadline&#x60;; upload them with &#x60;POST /v1/ads/managed/enrollment/document&#x60;, then attach them with &#x60;PATCH /v1/ads/managed/enrollment&#x60;.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and a role that manages the workspace&#39;s billing. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        try {
+            ApiResponse<GetManagedAdsEnrollment200Response> response = apiInstance.getManagedAdsEnrollmentWithHttpInfo();
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#getManagedAdsEnrollment");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+ApiResponse<[**GetManagedAdsEnrollment200Response**](GetManagedAdsEnrollment200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The application and the verification follow-ups |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | A profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;ads&#x60; resource group, or a role that does not manage the workspace&#39;s billing (&#x60;workspace_billing_forbidden&#x60;). |  -  |
+| **404** | Resource not found |  -  |
+
+
+## getManagedAppAuthorization
+
+> GetManagedAppAuthorization200Response getManagedAppAuthorization(accountId, appId)
+
+Check a Meta app&#39;s authorization of an ad account by Zernio
+
+Whether your Meta app lists this ad account by Zernio under \&quot;Authorized ad account IDs\&quot;, which Meta requires before the app&#39;s ads can run from it.  When &#x60;ready&#x60; is false, &#x60;steps&#x60; and &#x60;settingsUrl&#x60; say how to add it: only an admin of the app can, in Meta for Developers (Meta has no API for it). A yes is kept for 10 minutes.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;accountId&#x60;: not an ad account by Zernio. Your own ad accounts are authorized in your app as usual. - 503 &#x60;temporarily_unavailable&#x60;: Meta did not answer. Try again in a minute.  Needs the Ads add-on. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String accountId = "accountId_example"; // String | The ads account id of the Meta ad account by Zernio.
+        String appId = "appId_example"; // String | The numeric Meta app id.
+        try {
+            GetManagedAppAuthorization200Response result = apiInstance.getManagedAppAuthorization(accountId, appId);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#getManagedAppAuthorization");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **accountId** | **String**| The ads account id of the Meta ad account by Zernio. | |
+| **appId** | **String**| The numeric Meta app id. | |
+
+### Return type
+
+[**GetManagedAppAuthorization200Response**](GetManagedAppAuthorization200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Whether the app may run ads from the account |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | No ads access (the Ads add-on), or a restricted key without the &#x60;ads&#x60; resource group. |  -  |
+| **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
+| **503** | An upstream service or database is temporarily unavailable. Retry after the indicated delay. A timed-out write may have completed upstream; check its outcome before resubmitting. |  * Retry-After - Minimum delay in seconds before retrying. <br>  |
+
+## getManagedAppAuthorizationWithHttpInfo
+
+> ApiResponse<GetManagedAppAuthorization200Response> getManagedAppAuthorization getManagedAppAuthorizationWithHttpInfo(accountId, appId)
+
+Check a Meta app&#39;s authorization of an ad account by Zernio
+
+Whether your Meta app lists this ad account by Zernio under \&quot;Authorized ad account IDs\&quot;, which Meta requires before the app&#39;s ads can run from it.  When &#x60;ready&#x60; is false, &#x60;steps&#x60; and &#x60;settingsUrl&#x60; say how to add it: only an admin of the app can, in Meta for Developers (Meta has no API for it). A yes is kept for 10 minutes.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;accountId&#x60;: not an ad account by Zernio. Your own ad accounts are authorized in your app as usual. - 503 &#x60;temporarily_unavailable&#x60;: Meta did not answer. Try again in a minute.  Needs the Ads add-on. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String accountId = "accountId_example"; // String | The ads account id of the Meta ad account by Zernio.
+        String appId = "appId_example"; // String | The numeric Meta app id.
+        try {
+            ApiResponse<GetManagedAppAuthorization200Response> response = apiInstance.getManagedAppAuthorizationWithHttpInfo(accountId, appId);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#getManagedAppAuthorization");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **accountId** | **String**| The ads account id of the Meta ad account by Zernio. | |
+| **appId** | **String**| The numeric Meta app id. | |
+
+### Return type
+
+ApiResponse<[**GetManagedAppAuthorization200Response**](GetManagedAppAuthorization200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Whether the app may run ads from the account |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | No ads access (the Ads add-on), or a restricted key without the &#x60;ads&#x60; resource group. |  -  |
+| **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
+| **503** | An upstream service or database is temporarily unavailable. Retry after the indicated delay. A timed-out write may have completed upstream; check its outcome before resubmitting. |  * Retry-After - Minimum delay in seconds before retrying. <br>  |
+
+
+## getManagedMerchantCenter
+
+> GetManagedMerchantCenter200Response getManagedMerchantCenter(platform, managedAdAccountId)
+
+Get the Merchant Center of a Google ad account by Zernio
+
+The Merchant Center Zernio set up for a Google ad account by Zernio: what is left to do (verify the website) and where its products come from. &#x60;merchantCenter&#x60; is null until it is started.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String platform = "googleads"; // String | 
+        String managedAdAccountId = "managedAdAccountId_example"; // String | The ad account by Zernio's id.
+        try {
+            GetManagedMerchantCenter200Response result = apiInstance.getManagedMerchantCenter(platform, managedAdAccountId);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#getManagedMerchantCenter");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **platform** | **String**|  | [enum: googleads] |
+| **managedAdAccountId** | **String**| The ad account by Zernio&#39;s id. | |
+
+### Return type
+
+[**GetManagedMerchantCenter200Response**](GetManagedMerchantCenter200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The Merchant Center |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60;: the caller does not manage the workspace&#39;s billing, lacks access to every profile, or uses a profile-scoped key. |  -  |
+| **404** | Resource not found |  -  |
+
+## getManagedMerchantCenterWithHttpInfo
+
+> ApiResponse<GetManagedMerchantCenter200Response> getManagedMerchantCenter getManagedMerchantCenterWithHttpInfo(platform, managedAdAccountId)
+
+Get the Merchant Center of a Google ad account by Zernio
+
+The Merchant Center Zernio set up for a Google ad account by Zernio: what is left to do (verify the website) and where its products come from. &#x60;merchantCenter&#x60; is null until it is started.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String platform = "googleads"; // String | 
+        String managedAdAccountId = "managedAdAccountId_example"; // String | The ad account by Zernio's id.
+        try {
+            ApiResponse<GetManagedMerchantCenter200Response> response = apiInstance.getManagedMerchantCenterWithHttpInfo(platform, managedAdAccountId);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#getManagedMerchantCenter");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **platform** | **String**|  | [enum: googleads] |
+| **managedAdAccountId** | **String**| The ad account by Zernio&#39;s id. | |
+
+### Return type
+
+ApiResponse<[**GetManagedMerchantCenter200Response**](GetManagedMerchantCenter200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The Merchant Center |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60;: the caller does not manage the workspace&#39;s billing, lacks access to every profile, or uses a profile-scoped key. |  -  |
+| **404** | Resource not found |  -  |
+
+
 ## getValueRuleSet
 
 > GetValueRuleSet200Response getValueRuleSet(valueRuleSetId, accountId)
@@ -5579,6 +8427,160 @@ ApiResponse<[**GoogleAdsUserAccessInvitationResult**](GoogleAdsUserAccessInvitat
 | **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
 | **429** | Google Ads operations budget or quota exhausted; retry later. |  -  |
 | **501** | Only available on Google Ads accounts |  -  |
+
+
+## keepManagedAdAccount
+
+> SetManagedAdAccountMonthlyCap200Response keepManagedAdAccount(accountId)
+
+Keep an unused ad account by Zernio
+
+\&quot;Keep this account\&quot;: stops Zernio closing an ad account by Zernio that had no campaigns and no spend, after it warned (&#x60;closesUnusedAt&#x60;, &#x60;canKeep&#x60;). Works once per account.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;accountId&#x60;: not an ad account by Zernio. - 409 &#x60;invalid_resource_state&#x60;: the account was not warned, was kept before, or is closing.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace. Needs the Ads add-on. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String accountId = "accountId_example"; // String | The ads account id of the ad account by Zernio.
+        try {
+            SetManagedAdAccountMonthlyCap200Response result = apiInstance.keepManagedAdAccount(accountId);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#keepManagedAdAccount");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **accountId** | **String**| The ads account id of the ad account by Zernio. | |
+
+### Return type
+
+[**SetManagedAdAccountMonthlyCap200Response**](SetManagedAdAccountMonthlyCap200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The account |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | No ads access (the Ads add-on), or a restricted key without the &#x60;ads&#x60; resource group. |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: only an account Zernio warned it would close can be kept, and only once. |  -  |
+
+## keepManagedAdAccountWithHttpInfo
+
+> ApiResponse<SetManagedAdAccountMonthlyCap200Response> keepManagedAdAccount keepManagedAdAccountWithHttpInfo(accountId)
+
+Keep an unused ad account by Zernio
+
+\&quot;Keep this account\&quot;: stops Zernio closing an ad account by Zernio that had no campaigns and no spend, after it warned (&#x60;closesUnusedAt&#x60;, &#x60;canKeep&#x60;). Works once per account.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;accountId&#x60;: not an ad account by Zernio. - 409 &#x60;invalid_resource_state&#x60;: the account was not warned, was kept before, or is closing.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace. Needs the Ads add-on. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String accountId = "accountId_example"; // String | The ads account id of the ad account by Zernio.
+        try {
+            ApiResponse<SetManagedAdAccountMonthlyCap200Response> response = apiInstance.keepManagedAdAccountWithHttpInfo(accountId);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#keepManagedAdAccount");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **accountId** | **String**| The ads account id of the ad account by Zernio. | |
+
+### Return type
+
+ApiResponse<[**SetManagedAdAccountMonthlyCap200Response**](SetManagedAdAccountMonthlyCap200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The account |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | No ads access (the Ads add-on), or a restricted key without the &#x60;ads&#x60; resource group. |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: only an account Zernio warned it would close can be kept, and only once. |  -  |
 
 
 ## listAccountCallAssets
@@ -8401,6 +11403,158 @@ ApiResponse<[**ListHighDemandPeriods200Response**](ListHighDemandPeriods200Respo
 | **501** | Only supported on Meta (facebook/instagram) |  -  |
 
 
+## listManagedAdReviews
+
+> ListManagedAdReviews200Response listManagedAdReviews(limit)
+
+List the Zernio check of ads
+
+The Zernio check of each ad on the workspace&#39;s ad accounts by Zernio, newest first: where it stands (&#x60;stage&#x60;), the sentence to show (&#x60;message&#x60;) and, for an edit of a live ad, the edit&#39;s own check (&#x60;pendingChange&#x60;).  An ad that did not pass or was paused does not deliver and spends nothing.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and a role that manages the workspace&#39;s billing. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        Integer limit = 50; // Integer | 
+        try {
+            ListManagedAdReviews200Response result = apiInstance.listManagedAdReviews(limit);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#listManagedAdReviews");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **limit** | **Integer**|  | [optional] [default to 50] |
+
+### Return type
+
+[**ListManagedAdReviews200Response**](ListManagedAdReviews200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The reviews |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | A profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;ads&#x60; resource group, or a role that does not manage the workspace&#39;s billing (&#x60;workspace_billing_forbidden&#x60;). |  -  |
+| **404** | Resource not found |  -  |
+
+## listManagedAdReviewsWithHttpInfo
+
+> ApiResponse<ListManagedAdReviews200Response> listManagedAdReviews listManagedAdReviewsWithHttpInfo(limit)
+
+List the Zernio check of ads
+
+The Zernio check of each ad on the workspace&#39;s ad accounts by Zernio, newest first: where it stands (&#x60;stage&#x60;), the sentence to show (&#x60;message&#x60;) and, for an edit of a live ad, the edit&#39;s own check (&#x60;pendingChange&#x60;).  An ad that did not pass or was paused does not deliver and spends nothing.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and a role that manages the workspace&#39;s billing. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        Integer limit = 50; // Integer | 
+        try {
+            ApiResponse<ListManagedAdReviews200Response> response = apiInstance.listManagedAdReviewsWithHttpInfo(limit);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#listManagedAdReviews");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **limit** | **Integer**|  | [optional] [default to 50] |
+
+### Return type
+
+ApiResponse<[**ListManagedAdReviews200Response**](ListManagedAdReviews200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The reviews |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | A profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;ads&#x60; resource group, or a role that does not manage the workspace&#39;s billing (&#x60;workspace_billing_forbidden&#x60;). |  -  |
+| **404** | Resource not found |  -  |
+
+
 ## listMetaBusinessUsers
 
 > ListMetaBusinessUsers200Response listMetaBusinessUsers(accountId, businessId)
@@ -9225,6 +12379,470 @@ ApiResponse<[**ListValueRuleSets200Response**](ListValueRuleSets200Response.md)>
 | **400** | Invalid input, or Meta rejected the query. Meta answers a bad rule-set id with GraphMethodException code 100 / subcode 33, which is indistinguishable between not-found, no-permission, and account-not-enabled. |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **501** | Only supported on Meta (facebook/instagram) |  -  |
+
+
+## pauseManagedAdAccount
+
+> SetManagedAdAccountMonthlyCap200Response pauseManagedAdAccount(accountId)
+
+Pause an ad account by Zernio
+
+Pauses a whole ad account by Zernio: every running campaign stops now and comes back on when you resume it (&#x60;POST /v1/ads/accounts/{accountId}/resume&#x60;). A paused account spends nothing.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;accountId&#x60;: not an ad account by Zernio. - 409 &#x60;invalid_resource_state&#x60;: the account is not delivering or budget-paused.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace. Needs the Ads add-on. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String accountId = "accountId_example"; // String | The ads account id of the ad account by Zernio.
+        try {
+            SetManagedAdAccountMonthlyCap200Response result = apiInstance.pauseManagedAdAccount(accountId);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#pauseManagedAdAccount");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **accountId** | **String**| The ads account id of the ad account by Zernio. | |
+
+### Return type
+
+[**SetManagedAdAccountMonthlyCap200Response**](SetManagedAdAccountMonthlyCap200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The paused account |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | No ads access (the Ads add-on), or a restricted key without the &#x60;ads&#x60; resource group. |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: the account cannot be paused right now. |  -  |
+
+## pauseManagedAdAccountWithHttpInfo
+
+> ApiResponse<SetManagedAdAccountMonthlyCap200Response> pauseManagedAdAccount pauseManagedAdAccountWithHttpInfo(accountId)
+
+Pause an ad account by Zernio
+
+Pauses a whole ad account by Zernio: every running campaign stops now and comes back on when you resume it (&#x60;POST /v1/ads/accounts/{accountId}/resume&#x60;). A paused account spends nothing.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;accountId&#x60;: not an ad account by Zernio. - 409 &#x60;invalid_resource_state&#x60;: the account is not delivering or budget-paused.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace. Needs the Ads add-on. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String accountId = "accountId_example"; // String | The ads account id of the ad account by Zernio.
+        try {
+            ApiResponse<SetManagedAdAccountMonthlyCap200Response> response = apiInstance.pauseManagedAdAccountWithHttpInfo(accountId);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#pauseManagedAdAccount");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **accountId** | **String**| The ads account id of the ad account by Zernio. | |
+
+### Return type
+
+ApiResponse<[**SetManagedAdAccountMonthlyCap200Response**](SetManagedAdAccountMonthlyCap200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The paused account |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | No ads access (the Ads add-on), or a restricted key without the &#x60;ads&#x60; resource group. |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: the account cannot be paused right now. |  -  |
+
+
+## prefillManagedAdsEnrollment
+
+> PrefillManagedAdsEnrollment200Response prefillManagedAdsEnrollment(prefillManagedAdsEnrollmentRequest)
+
+Look up the business in a public registry
+
+The legal name and registered address a public registry holds, to fill in the application: VIES for an EU VAT number, Companies House for a UK company number. Send &#x60;vatId&#x60; or &#x60;companyNumber&#x60;. Every field is null when no registry answered (Spain and Germany never disclose them through VIES).  - 429 &#x60;rate_limited&#x60;: 10 lookups a minute per workspace.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        PrefillManagedAdsEnrollmentRequest prefillManagedAdsEnrollmentRequest = new PrefillManagedAdsEnrollmentRequest(); // PrefillManagedAdsEnrollmentRequest | 
+        try {
+            PrefillManagedAdsEnrollment200Response result = apiInstance.prefillManagedAdsEnrollment(prefillManagedAdsEnrollmentRequest);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#prefillManagedAdsEnrollment");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **prefillManagedAdsEnrollmentRequest** | [**PrefillManagedAdsEnrollmentRequest**](PrefillManagedAdsEnrollmentRequest.md)|  | |
+
+### Return type
+
+[**PrefillManagedAdsEnrollment200Response**](PrefillManagedAdsEnrollment200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | What the registry holds |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60; for a profile-scoped key or a caller without access to every profile, &#x60;workspace_billing_forbidden&#x60; for a role that does not manage the workspace&#39;s billing (only an owner or billing admin does). |  -  |
+| **404** | Resource not found |  -  |
+| **429** | Code &#x60;rate_limited&#x60;: 10 registry lookups a minute per workspace. |  -  |
+
+## prefillManagedAdsEnrollmentWithHttpInfo
+
+> ApiResponse<PrefillManagedAdsEnrollment200Response> prefillManagedAdsEnrollment prefillManagedAdsEnrollmentWithHttpInfo(prefillManagedAdsEnrollmentRequest)
+
+Look up the business in a public registry
+
+The legal name and registered address a public registry holds, to fill in the application: VIES for an EU VAT number, Companies House for a UK company number. Send &#x60;vatId&#x60; or &#x60;companyNumber&#x60;. Every field is null when no registry answered (Spain and Germany never disclose them through VIES).  - 429 &#x60;rate_limited&#x60;: 10 lookups a minute per workspace.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        PrefillManagedAdsEnrollmentRequest prefillManagedAdsEnrollmentRequest = new PrefillManagedAdsEnrollmentRequest(); // PrefillManagedAdsEnrollmentRequest | 
+        try {
+            ApiResponse<PrefillManagedAdsEnrollment200Response> response = apiInstance.prefillManagedAdsEnrollmentWithHttpInfo(prefillManagedAdsEnrollmentRequest);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#prefillManagedAdsEnrollment");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **prefillManagedAdsEnrollmentRequest** | [**PrefillManagedAdsEnrollmentRequest**](PrefillManagedAdsEnrollmentRequest.md)|  | |
+
+### Return type
+
+ApiResponse<[**PrefillManagedAdsEnrollment200Response**](PrefillManagedAdsEnrollment200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | What the registry holds |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60; for a profile-scoped key or a caller without access to every profile, &#x60;workspace_billing_forbidden&#x60; for a role that does not manage the workspace&#39;s billing (only an owner or billing admin does). |  -  |
+| **404** | Resource not found |  -  |
+| **429** | Code &#x60;rate_limited&#x60;: 10 registry lookups a minute per workspace. |  -  |
+
+
+## recheckManagedAdReview
+
+> RecheckManagedAdReview200Response recheckManagedAdReview(adId)
+
+Ask for a recheck of a paused ad
+
+\&quot;Ask for a recheck\&quot; on an ad Zernio paused, once what the pause named is fixed: the Zernio check runs again. A pass (&#x60;passed: true&#x60;) does not switch the ad on here: Zernio decides it on its next run (about 10 minutes) and the ad stays paused until then.  ### Errors  - 404 &#x60;resource_not_found&#x60;: no review of this ad in your workspace. - 409 &#x60;invalid_resource_state&#x60;: the ad is not paused by Zernio, or it already passed its recheck. - 429 &#x60;rate_limited&#x60;: once every 15 minutes per ad, and once a day after Zernio kept it paused.  Answers 404 unless ad accounts by Zernio are enabled for your workspace and Zernio&#39;s reviewers are on. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and a role that manages the workspace&#39;s billing. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String adId = "adId_example"; // String | The Zernio ad id.
+        try {
+            RecheckManagedAdReview200Response result = apiInstance.recheckManagedAdReview(adId);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#recheckManagedAdReview");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **adId** | **String**| The Zernio ad id. | |
+
+### Return type
+
+[**RecheckManagedAdReview200Response**](RecheckManagedAdReview200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The review after the check |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | A profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;ads&#x60; resource group, or a role that does not manage the workspace&#39;s billing (&#x60;workspace_billing_forbidden&#x60;). |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: the ad is not paused by Zernio, or it already passed its recheck. |  -  |
+| **429** | Code &#x60;rate_limited&#x60;: checked less than 15 minutes ago, or kept paused today. |  -  |
+
+## recheckManagedAdReviewWithHttpInfo
+
+> ApiResponse<RecheckManagedAdReview200Response> recheckManagedAdReview recheckManagedAdReviewWithHttpInfo(adId)
+
+Ask for a recheck of a paused ad
+
+\&quot;Ask for a recheck\&quot; on an ad Zernio paused, once what the pause named is fixed: the Zernio check runs again. A pass (&#x60;passed: true&#x60;) does not switch the ad on here: Zernio decides it on its next run (about 10 minutes) and the ad stays paused until then.  ### Errors  - 404 &#x60;resource_not_found&#x60;: no review of this ad in your workspace. - 409 &#x60;invalid_resource_state&#x60;: the ad is not paused by Zernio, or it already passed its recheck. - 429 &#x60;rate_limited&#x60;: once every 15 minutes per ad, and once a day after Zernio kept it paused.  Answers 404 unless ad accounts by Zernio are enabled for your workspace and Zernio&#39;s reviewers are on. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and a role that manages the workspace&#39;s billing. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String adId = "adId_example"; // String | The Zernio ad id.
+        try {
+            ApiResponse<RecheckManagedAdReview200Response> response = apiInstance.recheckManagedAdReviewWithHttpInfo(adId);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#recheckManagedAdReview");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **adId** | **String**| The Zernio ad id. | |
+
+### Return type
+
+ApiResponse<[**RecheckManagedAdReview200Response**](RecheckManagedAdReview200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The review after the check |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | A profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;ads&#x60; resource group, or a role that does not manage the workspace&#39;s billing (&#x60;workspace_billing_forbidden&#x60;). |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: the ad is not paused by Zernio, or it already passed its recheck. |  -  |
+| **429** | Code &#x60;rate_limited&#x60;: checked less than 15 minutes ago, or kept paused today. |  -  |
 
 
 ## removeAccountCallAsset
@@ -10777,6 +14395,306 @@ ApiResponse<[**ReplyToAdComment200Response**](ReplyToAdComment200Response.md)>
 | **502** | TikTok rejected the request or was unavailable. Inspect platformError for its code and message. |  -  |
 
 
+## resendManagedAdsVerification
+
+> UpdateManagedAdsEnrollment200Response resendManagedAdsVerification()
+
+Resend the contact email code
+
+Sends a new confirmation code to the application&#39;s contact email. The previous code stops working.  ### Errors  - 409 &#x60;invalid_resource_state&#x60;: no contact email is waiting to be confirmed. - 429 &#x60;rate_limited&#x60;: once a minute, and at most 5 emails per application (then contact support).  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        try {
+            UpdateManagedAdsEnrollment200Response result = apiInstance.resendManagedAdsVerification();
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#resendManagedAdsVerification");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**UpdateManagedAdsEnrollment200Response**](UpdateManagedAdsEnrollment200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The application, with the new code&#39;s send and expiry times |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60; for a profile-scoped key or a caller without access to every profile, &#x60;workspace_billing_forbidden&#x60; for a role that does not manage the workspace&#39;s billing (only an owner or billing admin does). |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: no contact email is waiting to be confirmed. |  -  |
+| **429** | Code &#x60;rate_limited&#x60;: wait a minute, or the 5 emails per application are used up. |  -  |
+
+## resendManagedAdsVerificationWithHttpInfo
+
+> ApiResponse<UpdateManagedAdsEnrollment200Response> resendManagedAdsVerification resendManagedAdsVerificationWithHttpInfo()
+
+Resend the contact email code
+
+Sends a new confirmation code to the application&#39;s contact email. The previous code stops working.  ### Errors  - 409 &#x60;invalid_resource_state&#x60;: no contact email is waiting to be confirmed. - 429 &#x60;rate_limited&#x60;: once a minute, and at most 5 emails per application (then contact support).  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        try {
+            ApiResponse<UpdateManagedAdsEnrollment200Response> response = apiInstance.resendManagedAdsVerificationWithHttpInfo();
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#resendManagedAdsVerification");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+ApiResponse<[**UpdateManagedAdsEnrollment200Response**](UpdateManagedAdsEnrollment200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The application, with the new code&#39;s send and expiry times |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60; for a profile-scoped key or a caller without access to every profile, &#x60;workspace_billing_forbidden&#x60; for a role that does not manage the workspace&#39;s billing (only an owner or billing admin does). |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: no contact email is waiting to be confirmed. |  -  |
+| **429** | Code &#x60;rate_limited&#x60;: wait a minute, or the 5 emails per application are used up. |  -  |
+
+
+## resumeManagedAdAccount
+
+> SetManagedAdAccountMonthlyCap200Response resumeManagedAdAccount(accountId)
+
+Resume an ad account by Zernio
+
+Ends your pause of an ad account by Zernio: its campaigns switch back on within about 30 minutes, once the balance allows.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;accountId&#x60;: not an ad account by Zernio. - 409 &#x60;invalid_resource_state&#x60;: the account is not paused by you.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace. Needs the Ads add-on. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String accountId = "accountId_example"; // String | The ads account id of the ad account by Zernio.
+        try {
+            SetManagedAdAccountMonthlyCap200Response result = apiInstance.resumeManagedAdAccount(accountId);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#resumeManagedAdAccount");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **accountId** | **String**| The ads account id of the ad account by Zernio. | |
+
+### Return type
+
+[**SetManagedAdAccountMonthlyCap200Response**](SetManagedAdAccountMonthlyCap200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The account |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | No ads access (the Ads add-on), or a restricted key without the &#x60;ads&#x60; resource group. |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: the account cannot be resumed right now. |  -  |
+
+## resumeManagedAdAccountWithHttpInfo
+
+> ApiResponse<SetManagedAdAccountMonthlyCap200Response> resumeManagedAdAccount resumeManagedAdAccountWithHttpInfo(accountId)
+
+Resume an ad account by Zernio
+
+Ends your pause of an ad account by Zernio: its campaigns switch back on within about 30 minutes, once the balance allows.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;accountId&#x60;: not an ad account by Zernio. - 409 &#x60;invalid_resource_state&#x60;: the account is not paused by you.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace. Needs the Ads add-on. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String accountId = "accountId_example"; // String | The ads account id of the ad account by Zernio.
+        try {
+            ApiResponse<SetManagedAdAccountMonthlyCap200Response> response = apiInstance.resumeManagedAdAccountWithHttpInfo(accountId);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#resumeManagedAdAccount");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **accountId** | **String**| The ads account id of the ad account by Zernio. | |
+
+### Return type
+
+ApiResponse<[**SetManagedAdAccountMonthlyCap200Response**](SetManagedAdAccountMonthlyCap200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The account |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | No ads access (the Ads add-on), or a restricted key without the &#x60;ads&#x60; resource group. |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: the account cannot be resumed right now. |  -  |
+
+
 ## revokeAdAccountUserInvitation
 
 > RevokeAdAccountUserInvitation200Response revokeAdAccountUserInvitation(accountId, adAccountId, invitationId, stage)
@@ -10947,6 +14865,164 @@ ApiResponse<[**RevokeAdAccountUserInvitation200Response**](RevokeAdAccountUserIn
 | **501** | Only available on Google Ads accounts |  -  |
 
 
+## setManagedAdAccountMonthlyCap
+
+> SetManagedAdAccountMonthlyCap200Response setManagedAdAccountMonthlyCap(accountId, setManagedAdAccountMonthlyCapRequest)
+
+Set the monthly cap of an ad account by Zernio
+
+Sets, or removes with null, your own monthly spend cap on an ad account by Zernio, in USD cents. Zernio pauses the account before it passes the cap and switches it back on on the 1st of the month, or once the cap is raised.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;accountId&#x60;: not an ad account by Zernio. - 409 &#x60;invalid_resource_state&#x60;: the account is closed.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String accountId = "accountId_example"; // String | The ads account id of the ad account by Zernio.
+        SetManagedAdAccountMonthlyCapRequest setManagedAdAccountMonthlyCapRequest = new SetManagedAdAccountMonthlyCapRequest(); // SetManagedAdAccountMonthlyCapRequest | 
+        try {
+            SetManagedAdAccountMonthlyCap200Response result = apiInstance.setManagedAdAccountMonthlyCap(accountId, setManagedAdAccountMonthlyCapRequest);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#setManagedAdAccountMonthlyCap");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **accountId** | **String**| The ads account id of the ad account by Zernio. | |
+| **setManagedAdAccountMonthlyCapRequest** | [**SetManagedAdAccountMonthlyCapRequest**](SetManagedAdAccountMonthlyCapRequest.md)|  | |
+
+### Return type
+
+[**SetManagedAdAccountMonthlyCap200Response**](SetManagedAdAccountMonthlyCap200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The account |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60;: the caller does not manage the workspace&#39;s billing, lacks access to every profile, or uses a profile-scoped key. |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: the account is closed. |  -  |
+
+## setManagedAdAccountMonthlyCapWithHttpInfo
+
+> ApiResponse<SetManagedAdAccountMonthlyCap200Response> setManagedAdAccountMonthlyCap setManagedAdAccountMonthlyCapWithHttpInfo(accountId, setManagedAdAccountMonthlyCapRequest)
+
+Set the monthly cap of an ad account by Zernio
+
+Sets, or removes with null, your own monthly spend cap on an ad account by Zernio, in USD cents. Zernio pauses the account before it passes the cap and switches it back on on the 1st of the month, or once the cap is raised.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;accountId&#x60;: not an ad account by Zernio. - 409 &#x60;invalid_resource_state&#x60;: the account is closed.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String accountId = "accountId_example"; // String | The ads account id of the ad account by Zernio.
+        SetManagedAdAccountMonthlyCapRequest setManagedAdAccountMonthlyCapRequest = new SetManagedAdAccountMonthlyCapRequest(); // SetManagedAdAccountMonthlyCapRequest | 
+        try {
+            ApiResponse<SetManagedAdAccountMonthlyCap200Response> response = apiInstance.setManagedAdAccountMonthlyCapWithHttpInfo(accountId, setManagedAdAccountMonthlyCapRequest);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#setManagedAdAccountMonthlyCap");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **accountId** | **String**| The ads account id of the ad account by Zernio. | |
+| **setManagedAdAccountMonthlyCapRequest** | [**SetManagedAdAccountMonthlyCapRequest**](SetManagedAdAccountMonthlyCapRequest.md)|  | |
+
+### Return type
+
+ApiResponse<[**SetManagedAdAccountMonthlyCap200Response**](SetManagedAdAccountMonthlyCap200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The account |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60;: the caller does not manage the workspace&#39;s billing, lacks access to every profile, or uses a profile-scoped key. |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: the account is closed. |  -  |
+
+
 ## setUpAdAccountBilling
 
 > SetUpAdAccountBilling200Response setUpAdAccountBilling(setUpAdAccountBillingRequest)
@@ -11107,6 +15183,324 @@ ApiResponse<[**SetUpAdAccountBilling200Response**](SetUpAdAccountBilling200Respo
 | **429** | Google Ads operations budget or quota exhausted; retry later. |  -  |
 | **501** | Only available on Google Ads accounts |  -  |
 | **502** | Google did not confirm the billing setup (details.creationStatus&#x3D;unknown) or the budget proposal. Read GET /v1/ads/accounts/billing before retrying. |  -  |
+
+
+## startManagedMerchantCenter
+
+> StartManagedMerchantCenter200Response startManagedMerchantCenter(platform, managedAdAccountId, startManagedMerchantCenterRequest)
+
+Set up Merchant Center for a Google ad account by Zernio
+
+Opens the account&#39;s Merchant Center under Zernio&#39;s, fed by a connected Shopify or WooCommerce store (Zernio serves its feed) or by a product feed URL, and answers the meta tag and the DNS record that prove the website is yours.  Add one, then call &#x60;POST .../merchant-center/check&#x60;; Zernio also re-checks every 15 minutes. Send &#x60;storeAccountId&#x60; or &#x60;feedUrl&#x60;, not both. Repeating it for the same website answers the Merchant Center as it stands.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;storeAccountId&#x60;: not a Shopify or WooCommerce store connected in the account&#39;s workspace. - 409 &#x60;invalid_resource_state&#x60;: the account is not open, it is set up for another website, or another ad account by Zernio holds this website. - 503 &#x60;temporarily_unavailable&#x60;: Merchant Center is not available yet.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String platform = "googleads"; // String | 
+        String managedAdAccountId = "managedAdAccountId_example"; // String | The ad account by Zernio's id.
+        StartManagedMerchantCenterRequest startManagedMerchantCenterRequest = new StartManagedMerchantCenterRequest(); // StartManagedMerchantCenterRequest | 
+        try {
+            StartManagedMerchantCenter200Response result = apiInstance.startManagedMerchantCenter(platform, managedAdAccountId, startManagedMerchantCenterRequest);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#startManagedMerchantCenter");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **platform** | **String**|  | [enum: googleads] |
+| **managedAdAccountId** | **String**| The ad account by Zernio&#39;s id. | |
+| **startManagedMerchantCenterRequest** | [**StartManagedMerchantCenterRequest**](StartManagedMerchantCenterRequest.md)|  | |
+
+### Return type
+
+[**StartManagedMerchantCenter200Response**](StartManagedMerchantCenter200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The Merchant Center |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60;: the caller does not manage the workspace&#39;s billing, lacks access to every profile, or uses a profile-scoped key. |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: the account is not open, or the website is taken. |  -  |
+| **503** | An upstream service or database is temporarily unavailable. Retry after the indicated delay. A timed-out write may have completed upstream; check its outcome before resubmitting. |  * Retry-After - Minimum delay in seconds before retrying. <br>  |
+
+## startManagedMerchantCenterWithHttpInfo
+
+> ApiResponse<StartManagedMerchantCenter200Response> startManagedMerchantCenter startManagedMerchantCenterWithHttpInfo(platform, managedAdAccountId, startManagedMerchantCenterRequest)
+
+Set up Merchant Center for a Google ad account by Zernio
+
+Opens the account&#39;s Merchant Center under Zernio&#39;s, fed by a connected Shopify or WooCommerce store (Zernio serves its feed) or by a product feed URL, and answers the meta tag and the DNS record that prove the website is yours.  Add one, then call &#x60;POST .../merchant-center/check&#x60;; Zernio also re-checks every 15 minutes. Send &#x60;storeAccountId&#x60; or &#x60;feedUrl&#x60;, not both. Repeating it for the same website answers the Merchant Center as it stands.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;storeAccountId&#x60;: not a Shopify or WooCommerce store connected in the account&#39;s workspace. - 409 &#x60;invalid_resource_state&#x60;: the account is not open, it is set up for another website, or another ad account by Zernio holds this website. - 503 &#x60;temporarily_unavailable&#x60;: Merchant Center is not available yet.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String platform = "googleads"; // String | 
+        String managedAdAccountId = "managedAdAccountId_example"; // String | The ad account by Zernio's id.
+        StartManagedMerchantCenterRequest startManagedMerchantCenterRequest = new StartManagedMerchantCenterRequest(); // StartManagedMerchantCenterRequest | 
+        try {
+            ApiResponse<StartManagedMerchantCenter200Response> response = apiInstance.startManagedMerchantCenterWithHttpInfo(platform, managedAdAccountId, startManagedMerchantCenterRequest);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#startManagedMerchantCenter");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **platform** | **String**|  | [enum: googleads] |
+| **managedAdAccountId** | **String**| The ad account by Zernio&#39;s id. | |
+| **startManagedMerchantCenterRequest** | [**StartManagedMerchantCenterRequest**](StartManagedMerchantCenterRequest.md)|  | |
+
+### Return type
+
+ApiResponse<[**StartManagedMerchantCenter200Response**](StartManagedMerchantCenter200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The Merchant Center |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60;: the caller does not manage the workspace&#39;s billing, lacks access to every profile, or uses a profile-scoped key. |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: the account is not open, or the website is taken. |  -  |
+| **503** | An upstream service or database is temporarily unavailable. Retry after the indicated delay. A timed-out write may have completed upstream; check its outcome before resubmitting. |  * Retry-After - Minimum delay in seconds before retrying. <br>  |
+
+
+## stopManagedAdAccountSpend
+
+> SetManagedAdAccountMonthlyCap200Response stopManagedAdAccountSpend(accountId)
+
+Stop all ad spend on an ad account by Zernio
+
+\&quot;Stop all ad spend\&quot;: pauses every running campaign of an ad account by Zernio and leaves the account open. Switch campaigns back on one by one. To pause and later resume the whole account, use &#x60;POST /v1/ads/accounts/{accountId}/pause&#x60;.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;accountId&#x60;: not an ad account by Zernio. - 409 &#x60;invalid_resource_state&#x60;: the account is not open.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace. Needs the Ads add-on. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String accountId = "accountId_example"; // String | The ads account id of the ad account by Zernio.
+        try {
+            SetManagedAdAccountMonthlyCap200Response result = apiInstance.stopManagedAdAccountSpend(accountId);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#stopManagedAdAccountSpend");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **accountId** | **String**| The ads account id of the ad account by Zernio. | |
+
+### Return type
+
+[**SetManagedAdAccountMonthlyCap200Response**](SetManagedAdAccountMonthlyCap200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The account |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | No ads access (the Ads add-on), or a restricted key without the &#x60;ads&#x60; resource group. |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: the account is not open. |  -  |
+
+## stopManagedAdAccountSpendWithHttpInfo
+
+> ApiResponse<SetManagedAdAccountMonthlyCap200Response> stopManagedAdAccountSpend stopManagedAdAccountSpendWithHttpInfo(accountId)
+
+Stop all ad spend on an ad account by Zernio
+
+\&quot;Stop all ad spend\&quot;: pauses every running campaign of an ad account by Zernio and leaves the account open. Switch campaigns back on one by one. To pause and later resume the whole account, use &#x60;POST /v1/ads/accounts/{accountId}/pause&#x60;.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;accountId&#x60;: not an ad account by Zernio. - 409 &#x60;invalid_resource_state&#x60;: the account is not open.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace. Needs the Ads add-on. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String accountId = "accountId_example"; // String | The ads account id of the ad account by Zernio.
+        try {
+            ApiResponse<SetManagedAdAccountMonthlyCap200Response> response = apiInstance.stopManagedAdAccountSpendWithHttpInfo(accountId);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#stopManagedAdAccountSpend");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **accountId** | **String**| The ads account id of the ad account by Zernio. | |
+
+### Return type
+
+ApiResponse<[**SetManagedAdAccountMonthlyCap200Response**](SetManagedAdAccountMonthlyCap200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The account |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | No ads access (the Ads add-on), or a restricted key without the &#x60;ads&#x60; resource group. |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: the account is not open. |  -  |
 
 
 ## updateAccountCallAssets
@@ -12383,6 +16777,160 @@ ApiResponse<[**UpdateAdNegativeKeywordList200Response**](UpdateAdNegativeKeyword
 | **501** | Available only on Google Ads. |  -  |
 
 
+## updateManagedAdsEnrollment
+
+> UpdateManagedAdsEnrollment200Response updateManagedAdsEnrollment(updateManagedAdsEnrollmentRequest)
+
+Add verification details to the application
+
+Adds what Google&#39;s advertiser verification asked for to the workspace&#39;s live application: the registered address, the company registration document, or the photo ID of the business&#39;s authorized representative. Send at least one.  Upload a document first with &#x60;POST /v1/ads/managed/enrollment/document&#x60;, then send its &#x60;documentKey&#x60; here.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on a document key: not this workspace&#39;s upload, not uploaded yet, or not a PDF, JPEG or PNG of at most 10 MB. - 409 &#x60;invalid_resource_state&#x60;: the workspace has no live application.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        UpdateManagedAdsEnrollmentRequest updateManagedAdsEnrollmentRequest = new UpdateManagedAdsEnrollmentRequest(); // UpdateManagedAdsEnrollmentRequest | 
+        try {
+            UpdateManagedAdsEnrollment200Response result = apiInstance.updateManagedAdsEnrollment(updateManagedAdsEnrollmentRequest);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#updateManagedAdsEnrollment");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **updateManagedAdsEnrollmentRequest** | [**UpdateManagedAdsEnrollmentRequest**](UpdateManagedAdsEnrollmentRequest.md)|  | |
+
+### Return type
+
+[**UpdateManagedAdsEnrollment200Response**](UpdateManagedAdsEnrollment200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The updated application |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60; for a profile-scoped key or a caller without access to every profile, &#x60;workspace_billing_forbidden&#x60; for a role that does not manage the workspace&#39;s billing (only an owner or billing admin does). |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: no live application, or it changed meanwhile. |  -  |
+
+## updateManagedAdsEnrollmentWithHttpInfo
+
+> ApiResponse<UpdateManagedAdsEnrollment200Response> updateManagedAdsEnrollment updateManagedAdsEnrollmentWithHttpInfo(updateManagedAdsEnrollmentRequest)
+
+Add verification details to the application
+
+Adds what Google&#39;s advertiser verification asked for to the workspace&#39;s live application: the registered address, the company registration document, or the photo ID of the business&#39;s authorized representative. Send at least one.  Upload a document first with &#x60;POST /v1/ads/managed/enrollment/document&#x60;, then send its &#x60;documentKey&#x60; here.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on a document key: not this workspace&#39;s upload, not uploaded yet, or not a PDF, JPEG or PNG of at most 10 MB. - 409 &#x60;invalid_resource_state&#x60;: the workspace has no live application.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        UpdateManagedAdsEnrollmentRequest updateManagedAdsEnrollmentRequest = new UpdateManagedAdsEnrollmentRequest(); // UpdateManagedAdsEnrollmentRequest | 
+        try {
+            ApiResponse<UpdateManagedAdsEnrollment200Response> response = apiInstance.updateManagedAdsEnrollmentWithHttpInfo(updateManagedAdsEnrollmentRequest);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#updateManagedAdsEnrollment");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **updateManagedAdsEnrollmentRequest** | [**UpdateManagedAdsEnrollmentRequest**](UpdateManagedAdsEnrollmentRequest.md)|  | |
+
+### Return type
+
+ApiResponse<[**UpdateManagedAdsEnrollment200Response**](UpdateManagedAdsEnrollment200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The updated application |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60; for a profile-scoped key or a caller without access to every profile, &#x60;workspace_billing_forbidden&#x60; for a role that does not manage the workspace&#39;s billing (only an owner or billing admin does). |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: no live application, or it changed meanwhile. |  -  |
+
+
 ## updateValueRuleSet
 
 > UpdateValueRuleSet200Response updateValueRuleSet(valueRuleSetId, updateValueRuleSetRequest)
@@ -12539,6 +17087,162 @@ ApiResponse<[**UpdateValueRuleSet200Response**](UpdateValueRuleSet200Response.md
 | **400** | Invalid input, or Meta rejected the update |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **501** | Only supported on Meta (facebook/instagram) |  -  |
+
+
+## verifyManagedAdsContactEmail
+
+> UpdateManagedAdsEnrollment200Response verifyManagedAdsContactEmail(verifyManagedAdsContactEmailRequest)
+
+Confirm the application&#39;s contact email
+
+Confirms the application&#39;s contact email with the 6-digit code emailed to it. A clean application is approved in the same call; otherwise it waits for Zernio&#39;s review (&#x60;pending&#x60;).  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;code&#x60;: the code is wrong or expired. Ask for a new one with &#x60;POST /v1/ads/managed/enrollment/resend-verification&#x60;. - 409 &#x60;invalid_resource_state&#x60;: no contact email is waiting to be confirmed. - 429 &#x60;too_many_attempts&#x60;: too many wrong codes. Ask for a new one.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        VerifyManagedAdsContactEmailRequest verifyManagedAdsContactEmailRequest = new VerifyManagedAdsContactEmailRequest(); // VerifyManagedAdsContactEmailRequest | 
+        try {
+            UpdateManagedAdsEnrollment200Response result = apiInstance.verifyManagedAdsContactEmail(verifyManagedAdsContactEmailRequest);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#verifyManagedAdsContactEmail");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **verifyManagedAdsContactEmailRequest** | [**VerifyManagedAdsContactEmailRequest**](VerifyManagedAdsContactEmailRequest.md)|  | |
+
+### Return type
+
+[**UpdateManagedAdsEnrollment200Response**](UpdateManagedAdsEnrollment200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The application, with the email confirmed |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60; for a profile-scoped key or a caller without access to every profile, &#x60;workspace_billing_forbidden&#x60; for a role that does not manage the workspace&#39;s billing (only an owner or billing admin does). |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: no contact email is waiting to be confirmed. |  -  |
+| **429** | Code &#x60;too_many_attempts&#x60;: too many wrong codes. Ask for a new one. |  -  |
+
+## verifyManagedAdsContactEmailWithHttpInfo
+
+> ApiResponse<UpdateManagedAdsEnrollment200Response> verifyManagedAdsContactEmail verifyManagedAdsContactEmailWithHttpInfo(verifyManagedAdsContactEmailRequest)
+
+Confirm the application&#39;s contact email
+
+Confirms the application&#39;s contact email with the 6-digit code emailed to it. A clean application is approved in the same call; otherwise it waits for Zernio&#39;s review (&#x60;pending&#x60;).  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;code&#x60;: the code is wrong or expired. Ask for a new one with &#x60;POST /v1/ads/managed/enrollment/resend-verification&#x60;. - 409 &#x60;invalid_resource_state&#x60;: no contact email is waiting to be confirmed. - 429 &#x60;too_many_attempts&#x60;: too many wrong codes. Ask for a new one.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        VerifyManagedAdsContactEmailRequest verifyManagedAdsContactEmailRequest = new VerifyManagedAdsContactEmailRequest(); // VerifyManagedAdsContactEmailRequest | 
+        try {
+            ApiResponse<UpdateManagedAdsEnrollment200Response> response = apiInstance.verifyManagedAdsContactEmailWithHttpInfo(verifyManagedAdsContactEmailRequest);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#verifyManagedAdsContactEmail");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **verifyManagedAdsContactEmailRequest** | [**VerifyManagedAdsContactEmailRequest**](VerifyManagedAdsContactEmailRequest.md)|  | |
+
+### Return type
+
+ApiResponse<[**UpdateManagedAdsEnrollment200Response**](UpdateManagedAdsEnrollment200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The application, with the email confirmed |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60; for a profile-scoped key or a caller without access to every profile, &#x60;workspace_billing_forbidden&#x60; for a role that does not manage the workspace&#39;s billing (only an owner or billing admin does). |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: no contact email is waiting to be confirmed. |  -  |
+| **429** | Code &#x60;too_many_attempts&#x60;: too many wrong codes. Ask for a new one. |  -  |
 
 
 ## withdrawAdAccountUserInvitationApproval

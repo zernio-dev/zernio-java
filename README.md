@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261203.233211
+- API version: 1.20261204.13229
 
-- Build date: 2026-12-03T23:55:10.344727515Z[Etc/UTC]
+- Build date: 2026-12-04T01:50:36.651719590Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.20261203.233211</version>
+  <version>1.20261204.13229</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.20261203.233211"
+compile "dev.zernio:zernio-sdk:1.20261204.13229"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.20261203.233211.jar`
+- `target/zernio-sdk-1.20261204.13229.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -281,12 +281,24 @@ Class | Method | HTTP request | Description
 *AdAccountsApi* | [**addAccountSitelinksWithHttpInfo**](docs/AdAccountsApi.md#addAccountSitelinksWithHttpInfo) | **POST** /v1/ads/accounts/sitelinks | Add account sitelinks
 *AdAccountsApi* | [**addAccountStructuredSnippets**](docs/AdAccountsApi.md#addAccountStructuredSnippets) | **POST** /v1/ads/accounts/structured-snippets | Add account snippets
 *AdAccountsApi* | [**addAccountStructuredSnippetsWithHttpInfo**](docs/AdAccountsApi.md#addAccountStructuredSnippetsWithHttpInfo) | **POST** /v1/ads/accounts/structured-snippets | Add account snippets
+*AdAccountsApi* | [**askManagedAdsOwner**](docs/AdAccountsApi.md#askManagedAdsOwner) | **POST** /v1/ads/managed/enrollment/ask-owner | Ask an owner to finish the application
+*AdAccountsApi* | [**askManagedAdsOwnerWithHttpInfo**](docs/AdAccountsApi.md#askManagedAdsOwnerWithHttpInfo) | **POST** /v1/ads/managed/enrollment/ask-owner | Ask an owner to finish the application
 *AdAccountsApi* | [**assignAdAccountUser**](docs/AdAccountsApi.md#assignAdAccountUser) | **POST** /v1/ads/accounts/users | Assign a user to an ad account
 *AdAccountsApi* | [**assignAdAccountUserWithHttpInfo**](docs/AdAccountsApi.md#assignAdAccountUserWithHttpInfo) | **POST** /v1/ads/accounts/users | Assign a user to an ad account
 *AdAccountsApi* | [**assignPageUser**](docs/AdAccountsApi.md#assignPageUser) | **POST** /v1/ads/page-users | Assign a user to a Page
 *AdAccountsApi* | [**assignPageUserWithHttpInfo**](docs/AdAccountsApi.md#assignPageUserWithHttpInfo) | **POST** /v1/ads/page-users | Assign a user to a Page
 *AdAccountsApi* | [**attachAdLabel**](docs/AdAccountsApi.md#attachAdLabel) | **POST** /v1/ads/labels/{labelId}/assignments | Attach a Google Ads label
 *AdAccountsApi* | [**attachAdLabelWithHttpInfo**](docs/AdAccountsApi.md#attachAdLabelWithHttpInfo) | **POST** /v1/ads/labels/{labelId}/assignments | Attach a Google Ads label
+*AdAccountsApi* | [**changeManagedAdsContactEmail**](docs/AdAccountsApi.md#changeManagedAdsContactEmail) | **POST** /v1/ads/managed/enrollment/contact-email | Change the application&#39;s contact email
+*AdAccountsApi* | [**changeManagedAdsContactEmailWithHttpInfo**](docs/AdAccountsApi.md#changeManagedAdsContactEmailWithHttpInfo) | **POST** /v1/ads/managed/enrollment/contact-email | Change the application&#39;s contact email
+*AdAccountsApi* | [**checkManagedAdAccountPage**](docs/AdAccountsApi.md#checkManagedAdAccountPage) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page/check | Re-check the Page step now
+*AdAccountsApi* | [**checkManagedAdAccountPageWithHttpInfo**](docs/AdAccountsApi.md#checkManagedAdAccountPageWithHttpInfo) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page/check | Re-check the Page step now
+*AdAccountsApi* | [**checkManagedMerchantCenter**](docs/AdAccountsApi.md#checkManagedMerchantCenter) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/merchant-center/check | Check the Merchant Center website now
+*AdAccountsApi* | [**checkManagedMerchantCenterWithHttpInfo**](docs/AdAccountsApi.md#checkManagedMerchantCenterWithHttpInfo) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/merchant-center/check | Check the Merchant Center website now
+*AdAccountsApi* | [**closeManagedAdAccount**](docs/AdAccountsApi.md#closeManagedAdAccount) | **POST** /v1/ads/accounts/{accountId}/close | Close an ad account by Zernio
+*AdAccountsApi* | [**closeManagedAdAccountWithHttpInfo**](docs/AdAccountsApi.md#closeManagedAdAccountWithHttpInfo) | **POST** /v1/ads/accounts/{accountId}/close | Close an ad account by Zernio
+*AdAccountsApi* | [**connectManagedAdAccountPage**](docs/AdAccountsApi.md#connectManagedAdAccountPage) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page | Connect a Page to a Meta ad account by Zernio
+*AdAccountsApi* | [**connectManagedAdAccountPageWithHttpInfo**](docs/AdAccountsApi.md#connectManagedAdAccountPageWithHttpInfo) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page | Connect a Page to a Meta ad account by Zernio
 *AdAccountsApi* | [**createAdAccount**](docs/AdAccountsApi.md#createAdAccount) | **POST** /v1/ads/accounts | Create ad account
 *AdAccountsApi* | [**createAdAccountWithHttpInfo**](docs/AdAccountsApi.md#createAdAccountWithHttpInfo) | **POST** /v1/ads/accounts | Create ad account
 *AdAccountsApi* | [**createAdLabel**](docs/AdAccountsApi.md#createAdLabel) | **POST** /v1/ads/labels | Create a Google Ads label
@@ -297,8 +309,16 @@ Class | Method | HTTP request | Description
 *AdAccountsApi* | [**createCustomConversionWithHttpInfo**](docs/AdAccountsApi.md#createCustomConversionWithHttpInfo) | **POST** /v1/accounts/{accountId}/custom-conversions | Create custom conversion
 *AdAccountsApi* | [**createHighDemandPeriod**](docs/AdAccountsApi.md#createHighDemandPeriod) | **POST** /v1/ads/high-demand-periods | Schedule a budget increase
 *AdAccountsApi* | [**createHighDemandPeriodWithHttpInfo**](docs/AdAccountsApi.md#createHighDemandPeriodWithHttpInfo) | **POST** /v1/ads/high-demand-periods | Schedule a budget increase
+*AdAccountsApi* | [**createManagedAdAccountPagePortfolio**](docs/AdAccountsApi.md#createManagedAdAccountPagePortfolio) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page/portfolio | Create a business portfolio for the Page
+*AdAccountsApi* | [**createManagedAdAccountPagePortfolioWithHttpInfo**](docs/AdAccountsApi.md#createManagedAdAccountPagePortfolioWithHttpInfo) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page/portfolio | Create a business portfolio for the Page
+*AdAccountsApi* | [**createManagedAdsDocumentUpload**](docs/AdAccountsApi.md#createManagedAdsDocumentUpload) | **POST** /v1/ads/managed/enrollment/document | Get an upload link for a verification document
+*AdAccountsApi* | [**createManagedAdsDocumentUploadWithHttpInfo**](docs/AdAccountsApi.md#createManagedAdsDocumentUploadWithHttpInfo) | **POST** /v1/ads/managed/enrollment/document | Get an upload link for a verification document
+*AdAccountsApi* | [**createManagedAdsEnrollment**](docs/AdAccountsApi.md#createManagedAdsEnrollment) | **POST** /v1/ads/managed/enrollment | Apply for ad accounts by Zernio
+*AdAccountsApi* | [**createManagedAdsEnrollmentWithHttpInfo**](docs/AdAccountsApi.md#createManagedAdsEnrollmentWithHttpInfo) | **POST** /v1/ads/managed/enrollment | Apply for ad accounts by Zernio
 *AdAccountsApi* | [**createValueRuleSet**](docs/AdAccountsApi.md#createValueRuleSet) | **POST** /v1/ads/value-rule-sets | Create a value rule set
 *AdAccountsApi* | [**createValueRuleSetWithHttpInfo**](docs/AdAccountsApi.md#createValueRuleSetWithHttpInfo) | **POST** /v1/ads/value-rule-sets | Create a value rule set
+*AdAccountsApi* | [**createZernioManagedAdAccount**](docs/AdAccountsApi.md#createZernioManagedAdAccount) | **POST** /v1/connect/{platform}/zernio-managed | Open an ad account by Zernio
+*AdAccountsApi* | [**createZernioManagedAdAccountWithHttpInfo**](docs/AdAccountsApi.md#createZernioManagedAdAccountWithHttpInfo) | **POST** /v1/connect/{platform}/zernio-managed | Open an ad account by Zernio
 *AdAccountsApi* | [**deleteAdComment**](docs/AdAccountsApi.md#deleteAdComment) | **DELETE** /v1/ads/{adId}/comments/{commentId} | Delete an ad comment
 *AdAccountsApi* | [**deleteAdCommentWithHttpInfo**](docs/AdAccountsApi.md#deleteAdCommentWithHttpInfo) | **DELETE** /v1/ads/{adId}/comments/{commentId} | Delete an ad comment
 *AdAccountsApi* | [**deleteAdNegativeKeywordList**](docs/AdAccountsApi.md#deleteAdNegativeKeywordList) | **DELETE** /v1/ads/accounts/negative-keyword-lists/{listId} | Delete a negative keyword list
@@ -307,6 +327,8 @@ Class | Method | HTTP request | Description
 *AdAccountsApi* | [**deleteValueRuleSetWithHttpInfo**](docs/AdAccountsApi.md#deleteValueRuleSetWithHttpInfo) | **DELETE** /v1/ads/value-rule-sets/{valueRuleSetId} | Delete a value rule set
 *AdAccountsApi* | [**detachAdLabel**](docs/AdAccountsApi.md#detachAdLabel) | **DELETE** /v1/ads/labels/{labelId}/assignments | Detach a Google Ads label
 *AdAccountsApi* | [**detachAdLabelWithHttpInfo**](docs/AdAccountsApi.md#detachAdLabelWithHttpInfo) | **DELETE** /v1/ads/labels/{labelId}/assignments | Detach a Google Ads label
+*AdAccountsApi* | [**disputeManagedAdReview**](docs/AdAccountsApi.md#disputeManagedAdReview) | **POST** /v1/ads/managed/reviews/{adId}/dispute | Ask a person to review an ad
+*AdAccountsApi* | [**disputeManagedAdReviewWithHttpInfo**](docs/AdAccountsApi.md#disputeManagedAdReviewWithHttpInfo) | **POST** /v1/ads/managed/reviews/{adId}/dispute | Ask a person to review an ad
 *AdAccountsApi* | [**editAdNegativeKeywordListKeywords**](docs/AdAccountsApi.md#editAdNegativeKeywordListKeywords) | **PATCH** /v1/ads/accounts/negative-keyword-lists/{listId}/keywords | Add or remove negative list keywords
 *AdAccountsApi* | [**editAdNegativeKeywordListKeywordsWithHttpInfo**](docs/AdAccountsApi.md#editAdNegativeKeywordListKeywordsWithHttpInfo) | **PATCH** /v1/ads/accounts/negative-keyword-lists/{listId}/keywords | Add or remove negative list keywords
 *AdAccountsApi* | [**getAdAccountBilling**](docs/AdAccountsApi.md#getAdAccountBilling) | **GET** /v1/ads/accounts/billing | Get ad account billing
@@ -319,10 +341,14 @@ Class | Method | HTTP request | Description
 *AdAccountsApi* | [**getAdAccountHierarchyWithHttpInfo**](docs/AdAccountsApi.md#getAdAccountHierarchyWithHttpInfo) | **GET** /v1/ads/accounts/hierarchy | Get manager account hierarchy
 *AdAccountsApi* | [**getAdAccountLiveEntities**](docs/AdAccountsApi.md#getAdAccountLiveEntities) | **GET** /v1/ads/accounts/live | Read an ad account&#39;s campaigns and ad sets live
 *AdAccountsApi* | [**getAdAccountLiveEntitiesWithHttpInfo**](docs/AdAccountsApi.md#getAdAccountLiveEntitiesWithHttpInfo) | **GET** /v1/ads/accounts/live | Read an ad account&#39;s campaigns and ad sets live
+*AdAccountsApi* | [**getAdBudget**](docs/AdAccountsApi.md#getAdBudget) | **GET** /v1/ads/budget | Get the ad budget of ad accounts by Zernio
+*AdAccountsApi* | [**getAdBudgetWithHttpInfo**](docs/AdAccountsApi.md#getAdBudgetWithHttpInfo) | **GET** /v1/ads/budget | Get the ad budget of ad accounts by Zernio
 *AdAccountsApi* | [**getAdComments**](docs/AdAccountsApi.md#getAdComments) | **GET** /v1/ads/{adId}/comments | List comments on an ad
 *AdAccountsApi* | [**getAdCommentsWithHttpInfo**](docs/AdAccountsApi.md#getAdCommentsWithHttpInfo) | **GET** /v1/ads/{adId}/comments | List comments on an ad
 *AdAccountsApi* | [**getAdNegativeKeywordList**](docs/AdAccountsApi.md#getAdNegativeKeywordList) | **GET** /v1/ads/accounts/negative-keyword-lists/{listId} | Get a negative keyword list
 *AdAccountsApi* | [**getAdNegativeKeywordListWithHttpInfo**](docs/AdAccountsApi.md#getAdNegativeKeywordListWithHttpInfo) | **GET** /v1/ads/accounts/negative-keyword-lists/{listId} | Get a negative keyword list
+*AdAccountsApi* | [**getAdSpendStatement**](docs/AdAccountsApi.md#getAdSpendStatement) | **GET** /v1/ads/spend-statement | Get the ad spend statement
+*AdAccountsApi* | [**getAdSpendStatementWithHttpInfo**](docs/AdAccountsApi.md#getAdSpendStatementWithHttpInfo) | **GET** /v1/ads/spend-statement | Get the ad spend statement
 *AdAccountsApi* | [**getAdsActivityLog**](docs/AdAccountsApi.md#getAdsActivityLog) | **GET** /v1/ads/activity | Ad account change / audit log
 *AdAccountsApi* | [**getAdsActivityLogWithHttpInfo**](docs/AdAccountsApi.md#getAdsActivityLogWithHttpInfo) | **GET** /v1/ads/activity | Ad account change / audit log
 *AdAccountsApi* | [**getDsaDefaults**](docs/AdAccountsApi.md#getDsaDefaults) | **GET** /v1/ads/dsa-defaults | Get ad account DSA defaults
@@ -331,6 +357,16 @@ Class | Method | HTTP request | Description
 *AdAccountsApi* | [**getDsaRecommendationsWithHttpInfo**](docs/AdAccountsApi.md#getDsaRecommendationsWithHttpInfo) | **GET** /v1/ads/dsa-recommendations | Get DSA recommendations
 *AdAccountsApi* | [**getIosFourteenCampaignLimits**](docs/AdAccountsApi.md#getIosFourteenCampaignLimits) | **GET** /v1/ads/ios-fourteen-campaign-limits | Get iOS 14 campaign limits
 *AdAccountsApi* | [**getIosFourteenCampaignLimitsWithHttpInfo**](docs/AdAccountsApi.md#getIosFourteenCampaignLimitsWithHttpInfo) | **GET** /v1/ads/ios-fourteen-campaign-limits | Get iOS 14 campaign limits
+*AdAccountsApi* | [**getManagedAdAccountPage**](docs/AdAccountsApi.md#getManagedAdAccountPage) | **GET** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page | Get the Page step of a Meta ad account by Zernio
+*AdAccountsApi* | [**getManagedAdAccountPageWithHttpInfo**](docs/AdAccountsApi.md#getManagedAdAccountPageWithHttpInfo) | **GET** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page | Get the Page step of a Meta ad account by Zernio
+*AdAccountsApi* | [**getManagedAdsCapabilities**](docs/AdAccountsApi.md#getManagedAdsCapabilities) | **GET** /v1/ads/managed/capabilities | What ad accounts by Zernio cannot run
+*AdAccountsApi* | [**getManagedAdsCapabilitiesWithHttpInfo**](docs/AdAccountsApi.md#getManagedAdsCapabilitiesWithHttpInfo) | **GET** /v1/ads/managed/capabilities | What ad accounts by Zernio cannot run
+*AdAccountsApi* | [**getManagedAdsEnrollment**](docs/AdAccountsApi.md#getManagedAdsEnrollment) | **GET** /v1/ads/managed/enrollment | Get the application for ad accounts by Zernio
+*AdAccountsApi* | [**getManagedAdsEnrollmentWithHttpInfo**](docs/AdAccountsApi.md#getManagedAdsEnrollmentWithHttpInfo) | **GET** /v1/ads/managed/enrollment | Get the application for ad accounts by Zernio
+*AdAccountsApi* | [**getManagedAppAuthorization**](docs/AdAccountsApi.md#getManagedAppAuthorization) | **GET** /v1/ads/managed/app-authorization | Check a Meta app&#39;s authorization of an ad account by Zernio
+*AdAccountsApi* | [**getManagedAppAuthorizationWithHttpInfo**](docs/AdAccountsApi.md#getManagedAppAuthorizationWithHttpInfo) | **GET** /v1/ads/managed/app-authorization | Check a Meta app&#39;s authorization of an ad account by Zernio
+*AdAccountsApi* | [**getManagedMerchantCenter**](docs/AdAccountsApi.md#getManagedMerchantCenter) | **GET** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/merchant-center | Get the Merchant Center of a Google ad account by Zernio
+*AdAccountsApi* | [**getManagedMerchantCenterWithHttpInfo**](docs/AdAccountsApi.md#getManagedMerchantCenterWithHttpInfo) | **GET** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/merchant-center | Get the Merchant Center of a Google ad account by Zernio
 *AdAccountsApi* | [**getValueRuleSet**](docs/AdAccountsApi.md#getValueRuleSet) | **GET** /v1/ads/value-rule-sets/{valueRuleSetId} | Read a value rule set
 *AdAccountsApi* | [**getValueRuleSetWithHttpInfo**](docs/AdAccountsApi.md#getValueRuleSetWithHttpInfo) | **GET** /v1/ads/value-rule-sets/{valueRuleSetId} | Read a value rule set
 *AdAccountsApi* | [**hideAdComment**](docs/AdAccountsApi.md#hideAdComment) | **POST** /v1/ads/{adId}/comments/{commentId}/hide | Hide or unhide an ad comment
@@ -339,6 +375,8 @@ Class | Method | HTTP request | Description
 *AdAccountsApi* | [**inviteAdAccountToManagerWithHttpInfo**](docs/AdAccountsApi.md#inviteAdAccountToManagerWithHttpInfo) | **POST** /v1/ads/accounts/manager-links | Invite a client account to a manager
 *AdAccountsApi* | [**inviteAdAccountUser**](docs/AdAccountsApi.md#inviteAdAccountUser) | **POST** /v1/ads/accounts/user-invitations | Invite a user to an ad account by email
 *AdAccountsApi* | [**inviteAdAccountUserWithHttpInfo**](docs/AdAccountsApi.md#inviteAdAccountUserWithHttpInfo) | **POST** /v1/ads/accounts/user-invitations | Invite a user to an ad account by email
+*AdAccountsApi* | [**keepManagedAdAccount**](docs/AdAccountsApi.md#keepManagedAdAccount) | **POST** /v1/ads/accounts/{accountId}/keep | Keep an unused ad account by Zernio
+*AdAccountsApi* | [**keepManagedAdAccountWithHttpInfo**](docs/AdAccountsApi.md#keepManagedAdAccountWithHttpInfo) | **POST** /v1/ads/accounts/{accountId}/keep | Keep an unused ad account by Zernio
 *AdAccountsApi* | [**listAccountCallAssets**](docs/AdAccountsApi.md#listAccountCallAssets) | **GET** /v1/ads/accounts/call-assets | List account call assets
 *AdAccountsApi* | [**listAccountCallAssetsWithHttpInfo**](docs/AdAccountsApi.md#listAccountCallAssetsWithHttpInfo) | **GET** /v1/ads/accounts/call-assets | List account call assets
 *AdAccountsApi* | [**listAccountCallouts**](docs/AdAccountsApi.md#listAccountCallouts) | **GET** /v1/ads/accounts/callouts | List account callouts
@@ -373,6 +411,8 @@ Class | Method | HTTP request | Description
 *AdAccountsApi* | [**listCustomConversionsWithHttpInfo**](docs/AdAccountsApi.md#listCustomConversionsWithHttpInfo) | **GET** /v1/accounts/{accountId}/custom-conversions | List custom conversions
 *AdAccountsApi* | [**listHighDemandPeriods**](docs/AdAccountsApi.md#listHighDemandPeriods) | **GET** /v1/ads/high-demand-periods | List high-demand periods
 *AdAccountsApi* | [**listHighDemandPeriodsWithHttpInfo**](docs/AdAccountsApi.md#listHighDemandPeriodsWithHttpInfo) | **GET** /v1/ads/high-demand-periods | List high-demand periods
+*AdAccountsApi* | [**listManagedAdReviews**](docs/AdAccountsApi.md#listManagedAdReviews) | **GET** /v1/ads/managed/reviews | List the Zernio check of ads
+*AdAccountsApi* | [**listManagedAdReviewsWithHttpInfo**](docs/AdAccountsApi.md#listManagedAdReviewsWithHttpInfo) | **GET** /v1/ads/managed/reviews | List the Zernio check of ads
 *AdAccountsApi* | [**listMetaBusinessUsers**](docs/AdAccountsApi.md#listMetaBusinessUsers) | **GET** /v1/ads/businesses/users | Business users
 *AdAccountsApi* | [**listMetaBusinessUsersWithHttpInfo**](docs/AdAccountsApi.md#listMetaBusinessUsersWithHttpInfo) | **GET** /v1/ads/businesses/users | Business users
 *AdAccountsApi* | [**listMetaBusinesses**](docs/AdAccountsApi.md#listMetaBusinesses) | **GET** /v1/ads/businesses | Businesses list
@@ -383,6 +423,12 @@ Class | Method | HTTP request | Description
 *AdAccountsApi* | [**listTikTokAdPixelsWithHttpInfo**](docs/AdAccountsApi.md#listTikTokAdPixelsWithHttpInfo) | **GET** /v1/ads/pixels | List TikTok ad pixels
 *AdAccountsApi* | [**listValueRuleSets**](docs/AdAccountsApi.md#listValueRuleSets) | **GET** /v1/ads/value-rule-sets | List value rule sets
 *AdAccountsApi* | [**listValueRuleSetsWithHttpInfo**](docs/AdAccountsApi.md#listValueRuleSetsWithHttpInfo) | **GET** /v1/ads/value-rule-sets | List value rule sets
+*AdAccountsApi* | [**pauseManagedAdAccount**](docs/AdAccountsApi.md#pauseManagedAdAccount) | **POST** /v1/ads/accounts/{accountId}/pause | Pause an ad account by Zernio
+*AdAccountsApi* | [**pauseManagedAdAccountWithHttpInfo**](docs/AdAccountsApi.md#pauseManagedAdAccountWithHttpInfo) | **POST** /v1/ads/accounts/{accountId}/pause | Pause an ad account by Zernio
+*AdAccountsApi* | [**prefillManagedAdsEnrollment**](docs/AdAccountsApi.md#prefillManagedAdsEnrollment) | **POST** /v1/ads/managed/enrollment/prefill | Look up the business in a public registry
+*AdAccountsApi* | [**prefillManagedAdsEnrollmentWithHttpInfo**](docs/AdAccountsApi.md#prefillManagedAdsEnrollmentWithHttpInfo) | **POST** /v1/ads/managed/enrollment/prefill | Look up the business in a public registry
+*AdAccountsApi* | [**recheckManagedAdReview**](docs/AdAccountsApi.md#recheckManagedAdReview) | **POST** /v1/ads/managed/reviews/{adId}/recheck | Ask for a recheck of a paused ad
+*AdAccountsApi* | [**recheckManagedAdReviewWithHttpInfo**](docs/AdAccountsApi.md#recheckManagedAdReviewWithHttpInfo) | **POST** /v1/ads/managed/reviews/{adId}/recheck | Ask for a recheck of a paused ad
 *AdAccountsApi* | [**removeAccountCallAsset**](docs/AdAccountsApi.md#removeAccountCallAsset) | **DELETE** /v1/ads/accounts/call-assets | Remove account call asset
 *AdAccountsApi* | [**removeAccountCallAssetWithHttpInfo**](docs/AdAccountsApi.md#removeAccountCallAssetWithHttpInfo) | **DELETE** /v1/ads/accounts/call-assets | Remove account call asset
 *AdAccountsApi* | [**removeAccountCallout**](docs/AdAccountsApi.md#removeAccountCallout) | **DELETE** /v1/ads/accounts/callouts | Remove account callout
@@ -401,10 +447,20 @@ Class | Method | HTTP request | Description
 *AdAccountsApi* | [**replaceAdNegativeKeywordListKeywordsWithHttpInfo**](docs/AdAccountsApi.md#replaceAdNegativeKeywordListKeywordsWithHttpInfo) | **PUT** /v1/ads/accounts/negative-keyword-lists/{listId}/keywords | Replace negative list keywords
 *AdAccountsApi* | [**replyToAdComment**](docs/AdAccountsApi.md#replyToAdComment) | **POST** /v1/ads/{adId}/comments/{commentId}/reply | Reply to an ad comment
 *AdAccountsApi* | [**replyToAdCommentWithHttpInfo**](docs/AdAccountsApi.md#replyToAdCommentWithHttpInfo) | **POST** /v1/ads/{adId}/comments/{commentId}/reply | Reply to an ad comment
+*AdAccountsApi* | [**resendManagedAdsVerification**](docs/AdAccountsApi.md#resendManagedAdsVerification) | **POST** /v1/ads/managed/enrollment/resend-verification | Resend the contact email code
+*AdAccountsApi* | [**resendManagedAdsVerificationWithHttpInfo**](docs/AdAccountsApi.md#resendManagedAdsVerificationWithHttpInfo) | **POST** /v1/ads/managed/enrollment/resend-verification | Resend the contact email code
+*AdAccountsApi* | [**resumeManagedAdAccount**](docs/AdAccountsApi.md#resumeManagedAdAccount) | **POST** /v1/ads/accounts/{accountId}/resume | Resume an ad account by Zernio
+*AdAccountsApi* | [**resumeManagedAdAccountWithHttpInfo**](docs/AdAccountsApi.md#resumeManagedAdAccountWithHttpInfo) | **POST** /v1/ads/accounts/{accountId}/resume | Resume an ad account by Zernio
 *AdAccountsApi* | [**revokeAdAccountUserInvitation**](docs/AdAccountsApi.md#revokeAdAccountUserInvitation) | **DELETE** /v1/ads/accounts/user-invitations | Revoke a user access invitation
 *AdAccountsApi* | [**revokeAdAccountUserInvitationWithHttpInfo**](docs/AdAccountsApi.md#revokeAdAccountUserInvitationWithHttpInfo) | **DELETE** /v1/ads/accounts/user-invitations | Revoke a user access invitation
+*AdAccountsApi* | [**setManagedAdAccountMonthlyCap**](docs/AdAccountsApi.md#setManagedAdAccountMonthlyCap) | **PUT** /v1/ads/accounts/{accountId}/monthly-cap | Set the monthly cap of an ad account by Zernio
+*AdAccountsApi* | [**setManagedAdAccountMonthlyCapWithHttpInfo**](docs/AdAccountsApi.md#setManagedAdAccountMonthlyCapWithHttpInfo) | **PUT** /v1/ads/accounts/{accountId}/monthly-cap | Set the monthly cap of an ad account by Zernio
 *AdAccountsApi* | [**setUpAdAccountBilling**](docs/AdAccountsApi.md#setUpAdAccountBilling) | **POST** /v1/ads/accounts/billing | Set up ad account billing (monthly invoicing)
 *AdAccountsApi* | [**setUpAdAccountBillingWithHttpInfo**](docs/AdAccountsApi.md#setUpAdAccountBillingWithHttpInfo) | **POST** /v1/ads/accounts/billing | Set up ad account billing (monthly invoicing)
+*AdAccountsApi* | [**startManagedMerchantCenter**](docs/AdAccountsApi.md#startManagedMerchantCenter) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/merchant-center | Set up Merchant Center for a Google ad account by Zernio
+*AdAccountsApi* | [**startManagedMerchantCenterWithHttpInfo**](docs/AdAccountsApi.md#startManagedMerchantCenterWithHttpInfo) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/merchant-center | Set up Merchant Center for a Google ad account by Zernio
+*AdAccountsApi* | [**stopManagedAdAccountSpend**](docs/AdAccountsApi.md#stopManagedAdAccountSpend) | **POST** /v1/ads/accounts/{accountId}/stop-spend | Stop all ad spend on an ad account by Zernio
+*AdAccountsApi* | [**stopManagedAdAccountSpendWithHttpInfo**](docs/AdAccountsApi.md#stopManagedAdAccountSpendWithHttpInfo) | **POST** /v1/ads/accounts/{accountId}/stop-spend | Stop all ad spend on an ad account by Zernio
 *AdAccountsApi* | [**updateAccountCallAssets**](docs/AdAccountsApi.md#updateAccountCallAssets) | **PUT** /v1/ads/accounts/call-assets | Update account call assets
 *AdAccountsApi* | [**updateAccountCallAssetsWithHttpInfo**](docs/AdAccountsApi.md#updateAccountCallAssetsWithHttpInfo) | **PUT** /v1/ads/accounts/call-assets | Update account call assets
 *AdAccountsApi* | [**updateAccountCallouts**](docs/AdAccountsApi.md#updateAccountCallouts) | **PUT** /v1/ads/accounts/callouts | Update account callouts
@@ -421,8 +477,12 @@ Class | Method | HTTP request | Description
 *AdAccountsApi* | [**updateAdLabelWithHttpInfo**](docs/AdAccountsApi.md#updateAdLabelWithHttpInfo) | **PATCH** /v1/ads/labels/{labelId} | Update a Google Ads label
 *AdAccountsApi* | [**updateAdNegativeKeywordList**](docs/AdAccountsApi.md#updateAdNegativeKeywordList) | **PUT** /v1/ads/accounts/negative-keyword-lists/{listId} | Rename a negative keyword list
 *AdAccountsApi* | [**updateAdNegativeKeywordListWithHttpInfo**](docs/AdAccountsApi.md#updateAdNegativeKeywordListWithHttpInfo) | **PUT** /v1/ads/accounts/negative-keyword-lists/{listId} | Rename a negative keyword list
+*AdAccountsApi* | [**updateManagedAdsEnrollment**](docs/AdAccountsApi.md#updateManagedAdsEnrollment) | **PATCH** /v1/ads/managed/enrollment | Add verification details to the application
+*AdAccountsApi* | [**updateManagedAdsEnrollmentWithHttpInfo**](docs/AdAccountsApi.md#updateManagedAdsEnrollmentWithHttpInfo) | **PATCH** /v1/ads/managed/enrollment | Add verification details to the application
 *AdAccountsApi* | [**updateValueRuleSet**](docs/AdAccountsApi.md#updateValueRuleSet) | **PUT** /v1/ads/value-rule-sets/{valueRuleSetId} | Replace a value rule set
 *AdAccountsApi* | [**updateValueRuleSetWithHttpInfo**](docs/AdAccountsApi.md#updateValueRuleSetWithHttpInfo) | **PUT** /v1/ads/value-rule-sets/{valueRuleSetId} | Replace a value rule set
+*AdAccountsApi* | [**verifyManagedAdsContactEmail**](docs/AdAccountsApi.md#verifyManagedAdsContactEmail) | **POST** /v1/ads/managed/enrollment/verify-email | Confirm the application&#39;s contact email
+*AdAccountsApi* | [**verifyManagedAdsContactEmailWithHttpInfo**](docs/AdAccountsApi.md#verifyManagedAdsContactEmailWithHttpInfo) | **POST** /v1/ads/managed/enrollment/verify-email | Confirm the application&#39;s contact email
 *AdAccountsApi* | [**withdrawAdAccountUserInvitationApproval**](docs/AdAccountsApi.md#withdrawAdAccountUserInvitationApproval) | **DELETE** /v1/ads/accounts/user-invitations/pending-approvals | Withdraw an invitation awaiting multi-party approval
 *AdAccountsApi* | [**withdrawAdAccountUserInvitationApprovalWithHttpInfo**](docs/AdAccountsApi.md#withdrawAdAccountUserInvitationApprovalWithHttpInfo) | **DELETE** /v1/ads/accounts/user-invitations/pending-approvals | Withdraw an invitation awaiting multi-party approval
 *AdAudiencesApi* | [**addUsersToAdAudience**](docs/AdAudiencesApi.md#addUsersToAdAudience) | **POST** /v1/ads/audiences/{audienceId}/users | Add users to audience
@@ -2639,6 +2699,8 @@ Class | Method | HTTP request | Description
 *TreasuryApi* | [**confirmPayoutBatchWithHttpInfo**](docs/TreasuryApi.md#confirmPayoutBatchWithHttpInfo) | **POST** /v1/payout-batches/{batchId}/confirm | Confirm a payout batch payment
 *TreasuryApi* | [**confirmTopup**](docs/TreasuryApi.md#confirmTopup) | **POST** /v1/balance/top-ups/{topupId}/confirm | Confirm a top-up
 *TreasuryApi* | [**confirmTopupWithHttpInfo**](docs/TreasuryApi.md#confirmTopupWithHttpInfo) | **POST** /v1/balance/top-ups/{topupId}/confirm | Confirm a top-up
+*TreasuryApi* | [**createHostedTopup**](docs/TreasuryApi.md#createHostedTopup) | **POST** /v1/balance/top-ups/hosted | Add funds on a hosted payment page
+*TreasuryApi* | [**createHostedTopupWithHttpInfo**](docs/TreasuryApi.md#createHostedTopupWithHttpInfo) | **POST** /v1/balance/top-ups/hosted | Add funds on a hosted payment page
 *TreasuryApi* | [**createPayeeOnboardingLink**](docs/TreasuryApi.md#createPayeeOnboardingLink) | **POST** /v1/payees/{payeeId}/onboarding-link | Create a payee onboarding link
 *TreasuryApi* | [**createPayeeOnboardingLinkWithHttpInfo**](docs/TreasuryApi.md#createPayeeOnboardingLinkWithHttpInfo) | **POST** /v1/payees/{payeeId}/onboarding-link | Create a payee onboarding link
 *TreasuryApi* | [**createTopup**](docs/TreasuryApi.md#createTopup) | **POST** /v1/balance/top-ups | Add funds
@@ -3277,6 +3339,7 @@ Class | Method | HTTP request | Description
  - [ApprovePartnershipCreatorRequest](docs/ApprovePartnershipCreatorRequest.md)
  - [ApproveWhatsAppGroupJoinRequestsRequest](docs/ApproveWhatsAppGroupJoinRequestsRequest.md)
  - [ArchiveLeadForm200Response](docs/ArchiveLeadForm200Response.md)
+ - [AskManagedAdsOwner200Response](docs/AskManagedAdsOwner200Response.md)
  - [AskSupportQuestion202Response](docs/AskSupportQuestion202Response.md)
  - [AskSupportQuestionRequest](docs/AskSupportQuestionRequest.md)
  - [AskSupportQuestionRequestContext](docs/AskSupportQuestionRequestContext.md)
@@ -3637,6 +3700,7 @@ Class | Method | HTTP request | Description
  - [ChangeCommerceProductTags200Response](docs/ChangeCommerceProductTags200Response.md)
  - [ChangeCommerceProductTags200ResponseFailedInner](docs/ChangeCommerceProductTags200ResponseFailedInner.md)
  - [ChangeCommerceProductTagsRequest](docs/ChangeCommerceProductTagsRequest.md)
+ - [ChangeManagedAdsContactEmailRequest](docs/ChangeManagedAdsContactEmailRequest.md)
  - [ChannelPicker](docs/ChannelPicker.md)
  - [ChannelPickerChannelsInner](docs/ChannelPickerChannelsInner.md)
  - [ChannelPickerTeam](docs/ChannelPickerTeam.md)
@@ -3781,6 +3845,8 @@ Class | Method | HTTP request | Description
  - [ConnectLineCredentialsRequest](docs/ConnectLineCredentialsRequest.md)
  - [ConnectMailchimpCredentials200Response](docs/ConnectMailchimpCredentials200Response.md)
  - [ConnectMailchimpCredentialsRequest](docs/ConnectMailchimpCredentialsRequest.md)
+ - [ConnectManagedAdAccountPage200Response](docs/ConnectManagedAdAccountPage200Response.md)
+ - [ConnectManagedAdAccountPageRequest](docs/ConnectManagedAdAccountPageRequest.md)
  - [ConnectOpenAIAdsCredentials200Response](docs/ConnectOpenAIAdsCredentials200Response.md)
  - [ConnectOpenAIAdsCredentialsRequest](docs/ConnectOpenAIAdsCredentialsRequest.md)
  - [ConnectOutbrainAdsCredentials200Response](docs/ConnectOutbrainAdsCredentials200Response.md)
@@ -4049,6 +4115,8 @@ Class | Method | HTTP request | Description
  - [CreateGoogleOrgConnectionRequest](docs/CreateGoogleOrgConnectionRequest.md)
  - [CreateHighDemandPeriod201Response](docs/CreateHighDemandPeriod201Response.md)
  - [CreateHighDemandPeriodRequest](docs/CreateHighDemandPeriodRequest.md)
+ - [CreateHostedTopup200Response](docs/CreateHostedTopup200Response.md)
+ - [CreateHostedTopupRequest](docs/CreateHostedTopupRequest.md)
  - [CreateImapAccountRequest](docs/CreateImapAccountRequest.md)
  - [CreateImapAccountRequestIdentitiesInner](docs/CreateImapAccountRequestIdentitiesInner.md)
  - [CreateImapAccountRequestImap](docs/CreateImapAccountRequestImap.md)
@@ -4089,6 +4157,14 @@ Class | Method | HTTP request | Description
  - [CreateLeadFormRequestPlatformSpecificData](docs/CreateLeadFormRequestPlatformSpecificData.md)
  - [CreateLeadFormRequestQuestionsInner](docs/CreateLeadFormRequestQuestionsInner.md)
  - [CreateLeadRequest](docs/CreateLeadRequest.md)
+ - [CreateManagedAdAccountPagePortfolioRequest](docs/CreateManagedAdAccountPagePortfolioRequest.md)
+ - [CreateManagedAdsDocumentUpload201Response](docs/CreateManagedAdsDocumentUpload201Response.md)
+ - [CreateManagedAdsDocumentUploadRequest](docs/CreateManagedAdsDocumentUploadRequest.md)
+ - [CreateManagedAdsEnrollment201Response](docs/CreateManagedAdsEnrollment201Response.md)
+ - [CreateManagedAdsEnrollment201ResponseBillingSwitch](docs/CreateManagedAdsEnrollment201ResponseBillingSwitch.md)
+ - [CreateManagedAdsEnrollment202Response](docs/CreateManagedAdsEnrollment202Response.md)
+ - [CreateManagedAdsEnrollment202ResponseBillingSwitch](docs/CreateManagedAdsEnrollment202ResponseBillingSwitch.md)
+ - [CreateManagedAdsEnrollmentRequest](docs/CreateManagedAdsEnrollmentRequest.md)
  - [CreateMessagingAd200Response](docs/CreateMessagingAd200Response.md)
  - [CreateMessagingAd200ResponseResultsInner](docs/CreateMessagingAd200ResponseResultsInner.md)
  - [CreateMessagingAd201Response](docs/CreateMessagingAd201Response.md)
@@ -4237,6 +4313,7 @@ Class | Method | HTTP request | Description
  - [CreateYoutubePlaylist201Response](docs/CreateYoutubePlaylist201Response.md)
  - [CreateYoutubePlaylist201ResponsePlaylist](docs/CreateYoutubePlaylist201ResponsePlaylist.md)
  - [CreateYoutubePlaylistRequest](docs/CreateYoutubePlaylistRequest.md)
+ - [CreateZernioManagedAdAccountRequest](docs/CreateZernioManagedAdAccountRequest.md)
  - [CreatedGoogleAdAccount](docs/CreatedGoogleAdAccount.md)
  - [CreatedMetaAdAccount](docs/CreatedMetaAdAccount.md)
  - [CreatorCampaign](docs/CreatorCampaign.md)
@@ -4391,6 +4468,9 @@ Class | Method | HTTP request | Description
  - [DiscoverImapSettingsRequest](docs/DiscoverImapSettingsRequest.md)
  - [DismissAdsAlert200Response](docs/DismissAdsAlert200Response.md)
  - [DismissGoogleRecommendationsRequest](docs/DismissGoogleRecommendationsRequest.md)
+ - [DisputeManagedAdReview200Response](docs/DisputeManagedAdReview200Response.md)
+ - [DisputeManagedAdReview200ResponseReview](docs/DisputeManagedAdReview200ResponseReview.md)
+ - [DisputeManagedAdReviewRequest](docs/DisputeManagedAdReviewRequest.md)
  - [DmButton](docs/DmButton.md)
  - [DuplicateAd200Response](docs/DuplicateAd200Response.md)
  - [DuplicateAdCampaign200Response](docs/DuplicateAdCampaign200Response.md)
@@ -4582,6 +4662,11 @@ Class | Method | HTTP request | Description
  - [GetAdAccountLiveEntities200ResponsePaging](docs/GetAdAccountLiveEntities200ResponsePaging.md)
  - [GetAdAnalytics202Response](docs/GetAdAnalytics202Response.md)
  - [GetAdAudience200Response](docs/GetAdAudience200Response.md)
+ - [GetAdBudget200Response](docs/GetAdBudget200Response.md)
+ - [GetAdBudget200ResponseAdBudget](docs/GetAdBudget200ResponseAdBudget.md)
+ - [GetAdBudget200ResponseAdBudgetAccountsInner](docs/GetAdBudget200ResponseAdBudgetAccountsInner.md)
+ - [GetAdBudget200ResponseAdBudgetAccountsInnerAllOfPause](docs/GetAdBudget200ResponseAdBudgetAccountsInnerAllOfPause.md)
+ - [GetAdBudget200ResponseAdBudgetEnrollment](docs/GetAdBudget200ResponseAdBudgetEnrollment.md)
  - [GetAdCampaignDetails200Response](docs/GetAdCampaignDetails200Response.md)
  - [GetAdCatalogBatch200Response](docs/GetAdCatalogBatch200Response.md)
  - [GetAdCatalogBatch200ResponseBatch](docs/GetAdCatalogBatch200ResponseBatch.md)
@@ -4618,6 +4703,9 @@ Class | Method | HTTP request | Description
  - [GetAdSetTargeting200ResponseUnmappedTargeting](docs/GetAdSetTargeting200ResponseUnmappedTargeting.md)
  - [GetAdSetTargeting200ResponseUnmappedTargetingInclude](docs/GetAdSetTargeting200ResponseUnmappedTargetingInclude.md)
  - [GetAdSetTargeting200ResponseUnmappedTargetingIncludeAndInner](docs/GetAdSetTargeting200ResponseUnmappedTargetingIncludeAndInner.md)
+ - [GetAdSpendStatement200Response](docs/GetAdSpendStatement200Response.md)
+ - [GetAdSpendStatement200ResponseAccountsInner](docs/GetAdSpendStatement200ResponseAccountsInner.md)
+ - [GetAdSpendStatement200ResponseAccountsInnerDaysInner](docs/GetAdSpendStatement200ResponseAccountsInnerDaysInner.md)
  - [GetAdTrackingTags200Response](docs/GetAdTrackingTags200Response.md)
  - [GetAdTree202Response](docs/GetAdTree202Response.md)
  - [GetAdVideoStatus200Response](docs/GetAdVideoStatus200Response.md)
@@ -4919,6 +5007,18 @@ Class | Method | HTTP request | Description
  - [GetLtvCohorts200Response](docs/GetLtvCohorts200Response.md)
  - [GetLtvCohorts200ResponseCohortsInner](docs/GetLtvCohorts200ResponseCohortsInner.md)
  - [GetLtvCohorts200ResponseCohortsInnerRevenue](docs/GetLtvCohorts200ResponseCohortsInnerRevenue.md)
+ - [GetManagedAdAccountPage200Response](docs/GetManagedAdAccountPage200Response.md)
+ - [GetManagedAdAccountPage200ResponseCandidatesInner](docs/GetManagedAdAccountPage200ResponseCandidatesInner.md)
+ - [GetManagedAdsCapabilities200Response](docs/GetManagedAdsCapabilities200Response.md)
+ - [GetManagedAdsCapabilities200ResponseCapabilities](docs/GetManagedAdsCapabilities200ResponseCapabilities.md)
+ - [GetManagedAdsCapabilities200ResponseCapabilitiesReservedBuying](docs/GetManagedAdsCapabilities200ResponseCapabilitiesReservedBuying.md)
+ - [GetManagedAdsCapabilities200ResponseCapabilitiesUnavailableCountriesInner](docs/GetManagedAdsCapabilities200ResponseCapabilitiesUnavailableCountriesInner.md)
+ - [GetManagedAdsEnrollment200Response](docs/GetManagedAdsEnrollment200Response.md)
+ - [GetManagedAdsEnrollment200ResponseGoogleVerificationsInner](docs/GetManagedAdsEnrollment200ResponseGoogleVerificationsInner.md)
+ - [GetManagedAdsEnrollment200ResponsePrefill](docs/GetManagedAdsEnrollment200ResponsePrefill.md)
+ - [GetManagedAppAuthorization200Response](docs/GetManagedAppAuthorization200Response.md)
+ - [GetManagedAppAuthorization200ResponseAuthorization](docs/GetManagedAppAuthorization200ResponseAuthorization.md)
+ - [GetManagedMerchantCenter200Response](docs/GetManagedMerchantCenter200Response.md)
  - [GetMediaPresignedUrl200Response](docs/GetMediaPresignedUrl200Response.md)
  - [GetMediaPresignedUrlRequest](docs/GetMediaPresignedUrlRequest.md)
  - [GetMessageAttachment200Response](docs/GetMessageAttachment200Response.md)
@@ -5670,6 +5770,9 @@ Class | Method | HTTP request | Description
  - [ListLogs200Response](docs/ListLogs200Response.md)
  - [ListLogs200ResponseLogsInner](docs/ListLogs200ResponseLogsInner.md)
  - [ListLogs200ResponsePagination](docs/ListLogs200ResponsePagination.md)
+ - [ListManagedAdReviews200Response](docs/ListManagedAdReviews200Response.md)
+ - [ListManagedAdReviews200ResponseReviewsInner](docs/ListManagedAdReviews200ResponseReviewsInner.md)
+ - [ListManagedAdReviews200ResponseReviewsInnerAllOfPendingChange](docs/ListManagedAdReviews200ResponseReviewsInnerAllOfPendingChange.md)
  - [ListMetaBusinessUsers200Response](docs/ListMetaBusinessUsers200Response.md)
  - [ListMetaBusinesses200Response](docs/ListMetaBusinesses200Response.md)
  - [ListMetaSavedAudiences200Response](docs/ListMetaSavedAudiences200Response.md)
@@ -5801,6 +5904,16 @@ Class | Method | HTTP request | Description
  - [ListWorkspaces200ResponsePagination](docs/ListWorkspaces200ResponsePagination.md)
  - [ListedAccount](docs/ListedAccount.md)
  - [LookupSmsNumber200Response](docs/LookupSmsNumber200Response.md)
+ - [ManagedAdAccount](docs/ManagedAdAccount.md)
+ - [ManagedAdAccountState](docs/ManagedAdAccountState.md)
+ - [ManagedAdAccountStatus](docs/ManagedAdAccountStatus.md)
+ - [ManagedAdReviewState](docs/ManagedAdReviewState.md)
+ - [ManagedAdsEnrollment](docs/ManagedAdsEnrollment.md)
+ - [ManagedMerchantCenter](docs/ManagedMerchantCenter.md)
+ - [ManagedMerchantCenterOneClick](docs/ManagedMerchantCenterOneClick.md)
+ - [ManagedMerchantCenterVerification](docs/ManagedMerchantCenterVerification.md)
+ - [ManagedPageConnection](docs/ManagedPageConnection.md)
+ - [ManagedPageConnectionNextAction](docs/ManagedPageConnectionNextAction.md)
  - [MarkConversationRead200Response](docs/MarkConversationRead200Response.md)
  - [MatchType](docs/MatchType.md)
  - [MediaContentType](docs/MediaContentType.md)
@@ -5918,6 +6031,11 @@ Class | Method | HTTP request | Description
  - [OneInstall](docs/OneInstall.md)
  - [OpenHoursInner](docs/OpenHoursInner.md)
  - [OpenTrackingWindowRequest](docs/OpenTrackingWindowRequest.md)
+ - [OpenedManagedAdAccount](docs/OpenedManagedAdAccount.md)
+ - [OpenedManagedAdAccountAccount](docs/OpenedManagedAdAccountAccount.md)
+ - [OpenedManagedAdAccountConversions](docs/OpenedManagedAdAccountConversions.md)
+ - [OpenedManagedAdAccountConversionsDestinationsInner](docs/OpenedManagedAdAccountConversionsDestinationsInner.md)
+ - [OpenedManagedAdAccountEnrollment](docs/OpenedManagedAdAccountEnrollment.md)
  - [OrderImessageSender202Response](docs/OrderImessageSender202Response.md)
  - [OrderImessageSenderRequest](docs/OrderImessageSenderRequest.md)
  - [OrderImessageSenderRequestContact](docs/OrderImessageSenderRequestContact.md)
@@ -5988,6 +6106,9 @@ Class | Method | HTTP request | Description
  - [PostUserId](docs/PostUserId.md)
  - [PostsListResponse](docs/PostsListResponse.md)
  - [PostsListResponsePagination](docs/PostsListResponsePagination.md)
+ - [PrefillManagedAdsEnrollment200Response](docs/PrefillManagedAdsEnrollment200Response.md)
+ - [PrefillManagedAdsEnrollment200ResponsePrefill](docs/PrefillManagedAdsEnrollment200ResponsePrefill.md)
+ - [PrefillManagedAdsEnrollmentRequest](docs/PrefillManagedAdsEnrollmentRequest.md)
  - [PreflightBrandedCallingIdentity200Response](docs/PreflightBrandedCallingIdentity200Response.md)
  - [PreflightBrandedCallingIdentity200ResponseFindingsInner](docs/PreflightBrandedCallingIdentity200ResponseFindingsInner.md)
  - [PreflightBrandedCallingIdentityRequest](docs/PreflightBrandedCallingIdentityRequest.md)
@@ -6083,6 +6204,7 @@ Class | Method | HTTP request | Description
  - [RcsSuggestionOneOf4](docs/RcsSuggestionOneOf4.md)
  - [RcsSuggestionOneOf5](docs/RcsSuggestionOneOf5.md)
  - [RcsTestDevice](docs/RcsTestDevice.md)
+ - [RecheckManagedAdReview200Response](docs/RecheckManagedAdReview200Response.md)
  - [RecoverCreatorPortalLinks202Response](docs/RecoverCreatorPortalLinks202Response.md)
  - [RecoverCreatorPortalLinksRequest](docs/RecoverCreatorPortalLinksRequest.md)
  - [RecyclingConfig](docs/RecyclingConfig.md)
@@ -6427,6 +6549,8 @@ Class | Method | HTTP request | Description
  - [SetImessageSubscriptionRequest](docs/SetImessageSubscriptionRequest.md)
  - [SetInstagramIceBreakersRequest](docs/SetInstagramIceBreakersRequest.md)
  - [SetInstagramIceBreakersRequestIceBreakersInner](docs/SetInstagramIceBreakersRequestIceBreakersInner.md)
+ - [SetManagedAdAccountMonthlyCap200Response](docs/SetManagedAdAccountMonthlyCap200Response.md)
+ - [SetManagedAdAccountMonthlyCapRequest](docs/SetManagedAdAccountMonthlyCapRequest.md)
  - [SetMessengerGetStartedRequest](docs/SetMessengerGetStartedRequest.md)
  - [SetMessengerGreetingRequest](docs/SetMessengerGreetingRequest.md)
  - [SetMessengerIceBreakersRequest](docs/SetMessengerIceBreakersRequest.md)
@@ -6485,6 +6609,8 @@ Class | Method | HTTP request | Description
  - [StartGoogleBusinessVerification200ResponseVerification](docs/StartGoogleBusinessVerification200ResponseVerification.md)
  - [StartGoogleBusinessVerificationRequest](docs/StartGoogleBusinessVerificationRequest.md)
  - [StartGoogleBusinessVerificationRequestMailerContact](docs/StartGoogleBusinessVerificationRequestMailerContact.md)
+ - [StartManagedMerchantCenter200Response](docs/StartManagedMerchantCenter200Response.md)
+ - [StartManagedMerchantCenterRequest](docs/StartManagedMerchantCenterRequest.md)
  - [StartMicrosoftAdminConsent200Response](docs/StartMicrosoftAdminConsent200Response.md)
  - [StartMicrosoftAdminConsent200ResponseData](docs/StartMicrosoftAdminConsent200ResponseData.md)
  - [StartOAuth](docs/StartOAuth.md)
@@ -6832,6 +6958,8 @@ Class | Method | HTTP request | Description
  - [UpdateLeadRequest](docs/UpdateLeadRequest.md)
  - [UpdateLinkedInOrganization200Response](docs/UpdateLinkedInOrganization200Response.md)
  - [UpdateLinkedInOrganizationRequest](docs/UpdateLinkedInOrganizationRequest.md)
+ - [UpdateManagedAdsEnrollment200Response](docs/UpdateManagedAdsEnrollment200Response.md)
+ - [UpdateManagedAdsEnrollmentRequest](docs/UpdateManagedAdsEnrollmentRequest.md)
  - [UpdateOAuthAppRequest](docs/UpdateOAuthAppRequest.md)
  - [UpdateOrgConnectionRequest](docs/UpdateOrgConnectionRequest.md)
  - [UpdatePaddleSettings200Response](docs/UpdatePaddleSettings200Response.md)
@@ -6986,6 +7114,7 @@ Class | Method | HTTP request | Description
  - [Verification](docs/Verification.md)
  - [VerifyCredential200Response](docs/VerifyCredential200Response.md)
  - [VerifyGohighlevelFunnelTrackingRequest](docs/VerifyGohighlevelFunnelTrackingRequest.md)
+ - [VerifyManagedAdsContactEmailRequest](docs/VerifyManagedAdsContactEmailRequest.md)
  - [VerifyOrgConnectionRequest](docs/VerifyOrgConnectionRequest.md)
  - [VerifySmsRegistrationOtp200Response](docs/VerifySmsRegistrationOtp200Response.md)
  - [VerifySmsRegistrationOtpRequest](docs/VerifySmsRegistrationOtpRequest.md)

@@ -12,6 +12,8 @@ All URIs are relative to *https://zernio.com/api*
 | [**confirmPayoutBatchWithHttpInfo**](TreasuryApi.md#confirmPayoutBatchWithHttpInfo) | **POST** /v1/payout-batches/{batchId}/confirm | Confirm a payout batch payment |
 | [**confirmTopup**](TreasuryApi.md#confirmTopup) | **POST** /v1/balance/top-ups/{topupId}/confirm | Confirm a top-up |
 | [**confirmTopupWithHttpInfo**](TreasuryApi.md#confirmTopupWithHttpInfo) | **POST** /v1/balance/top-ups/{topupId}/confirm | Confirm a top-up |
+| [**createHostedTopup**](TreasuryApi.md#createHostedTopup) | **POST** /v1/balance/top-ups/hosted | Add funds on a hosted payment page |
+| [**createHostedTopupWithHttpInfo**](TreasuryApi.md#createHostedTopupWithHttpInfo) | **POST** /v1/balance/top-ups/hosted | Add funds on a hosted payment page |
 | [**createPayeeOnboardingLink**](TreasuryApi.md#createPayeeOnboardingLink) | **POST** /v1/payees/{payeeId}/onboarding-link | Create a payee onboarding link |
 | [**createPayeeOnboardingLinkWithHttpInfo**](TreasuryApi.md#createPayeeOnboardingLinkWithHttpInfo) | **POST** /v1/payees/{payeeId}/onboarding-link | Create a payee onboarding link |
 | [**createTopup**](TreasuryApi.md#createTopup) | **POST** /v1/balance/top-ups | Add funds |
@@ -653,6 +655,162 @@ ApiResponse<[**TreasuryTopup**](TreasuryTopup.md)>
 | **402** | Payment method or enterprise contract required: the authenticated account hit a billing gate before the connection could proceed. Switch on &#x60;reason&#x60; to render the right prompt:  - &#x60;free_tier_exceeded&#x60;: the team has connected more accounts than the free tier allows. Add a payment method to continue (billed per additional connected account). - &#x60;twitter_passthrough&#x60;: connecting an X account requires a card on file, even the 1st one, because X API calls are passed through per call. Prepaid-balance accounts never get it: they pay X calls from the balance. - &#x60;enterprise_required&#x60;: the team&#39;s enterprise contract sets a connected-account cap and it has been reached. Self-service teams have NO cap (the $1/account rate continues at any scale). The user already has a card on file; this gate is about contract terms. - &#x60;card_verification_required&#x60;: the card on file was flagged at add time (prepaid, or issued in a different country than the billing address). A one-time verification charge of &#x60;details.verification_amount_cents&#x60; (USD) is pending; it is credited to the team&#39;s usage balance, not a fee. - &#x60;workspace_billing_required&#x60;: the profile belongs to a workspace that has no billing set up yet. &#x60;details.workspace_id&#x60; names it; billing is set up for that workspace in the dashboard.  **What to do:** redirect the end-user to &#x60;dashboard_url&#x60;.  - &#x60;free_tier_exceeded&#x60;, &#x60;twitter_passthrough&#x60;, &#x60;card_verification_required&#x60;: it opens the Zernio billing page (the add-payment-method drawer, or the verification step). The request succeeds once the card is on file (or verified, or paid). - &#x60;enterprise_required&#x60;: it opens the enterprise contact form (not the billing tab), to adjust the contract&#39;s limit.  |  -  |
 | **403** | Refused (&#x60;insufficient_permissions&#x60;). One of:  - A restricted API key without the &#x60;money&#x60; resource group. - A profile-scoped API key. Money leaves the whole team&#39;s balance, so moving it needs a full-access key or a signed-in session (\&quot;Moving money needs a full-access key or a signed-in session.\&quot;). - A member or viewer, signed in or through a key they created. Only an owner, admin or billing admin moves money.  |  -  |
 | **404** | Resource not found |  -  |
+
+
+## createHostedTopup
+
+> CreateHostedTopup200Response createHostedTopup(createHostedTopupRequest)
+
+Add funds on a hosted payment page
+
+Opens a Stripe hosted invoice page for a top-up of your balance (which also funds ad accounts by Zernio), for a workspace with no saved card or when the bank asks for 3D Secure. A person pays on &#x60;pageUrl&#x60;. Charges nothing itself.  Send one &#x60;fundingKey&#x60; per payment attempt: a new key ends any hosted page of the workspace still open, so reuse the key to retry.  Resend the same body with the same key to read where it stands, until &#x60;status&#x60; is &#x60;credited&#x60;. Get &#x60;expectedTotalCents&#x60; from &#x60;POST /v1/balance/top-ups/preview&#x60; first: tax is added on top of &#x60;amountCents&#x60;, as with &#x60;POST /v1/balance/top-ups&#x60;.  - &#x60;status: processing&#x60; or &#x60;requires_action&#x60;: not paid yet. Send the person to &#x60;pageUrl&#x60;. - &#x60;status: paid&#x60;: paid, being credited. - &#x60;status: credited&#x60;: &#x60;amountCents&#x60; is in your balance. &#x60;pageUrl&#x60; is null.  ### Errors  - 400 &#x60;billing_address_required&#x60;: the total is over EUR 400 (at the day&#39;s ECB rate) and the billing details hold no name and street address. Add them in Billing &gt; Billing details, then retry. - 402: the page ended unpaid. Start again with a new &#x60;fundingKey&#x60;. - 409 &#x60;funding_total_changed&#x60;: the total is no longer &#x60;expectedTotalCents&#x60; (&#x60;details.totalCents&#x60; has the new one). Nothing was charged and the key is used up: preview again and start with a new &#x60;fundingKey&#x60;.  - 409 &#x60;balance_billing_required&#x60;: the workspace is not on the prepaid balance.  - 409: the customer has a Stripe credit balance, which a hosted invoice would use up. - 422 &#x60;idempotency_conflict&#x60;: the &#x60;fundingKey&#x60; was used with a different amount.  Only the billing owner: a full-access key of someone who manages billing, or a signed-in session. Anyone else gets 403. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.TreasuryApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        TreasuryApi apiInstance = new TreasuryApi(defaultClient);
+        CreateHostedTopupRequest createHostedTopupRequest = new CreateHostedTopupRequest(); // CreateHostedTopupRequest | 
+        try {
+            CreateHostedTopup200Response result = apiInstance.createHostedTopup(createHostedTopupRequest);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling TreasuryApi#createHostedTopup");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **createHostedTopupRequest** | [**CreateHostedTopupRequest**](CreateHostedTopupRequest.md)|  | |
+
+### Return type
+
+[**CreateHostedTopup200Response**](CreateHostedTopup200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Where the top-up stands |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **402** | The hosted page ended unpaid, or a billing gate (no billing set up for the workspace). |  -  |
+| **403** | Refused (&#x60;insufficient_permissions&#x60;). One of:  - A restricted API key without the &#x60;money&#x60; resource group. - A profile-scoped API key. Money leaves the whole team&#39;s balance, so moving it needs a full-access key or a signed-in session (\&quot;Moving money needs a full-access key or a signed-in session.\&quot;). - A member or viewer, signed in or through a key they created. Only an owner, admin or billing admin moves money.  |  -  |
+| **409** | Code &#x60;funding_total_changed&#x60; (with &#x60;details.totalCents&#x60;), &#x60;balance_billing_required&#x60;, or a customer with a Stripe credit balance. |  -  |
+| **422** | Code &#x60;idempotency_conflict&#x60;: the &#x60;fundingKey&#x60; was used with a different amount. |  -  |
+
+## createHostedTopupWithHttpInfo
+
+> ApiResponse<CreateHostedTopup200Response> createHostedTopup createHostedTopupWithHttpInfo(createHostedTopupRequest)
+
+Add funds on a hosted payment page
+
+Opens a Stripe hosted invoice page for a top-up of your balance (which also funds ad accounts by Zernio), for a workspace with no saved card or when the bank asks for 3D Secure. A person pays on &#x60;pageUrl&#x60;. Charges nothing itself.  Send one &#x60;fundingKey&#x60; per payment attempt: a new key ends any hosted page of the workspace still open, so reuse the key to retry.  Resend the same body with the same key to read where it stands, until &#x60;status&#x60; is &#x60;credited&#x60;. Get &#x60;expectedTotalCents&#x60; from &#x60;POST /v1/balance/top-ups/preview&#x60; first: tax is added on top of &#x60;amountCents&#x60;, as with &#x60;POST /v1/balance/top-ups&#x60;.  - &#x60;status: processing&#x60; or &#x60;requires_action&#x60;: not paid yet. Send the person to &#x60;pageUrl&#x60;. - &#x60;status: paid&#x60;: paid, being credited. - &#x60;status: credited&#x60;: &#x60;amountCents&#x60; is in your balance. &#x60;pageUrl&#x60; is null.  ### Errors  - 400 &#x60;billing_address_required&#x60;: the total is over EUR 400 (at the day&#39;s ECB rate) and the billing details hold no name and street address. Add them in Billing &gt; Billing details, then retry. - 402: the page ended unpaid. Start again with a new &#x60;fundingKey&#x60;. - 409 &#x60;funding_total_changed&#x60;: the total is no longer &#x60;expectedTotalCents&#x60; (&#x60;details.totalCents&#x60; has the new one). Nothing was charged and the key is used up: preview again and start with a new &#x60;fundingKey&#x60;.  - 409 &#x60;balance_billing_required&#x60;: the workspace is not on the prepaid balance.  - 409: the customer has a Stripe credit balance, which a hosted invoice would use up. - 422 &#x60;idempotency_conflict&#x60;: the &#x60;fundingKey&#x60; was used with a different amount.  Only the billing owner: a full-access key of someone who manages billing, or a signed-in session. Anyone else gets 403. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.TreasuryApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        TreasuryApi apiInstance = new TreasuryApi(defaultClient);
+        CreateHostedTopupRequest createHostedTopupRequest = new CreateHostedTopupRequest(); // CreateHostedTopupRequest | 
+        try {
+            ApiResponse<CreateHostedTopup200Response> response = apiInstance.createHostedTopupWithHttpInfo(createHostedTopupRequest);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling TreasuryApi#createHostedTopup");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **createHostedTopupRequest** | [**CreateHostedTopupRequest**](CreateHostedTopupRequest.md)|  | |
+
+### Return type
+
+ApiResponse<[**CreateHostedTopup200Response**](CreateHostedTopup200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Where the top-up stands |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **402** | The hosted page ended unpaid, or a billing gate (no billing set up for the workspace). |  -  |
+| **403** | Refused (&#x60;insufficient_permissions&#x60;). One of:  - A restricted API key without the &#x60;money&#x60; resource group. - A profile-scoped API key. Money leaves the whole team&#39;s balance, so moving it needs a full-access key or a signed-in session (\&quot;Moving money needs a full-access key or a signed-in session.\&quot;). - A member or viewer, signed in or through a key they created. Only an owner, admin or billing admin moves money.  |  -  |
+| **409** | Code &#x60;funding_total_changed&#x60; (with &#x60;details.totalCents&#x60;), &#x60;balance_billing_required&#x60;, or a customer with a Stripe credit balance. |  -  |
+| **422** | Code &#x60;idempotency_conflict&#x60;: the &#x60;fundingKey&#x60; was used with a different amount. |  -  |
 
 
 ## createPayeeOnboardingLink

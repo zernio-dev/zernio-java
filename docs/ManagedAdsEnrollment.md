@@ -1,0 +1,46 @@
+
+
+# ManagedAdsEnrollment
+
+The workspace's application for ad accounts by Zernio (Zernio-managed ad accounts), as the applicant sees it.
+
+## Properties
+
+| Name | Type | Description | Notes |
+|------------ | ------------- | ------------- | -------------|
+|**id** | **String** |  |  |
+|**status** | [**StatusEnum**](#StatusEnum) | &#x60;awaiting_email_verification&#x60; until the code emailed to &#x60;contactEmail&#x60; is confirmed (&#x60;POST /v1/ads/managed/enrollment/verify-email&#x60;). Then &#x60;approved&#x60; when the checks passed, or &#x60;pending&#x60; while Zernio reviews it. &#x60;rejected&#x60; gives &#x60;decisionReason&#x60;. |  |
+|**legalName** | **String** |  |  |
+|**website** | **String** |  |  |
+|**industry** | **String** | One of the industry ids &#x60;POST /v1/ads/managed/enrollment&#x60; accepts. |  |
+|**vatId** | **String** | The tax id applied with: an EU VAT number, or the business&#39;s tax id elsewhere. |  |
+|**country** | **String** | Two-letter country code. |  |
+|**currency** | **String** | Always &#x60;USD&#x60; for now. |  |
+|**contactName** | **String** |  |  |
+|**contactEmail** | **String** |  |  |
+|**contactEmailVerified** | **Boolean** |  |  |
+|**contactEmailVerificationSentAt** | **String** | When the latest confirmation code was sent (ISO 8601). Null once the email is confirmed. |  |
+|**contactEmailVerificationExpiresAt** | **String** | When the latest confirmation code expires (ISO 8601). Null once the email is confirmed. |  |
+|**contactPhone** | **String** |  |  |
+|**registeredAddress** | **String** | The registered address. Null when none was sent; the workspace&#39;s billing address stands in. |  |
+|**registrationDocumentUploaded** | **Boolean** | Whether the company registration document is on file. |  |
+|**representativeIdUploaded** | **Boolean** | Whether the photo ID of the business&#39;s authorized representative is on file. |  |
+|**feeBps** | **Integer** | The Zernio fee on media spend the applicant accepted, in basis points (500 &#x3D; 5%). |  |
+|**feeAcceptedAt** | **OffsetDateTime** |  |  |
+|**decisionReason** | **String** | Why the application was rejected. Null otherwise. |  |
+|**decidedAt** | **OffsetDateTime** |  |  |
+|**createdAt** | **OffsetDateTime** |  |  |
+
+
+
+## Enum: StatusEnum
+
+| Name | Value |
+|---- | -----|
+| AWAITING_EMAIL_VERIFICATION | &quot;awaiting_email_verification&quot; |
+| PENDING | &quot;pending&quot; |
+| APPROVED | &quot;approved&quot; |
+| REJECTED | &quot;rejected&quot; |
+
+
+
