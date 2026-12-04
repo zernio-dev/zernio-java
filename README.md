@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261204.180337
+- API version: 1.20261204.181741
 
-- Build date: 2026-12-04T18:25:40.864571154Z[Etc/UTC]
+- Build date: 2026-12-04T18:35:21.833904005Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.20261204.180337</version>
+  <version>1.20261204.181741</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.20261204.180337"
+compile "dev.zernio:zernio-sdk:1.20261204.181741"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.20261204.180337.jar`
+- `target/zernio-sdk-1.20261204.181741.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -3206,6 +3206,8 @@ Class | Method | HTTP request | Description
  - [AdTreeCampaignSchedule](docs/AdTreeCampaignSchedule.md)
  - [AdTreeResponse](docs/AdTreeResponse.md)
  - [AdTreeResponsePreviousRange](docs/AdTreeResponsePreviousRange.md)
+ - [AdWithIssues](docs/AdWithIssues.md)
+ - [AdWithIssuesAllOfIssuesInfo](docs/AdWithIssuesAllOfIssuesInfo.md)
  - [AdWriteValidation](docs/AdWriteValidation.md)
  - [AdWriteValidationResult](docs/AdWriteValidationResult.md)
  - [AddAccountCallAssets201Response](docs/AddAccountCallAssets201Response.md)

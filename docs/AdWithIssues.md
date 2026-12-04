@@ -1,0 +1,110 @@
+
+
+# AdWithIssues
+
+An `Ad` with `issuesInfo`.
+
+## Properties
+
+| Name | Type | Description | Notes |
+|------------ | ------------- | ------------- | -------------|
+|**id** | **String** |  |  [optional] |
+|**name** | **String** |  |  [optional] |
+|**platform** | [**PlatformEnum**](#PlatformEnum) |  |  [optional] |
+|**profileId** | **String** | Profile the row belongs to: the profile of its owning connection (&#x60;accountId&#x60;); when that connection no longer exists, the requested profile (&#x60;profileId&#x60; filter) that reaches the row ad account, else the profile of the oldest connection of the row owner that reaches it. |  [optional] |
+|**status** | **AdStatus** | Delivery status. Derived from the platform &#x60;effective_status&#x60;, so it inherits ancestor pauses (an ACTIVE ad under a PAUSED campaign reads &#x60;paused&#x60;). For the ad&#39;s own on/off toggle use &#x60;configuredStatus&#x60;; for the review state use &#x60;reviewStatus&#x60;. |  [optional] |
+|**configuredStatus** | **String** | The ad&#39;s own on/off switch as configured on the platform, independent of its parents. An ACTIVE ad under a paused ad set or campaign still reads ACTIVE here while &#x60;status&#x60; reads &#x60;paused&#x60;.  **Sources:**  - Meta: &#x60;configured_status&#x60;. - TikTok: ad &#x60;operation_status&#x60; (ENABLE -&gt; ACTIVE, DISABLE -&gt; PAUSED). - ChatGPT (OpenAI): ad &#x60;status&#x60; (ACTIVE / PAUSED, plus ARCHIVED on OpenAI). - Reddit: &#x60;configured_status&#x60; (ACTIVE / PAUSED / ARCHIVED).  On create it is read back from the platform, not copied from the request. A &#x60;PAUSED&#x60; create pauses only the top-most object it creates, so an ad under a new paused campaign or ad set reads ACTIVE with &#x60;status: paused&#x60;; only an ad attached to an existing ad set reads PAUSED.  Distinct from &#x60;status&#x60;, the ancestor-cascaded delivery status. Present only for Meta, TikTok, OpenAI and Reddit ads created or synced after the field was added for that platform; null otherwise.  |  [optional] |
+|**reviewStatus** | **AdReviewStatus** | Platform review state of this ad, independent of delivery &#x60;status&#x60; / &#x60;configuredStatus&#x60;. Absent when the platform reports no review signal. Google: from &#x60;ad_group_ad.policy_summary.approval_status&#x60;, and for a Performance Max asset group from its primary status (DISAPPROVED -&gt; &#x60;rejected&#x60;, under review -&gt; &#x60;in_review&#x60;, ELIGIBLE or LIMITED -&gt; &#x60;approved&#x60;). |  [optional] |
+|**adType** | [**AdTypeEnum**](#AdTypeEnum) |  |  [optional] |
+|**creativeType** | [**CreativeTypeEnum**](#CreativeTypeEnum) | Creative format. Returned by &#x60;GET /v1/ads&#x60;, &#x60;GET /v1/ads/{adId}&#x60; and the ad nodes of &#x60;GET /v1/ads/tree&#x60;. &#x60;text&#x60; was added in 1.522.0, so treat unknown values as unclassified.  - Google: from the ad type. Search ads (&#x60;RESPONSIVE_SEARCH_AD&#x60;, &#x60;EXPANDED_TEXT_AD&#x60;, &#x60;TEXT_AD&#x60;, &#x60;EXPANDED_DYNAMIC_SEARCH_AD&#x60;, &#x60;CALL_AD&#x60;) are &#x60;text&#x60;, video ads or any ad with a YouTube video are &#x60;video&#x60;, &#x60;DEMAND_GEN_CAROUSEL_AD&#x60; is &#x60;carousel&#x60;, other ads with images are &#x60;image&#x60;. - Pinterest: from &#x60;creative_type&#x60;. &#x60;VIDEO&#x60; and &#x60;MAX_VIDEO&#x60; are &#x60;video&#x60;, &#x60;CAROUSEL&#x60; is &#x60;carousel&#x60;, &#x60;REGULAR&#x60; and &#x60;SHOPPING&#x60; are &#x60;image&#x60;, others are &#x60;image&#x60; when the pin has an image. - X: from the tweet media. &#x60;photo&#x60; is &#x60;image&#x60;, &#x60;video&#x60; and &#x60;animated_gif&#x60; are &#x60;video&#x60;. Card and text-only tweets are &#x60;null&#x60;. - Other platforms: from the media the creative carries. Two or more images or cards are &#x60;carousel&#x60;.  &#x60;null&#x60; when nothing classifies it: no media and no known format, or a Performance Max asset group. A Google ad not re-synced since 1.522.0 is still classified by its media until the next sync (about 3 hours).  |  [optional] |
+|**platformCreativeType** | **String** | The platform&#39;s own creative or ad type, as stored by the last sync. Omitted when the platform reports none.  - Google: &#x60;ad_group_ad.ad.type&#x60; (e.g. &#x60;RESPONSIVE_SEARCH_AD&#x60;, &#x60;RESPONSIVE_DISPLAY_AD&#x60;, &#x60;VIDEO_RESPONSIVE_AD&#x60;). - Pinterest: the ad &#x60;creative_type&#x60; (e.g. &#x60;REGULAR&#x60;, &#x60;VIDEO&#x60;, &#x60;CAROUSEL&#x60;). - X: the promoted tweet&#39;s media type (&#x60;photo&#x60;, &#x60;video&#x60;, &#x60;animated_gif&#x60;). - TikTok: &#x60;ad_format&#x60;. LinkedIn: the campaign &#x60;format&#x60;. Meta: the creative &#x60;object_type&#x60;.  |  [optional] |
+|**goal** | [**GoalEnum**](#GoalEnum) | Available goals vary by platform:  - **Meta (Facebook/Instagram):** all 11, including &#x60;lead_conversion&#x60; (website pixel lead optimization), &#x60;catalog_sales&#x60; (Advantage+ catalog ads), &#x60;page_likes&#x60; (Page Likes conversion location under Engagement) and &#x60;page_visits&#x60; (Page visits and followers under Traffic). - **TikTok:** engagement, traffic, awareness, video_views, lead_generation, conversions, app_promotion. - **LinkedIn:** all Meta goals except app_promotion / lead_conversion / catalog_sales / page_likes / page_visits. - **X:** engagement, traffic, awareness, video_views, app_promotion. - **Pinterest:** only engagement, traffic, awareness, video_views. - **Google Ads:** only engagement, traffic, awareness (video_views is rejected at create with 422 FEATURE_NOT_AVAILABLE). |  [optional] |
+|**isExternal** | **Boolean** | True for ads synced from platform ad managers |  [optional] |
+|**synced** | **Boolean** | Only on GET /v1/ads/{adId}. True when the ad comes from Zernio&#39;s synced store; false when it was read live from Meta because it is not synced yet (request made with &#x60;accountId&#x60;). An unsynced ad has no &#x60;id&#x60;. |  [optional] |
+|**budget** | [**AdBudget**](AdBudget.md) |  |  [optional] |
+|**metrics** | [**AdMetrics**](AdMetrics.md) |  |  [optional] |
+|**platformAdId** | **String** |  |  [optional] |
+|**platformAdAccountId** | **String** |  |  [optional] |
+|**platformCampaignId** | **String** |  |  [optional] |
+|**platformAdSetId** | **String** |  |  [optional] |
+|**campaignName** | **String** |  |  [optional] |
+|**adSetName** | **String** |  |  [optional] |
+|**platformObjective** | **String** | The platform&#39;s own campaign objective, verbatim, alongside the normalized &#x60;goal&#x60; it maps to. The mapping is many-to-one, so &#x60;goal&#x60; alone cannot be mapped back to it.  - Meta: campaign &#x60;objective&#x60; (e.g. OUTCOME_SALES, OUTCOME_LEADS, OUTCOME_TRAFFIC). - LinkedIn: campaign &#x60;objectiveType&#x60; (e.g. WEBSITE_VISIT, LEAD_GENERATION, BRAND_AWARENESS,   VIDEO_VIEW, ENGAGEMENT, JOB_APPLICANT, WEBSITE_CONVERSION). The list is open, so treat an   unrecognized value as valid rather than an error. - TikTok and Pinterest: their raw objective_type.  Null on platforms that report none, and on LinkedIn ads not yet re-synced.  |  [optional] |
+|**optimizationGoal** | **String** | What the delivery system optimizes for, at ad-set level. The value space depends on &#x60;platform&#x60;:  - Meta: ad set &#x60;optimization_goal&#x60; (e.g. OFFSITE_CONVERSIONS, VALUE, LEAD_GENERATION, LINK_CLICKS). - LinkedIn: the campaign&#39;s EFFECTIVE &#x60;optimizationTargetType&#x60;, refreshed from LinkedIn on every sync rather than echoing the create input. &#x60;NONE&#x60; means manual bidding: a real value, not missing data. - LinkedIn auto-bid values: MAX_IMPRESSION / MAX_CLICK / MAX_CONVERSION / MAX_VIDEO_VIEW / MAX_LEAD / MAX_REACH. - LinkedIn target-cost values: TARGET_COST_PER_CLICK / TARGET_COST_PER_IMPRESSION / TARGET_COST_PER_VIDEO_VIEW. Cost-cap values: the CAP_COST_AND_MAXIMIZE_* family.  |  [optional] |
+|**costType** | **String** | LinkedIn only. The campaign&#39;s EFFECTIVE cost model (billing event) as applied by LinkedIn, refreshed on every sync rather than echoing what was passed on create. &#x60;null&#x60; for non-LinkedIn ads.  - &#x60;CPM&#x60;: cost per thousand impressions. For campaign type SPONSORED_INMAILS, &#x60;CPM&#x60; bills as cost-per-send x 1000. - &#x60;CPC&#x60;: cost per click. - &#x60;CPV&#x60;: cost per video view.  On LinkedIn this is the axis that pairs with &#x60;bidAmount&#x60;; there is no &#x60;bidStrategy&#x60;.  |  [optional] |
+|**servingStatuses** | **List&lt;String&gt;** | LinkedIn only. Why the parent campaign is (or is not) delivering, verbatim from LinkedIn. A campaign can report &#x60;status: ACTIVE&#x60; and still serve nothing; this array says so.  - &#x60;[]&#x60;: no serving data (a non-LinkedIn ad, or a LinkedIn ad not yet re-synced). - &#x60;[\&quot;RUNNABLE\&quot;]&#x60;: the campaign is eligible to serve. - Anything else is a hold. Known values: ACCOUNT_SERVING_HOLD, ACCOUNT_TOTAL_BUDGET_HOLD, ACCOUNT_END_DATE_HOLD, CAMPAIGN_START_DATE_HOLD, CAMPAIGN_END_DATE_HOLD, CAMPAIGN_TOTAL_BUDGET_HOLD, CAMPAIGN_AUDIENCE_COUNT_HOLD, CAMPAIGN_GROUP_START_DATE_HOLD, CAMPAIGN_GROUP_END_DATE_HOLD, CAMPAIGN_GROUP_TOTAL_BUDGET_HOLD, CAMPAIGN_GROUP_STATUS_HOLD, STOPPED.  The list is open on purpose: treat unrecognized values as holds, not errors. End-date and total-budget holds are terminal and surface as &#x60;status: completed&#x60;; the rest surface as &#x60;status: paused&#x60;.  A hold is not the only cause of zero delivery: with manual, target-cost or cost-cap bidding, a &#x60;bidAmount&#x60; of 0 stops delivery while &#x60;servingStatuses&#x60; still reads &#x60;[\&quot;RUNNABLE\&quot;]&#x60;. Check &#x60;costType&#x60; / &#x60;bidAmount&#x60; / &#x60;optimizationGoal&#x60; as well.  |  [optional] |
+|**platformAdAccountName** | **String** | Human-readable advertiser/account name (Meta &#x60;AdAccount.name&#x60;, TikTok &#x60;advertiser_name&#x60;, LinkedIn / X / Pinterest equivalents). Refreshed every sync so platform-side renames propagate within one cycle. &#x60;null&#x60; when the platform doesn&#39;t return a name or the sync hasn&#39;t run yet.  |  [optional] |
+|**platformCreatedAt** | **OffsetDateTime** | Platform-reported creation timestamp (Meta &#x60;created_time&#x60;, TikTok &#x60;create_time&#x60;). Read this field to sort or filter by when the ad was actually created on the platform.  Distinct from &#x60;createdAt&#x60;, which is when Zernio first synced the doc.  &#x60;null&#x60; for legacy ads synced before this field was added; aggregations then fall back to &#x60;createdAt&#x60;.  |  [optional] |
+|**bidStrategy** | **BidStrategy** |  |  [optional] |
+|**bidAmount** | **BigDecimal** | Bid amount in WHOLE currency units of the ad account (USD: 5 &#x3D; $5.00; JPY: 100 &#x3D; ¥100).  - Meta: &#x60;bid_amount&#x60; on the ad set (smallest-denomination int, decoded here). Populated when bidStrategy is &#x60;LOWEST_COST_WITH_BID_CAP&#x60; or &#x60;COST_CAP&#x60;; &#x60;null&#x60; for auto-bid (&#x60;LOWEST_COST_WITHOUT_CAP&#x60;). - TikTok: priority order &#x60;bid_price&#x60; -&gt; &#x60;conversion_bid_price&#x60; -&gt; &#x60;deep_cpa_bid&#x60; (whichever is set on the ad group). TikTok stores all three in whole currency units. - LinkedIn: the campaign&#39;s EFFECTIVE &#x60;unitCost&#x60;, refreshed on every sync rather than echoing what was passed on create. Its meaning depends on the bidding mode implied by &#x60;optimizationGoal&#x60;: bid amount (manual), target cost, or cost cap. - LinkedIn pairing: it pairs with &#x60;costType&#x60;, NOT with &#x60;bidStrategy&#x60;, which LinkedIn does not have. A value of &#x60;0&#x60; is a real, delivery-stopping configuration, not \&quot;unset\&quot;, so do not gate this field on &#x60;bidStrategy&#x60; for LinkedIn ads.  Source: facebook-business-sdk-codegen api_specs/specs/AdSet.json (&#x60;bid_amount&#x60;).  |  [optional] |
+|**roasAverageFloor** | **BigDecimal** | Minimum ROAS as a decimal multiplier (2.0 &#x3D; 2.0x ROAS). Populated when bidStrategy is &#x60;LOWEST_COST_WITH_MIN_ROAS&#x60;.  - Meta source: decoded from &#x60;bid_constraints.roas_average_floor&#x60; (Meta stores as   fixed-point int × 10000; we return the decimal). - TikTok source: &#x60;roas_bid&#x60; on the ad group (already a decimal).  Source: facebook-business-sdk-codegen api_specs/specs/AdCampaignBidConstraint.json.  |  [optional] |
+|**specialAdCategories** | **List&lt;String&gt;** | Special ad categories declared when Zernio created this ad (&#x60;specialAdCategories&#x60; on POST /v1/ads/create or /v1/ads/boost), e.g. [\&quot;HOUSING\&quot;]. Empty or absent when none was declared or the ad was created outside Zernio. |  [optional] |
+|**promotedObject** | [**AdPromotedObject**](AdPromotedObject.md) |  |  [optional] |
+|**creative** | [**AdCreative**](AdCreative.md) |  |  [optional] |
+|**targeting** | **Object** | The ad set&#39;s targeting (age, gender, geo, interests, placements, audience inclusions/exclusions). May be absent if the ad set exposes no targeting or the lookup fails.  - Ads created through Zernio: the spec you supplied. - External ads (synced from Meta Ads Manager, &#x60;isExternal: true&#x60;): targeting lives at the ad set and isn&#39;t stored at ingest. On the first &#x60;GET /v1/ads/{adId}&#x60; Zernio resolves it live from Meta and caches it on the ad. - External ads, value shape: Meta&#39;s raw &#x60;targeting&#x60; shape (snake_case, e.g. &#x60;geo_locations&#x60;, &#x60;age_min&#x60;), the same object Ads Manager shows.  |  [optional] |
+|**schedule** | [**AdSchedule**](AdSchedule.md) |  |  [optional] |
+|**rejectionReason** | **String** |  |  [optional] |
+|**createdAt** | **OffsetDateTime** |  |  [optional] |
+|**updatedAt** | **OffsetDateTime** |  |  [optional] |
+|**issuesInfo** | [**List&lt;AdWithIssuesAllOfIssuesInfo&gt;**](AdWithIssuesAllOfIssuesInfo.md) | Meta only. The ad&#39;s &#x60;issues_info&#x60; from the last Meta read whose issues Zernio stored: at most 10 issues, each text cut to 500 characters, with credentials redacted. A field Meta left out is absent.  It can include ad set and account level issues (see &#x60;level&#x60;), which are not necessarily why an ad was rejected.  Returned by &#x60;GET /v1/ads&#x60;, &#x60;GET /v1/ads/{adId}&#x60; and the ad of the boost and update responses. The ads of &#x60;POST /v1/ads/create&#x60; carry it too, although that response schema does not list it. An ad with &#x60;synced: false&#x60; carries the issues just read from Meta, and nothing is stored.  &#x60;null&#x60; when that read found no issues, when no read has stored them yet, and on every other network.  The sync adds no Meta request for this. Its recurring walk reads ads Meta lists as changed, plus the ads of changed campaigns and ad sets. An existing ad fills in when one of those reads, or a single-ad read, covers it.  A resolved issue can stay here until a later read of the ad finds none, so &#x60;null&#x60; or a listed issue is not a live answer. Read &#x60;GET /v1/ads/{adId}/review&#x60; for the issues Meta reports now.  |  [optional] |
+
+
+
+## Enum: PlatformEnum
+
+| Name | Value |
+|---- | -----|
+| FACEBOOK | &quot;facebook&quot; |
+| INSTAGRAM | &quot;instagram&quot; |
+| TIKTOK | &quot;tiktok&quot; |
+| LINKEDIN | &quot;linkedin&quot; |
+| PINTEREST | &quot;pinterest&quot; |
+| GOOGLE | &quot;google&quot; |
+| TWITTER | &quot;twitter&quot; |
+| OPENAI | &quot;openai&quot; |
+| REDDIT | &quot;reddit&quot; |
+| MICROSOFT | &quot;microsoft&quot; |
+| AMAZON | &quot;amazon&quot; |
+
+
+
+## Enum: AdTypeEnum
+
+| Name | Value |
+|---- | -----|
+| BOOST | &quot;boost&quot; |
+| STANDALONE | &quot;standalone&quot; |
+
+
+
+## Enum: CreativeTypeEnum
+
+| Name | Value |
+|---- | -----|
+| CAROUSEL | &quot;carousel&quot; |
+| VIDEO | &quot;video&quot; |
+| DOCUMENT | &quot;document&quot; |
+| IMAGE | &quot;image&quot; |
+| TEXT | &quot;text&quot; |
+
+
+
+## Enum: GoalEnum
+
+| Name | Value |
+|---- | -----|
+| ENGAGEMENT | &quot;engagement&quot; |
+| TRAFFIC | &quot;traffic&quot; |
+| AWARENESS | &quot;awareness&quot; |
+| VIDEO_VIEWS | &quot;video_views&quot; |
+| LEAD_GENERATION | &quot;lead_generation&quot; |
+| LEAD_CONVERSION | &quot;lead_conversion&quot; |
+| CONVERSIONS | &quot;conversions&quot; |
+| APP_PROMOTION | &quot;app_promotion&quot; |
+| CATALOG_SALES | &quot;catalog_sales&quot; |
+| PAGE_LIKES | &quot;page_likes&quot; |
+| PAGE_VISITS | &quot;page_visits&quot; |
+| JOB_APPLICANTS | &quot;job_applicants&quot; |
+
+
+
