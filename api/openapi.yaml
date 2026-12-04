@@ -22,7 +22,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261204.145834
+  version: 1.20261204.155514
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -24696,11 +24696,14 @@ paths:
         "403":
           description: The caller cannot change workspace settings (INSUFFICIENT_PERMISSIONS).
         "409":
-          description: The workspace already has an app with this client ID on this
-            platform (OAUTH_APP_ALREADY_EXISTS); `details.appId` names it. Rotate
-            its secret with PATCH instead.
+          description: |
+            The workspace already has an app with this client ID on this platform (OAUTH_APP_ALREADY_EXISTS); `details.appId` names it. Rotate its secret with PATCH instead.
+
+            Facebook, Instagram, WhatsApp and Slack send an app's webhooks to one URL, so their apps work in only one of the owner's workspaces: adding one already in another workspace returns this code without `details.appId`. Use a separate app for each workspace, or keep the app in one.
           x-summary: "The workspace already has an OAuth app with this client ID on\
-            \ this platform: update its secret instead, using `details.appId`."
+            \ this platform: update its secret instead, using `details.appId`. For\
+            \ Facebook, Instagram, WhatsApp and Slack, it can also mean the app is\
+            \ in another of the owner's workspaces (no `details.appId`)."
       security:
       - bearerAuth: []
       summary: Add an OAuth app

@@ -6131,7 +6131,7 @@ public class Example {
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | The caller cannot change workspace settings (INSUFFICIENT_PERMISSIONS). |  -  |
-| **409** | The workspace already has an app with this client ID on this platform (OAUTH_APP_ALREADY_EXISTS); &#x60;details.appId&#x60; names it. Rotate its secret with PATCH instead. |  -  |
+| **409** | The workspace already has an app with this client ID on this platform (OAUTH_APP_ALREADY_EXISTS); &#x60;details.appId&#x60; names it. Rotate its secret with PATCH instead.  Facebook, Instagram, WhatsApp and Slack send an app&#39;s webhooks to one URL, so their apps work in only one of the owner&#39;s workspaces: adding one already in another workspace returns this code without &#x60;details.appId&#x60;. Use a separate app for each workspace, or keep the app in one.  |  -  |
 
 ## createOAuthAppWithHttpInfo
 
@@ -6208,7 +6208,7 @@ ApiResponse<[**CreateOAuthApp201Response**](CreateOAuthApp201Response.md)>
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | The caller cannot change workspace settings (INSUFFICIENT_PERMISSIONS). |  -  |
-| **409** | The workspace already has an app with this client ID on this platform (OAUTH_APP_ALREADY_EXISTS); &#x60;details.appId&#x60; names it. Rotate its secret with PATCH instead. |  -  |
+| **409** | The workspace already has an app with this client ID on this platform (OAUTH_APP_ALREADY_EXISTS); &#x60;details.appId&#x60; names it. Rotate its secret with PATCH instead.  Facebook, Instagram, WhatsApp and Slack send an app&#39;s webhooks to one URL, so their apps work in only one of the owner&#39;s workspaces: adding one already in another workspace returns this code without &#x60;details.appId&#x60;. Use a separate app for each workspace, or keep the app in one.  |  -  |
 
 
 ## createPinterestBoard
