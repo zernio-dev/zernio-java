@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261205.140934"
+  version: "1.20261205.142545"
   description: |
     API reference for Zernio. Authenticate with a Bearer API key, or with an
     OAuth 2.1 access token when your app acts on another Zernio user's workspace
@@ -112540,7 +112540,7 @@ paths:
                 properties:
                   adBudget:
                     type: object
-                    required: [state, currency, balanceCents, owedCents, owedExplanation, feeBps, spendTodayCents, feeTodayCents, spendMonthCents, feeMonthCents, runwayDays, lowBalance, enrollment, accounts]
+                    required: [state, currency, balanceCents, owedCents, owedExplanation, feeBps, spendTodayCents, feeTodayCents, spendMonthCents, feeMonthCents, runwayDays, lowBalance, runsAboveCents, resumesAboveCents, enrollment, accounts]
                     properties:
                       state:
                         type: string
@@ -112564,6 +112564,8 @@ paths:
                       feeMonthCents: { type: integer }
                       runwayDays: { type: [integer, "null"], description: 'Whole days of spend the balance covers at the last 7 days'' rate. Null without spend.' }
                       lowBalance: { type: [string, "null"], enum: [low, critical, null], description: '`low` under 2 days of spend, `critical` under 6 hours.' }
+                      runsAboveCents: { type: [integer, "null"], description: 'Ads run only while the balance is above this, in cents. At or under it, Zernio pauses ads at the next spend check. It comes from the spend guard and rises with fast spend or a large past balance. Null when the balance does not pay ads.' }
+                      resumesAboveCents: { type: [integer, "null"], description: 'Ads Zernio paused for the balance switch back on once it is above this, in cents: about twice `runsAboveCents`, so they do not switch off again right away. Null when the balance does not pay the ads.' }
                       enrollment:
                         type: [object, "null"]
                         description: 'The application. Null before applying.'

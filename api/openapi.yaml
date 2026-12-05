@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261205.140934
+  version: 1.20261205.142545
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -236496,12 +236496,12 @@ components:
         closesUnusedAt: 2000-01-23T04:56:07.000+00:00
         platformStatus: platformStatus
         message: message
-        spendMonthCents: 7
+        spendMonthCents: 1
         platform: metaads
         pause:
           reason: budget
           message: message
-        monthlyCapCents: 4
+        monthlyCapCents: 1
         accountId: accountId
         createdAt: 2000-01-23T04:56:07.000+00:00
         canResume: true
@@ -236532,6 +236532,7 @@ components:
         owedCents: 6
         balanceCents: 0
         currency: currency
+        resumesAboveCents: 7
         state: not_enrolled
         accounts:
         - takingLonger: true
@@ -236541,12 +236542,12 @@ components:
           closesUnusedAt: 2000-01-23T04:56:07.000+00:00
           platformStatus: platformStatus
           message: message
-          spendMonthCents: 7
+          spendMonthCents: 1
           platform: metaads
           pause:
             reason: budget
             message: message
-          monthlyCapCents: 4
+          monthlyCapCents: 1
           accountId: accountId
           createdAt: 2000-01-23T04:56:07.000+00:00
           canResume: true
@@ -236567,12 +236568,12 @@ components:
           closesUnusedAt: 2000-01-23T04:56:07.000+00:00
           platformStatus: platformStatus
           message: message
-          spendMonthCents: 7
+          spendMonthCents: 1
           platform: metaads
           pause:
             reason: budget
             message: message
-          monthlyCapCents: 4
+          monthlyCapCents: 1
           accountId: accountId
           createdAt: 2000-01-23T04:56:07.000+00:00
           canResume: true
@@ -236587,6 +236588,7 @@ components:
           platformAdAccountId: platformAdAccountId
           status: requested
         lowBalance: low
+        runsAboveCents: 4
         negativeBreakdown:
           otherUsageCents: 5
           adSpendCents: 1
@@ -236645,6 +236647,19 @@ components:
           - null
           nullable: true
           type: string
+        runsAboveCents:
+          description: "Ads run only while the balance is above this, in cents. At\
+            \ or under it, Zernio pauses ads at the next spend check. It comes from\
+            \ the spend guard and rises with fast spend or a large past balance. Null\
+            \ when the balance does not pay ads."
+          nullable: true
+          type: integer
+        resumesAboveCents:
+          description: "Ads Zernio paused for the balance switch back on once it is\
+            \ above this, in cents: about twice `runsAboveCents`, so they do not switch\
+            \ off again right away. Null when the balance does not pay the ads."
+          nullable: true
+          type: integer
         enrollment:
           $ref: "#/components/schemas/getAdBudget_200_response_adBudget_enrollment"
         accounts:
@@ -236662,6 +236677,8 @@ components:
       - lowBalance
       - owedCents
       - owedExplanation
+      - resumesAboveCents
+      - runsAboveCents
       - runwayDays
       - spendMonthCents
       - spendTodayCents
@@ -236684,6 +236701,7 @@ components:
           owedCents: 6
           balanceCents: 0
           currency: currency
+          resumesAboveCents: 7
           state: not_enrolled
           accounts:
           - takingLonger: true
@@ -236693,12 +236711,12 @@ components:
             closesUnusedAt: 2000-01-23T04:56:07.000+00:00
             platformStatus: platformStatus
             message: message
-            spendMonthCents: 7
+            spendMonthCents: 1
             platform: metaads
             pause:
               reason: budget
               message: message
-            monthlyCapCents: 4
+            monthlyCapCents: 1
             accountId: accountId
             createdAt: 2000-01-23T04:56:07.000+00:00
             canResume: true
@@ -236719,12 +236737,12 @@ components:
             closesUnusedAt: 2000-01-23T04:56:07.000+00:00
             platformStatus: platformStatus
             message: message
-            spendMonthCents: 7
+            spendMonthCents: 1
             platform: metaads
             pause:
               reason: budget
               message: message
-            monthlyCapCents: 4
+            monthlyCapCents: 1
             accountId: accountId
             createdAt: 2000-01-23T04:56:07.000+00:00
             canResume: true
@@ -236739,6 +236757,7 @@ components:
             platformAdAccountId: platformAdAccountId
             status: requested
           lowBalance: low
+          runsAboveCents: 4
           negativeBreakdown:
             otherUsageCents: 5
             adSpendCents: 1
