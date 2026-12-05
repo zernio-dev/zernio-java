@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261205.45538
+- API version: 1.20261205.50520
 
-- Build date: 2026-12-05T05:12:47.321682255Z[Etc/UTC]
+- Build date: 2026-12-05T05:20:40.584839143Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -62,7 +62,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.20261205.45538</version>
+  <version>1.20261205.50520</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -72,7 +72,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.20261205.45538"
+compile "dev.zernio:zernio-sdk:1.20261205.50520"
 ```
 
 ### Others
@@ -85,7 +85,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.20261205.45538.jar`
+- `target/zernio-sdk-1.20261205.50520.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -2363,6 +2363,8 @@ Class | Method | HTTP request | Description
 *MetricsApi* | [**queryMetaAdsWithHttpInfo**](docs/MetricsApi.md#queryMetaAdsWithHttpInfo) | **POST** /v1/metrics/platform-queries/meta-ads | Run a Meta Marketing API insights query on one ad account
 *MetricsApi* | [**queryTikTokAds**](docs/MetricsApi.md#queryTikTokAds) | **POST** /v1/metrics/platform-queries/tiktok-ads | Run a TikTok Marketing API report on one advertiser
 *MetricsApi* | [**queryTikTokAdsWithHttpInfo**](docs/MetricsApi.md#queryTikTokAdsWithHttpInfo) | **POST** /v1/metrics/platform-queries/tiktok-ads | Run a TikTok Marketing API report on one advertiser
+*OAuthServerApi* | [**deleteOAuthClient**](docs/OAuthServerApi.md#deleteOAuthClient) | **DELETE** /oauth/register/{clientId} | Delete an OAuth client
+*OAuthServerApi* | [**deleteOAuthClientWithHttpInfo**](docs/OAuthServerApi.md#deleteOAuthClientWithHttpInfo) | **DELETE** /oauth/register/{clientId} | Delete an OAuth client
 *OAuthServerApi* | [**exchangeOAuthToken**](docs/OAuthServerApi.md#exchangeOAuthToken) | **POST** /oauth/token | Exchange a code or refresh token
 *OAuthServerApi* | [**exchangeOAuthTokenWithHttpInfo**](docs/OAuthServerApi.md#exchangeOAuthTokenWithHttpInfo) | **POST** /oauth/token | Exchange a code or refresh token
 *OAuthServerApi* | [**getOAuthUserInfo**](docs/OAuthServerApi.md#getOAuthUserInfo) | **GET** /oauth/userinfo | Get the signed-in user
@@ -7552,7 +7554,7 @@ Authentication schemes defined for the API:
   - posts:write: Create, schedule, edit and delete posts
   - accounts:read: Read connected social accounts and profiles, and usage
   - accounts:write: Connect and disconnect social accounts
-  - analytics:read: Read performance metrics for posts and ads
+  - analytics:read: Read performance metrics for posts and ads. Cannot change anything
   - ads:write: Read, create, edit and run ad campaigns. Can spend ad budget
   - messaging:write: Read the inbox and mailboxes, and send messages, emails, comment replies and broadcasts
   - automations:write: Read and manage contacts, CRM records, leads, SMS opt-outs and webhooks
@@ -7570,6 +7572,7 @@ Authentication schemes defined for the API:
   - campaigns:read: Read creator campaigns, creators, their posts and payouts
   - money:read: Read the balance, ledger, transfers and payees
   - automations:read: Read contacts, CRM records, leads, webhooks and their delivery logs
+  - analytics:write: Read performance metrics, and set up and cancel analytics tracking
   - email: Read the user&#39;s email address from /oauth/userinfo
 
 <a id="connectToken"></a>

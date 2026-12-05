@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261205.45538"
+  version: "1.20261205.50520"
   description: |
     API reference for Zernio. Authenticate with a Bearer API key, or with an
     OAuth 2.1 access token when your app acts on another Zernio user's workspace
@@ -474,6 +474,7 @@ tags:
       3. Exchange the code at `POST /oauth/token` with the `code_verifier`.
       4. Call any operation with `Authorization: Bearer <access_token>`. A request outside the granted scopes answers 403 with `WWW-Authenticate: Bearer error="insufficient_scope", scope="..."`.
       5. Refresh at `POST /oauth/token` with `grant_type=refresh_token`; revoke with `POST /oauth/revoke`.
+      6. Delete the client with `DELETE /oauth/register/{clientId}` and its registration access token (RFC 7592).
 
       Discovery: https://zernio.com/.well-known/oauth-authorization-server (RFC 8414). OAuth errors use the RFC 6749 shape `{ "error", "error_description" }`, not the API's ErrorResponse.
   - name: Invites
@@ -995,7 +996,7 @@ components:
             "posts:write": "Create, schedule, edit and delete posts"
             "accounts:read": "Read connected social accounts and profiles, and usage"
             "accounts:write": "Connect and disconnect social accounts"
-            "analytics:read": "Read performance metrics for posts and ads"
+            "analytics:read": "Read performance metrics for posts and ads. Cannot change anything"
             "ads:write": "Read, create, edit and run ad campaigns. Can spend ad budget"
             "messaging:write": "Read the inbox and mailboxes, and send messages, emails, comment replies and broadcasts"
             "automations:write": "Read and manage contacts, CRM records, leads, SMS opt-outs and webhooks"
@@ -1013,6 +1014,7 @@ components:
             "campaigns:read": "Read creator campaigns, creators, their posts and payouts"
             "money:read": "Read the balance, ledger, transfers and payees"
             "automations:read": "Read contacts, CRM records, leads, webhooks and their delivery logs"
+            "analytics:write": "Read performance metrics, and set up and cancel analytics tracking"
             "email": "Read the user's email address from /oauth/userinfo"
     connectToken:
       type: apiKey
@@ -7761,6 +7763,8 @@ components:
         token_endpoint_auth_method: { type: string, enum: [none, client_secret_post, client_secret_basic] }
         scope: { type: string, description: Space-separated scopes the client may request. }
         logo_uri: { type: string, format: uri, description: 'Present when the logo was kept (see the request field).' }
+        registration_access_token: { type: string, description: 'Shown once. Authenticates DELETE on registration_client_uri (RFC 7592).' }
+        registration_client_uri: { type: string, format: uri, description: 'https://zernio.com/api/oauth/register/{client_id}.' }
     ErrorResponse:
       type: object
       description: |
@@ -38461,7 +38465,7 @@ paths:
   /v1/metrics/catalog:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getMetricsCatalog
       tags:
         - Metrics
@@ -38610,7 +38614,7 @@ paths:
   /v1/metrics/posts:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getPostMetrics
       tags:
         - Metrics
@@ -39061,7 +39065,7 @@ paths:
   /v1/metrics/accounts:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getAccountMetrics
       tags:
         - Metrics
@@ -39256,7 +39260,7 @@ paths:
   /v1/metrics/insights:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getInsightMetrics
       tags:
         - Metrics
@@ -39581,7 +39585,7 @@ paths:
   /v1/metrics/inbox:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getInboxMetrics
       tags:
         - Metrics
@@ -40406,7 +40410,7 @@ paths:
   /v1/metrics/platform-queries/google-analytics:
     post:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: queryGoogleAnalytics
       tags:
       - Metrics
@@ -40504,7 +40508,7 @@ paths:
   /v1/analytics:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getAnalytics
       tags: [Analytics]
       summary: Get post analytics
@@ -40786,7 +40790,7 @@ paths:
   /v1/analytics/delta:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getAnalyticsDelta
       tags: [Analytics]
       summary: Analytics changed since a cursor
@@ -40969,7 +40973,7 @@ paths:
   /v1/analytics/youtube/channel-insights:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getYouTubeChannelInsights
       tags: [Analytics]
       summary: Get YouTube channel insights
@@ -41071,7 +41075,7 @@ paths:
   /v1/analytics/linkedin/org-aggregate-analytics:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getLinkedInOrgAggregateAnalytics
       tags: [Analytics]
       summary: Get LinkedIn org analytics
@@ -41188,7 +41192,7 @@ paths:
   /v1/analytics/tiktok/account-insights:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getTikTokAccountInsights
       tags: [Analytics]
       summary: Get TikTok account-level insights
@@ -41307,7 +41311,7 @@ paths:
   /v1/analytics/pinterest/account-insights:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getPinterestAccountInsights
       tags: [Analytics]
       summary: Get Pinterest account-level insights
@@ -41388,7 +41392,7 @@ paths:
   /v1/analytics/tiktok/demographics:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getTikTokDemographics
       tags: [Analytics]
       summary: Get TikTok follower demographics
@@ -41499,7 +41503,7 @@ paths:
   /v1/analytics/youtube/daily-views:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getYouTubeDailyViews
       tags: [Analytics]
       summary: Get YouTube daily views
@@ -41647,7 +41651,7 @@ paths:
   /v1/analytics/youtube/video-retention:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getYouTubeVideoRetention
       tags: [Analytics]
       summary: Get YouTube video retention curve
@@ -41807,7 +41811,7 @@ paths:
   /v1/analytics/facebook/page-insights:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getFacebookPageInsights
       tags: [Analytics]
       summary: Get Facebook Page insights
@@ -41992,7 +41996,7 @@ paths:
   /v1/analytics/facebook/post-earnings:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getFacebookPostEarnings
       tags: [Analytics]
       summary: Get Facebook post monetization earnings
@@ -42107,7 +42111,7 @@ paths:
   /v1/analytics/instagram/account-insights:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getInstagramAccountInsights
       tags: [Analytics]
       summary: Get Instagram insights
@@ -42269,7 +42273,7 @@ paths:
   /v1/analytics/instagram/follower-history:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getInstagramFollowerHistory
       tags: [Analytics]
       summary: Get Instagram follower history
@@ -42341,7 +42345,7 @@ paths:
   /v1/analytics/facebook/demographics:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getFacebookDemographics
       tags: [Analytics]
       summary: Get Facebook Page demographics
@@ -42445,7 +42449,7 @@ paths:
   /v1/analytics/linkedin/demographics:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getLinkedInDemographics
       tags: [Analytics]
       summary: Get LinkedIn organization follower demographics
@@ -42553,7 +42557,7 @@ paths:
   /v1/analytics/instagram/demographics:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getInstagramDemographics
       tags: [Analytics]
       summary: Get Instagram demographics
@@ -42676,7 +42680,7 @@ paths:
   /v1/analytics/instagram/online-followers:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getInstagramOnlineFollowers
       tags: [Analytics]
       summary: Get Instagram online followers
@@ -42761,7 +42765,7 @@ paths:
   /v1/analytics/youtube/demographics:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getYouTubeDemographics
       tags: [Analytics]
       summary: Get YouTube demographics
@@ -42933,7 +42937,7 @@ paths:
   /v1/analytics/daily-metrics:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getDailyMetrics
       tags: [Analytics]
       summary: Get daily aggregated metrics
@@ -43097,7 +43101,7 @@ paths:
   /v1/analytics/dashboard:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getAnalyticsDashboard
       tags: [Analytics]
       summary: Get an analytics dashboard
@@ -43218,7 +43222,7 @@ paths:
   /v1/analytics/best-time:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getBestTimeToPost
       tags: [Analytics]
       summary: Get best times to post
@@ -43297,7 +43301,7 @@ paths:
   /v1/analytics/content-decay:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getContentDecay
       tags: [Analytics]
       summary: Get content performance decay
@@ -43393,7 +43397,7 @@ paths:
   /v1/analytics/posting-frequency:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getPostingFrequency
       tags: [Analytics]
       summary: Get frequency vs engagement
@@ -44366,7 +44370,7 @@ paths:
         - `token_endpoint_auth_method`: `none` (public client, the default), `client_secret_post` or `client_secret_basic` (confidential). PKCE is required for every client either way.
         - `scope`: what the client may request, from the scopes of the `oauth2` security scheme. Omit it to allow every resource scope (`email` must be named).
         - `logo_uri`: shown on the consent screen. Kept only when it is a public https URL on the same registrable domain as every non-loopback redirect URI; otherwise dropped without an error.
-        - There is no endpoint to update or delete a client: register a new one.
+        - The response carries a `registration_access_token` and a `registration_client_uri`: send `DELETE` there with the token to delete the client (RFC 7592). There is no endpoint to update a client: register a new one.
         - Limited to 5 registrations a minute per IP address.
       requestBody:
         required: true
@@ -44392,7 +44396,7 @@ paths:
               logo_uri: https://app.acme.com/logo.png
       responses:
         '201':
-          description: Registered. Store `client_secret` now; it is not shown again.
+          description: Registered. Store `client_secret` and `registration_access_token` now; they are not shown again.
           content:
             application/json:
               schema: { $ref: '#/components/schemas/OAuthClientRegistration' }
@@ -44420,6 +44424,7 @@ paths:
         - `authorization_code`: send `code`, the same `redirect_uri` as the authorization request, and `code_verifier`. A code is single-use and expires after 10 minutes.
         - `refresh_token`: send `refresh_token`. Every refresh returns a new refresh token and retires the one you sent. Pass `scope` to narrow the new tokens to a subset of the grant.
         - A retired refresh token keeps working for 60 seconds, and after that until its replacement is used, so concurrent refreshes or a lost response do not log the user out.
+        - Refresh token reuse: a retired refresh token sent again after that, once its replacement has been used, revokes the whole grant (every access and refresh token of the authorization) and answers `invalid_grant` with `Refresh token reused; authorization revoked`. The user has to authorize the app again.
 
         Responses are sent with `Cache-Control: no-store`.
       requestBody:
@@ -44452,7 +44457,7 @@ paths:
                 refresh_token: late_rt_9a2e...
                 scope: posts:read posts:write accounts:read email
         '400':
-          description: '`invalid_request`, `invalid_grant` (code used, expired or not this client; redirect_uri mismatch; PKCE verification failed; refresh token revoked or expired), `invalid_scope`, `invalid_target` or `unsupported_grant_type`.'
+          description: '`invalid_request`, `invalid_grant` (code used, expired or not this client; redirect_uri mismatch; PKCE verification failed; refresh token revoked, expired or reused), `invalid_scope`, `invalid_target` or `unsupported_grant_type`.'
           content:
             application/json:
               schema: { $ref: '#/components/schemas/OAuthError' }
@@ -44470,7 +44475,7 @@ paths:
       summary: Revoke a token
       security: []
       description: |
-        Token revocation (RFC 7009). Send a current access token or your latest refresh token as `token`, with the same client authentication as the token endpoint.
+        Token revocation (RFC 7009). Send a current access token or any refresh token of the authorization, one already retired by a refresh included, as `token`, with the same client authentication as the token endpoint.
 
         Revoking either one ends the whole authorization: every access and refresh token of that grant stops working at once, and the app leaves the user's Connected apps.
 
@@ -44500,6 +44505,34 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/OAuthError' }
+  /oauth/register/{clientId}:
+    delete:
+      x-resource-group: "public"
+      operationId: deleteOAuthClient
+      tags: [OAuth Server]
+      summary: Delete an OAuth client
+      security: []
+      description: |
+        Client deletion (RFC 7592). Send the `registration_access_token` from the registration response as `Authorization: Bearer <token>` to the `registration_client_uri`.
+
+        Every grant of the client is revoked: its access and refresh tokens stop working at once, its unused codes too, and it leaves every user's Connected apps. The `client_id` stops working.
+
+        A client registered before registration access tokens existed has none and cannot be deleted here.
+      parameters:
+        - name: clientId
+          in: path
+          required: true
+          schema: { type: string }
+          description: The `client_id`, starting with late_cid_.
+      responses:
+        '204':
+          description: Deleted.
+        '401':
+          description: '`invalid_request` without a Bearer token; `invalid_token` for a wrong token, an unknown or already deleted client, or one without a registration access token.'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OAuthError' }
+              example: { error: invalid_token, error_description: The registration access token is invalid for this client }
   /oauth/userinfo:
     get:
       x-resource-group: "public"
@@ -45305,7 +45338,7 @@ paths:
   /v1/analytics/post-timeline:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getPostTimeline
       tags: [Analytics]
       summary: Get post analytics timeline
@@ -45494,7 +45527,7 @@ paths:
   /v1/analytics/googleanalytics/report:
     post:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: runGoogleAnalyticsReport
       tags: [Analytics]
       summary: Run a Google Analytics (GA4) report
@@ -45567,7 +45600,7 @@ paths:
   /v1/analytics/googleanalytics/realtime:
     post:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: runGoogleAnalyticsRealtimeReport
       tags: [Analytics]
       summary: Run a Google Analytics (GA4) realtime report
@@ -45621,7 +45654,7 @@ paths:
   /v1/analytics/googleanalytics/metadata:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getGoogleAnalyticsMetadata
       tags: [Analytics]
       summary: List Google Analytics (GA4) dimensions and metrics
@@ -45681,7 +45714,7 @@ paths:
   /v1/analytics/googlesearchconsole/search-analytics:
     post:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: queryGoogleSearchConsoleSearchAnalytics
       tags: [Analytics]
       x-platforms: [googlesearchconsole]
@@ -45813,7 +45846,7 @@ paths:
   /v1/analytics/googlesearchconsole/sitemaps:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: listGoogleSearchConsoleSitemaps
       tags: [Analytics]
       x-platforms: [googlesearchconsole]
@@ -45879,7 +45912,7 @@ paths:
   /v1/analytics/googlesearchconsole/url-inspection:
     post:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: inspectGoogleSearchConsoleUrl
       tags: [Analytics]
       x-platforms: [googlesearchconsole]
@@ -45940,7 +45973,7 @@ paths:
   /v1/analytics/tracking:
     post:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:write"]
       operationId: openTrackingWindow
       tags: [Analytics]
       x-platforms: [instagram, facebook, tiktok, youtube, twitter, threads, pinterest, reddit, bluesky, googlebusiness, linkedin]
@@ -46019,7 +46052,7 @@ paths:
               schema: { $ref: '#/components/schemas/ErrorResponse' }
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: listTrackingWindows
       tags: [Analytics]
       x-platforms: [instagram, facebook, tiktok, youtube, twitter, threads, pinterest, reddit, bluesky, googlebusiness, linkedin]
@@ -46068,7 +46101,7 @@ paths:
   /v1/analytics/tracking/{windowId}:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getTrackingWindow
       tags: [Analytics]
       x-platforms: [instagram, facebook, tiktok, youtube, twitter, threads, pinterest, reddit, bluesky, googlebusiness, linkedin]
@@ -46102,7 +46135,7 @@ paths:
         '429': { $ref: '#/components/responses/AnalyticsRateLimited' }
     delete:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:write"]
       operationId: cancelTrackingWindow
       tags: [Analytics]
       x-platforms: [instagram, facebook, tiktok, youtube, twitter, threads, pinterest, reddit, bluesky, googlebusiness, linkedin]
@@ -46137,7 +46170,7 @@ paths:
   /v1/analytics/samples:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getPostSamples
       tags: [Analytics]
       x-platforms: [instagram, facebook, tiktok, youtube, twitter, threads, pinterest, reddit, bluesky, googlebusiness, linkedin]
@@ -46242,7 +46275,7 @@ paths:
   /v1/analytics/authenticity:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: listPostAuthenticity
       tags: [Analytics]
       x-platforms: [instagram, facebook, tiktok, youtube, twitter, threads, pinterest, reddit, bluesky, googlebusiness, linkedin]
@@ -46311,7 +46344,7 @@ paths:
   /v1/analytics/googlebusiness/performance:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getGoogleBusinessPerformance
       tags: [Analytics]
       summary: Get Google Business Profile performance metrics
@@ -46449,7 +46482,7 @@ paths:
   /v1/analytics/googlebusiness/search-keywords:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getGoogleBusinessSearchKeywords
       tags: [Analytics]
       summary: Get Google Business Profile search keywords
@@ -46571,7 +46604,7 @@ paths:
   /v1/analytics/inbox/volume:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getInboxVolume
       tags: [Inbox Analytics]
       summary: Get inbox messaging volume
@@ -46665,7 +46698,7 @@ paths:
   /v1/analytics/inbox/heatmap:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getInboxHeatmap
       tags: [Inbox Analytics]
       summary: Get day × hour heatmap
@@ -46742,7 +46775,7 @@ paths:
   /v1/analytics/inbox/source-breakdown:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getInboxSourceBreakdown
       tags: [Inbox Analytics]
       summary: Get inbox source breakdown
@@ -46820,7 +46853,7 @@ paths:
   /v1/analytics/inbox/response-time:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getInboxResponseTime
       tags: [Inbox Analytics]
       summary: Get inbox response-time stats
@@ -46905,7 +46938,7 @@ paths:
   /v1/analytics/inbox/top-accounts:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getInboxTopAccounts
       tags: [Inbox Analytics]
       summary: Get top accounts by inbox volume
@@ -47751,7 +47784,7 @@ paths:
   /v1/billing:
     get:
       x-resource-group: "billing"
-      x-oauth-scopes: ["accounts:read"]
+      x-oauth-scopes: ["accounts:read", "accounts:write"]
       operationId: getBilling
       tags: [Usage]
       summary: Account billing snapshot (plan, cycle, balance, caps, status)
@@ -47777,7 +47810,7 @@ paths:
   /v1/billing/x-pricing:
     get:
       x-resource-group: "billing"
-      x-oauth-scopes: ["accounts:read"]
+      x-oauth-scopes: ["accounts:read", "accounts:write"]
       operationId: getXApiPricing
       tags: [Usage]
       summary: Get X API pricing table
@@ -47856,7 +47889,7 @@ paths:
   /v1/usage:
     get:
       x-resource-group: "billing"
-      x-oauth-scopes: ["accounts:read"]
+      x-oauth-scopes: ["accounts:read", "accounts:write"]
       operationId: getUsage
       tags: [Usage]
       summary: Usage snapshot (default) or billed-spend metering (with params)
@@ -48007,7 +48040,7 @@ paths:
   /v1/usage-stats:
     get:
       x-resource-group: "billing"
-      x-oauth-scopes: ["accounts:read"]
+      x-oauth-scopes: ["accounts:read", "accounts:write"]
       operationId: getUsageStats
       tags: [Usage]
       summary: Get plan and usage snapshot (plan, limits, payment status)
@@ -48128,7 +48161,7 @@ paths:
   /v1/usage/calls:
     get:
       x-resource-group: "billing"
-      x-oauth-scopes: ["accounts:read"]
+      x-oauth-scopes: ["accounts:read", "accounts:write"]
       operationId: getCallsUsage
       tags: [Usage]
       summary: Calling usage and cost
@@ -48212,7 +48245,7 @@ paths:
   /v1/usage/sms:
     get:
       x-resource-group: "billing"
-      x-oauth-scopes: ["accounts:read"]
+      x-oauth-scopes: ["accounts:read", "accounts:write"]
       operationId: getSmsUsage
       tags: [Usage]
       summary: SMS usage (volumes)
@@ -51502,7 +51535,7 @@ paths:
   /v1/accounts/follower-stats:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getFollowerStats
       tags: [Accounts, Analytics]
       summary: Get follower stats
@@ -64577,7 +64610,7 @@ paths:
   /v1/accounts/{accountId}/linkedin-aggregate-analytics:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getLinkedInAggregateAnalytics
       tags: [Analytics]
       summary: Get LinkedIn aggregate stats
@@ -64799,7 +64832,7 @@ paths:
   /v1/accounts/{accountId}/linkedin-post-analytics:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getLinkedInPostAnalytics
       tags: [Analytics]
       summary: Get LinkedIn post stats
@@ -64926,7 +64959,7 @@ paths:
   /v1/accounts/{accountId}/linkedin-post-reactions:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getLinkedInPostReactions
       tags: [Analytics]
       summary: Get LinkedIn post reactions
@@ -65265,7 +65298,7 @@ paths:
   /v1/accounts/{accountId}/instagram/stories:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: listInstagramStories
       tags: [Instagram]
       summary: List active Instagram stories
@@ -65484,7 +65517,7 @@ paths:
   /v1/accounts/{accountId}/instagram/business-discovery:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getInstagramBusinessDiscovery
       tags: [Instagram]
       summary: Look up a public Instagram Business account
@@ -65675,7 +65708,7 @@ paths:
   /v1/accounts/{accountId}/instagram/live-media:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: listInstagramLiveMedia
       tags: [Instagram]
       summary: List the live broadcasts of an Instagram account
@@ -65734,7 +65767,7 @@ paths:
   /v1/accounts/{accountId}/instagram/tags:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: listInstagramTaggedMedia
       tags: [Instagram]
       summary: List the posts an Instagram account is tagged in
@@ -66064,7 +66097,7 @@ paths:
   /v1/accounts/{accountId}/instagram/stories/{storyId}/insights:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getInstagramStoryInsights
       tags: [Instagram]
       summary: Get Instagram story insights
@@ -67040,7 +67073,7 @@ paths:
   /v1/accounts/{accountId}/facebook-post-reactions:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getFacebookPostReactions
       tags: [Analytics]
       summary: Get Facebook post reactions
@@ -67104,7 +67137,7 @@ paths:
   /v1/accounts/{accountId}/facebook-visitor-posts:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: listFacebookVisitorPosts
       x-platforms: ["facebook"]
       tags: [Analytics]
@@ -67211,7 +67244,7 @@ paths:
   /v1/accounts/{accountId}/facebook-tagged-posts:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: listFacebookTaggedPosts
       tags: [Analytics]
       summary: List the posts a Facebook Page is tagged in
@@ -85955,7 +85988,7 @@ paths:
   /v1/whatsapp/pricing-analytics:
     get:
       x-resource-group: "analytics"
-      x-oauth-scopes: ["analytics:read"]
+      x-oauth-scopes: ["analytics:read", "analytics:write"]
       operationId: getWhatsAppPricingAnalytics
       tags: [WhatsApp Phone Numbers]
       summary: Get pricing analytics

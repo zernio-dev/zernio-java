@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261205.45538
+  version: 1.20261205.50520
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -189,6 +189,7 @@ tags:
     3. Exchange the code at `POST /oauth/token` with the `code_verifier`.
     4. Call any operation with `Authorization: Bearer <access_token>`. A request outside the granted scopes answers 403 with `WWW-Authenticate: Bearer error="insufficient_scope", scope="..."`.
     5. Refresh at `POST /oauth/token` with `grant_type=refresh_token`; revoke with `POST /oauth/revoke`.
+    6. Delete the client with `DELETE /oauth/register/{clientId}` and its registration access token (RFC 7592).
 
     Discovery: https://zernio.com/.well-known/oauth-authorization-server (RFC 8414). OAuth errors use the RFC 6749 shape `{ "error", "error_description" }`, not the API's ErrorResponse.
   name: OAuth Server
@@ -1046,6 +1047,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/metrics/posts:
@@ -1559,6 +1561,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/metrics/accounts:
@@ -1792,6 +1795,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/metrics/insights:
@@ -2167,6 +2171,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/metrics/inbox:
@@ -2418,6 +2423,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/metrics/ads:
@@ -3259,6 +3265,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-content-type: application/json
       x-accepts:
       - application/json
@@ -3654,6 +3661,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/analytics/delta:
@@ -3868,6 +3876,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/analytics/youtube/channel-insights:
@@ -4012,6 +4021,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/analytics/linkedin/org-aggregate-analytics:
@@ -4170,6 +4180,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/analytics/tiktok/account-insights:
@@ -4329,6 +4340,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/analytics/pinterest/account-insights:
@@ -4450,6 +4462,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/analytics/tiktok/demographics:
@@ -4555,6 +4568,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/analytics/youtube/daily-views:
@@ -4727,6 +4741,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/analytics/youtube/video-retention:
@@ -4907,6 +4922,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/analytics/facebook/page-insights:
@@ -5153,6 +5169,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/analytics/facebook/post-earnings:
@@ -5291,6 +5308,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/analytics/instagram/account-insights:
@@ -5500,6 +5518,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/analytics/instagram/follower-history:
@@ -5611,6 +5630,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/analytics/facebook/demographics:
@@ -5698,6 +5718,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/analytics/linkedin/demographics:
@@ -5815,6 +5836,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/analytics/instagram/demographics:
@@ -5957,6 +5979,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/analytics/instagram/online-followers:
@@ -6084,6 +6107,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/analytics/youtube/demographics:
@@ -6283,6 +6307,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/analytics/daily-metrics:
@@ -6436,6 +6461,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/analytics/dashboard:
@@ -6609,6 +6635,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/analytics/best-time:
@@ -6702,6 +6729,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/analytics/content-decay:
@@ -6813,6 +6841,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/analytics/posting-frequency:
@@ -6909,6 +6938,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/ledger/balances:
@@ -7856,7 +7886,7 @@ paths:
         - `token_endpoint_auth_method`: `none` (public client, the default), `client_secret_post` or `client_secret_basic` (confidential). PKCE is required for every client either way.
         - `scope`: what the client may request, from the scopes of the `oauth2` security scheme. Omit it to allow every resource scope (`email` must be named).
         - `logo_uri`: shown on the consent screen. Kept only when it is a public https URL on the same registrable domain as every non-loopback redirect URI; otherwise dropped without an error.
-        - There is no endpoint to update or delete a client: register a new one.
+        - The response carries a `registration_access_token` and a `registration_client_uri`: send `DELETE` there with the token to delete the client (RFC 7592). There is no endpoint to update a client: register a new one.
         - Limited to 5 registrations a minute per IP address.
       operationId: registerOAuthClient
       requestBody:
@@ -7881,7 +7911,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/OAuthClientRegistration"
-          description: Registered. Store `client_secret` now; it is not shown again.
+          description: Registered. Store `client_secret` and `registration_access_token`
+            now; they are not shown again.
         "400":
           content:
             application/json:
@@ -7915,6 +7946,7 @@ paths:
         - `authorization_code`: send `code`, the same `redirect_uri` as the authorization request, and `code_verifier`. A code is single-use and expires after 10 minutes.
         - `refresh_token`: send `refresh_token`. Every refresh returns a new refresh token and retires the one you sent. Pass `scope` to narrow the new tokens to a subset of the grant.
         - A retired refresh token keeps working for 60 seconds, and after that until its replacement is used, so concurrent refreshes or a lost response do not log the user out.
+        - Refresh token reuse: a retired refresh token sent again after that, once its replacement has been used, revokes the whole grant (every access and refresh token of the authorization) and answers `invalid_grant` with `Refresh token reused; authorization revoked`. The user has to authorize the app again.
 
         Responses are sent with `Cache-Control: no-store`.
       operationId: exchangeOAuthToken
@@ -7947,7 +7979,8 @@ paths:
                 $ref: "#/components/schemas/OAuthError"
           description: "`invalid_request`, `invalid_grant` (code used, expired or\
             \ not this client; redirect_uri mismatch; PKCE verification failed; refresh\
-            \ token revoked or expired), `invalid_scope`, `invalid_target` or `unsupported_grant_type`."
+            \ token revoked, expired or reused), `invalid_scope`, `invalid_target`\
+            \ or `unsupported_grant_type`."
         "401":
           content:
             application/json:
@@ -7966,7 +7999,7 @@ paths:
   /oauth/revoke:
     post:
       description: |
-        Token revocation (RFC 7009). Send a current access token or your latest refresh token as `token`, with the same client authentication as the token endpoint.
+        Token revocation (RFC 7009). Send a current access token or any refresh token of the authorization, one already retired by a refresh included, as `token`, with the same client authentication as the token endpoint.
 
         Revoking either one ends the whole authorization: every access and refresh token of that grant stops working at once, and the app leaves the user's Connected apps.
 
@@ -7999,6 +8032,46 @@ paths:
       - OAuth Server
       x-resource-group: public
       x-content-type: application/x-www-form-urlencoded
+      x-accepts:
+      - application/json
+  /oauth/register/{clientId}:
+    delete:
+      description: |
+        Client deletion (RFC 7592). Send the `registration_access_token` from the registration response as `Authorization: Bearer <token>` to the `registration_client_uri`.
+
+        Every grant of the client is revoked: its access and refresh tokens stop working at once, its unused codes too, and it leaves every user's Connected apps. The `client_id` stops working.
+
+        A client registered before registration access tokens existed has none and cannot be deleted here.
+      operationId: deleteOAuthClient
+      parameters:
+      - description: "The `client_id`, starting with late_cid_."
+        explode: false
+        in: path
+        name: clientId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "204":
+          description: Deleted.
+        "401":
+          content:
+            application/json:
+              example:
+                error: invalid_token
+                error_description: The registration access token is invalid for this
+                  client
+              schema:
+                $ref: "#/components/schemas/OAuthError"
+          description: "`invalid_request` without a Bearer token; `invalid_token`\
+            \ for a wrong token, an unknown or already deleted client, or one without\
+            \ a registration access token."
+      security: []
+      summary: Delete an OAuth client
+      tags:
+      - OAuth Server
+      x-resource-group: public
       x-accepts:
       - application/json
   /oauth/userinfo:
@@ -9130,6 +9203,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/analytics/googleanalytics/report:
@@ -9194,6 +9268,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-content-type: application/json
       x-accepts:
       - application/json
@@ -9244,6 +9319,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-content-type: application/json
       x-accepts:
       - application/json
@@ -9290,6 +9366,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/analytics/googlesearchconsole/search-analytics:
@@ -9358,6 +9435,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-platforms:
       - googlesearchconsole
       x-content-type: application/json
@@ -9409,6 +9487,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-platforms:
       - googlesearchconsole
       x-accepts:
@@ -9458,6 +9537,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-platforms:
       - googlesearchconsole
       x-content-type: application/json
@@ -9539,6 +9619,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-platforms:
       - instagram
       - facebook
@@ -9622,7 +9703,7 @@ paths:
       - Analytics
       x-resource-group: analytics
       x-oauth-scopes:
-      - analytics:read
+      - analytics:write
       x-platforms:
       - instagram
       - facebook
@@ -9681,7 +9762,7 @@ paths:
       - Analytics
       x-resource-group: analytics
       x-oauth-scopes:
-      - analytics:read
+      - analytics:write
       x-platforms:
       - instagram
       - facebook
@@ -9740,6 +9821,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-platforms:
       - instagram
       - facebook
@@ -9840,6 +9922,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-platforms:
       - instagram
       - facebook
@@ -10026,6 +10109,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-platforms:
       - instagram
       - facebook
@@ -10178,6 +10262,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/analytics/googlebusiness/search-keywords:
@@ -10295,6 +10380,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/analytics/inbox/volume:
@@ -10386,6 +10472,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/analytics/inbox/heatmap:
@@ -10486,6 +10573,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/analytics/inbox/source-breakdown:
@@ -10566,6 +10654,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/analytics/inbox/response-time:
@@ -10652,6 +10741,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/analytics/inbox/top-accounts:
@@ -10743,6 +10833,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/analytics/inbox/conversations:
@@ -11642,6 +11733,7 @@ paths:
       x-resource-group: billing
       x-oauth-scopes:
       - accounts:read
+      - accounts:write
       x-accepts:
       - application/json
   /v1/billing/x-pricing:
@@ -11741,6 +11833,7 @@ paths:
       x-resource-group: billing
       x-oauth-scopes:
       - accounts:read
+      - accounts:write
       x-accepts:
       - application/json
   /v1/usage:
@@ -11961,6 +12054,7 @@ paths:
       x-resource-group: billing
       x-oauth-scopes:
       - accounts:read
+      - accounts:write
       x-accepts:
       - application/json
   /v1/usage-stats:
@@ -12116,6 +12210,7 @@ paths:
       x-resource-group: billing
       x-oauth-scopes:
       - accounts:read
+      - accounts:write
       x-accepts:
       - application/json
   /v1/usage/calls:
@@ -12238,6 +12333,7 @@ paths:
       x-resource-group: billing
       x-oauth-scopes:
       - accounts:read
+      - accounts:write
       x-accepts:
       - application/json
   /v1/usage/sms:
@@ -12344,6 +12440,7 @@ paths:
       x-resource-group: billing
       x-oauth-scopes:
       - accounts:read
+      - accounts:write
       x-accepts:
       - application/json
   /v1/posts:
@@ -16029,6 +16126,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/accounts/{accountId}:
@@ -28869,6 +28967,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/accounts/{accountId}/linkedin-post-analytics:
@@ -28980,6 +29079,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/accounts/{accountId}/linkedin-post-reactions:
@@ -29078,6 +29178,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/accounts/{accountId}/linkedin-organization:
@@ -29431,6 +29532,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/accounts/{accountId}/instagram/publishing-limit:
@@ -29688,6 +29790,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/accounts/{accountId}/instagram/hashtag-search:
@@ -29922,6 +30025,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/accounts/{accountId}/instagram/tags:
@@ -30011,6 +30115,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/accounts/{accountId}/instagram/collaboration-invites:
@@ -30417,6 +30522,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/accounts/{accountId}/pinterest-boards:
@@ -31353,6 +31459,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/accounts/{accountId}/facebook-visitor-posts:
@@ -31468,6 +31575,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-platforms:
       - facebook
       x-accepts:
@@ -31566,6 +31674,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/accounts/{accountId}/facebook-blocked-users:
@@ -51666,6 +51775,7 @@ paths:
       x-resource-group: analytics
       x-oauth-scopes:
       - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/whatsapp/block-users/status:
@@ -118694,17 +118804,19 @@ components:
         grant_types:
         - authorization_code
         - authorization_code
-        client_secret_expires_at: 6
         logo_uri: https://openapi-generator.tech
-        scope: scope
-        client_secret: client_secret
-        client_id_issued_at: 0
+        registration_client_uri: https://openapi-generator.tech
         redirect_uris:
         - https://openapi-generator.tech
         - https://openapi-generator.tech
-        client_name: client_name
+        registration_access_token: registration_access_token
         client_id: client_id
         token_endpoint_auth_method: none
+        client_secret_expires_at: 6
+        scope: scope
+        client_secret: client_secret
+        client_id_issued_at: 0
+        client_name: client_name
         response_types:
         - code
         - code
@@ -118755,6 +118867,14 @@ components:
           type: string
         logo_uri:
           description: Present when the logo was kept (see the request field).
+          format: uri
+          type: string
+        registration_access_token:
+          description: Shown once. Authenticates DELETE on registration_client_uri
+            (RFC 7592).
+          type: string
+        registration_client_uri:
+          description: "https://zernio.com/api/oauth/register/{client_id}."
           format: uri
           type: string
       required:
@@ -284945,7 +285065,8 @@ components:
             posts:write: "Create, schedule, edit and delete posts"
             accounts:read: "Read connected social accounts and profiles, and usage"
             accounts:write: Connect and disconnect social accounts
-            analytics:read: Read performance metrics for posts and ads
+            analytics:read: Read performance metrics for posts and ads. Cannot change
+              anything
             ads:write: "Read, create, edit and run ad campaigns. Can spend ad budget"
             messaging:write: "Read the inbox and mailboxes, and send messages, emails,\
               \ comment replies and broadcasts"
@@ -284970,6 +285091,8 @@ components:
             money:read: "Read the balance, ledger, transfers and payees"
             automations:read: "Read contacts, CRM records, leads, webhooks and their\
               \ delivery logs"
+            analytics:write: "Read performance metrics, and set up and cancel analytics\
+              \ tracking"
             email: Read the user's email address from /oauth/userinfo
           tokenUrl: https://zernio.com/api/oauth/token
       type: oauth2
