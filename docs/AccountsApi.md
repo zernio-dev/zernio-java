@@ -5004,7 +5004,7 @@ public class Example {
 | **200** | Updated |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | &#x60;metaAdsSyncEnabled: true&#x60; on a Facebook account without &#x60;ads_management&#x60; and &#x60;ads_read&#x60; (&#x60;reconnect_required&#x60;), without the Ads add-on (&#x60;ads_addon_required&#x60;) or over the managed ads allowance (&#x60;ads_allowance_exceeded&#x60;). |  -  |
+| **403** | &#x60;metaAdsSyncEnabled: true&#x60; on a Facebook account without &#x60;ads_management&#x60; and &#x60;ads_read&#x60; (&#x60;reconnect_required&#x60;), without ads access (&#x60;ads_addon_required&#x60;) or over the managed ads allowance (&#x60;ads_allowance_exceeded&#x60;). |  -  |
 | **404** | Resource not found |  -  |
 
 ## updateAccountWithHttpInfo
@@ -5083,7 +5083,7 @@ ApiResponse<[**UpdateAccount200Response**](UpdateAccount200Response.md)>
 | **200** | Updated |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | &#x60;metaAdsSyncEnabled: true&#x60; on a Facebook account without &#x60;ads_management&#x60; and &#x60;ads_read&#x60; (&#x60;reconnect_required&#x60;), without the Ads add-on (&#x60;ads_addon_required&#x60;) or over the managed ads allowance (&#x60;ads_allowance_exceeded&#x60;). |  -  |
+| **403** | &#x60;metaAdsSyncEnabled: true&#x60; on a Facebook account without &#x60;ads_management&#x60; and &#x60;ads_read&#x60; (&#x60;reconnect_required&#x60;), without ads access (&#x60;ads_addon_required&#x60;) or over the managed ads allowance (&#x60;ads_allowance_exceeded&#x60;). |  -  |
 | **404** | Resource not found |  -  |
 
 
