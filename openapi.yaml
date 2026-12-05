@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261205.192323"
+  version: "1.20261205.193603"
   description: |
     API reference for Zernio. Authenticate with a Bearer API key, or with an
     OAuth 2.1 access token when your app acts on another Zernio user's workspace
@@ -160,6 +160,8 @@ x-documentation:
     TikTok caps accounts connected through the TikTok for Business app lower than any of those: 15 videos and 15 photo posts per account per day, counted separately. Zernio enforces it as a trailing 24 hour window rather than a calendar day, and a post over the cap is not rejected. It is held and published automatically once the oldest post of the same kind leaves the window, so `scheduledFor` on that platform entry moves to the time it will go out.
 
     All responses include `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset` headers, describing whichever limit that applies to the request has the fewest requests left. Read these instead of hard-coding limits, since your tier may be configured higher than the default.
+
+    `X-RateLimit-Reset` is a Unix timestamp in seconds. Every 429 from the request limits above (per minute, per hour and per 30 seconds), the per-minute one included, also carries `Retry-After`: the seconds to wait before retrying, at least 1.
 
     ## Webhooks
 
@@ -22316,7 +22318,7 @@ components:
           type: array
           items: { $ref: '#/components/schemas/AdTreeCampaign' }
         pagination: { $ref: '#/components/schemas/Pagination' }
-        syncedAt: { type: [string, "null"], format: date-time, description: "When the most recently synced ad on this page was last read from the platform, counting a metrics refresh of the ad account of a campaign with active or in-review ads. Null before the first sync." }
+        syncedAt: { type: [string, "null"], format: date-time, description: "When the most recently synced ad on this page was last read from the platform, or a later metrics refresh of an ad account on the page. UTC ending in Z, such as 2026-12-05T03:05:00.000Z. Other ads on the page can have older reads. Null before the first sync." }
         previousRange:
           type: object
           description: Only with `compare=previous`. The range `previousMetrics` covers.
@@ -102154,6 +102156,26 @@ paths:
         - Pagination is at the campaign level.
         - Ads without a campaign or ad set ID are grouped into synthetic "Ungrouped" buckets.
         - If no date range is provided, defaults to the last 90 days. Date range is capped at 730 days max.
+
+        ### How fresh the numbers are
+
+        The tree reads metrics Zernio stored, never the network live. Zernio re-reads each active ad account about once an hour: one read per ad account on Meta, LinkedIn, X, TikTok, Pinterest, Snapchat, Reddit and Amazon, one per customer on Google.
+
+        Microsoft, OpenAI and The Trade Desk are re-read ad by ad every 15 minutes. The scheduler checks every 15 minutes, so two hourly reads of an active ad account are normally at most about 75 minutes apart.
+
+        Each regular read covers the last 7 days, today's unfinished day included, and replaces the stored figures for those days with the network's latest totals.
+
+        Once a day Meta, Google, TikTok, LinkedIn, X, Pinterest, Reddit, Snapchat, Microsoft, OpenAI and The Trade Desk re-read 30 days instead, to pick up late conversions. Amazon only reads the 7 days.
+
+        A read that fails is retried after a growing delay (2, 4, 8 minutes and so on, up to about a day), picked up at the scheduler's next 15-minute check, instead of waiting for the next hourly slot.
+
+        Paused ads are re-read every 3 hours while they delivered in the last 7 days.
+
+        A tree page is cached for 90 seconds (send `Cache-Control: no-cache` to skip it; the list of campaigns it pages through stays cached up to 90 seconds either way). A status change made through Zernio clears the page cache.
+
+        The metrics behind a page are cached for 5 minutes, and an expired copy can answer while it refreshes.
+
+        `syncedAt` is the newest read among the page's ads (or a later metrics refresh of an ad account behind them), so some ads on a page can have older reads. The tree does not return each ad's own read time; `GET /v1/ads` does, as `lastSyncedAt`.
 
         ### History
 
