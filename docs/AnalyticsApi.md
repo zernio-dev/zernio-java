@@ -14,6 +14,10 @@ All URIs are relative to *https://zernio.com/api*
 | [**getAnalyticsDeltaWithHttpInfo**](AnalyticsApi.md#getAnalyticsDeltaWithHttpInfo) | **GET** /v1/analytics/delta | Analytics changed since a cursor |
 | [**getBestTimeToPost**](AnalyticsApi.md#getBestTimeToPost) | **GET** /v1/analytics/best-time | Get best times to post |
 | [**getBestTimeToPostWithHttpInfo**](AnalyticsApi.md#getBestTimeToPostWithHttpInfo) | **GET** /v1/analytics/best-time | Get best times to post |
+| [**getCampaignManagerFloodlightReport**](AnalyticsApi.md#getCampaignManagerFloodlightReport) | **GET** /v1/analytics/campaignmanager360/reports/floodlight | Get a Campaign Manager 360 Floodlight report |
+| [**getCampaignManagerFloodlightReportWithHttpInfo**](AnalyticsApi.md#getCampaignManagerFloodlightReportWithHttpInfo) | **GET** /v1/analytics/campaignmanager360/reports/floodlight | Get a Campaign Manager 360 Floodlight report |
+| [**getCampaignManagerStandardReport**](AnalyticsApi.md#getCampaignManagerStandardReport) | **GET** /v1/analytics/campaignmanager360/reports/standard | Get a Campaign Manager 360 standard report |
+| [**getCampaignManagerStandardReportWithHttpInfo**](AnalyticsApi.md#getCampaignManagerStandardReportWithHttpInfo) | **GET** /v1/analytics/campaignmanager360/reports/standard | Get a Campaign Manager 360 standard report |
 | [**getContentDecay**](AnalyticsApi.md#getContentDecay) | **GET** /v1/analytics/content-decay | Get content performance decay |
 | [**getContentDecayWithHttpInfo**](AnalyticsApi.md#getContentDecayWithHttpInfo) | **GET** /v1/analytics/content-decay | Get content performance decay |
 | [**getDailyMetrics**](AnalyticsApi.md#getDailyMetrics) | **GET** /v1/analytics/daily-metrics | Get daily aggregated metrics |
@@ -975,6 +979,350 @@ ApiResponse<[**GetBestTimeToPost200Response**](GetBestTimeToPost200Response.md)>
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | Analytics access required. Legacy plans need the Analytics add-on; included by default on usage-based plans. |  -  |
 | **429** | A limit on your request rate was reached. &#x60;details.scope&#x60; says which one:  - absent: your plan&#39;s API limit. - &#x60;campaign-analytics&#x60;, &#x60;ad-analytics&#x60;, &#x60;ads-listings&#x60;, &#x60;post-analytics&#x60; or &#x60;account-insights&#x60;: the team&#39;s analytics read cap for that group, on a 30-second sliding window. - &#x60;account_route&#x60;: 120 reads per hour of one account on one account-level analytics endpoint.  |  * Retry-After - Seconds until card payments are tried again. <br>  * X-RateLimit-Limit - The ceiling of the limit that was reached. <br>  * X-RateLimit-Remaining - Requests remaining in the window. <br>  * X-RateLimit-Reset - Unix timestamp (seconds since epoch) when the next slot frees up. <br>  |
+
+
+## getCampaignManagerFloodlightReport
+
+> GetCampaignManagerFloodlightReport200Response getCampaignManagerFloodlightReport(accountId, floodlightConfigurationId, fromDate, toDate)
+
+Get a Campaign Manager 360 Floodlight report
+
+Conversions and revenue of each Floodlight activity of one Floodlight configuration, by day, from a CM360 Floodlight report. Click-through and view-through conversions are split out.  Coming soon: until Zernio enables Campaign Manager 360 reports, every call answers 403 &#x60;campaignmanager360_reconnect_for_reports&#x60;. Once enabled, accounts connected before must reconnect to grant reports access.  Runs like the standard report: 200 with the rows when CM360 finishes within about 20 seconds, otherwise 202 with &#x60;Retry-After&#x60;, and the same request later collects the run. Zernio reruns one saved report per CM360 user profile, named &#x60;Zernio API floodlight report&#x60;.  Needs the reports scope: 403 &#x60;campaignmanager360_reconnect_for_reports&#x60; on a connection without it. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AnalyticsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AnalyticsApi apiInstance = new AnalyticsApi(defaultClient);
+        String accountId = "accountId_example"; // String | Zernio account ID of the Campaign Manager 360 connection.
+        String floodlightConfigurationId = "floodlightConfigurationId_example"; // String | Floodlight configuration ID: the part before the colon of a destination `id` from GET /v1/ads/conversions/destinations.
+        LocalDate fromDate = LocalDate.now(); // LocalDate | First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate.
+        LocalDate toDate = LocalDate.now(); // LocalDate | Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate.
+        try {
+            GetCampaignManagerFloodlightReport200Response result = apiInstance.getCampaignManagerFloodlightReport(accountId, floodlightConfigurationId, fromDate, toDate);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AnalyticsApi#getCampaignManagerFloodlightReport");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **accountId** | **String**| Zernio account ID of the Campaign Manager 360 connection. | |
+| **floodlightConfigurationId** | **String**| Floodlight configuration ID: the part before the colon of a destination &#x60;id&#x60; from GET /v1/ads/conversions/destinations. | |
+| **fromDate** | **LocalDate**| First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate. | [optional] |
+| **toDate** | **LocalDate**| Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate. | [optional] |
+
+### Return type
+
+[**GetCampaignManagerFloodlightReport200Response**](GetCampaignManagerFloodlightReport200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The report rows |  -  |
+| **202** | CM360 is still building the report. Send the same request again after &#x60;Retry-After&#x60; seconds to collect it; the run is not started twice. |  * Retry-After - Seconds until card payments are tried again. <br>  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | &#x60;campaignmanager360_reconnect_for_reports&#x60;: Campaign Manager 360 reports are not enabled yet, or the connection was made without the reports scope (&#x60;dfareporting&#x60;). Sending conversions keeps working. Once reports are enabled, reconnect Campaign Manager 360 (&#x60;details.reconnect&#x60;) to read them; the account id stays the same.  &#x60;insufficient_permissions&#x60;: CM360 refused the connected Google user, who may lack access to this advertiser or Floodlight configuration, or the Reporting permission in CM360. |  -  |
+| **404** | Resource not found |  -  |
+| **422** | The date range is longer than 366 days (&#x60;query_too_large&#x60;). Split it into shorter windows. |  -  |
+| **429** | The connected account&#39;s upstream platform quota is exhausted. Behavior per platform:  - **Reddit:** rate-limits per connected Reddit user (1000 requests per 10-minute window), shared by every operation on that account. Retry after the window resets; repeated calls while exhausted do not succeed and keep the budget spent. - **Google Ads:** writes and reports run on one developer token shared by every Google Ads account on Zernio. It holds Standard access (no daily operations cap), so this only happens when Google throttles the token or your ad account. - **Google Ads envelope:** &#x60;code: rate_limited&#x60;, &#x60;platform: google&#x60;, &#x60;details.quotaScope: DEVELOPER&#x60; (&#x60;ACCOUNT&#x60; when it is your own ad account&#39;s quota), &#x60;details.resetsAt&#x60; (ISO instant when Google accepts requests again) and &#x60;Retry-After&#x60; counting down to it. Retrying earlier cannot succeed. - **YouTube Analytics:** reads (channel-insights, demographics, daily-views, video-retention) use the \&quot;Queries per day\&quot; quota of the Google Cloud project the account is connected through, shared with other Zernio customers, so a 429 is not your own volume. Resets at midnight Pacific Time. - **YouTube Analytics envelope:** &#x60;code: rate_limited&#x60;, &#x60;platform: google&#x60;, &#x60;details.quotaExhausted: true&#x60;, &#x60;details.quotaScope: DEVELOPER&#x60;, &#x60;details.resetsAt&#x60; and &#x60;Retry-After&#x60; counting down to it. Retrying earlier cannot succeed. - **Meta ads:** every Meta throttle (codes 4, 17, 32, 613 and business-use-case codes 80000-80014) returns 429 &#x60;rate_limited&#x60;, even when Meta answers HTTP 400. &#x60;Retry-After&#x60; comes from Meta&#39;s &#x60;x-business-use-case-usage&#x60; estimate when sent, else Meta&#39;s 60-second minimum (30 seconds for the one-write-per-30-seconds limit on one object). - **Pinterest ads:** limits per user and app, per category (ads_read, ads_write, ads_analytics). &#x60;Retry-After&#x60; comes from Pinterest&#39;s &#x60;x-ratelimit-reset&#x60; when sent, otherwise 60 seconds. - **TikTok ads:** limits per app and per endpoint (per second, minute and day), answering overage with code 40100 or code 40002 &#x60;OVER_QPS_LIMIT&#x60;. Both return 429 &#x60;rate_limited&#x60; with &#x60;platform: tiktok&#x60; and &#x60;Retry-After: 10&#x60;. Space out bulk reads (e.g. one ad at a time per advertiser) instead of retrying at once.  **TikTok Smart+ review read** (&#x60;GET /v1/ads/{adId}/tiktok-smart-plus-review&#x60;) has its own stricter TikTok quota. After an overage, Zernio answers 429 for that advertiser and connection without calling TikTok for about 60 seconds, then 120, up to 240 while TikTok keeps refusing, each with up to 10% random jitter.  A successful call holds nothing back; the next overage pauses about 60 seconds again. &#x60;Retry-After&#x60; is the time left. The advertiser-wide read (&#x60;GET /v1/ads/tiktok-smart-plus-reviews&#x60;) answers 200 with &#x60;retryAfterSeconds&#x60; and &#x60;refreshState&#x60; instead. Keep one request in flight per advertiser there.  |  * Retry-After - Seconds until card payments are tried again. <br>  |
+| **502** | Campaign Manager 360 could not be reached, or failed to build the report. Retry shortly, or narrow the date range. |  -  |
+
+## getCampaignManagerFloodlightReportWithHttpInfo
+
+> ApiResponse<GetCampaignManagerFloodlightReport200Response> getCampaignManagerFloodlightReport getCampaignManagerFloodlightReportWithHttpInfo(accountId, floodlightConfigurationId, fromDate, toDate)
+
+Get a Campaign Manager 360 Floodlight report
+
+Conversions and revenue of each Floodlight activity of one Floodlight configuration, by day, from a CM360 Floodlight report. Click-through and view-through conversions are split out.  Coming soon: until Zernio enables Campaign Manager 360 reports, every call answers 403 &#x60;campaignmanager360_reconnect_for_reports&#x60;. Once enabled, accounts connected before must reconnect to grant reports access.  Runs like the standard report: 200 with the rows when CM360 finishes within about 20 seconds, otherwise 202 with &#x60;Retry-After&#x60;, and the same request later collects the run. Zernio reruns one saved report per CM360 user profile, named &#x60;Zernio API floodlight report&#x60;.  Needs the reports scope: 403 &#x60;campaignmanager360_reconnect_for_reports&#x60; on a connection without it. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AnalyticsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AnalyticsApi apiInstance = new AnalyticsApi(defaultClient);
+        String accountId = "accountId_example"; // String | Zernio account ID of the Campaign Manager 360 connection.
+        String floodlightConfigurationId = "floodlightConfigurationId_example"; // String | Floodlight configuration ID: the part before the colon of a destination `id` from GET /v1/ads/conversions/destinations.
+        LocalDate fromDate = LocalDate.now(); // LocalDate | First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate.
+        LocalDate toDate = LocalDate.now(); // LocalDate | Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate.
+        try {
+            ApiResponse<GetCampaignManagerFloodlightReport200Response> response = apiInstance.getCampaignManagerFloodlightReportWithHttpInfo(accountId, floodlightConfigurationId, fromDate, toDate);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AnalyticsApi#getCampaignManagerFloodlightReport");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **accountId** | **String**| Zernio account ID of the Campaign Manager 360 connection. | |
+| **floodlightConfigurationId** | **String**| Floodlight configuration ID: the part before the colon of a destination &#x60;id&#x60; from GET /v1/ads/conversions/destinations. | |
+| **fromDate** | **LocalDate**| First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate. | [optional] |
+| **toDate** | **LocalDate**| Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate. | [optional] |
+
+### Return type
+
+ApiResponse<[**GetCampaignManagerFloodlightReport200Response**](GetCampaignManagerFloodlightReport200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The report rows |  -  |
+| **202** | CM360 is still building the report. Send the same request again after &#x60;Retry-After&#x60; seconds to collect it; the run is not started twice. |  * Retry-After - Seconds until card payments are tried again. <br>  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | &#x60;campaignmanager360_reconnect_for_reports&#x60;: Campaign Manager 360 reports are not enabled yet, or the connection was made without the reports scope (&#x60;dfareporting&#x60;). Sending conversions keeps working. Once reports are enabled, reconnect Campaign Manager 360 (&#x60;details.reconnect&#x60;) to read them; the account id stays the same.  &#x60;insufficient_permissions&#x60;: CM360 refused the connected Google user, who may lack access to this advertiser or Floodlight configuration, or the Reporting permission in CM360. |  -  |
+| **404** | Resource not found |  -  |
+| **422** | The date range is longer than 366 days (&#x60;query_too_large&#x60;). Split it into shorter windows. |  -  |
+| **429** | The connected account&#39;s upstream platform quota is exhausted. Behavior per platform:  - **Reddit:** rate-limits per connected Reddit user (1000 requests per 10-minute window), shared by every operation on that account. Retry after the window resets; repeated calls while exhausted do not succeed and keep the budget spent. - **Google Ads:** writes and reports run on one developer token shared by every Google Ads account on Zernio. It holds Standard access (no daily operations cap), so this only happens when Google throttles the token or your ad account. - **Google Ads envelope:** &#x60;code: rate_limited&#x60;, &#x60;platform: google&#x60;, &#x60;details.quotaScope: DEVELOPER&#x60; (&#x60;ACCOUNT&#x60; when it is your own ad account&#39;s quota), &#x60;details.resetsAt&#x60; (ISO instant when Google accepts requests again) and &#x60;Retry-After&#x60; counting down to it. Retrying earlier cannot succeed. - **YouTube Analytics:** reads (channel-insights, demographics, daily-views, video-retention) use the \&quot;Queries per day\&quot; quota of the Google Cloud project the account is connected through, shared with other Zernio customers, so a 429 is not your own volume. Resets at midnight Pacific Time. - **YouTube Analytics envelope:** &#x60;code: rate_limited&#x60;, &#x60;platform: google&#x60;, &#x60;details.quotaExhausted: true&#x60;, &#x60;details.quotaScope: DEVELOPER&#x60;, &#x60;details.resetsAt&#x60; and &#x60;Retry-After&#x60; counting down to it. Retrying earlier cannot succeed. - **Meta ads:** every Meta throttle (codes 4, 17, 32, 613 and business-use-case codes 80000-80014) returns 429 &#x60;rate_limited&#x60;, even when Meta answers HTTP 400. &#x60;Retry-After&#x60; comes from Meta&#39;s &#x60;x-business-use-case-usage&#x60; estimate when sent, else Meta&#39;s 60-second minimum (30 seconds for the one-write-per-30-seconds limit on one object). - **Pinterest ads:** limits per user and app, per category (ads_read, ads_write, ads_analytics). &#x60;Retry-After&#x60; comes from Pinterest&#39;s &#x60;x-ratelimit-reset&#x60; when sent, otherwise 60 seconds. - **TikTok ads:** limits per app and per endpoint (per second, minute and day), answering overage with code 40100 or code 40002 &#x60;OVER_QPS_LIMIT&#x60;. Both return 429 &#x60;rate_limited&#x60; with &#x60;platform: tiktok&#x60; and &#x60;Retry-After: 10&#x60;. Space out bulk reads (e.g. one ad at a time per advertiser) instead of retrying at once.  **TikTok Smart+ review read** (&#x60;GET /v1/ads/{adId}/tiktok-smart-plus-review&#x60;) has its own stricter TikTok quota. After an overage, Zernio answers 429 for that advertiser and connection without calling TikTok for about 60 seconds, then 120, up to 240 while TikTok keeps refusing, each with up to 10% random jitter.  A successful call holds nothing back; the next overage pauses about 60 seconds again. &#x60;Retry-After&#x60; is the time left. The advertiser-wide read (&#x60;GET /v1/ads/tiktok-smart-plus-reviews&#x60;) answers 200 with &#x60;retryAfterSeconds&#x60; and &#x60;refreshState&#x60; instead. Keep one request in flight per advertiser there.  |  * Retry-After - Seconds until card payments are tried again. <br>  |
+| **502** | Campaign Manager 360 could not be reached, or failed to build the report. Retry shortly, or narrow the date range. |  -  |
+
+
+## getCampaignManagerStandardReport
+
+> GetCampaignManagerStandardReport200Response getCampaignManagerStandardReport(accountId, advertiserId, fromDate, toDate)
+
+Get a Campaign Manager 360 standard report
+
+Impressions, clicks, media cost and total conversions of one CM360 advertiser, by day and campaign, from a CM360 standard report.  Coming soon: until Zernio enables Campaign Manager 360 reports, every call answers 403 &#x60;campaignmanager360_reconnect_for_reports&#x60;. Once enabled, accounts connected before must reconnect to grant reports access.  CM360 builds reports asynchronously. Zernio starts the run and waits up to about 20 seconds: a finished report answers 200 with its rows, a longer one answers 202 with &#x60;Retry-After&#x60;.  Send the same request again after that many seconds to collect it; the run is not started twice. Finished rows are cached for 10 minutes.  Zernio reruns one saved report per CM360 user profile, named &#x60;Zernio API standard report&#x60;, instead of creating a new report on every call.  The connection needs the reports scope: without it the call answers 403 &#x60;campaignmanager360_reconnect_for_reports&#x60; until it reconnects. &#x60;metadata.campaignmanager360.reportsEnabled&#x60; on the account says whether it has it. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AnalyticsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AnalyticsApi apiInstance = new AnalyticsApi(defaultClient);
+        String accountId = "accountId_example"; // String | Zernio account ID of the Campaign Manager 360 connection.
+        String advertiserId = "advertiserId_example"; // String | CM360 advertiser ID, as listed in `adAccountId` by GET /v1/ads/conversions/destinations.
+        LocalDate fromDate = LocalDate.now(); // LocalDate | First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate.
+        LocalDate toDate = LocalDate.now(); // LocalDate | Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate.
+        try {
+            GetCampaignManagerStandardReport200Response result = apiInstance.getCampaignManagerStandardReport(accountId, advertiserId, fromDate, toDate);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AnalyticsApi#getCampaignManagerStandardReport");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **accountId** | **String**| Zernio account ID of the Campaign Manager 360 connection. | |
+| **advertiserId** | **String**| CM360 advertiser ID, as listed in &#x60;adAccountId&#x60; by GET /v1/ads/conversions/destinations. | |
+| **fromDate** | **LocalDate**| First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate. | [optional] |
+| **toDate** | **LocalDate**| Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate. | [optional] |
+
+### Return type
+
+[**GetCampaignManagerStandardReport200Response**](GetCampaignManagerStandardReport200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The report rows |  -  |
+| **202** | CM360 is still building the report. Send the same request again after &#x60;Retry-After&#x60; seconds to collect it; the run is not started twice. |  * Retry-After - Seconds until card payments are tried again. <br>  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | &#x60;campaignmanager360_reconnect_for_reports&#x60;: Campaign Manager 360 reports are not enabled yet, or the connection was made without the reports scope (&#x60;dfareporting&#x60;). Sending conversions keeps working. Once reports are enabled, reconnect Campaign Manager 360 (&#x60;details.reconnect&#x60;) to read them; the account id stays the same.  &#x60;insufficient_permissions&#x60;: CM360 refused the connected Google user, who may lack access to this advertiser or Floodlight configuration, or the Reporting permission in CM360. |  -  |
+| **404** | Resource not found |  -  |
+| **422** | The date range is longer than 366 days (&#x60;query_too_large&#x60;). Split it into shorter windows. |  -  |
+| **429** | The connected account&#39;s upstream platform quota is exhausted. Behavior per platform:  - **Reddit:** rate-limits per connected Reddit user (1000 requests per 10-minute window), shared by every operation on that account. Retry after the window resets; repeated calls while exhausted do not succeed and keep the budget spent. - **Google Ads:** writes and reports run on one developer token shared by every Google Ads account on Zernio. It holds Standard access (no daily operations cap), so this only happens when Google throttles the token or your ad account. - **Google Ads envelope:** &#x60;code: rate_limited&#x60;, &#x60;platform: google&#x60;, &#x60;details.quotaScope: DEVELOPER&#x60; (&#x60;ACCOUNT&#x60; when it is your own ad account&#39;s quota), &#x60;details.resetsAt&#x60; (ISO instant when Google accepts requests again) and &#x60;Retry-After&#x60; counting down to it. Retrying earlier cannot succeed. - **YouTube Analytics:** reads (channel-insights, demographics, daily-views, video-retention) use the \&quot;Queries per day\&quot; quota of the Google Cloud project the account is connected through, shared with other Zernio customers, so a 429 is not your own volume. Resets at midnight Pacific Time. - **YouTube Analytics envelope:** &#x60;code: rate_limited&#x60;, &#x60;platform: google&#x60;, &#x60;details.quotaExhausted: true&#x60;, &#x60;details.quotaScope: DEVELOPER&#x60;, &#x60;details.resetsAt&#x60; and &#x60;Retry-After&#x60; counting down to it. Retrying earlier cannot succeed. - **Meta ads:** every Meta throttle (codes 4, 17, 32, 613 and business-use-case codes 80000-80014) returns 429 &#x60;rate_limited&#x60;, even when Meta answers HTTP 400. &#x60;Retry-After&#x60; comes from Meta&#39;s &#x60;x-business-use-case-usage&#x60; estimate when sent, else Meta&#39;s 60-second minimum (30 seconds for the one-write-per-30-seconds limit on one object). - **Pinterest ads:** limits per user and app, per category (ads_read, ads_write, ads_analytics). &#x60;Retry-After&#x60; comes from Pinterest&#39;s &#x60;x-ratelimit-reset&#x60; when sent, otherwise 60 seconds. - **TikTok ads:** limits per app and per endpoint (per second, minute and day), answering overage with code 40100 or code 40002 &#x60;OVER_QPS_LIMIT&#x60;. Both return 429 &#x60;rate_limited&#x60; with &#x60;platform: tiktok&#x60; and &#x60;Retry-After: 10&#x60;. Space out bulk reads (e.g. one ad at a time per advertiser) instead of retrying at once.  **TikTok Smart+ review read** (&#x60;GET /v1/ads/{adId}/tiktok-smart-plus-review&#x60;) has its own stricter TikTok quota. After an overage, Zernio answers 429 for that advertiser and connection without calling TikTok for about 60 seconds, then 120, up to 240 while TikTok keeps refusing, each with up to 10% random jitter.  A successful call holds nothing back; the next overage pauses about 60 seconds again. &#x60;Retry-After&#x60; is the time left. The advertiser-wide read (&#x60;GET /v1/ads/tiktok-smart-plus-reviews&#x60;) answers 200 with &#x60;retryAfterSeconds&#x60; and &#x60;refreshState&#x60; instead. Keep one request in flight per advertiser there.  |  * Retry-After - Seconds until card payments are tried again. <br>  |
+| **502** | Campaign Manager 360 could not be reached, or failed to build the report. Retry shortly, or narrow the date range. |  -  |
+
+## getCampaignManagerStandardReportWithHttpInfo
+
+> ApiResponse<GetCampaignManagerStandardReport200Response> getCampaignManagerStandardReport getCampaignManagerStandardReportWithHttpInfo(accountId, advertiserId, fromDate, toDate)
+
+Get a Campaign Manager 360 standard report
+
+Impressions, clicks, media cost and total conversions of one CM360 advertiser, by day and campaign, from a CM360 standard report.  Coming soon: until Zernio enables Campaign Manager 360 reports, every call answers 403 &#x60;campaignmanager360_reconnect_for_reports&#x60;. Once enabled, accounts connected before must reconnect to grant reports access.  CM360 builds reports asynchronously. Zernio starts the run and waits up to about 20 seconds: a finished report answers 200 with its rows, a longer one answers 202 with &#x60;Retry-After&#x60;.  Send the same request again after that many seconds to collect it; the run is not started twice. Finished rows are cached for 10 minutes.  Zernio reruns one saved report per CM360 user profile, named &#x60;Zernio API standard report&#x60;, instead of creating a new report on every call.  The connection needs the reports scope: without it the call answers 403 &#x60;campaignmanager360_reconnect_for_reports&#x60; until it reconnects. &#x60;metadata.campaignmanager360.reportsEnabled&#x60; on the account says whether it has it. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AnalyticsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AnalyticsApi apiInstance = new AnalyticsApi(defaultClient);
+        String accountId = "accountId_example"; // String | Zernio account ID of the Campaign Manager 360 connection.
+        String advertiserId = "advertiserId_example"; // String | CM360 advertiser ID, as listed in `adAccountId` by GET /v1/ads/conversions/destinations.
+        LocalDate fromDate = LocalDate.now(); // LocalDate | First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate.
+        LocalDate toDate = LocalDate.now(); // LocalDate | Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate.
+        try {
+            ApiResponse<GetCampaignManagerStandardReport200Response> response = apiInstance.getCampaignManagerStandardReportWithHttpInfo(accountId, advertiserId, fromDate, toDate);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AnalyticsApi#getCampaignManagerStandardReport");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **accountId** | **String**| Zernio account ID of the Campaign Manager 360 connection. | |
+| **advertiserId** | **String**| CM360 advertiser ID, as listed in &#x60;adAccountId&#x60; by GET /v1/ads/conversions/destinations. | |
+| **fromDate** | **LocalDate**| First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate. | [optional] |
+| **toDate** | **LocalDate**| Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate. | [optional] |
+
+### Return type
+
+ApiResponse<[**GetCampaignManagerStandardReport200Response**](GetCampaignManagerStandardReport200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The report rows |  -  |
+| **202** | CM360 is still building the report. Send the same request again after &#x60;Retry-After&#x60; seconds to collect it; the run is not started twice. |  * Retry-After - Seconds until card payments are tried again. <br>  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | &#x60;campaignmanager360_reconnect_for_reports&#x60;: Campaign Manager 360 reports are not enabled yet, or the connection was made without the reports scope (&#x60;dfareporting&#x60;). Sending conversions keeps working. Once reports are enabled, reconnect Campaign Manager 360 (&#x60;details.reconnect&#x60;) to read them; the account id stays the same.  &#x60;insufficient_permissions&#x60;: CM360 refused the connected Google user, who may lack access to this advertiser or Floodlight configuration, or the Reporting permission in CM360. |  -  |
+| **404** | Resource not found |  -  |
+| **422** | The date range is longer than 366 days (&#x60;query_too_large&#x60;). Split it into shorter windows. |  -  |
+| **429** | The connected account&#39;s upstream platform quota is exhausted. Behavior per platform:  - **Reddit:** rate-limits per connected Reddit user (1000 requests per 10-minute window), shared by every operation on that account. Retry after the window resets; repeated calls while exhausted do not succeed and keep the budget spent. - **Google Ads:** writes and reports run on one developer token shared by every Google Ads account on Zernio. It holds Standard access (no daily operations cap), so this only happens when Google throttles the token or your ad account. - **Google Ads envelope:** &#x60;code: rate_limited&#x60;, &#x60;platform: google&#x60;, &#x60;details.quotaScope: DEVELOPER&#x60; (&#x60;ACCOUNT&#x60; when it is your own ad account&#39;s quota), &#x60;details.resetsAt&#x60; (ISO instant when Google accepts requests again) and &#x60;Retry-After&#x60; counting down to it. Retrying earlier cannot succeed. - **YouTube Analytics:** reads (channel-insights, demographics, daily-views, video-retention) use the \&quot;Queries per day\&quot; quota of the Google Cloud project the account is connected through, shared with other Zernio customers, so a 429 is not your own volume. Resets at midnight Pacific Time. - **YouTube Analytics envelope:** &#x60;code: rate_limited&#x60;, &#x60;platform: google&#x60;, &#x60;details.quotaExhausted: true&#x60;, &#x60;details.quotaScope: DEVELOPER&#x60;, &#x60;details.resetsAt&#x60; and &#x60;Retry-After&#x60; counting down to it. Retrying earlier cannot succeed. - **Meta ads:** every Meta throttle (codes 4, 17, 32, 613 and business-use-case codes 80000-80014) returns 429 &#x60;rate_limited&#x60;, even when Meta answers HTTP 400. &#x60;Retry-After&#x60; comes from Meta&#39;s &#x60;x-business-use-case-usage&#x60; estimate when sent, else Meta&#39;s 60-second minimum (30 seconds for the one-write-per-30-seconds limit on one object). - **Pinterest ads:** limits per user and app, per category (ads_read, ads_write, ads_analytics). &#x60;Retry-After&#x60; comes from Pinterest&#39;s &#x60;x-ratelimit-reset&#x60; when sent, otherwise 60 seconds. - **TikTok ads:** limits per app and per endpoint (per second, minute and day), answering overage with code 40100 or code 40002 &#x60;OVER_QPS_LIMIT&#x60;. Both return 429 &#x60;rate_limited&#x60; with &#x60;platform: tiktok&#x60; and &#x60;Retry-After: 10&#x60;. Space out bulk reads (e.g. one ad at a time per advertiser) instead of retrying at once.  **TikTok Smart+ review read** (&#x60;GET /v1/ads/{adId}/tiktok-smart-plus-review&#x60;) has its own stricter TikTok quota. After an overage, Zernio answers 429 for that advertiser and connection without calling TikTok for about 60 seconds, then 120, up to 240 while TikTok keeps refusing, each with up to 10% random jitter.  A successful call holds nothing back; the next overage pauses about 60 seconds again. &#x60;Retry-After&#x60; is the time left. The advertiser-wide read (&#x60;GET /v1/ads/tiktok-smart-plus-reviews&#x60;) answers 200 with &#x60;retryAfterSeconds&#x60; and &#x60;refreshState&#x60; instead. Keep one request in flight per advertiser there.  |  * Retry-After - Seconds until card payments are tried again. <br>  |
+| **502** | Campaign Manager 360 could not be reached, or failed to build the report. Retry shortly, or narrow the date range. |  -  |
 
 
 ## getContentDecay

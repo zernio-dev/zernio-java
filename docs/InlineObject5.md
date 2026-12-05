@@ -7,8 +7,17 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**error** | **String** |  |  [optional] |
-|**details** | [**InlineObject5Details**](InlineObject5Details.md) |  |  [optional] |
+|**status** | [**StatusEnum**](#StatusEnum) |  |  [optional] |
+|**retryAfterSeconds** | **Integer** |  |  [optional] |
+|**meta** | [**CampaignManagerReportMeta**](CampaignManagerReportMeta.md) |  |  [optional] |
+
+
+
+## Enum: StatusEnum
+
+| Name | Value |
+|---- | -----|
+| PROCESSING | &quot;processing&quot; |
 
 
 

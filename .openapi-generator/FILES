@@ -598,6 +598,7 @@ docs/CampaignDraft.md
 docs/CampaignDraftCommentsInner.md
 docs/CampaignDraftCounts.md
 docs/CampaignLedgerEntry.md
+docs/CampaignManagerReportMeta.md
 docs/CampaignMetricRow.md
 docs/CampaignMetricRowDailyInner.md
 docs/CampaignMetricsResponse.md
@@ -1744,6 +1745,10 @@ docs/GetCampaignAnalytics202Response.md
 docs/GetCampaignBidding200Response.md
 docs/GetCampaignConversionGoals200Response.md
 docs/GetCampaignDraft200Response.md
+docs/GetCampaignManagerFloodlightReport200Response.md
+docs/GetCampaignManagerFloodlightReport200ResponseDataInner.md
+docs/GetCampaignManagerStandardReport200Response.md
+docs/GetCampaignManagerStandardReport200ResponseDataInner.md
 docs/GetCampaignParticipant200Response.md
 docs/GetCampaignReport200Response.md
 docs/GetCampaignResultEvents200Response.md
@@ -2354,9 +2359,10 @@ docs/InlineObject2Data.md
 docs/InlineObject3.md
 docs/InlineObject4.md
 docs/InlineObject5.md
-docs/InlineObject5Details.md
 docs/InlineObject6.md
 docs/InlineObject6Details.md
+docs/InlineObject7.md
+docs/InlineObject7Details.md
 docs/InlineObjectAllOfDetails.md
 docs/InsightMetricRow.md
 docs/InsightMetricsResponse.md
@@ -5212,6 +5218,7 @@ src/main/java/dev/zernio/model/CampaignDraft.java
 src/main/java/dev/zernio/model/CampaignDraftCommentsInner.java
 src/main/java/dev/zernio/model/CampaignDraftCounts.java
 src/main/java/dev/zernio/model/CampaignLedgerEntry.java
+src/main/java/dev/zernio/model/CampaignManagerReportMeta.java
 src/main/java/dev/zernio/model/CampaignMetricRow.java
 src/main/java/dev/zernio/model/CampaignMetricRowDailyInner.java
 src/main/java/dev/zernio/model/CampaignMetricsResponse.java
@@ -6340,6 +6347,10 @@ src/main/java/dev/zernio/model/GetCampaignAnalytics202Response.java
 src/main/java/dev/zernio/model/GetCampaignBidding200Response.java
 src/main/java/dev/zernio/model/GetCampaignConversionGoals200Response.java
 src/main/java/dev/zernio/model/GetCampaignDraft200Response.java
+src/main/java/dev/zernio/model/GetCampaignManagerFloodlightReport200Response.java
+src/main/java/dev/zernio/model/GetCampaignManagerFloodlightReport200ResponseDataInner.java
+src/main/java/dev/zernio/model/GetCampaignManagerStandardReport200Response.java
+src/main/java/dev/zernio/model/GetCampaignManagerStandardReport200ResponseDataInner.java
 src/main/java/dev/zernio/model/GetCampaignParticipant200Response.java
 src/main/java/dev/zernio/model/GetCampaignReport200Response.java
 src/main/java/dev/zernio/model/GetCampaignResultEvents200Response.java
@@ -6940,9 +6951,10 @@ src/main/java/dev/zernio/model/InlineObject2Data.java
 src/main/java/dev/zernio/model/InlineObject3.java
 src/main/java/dev/zernio/model/InlineObject4.java
 src/main/java/dev/zernio/model/InlineObject5.java
-src/main/java/dev/zernio/model/InlineObject5Details.java
 src/main/java/dev/zernio/model/InlineObject6.java
 src/main/java/dev/zernio/model/InlineObject6Details.java
+src/main/java/dev/zernio/model/InlineObject7.java
+src/main/java/dev/zernio/model/InlineObject7Details.java
 src/main/java/dev/zernio/model/InlineObjectAllOfDetails.java
 src/main/java/dev/zernio/model/InsightMetricRow.java
 src/main/java/dev/zernio/model/InsightMetricsResponse.java
@@ -9067,3 +9079,10 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/CampaignManagerReportMetaTest.java
+src/test/java/dev/zernio/model/GetCampaignManagerFloodlightReport200ResponseDataInnerTest.java
+src/test/java/dev/zernio/model/GetCampaignManagerFloodlightReport200ResponseTest.java
+src/test/java/dev/zernio/model/GetCampaignManagerStandardReport200ResponseDataInnerTest.java
+src/test/java/dev/zernio/model/GetCampaignManagerStandardReport200ResponseTest.java
+src/test/java/dev/zernio/model/InlineObject7DetailsTest.java
+src/test/java/dev/zernio/model/InlineObject7Test.java

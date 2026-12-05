@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261205.163059
+- API version: 1.20261205.164558
 
-- Build date: 2026-12-05T16:54:25.385176135Z[Etc/UTC]
+- Build date: 2026-12-05T17:03:14.587890248Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -62,7 +62,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.20261205.163059</version>
+  <version>1.20261205.164558</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -72,7 +72,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.20261205.163059"
+compile "dev.zernio:zernio-sdk:1.20261205.164558"
 ```
 
 ### Others
@@ -85,7 +85,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.20261205.163059.jar`
+- `target/zernio-sdk-1.20261205.164558.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -817,6 +817,10 @@ Class | Method | HTTP request | Description
 *AnalyticsApi* | [**getAnalyticsDeltaWithHttpInfo**](docs/AnalyticsApi.md#getAnalyticsDeltaWithHttpInfo) | **GET** /v1/analytics/delta | Analytics changed since a cursor
 *AnalyticsApi* | [**getBestTimeToPost**](docs/AnalyticsApi.md#getBestTimeToPost) | **GET** /v1/analytics/best-time | Get best times to post
 *AnalyticsApi* | [**getBestTimeToPostWithHttpInfo**](docs/AnalyticsApi.md#getBestTimeToPostWithHttpInfo) | **GET** /v1/analytics/best-time | Get best times to post
+*AnalyticsApi* | [**getCampaignManagerFloodlightReport**](docs/AnalyticsApi.md#getCampaignManagerFloodlightReport) | **GET** /v1/analytics/campaignmanager360/reports/floodlight | Get a Campaign Manager 360 Floodlight report
+*AnalyticsApi* | [**getCampaignManagerFloodlightReportWithHttpInfo**](docs/AnalyticsApi.md#getCampaignManagerFloodlightReportWithHttpInfo) | **GET** /v1/analytics/campaignmanager360/reports/floodlight | Get a Campaign Manager 360 Floodlight report
+*AnalyticsApi* | [**getCampaignManagerStandardReport**](docs/AnalyticsApi.md#getCampaignManagerStandardReport) | **GET** /v1/analytics/campaignmanager360/reports/standard | Get a Campaign Manager 360 standard report
+*AnalyticsApi* | [**getCampaignManagerStandardReportWithHttpInfo**](docs/AnalyticsApi.md#getCampaignManagerStandardReportWithHttpInfo) | **GET** /v1/analytics/campaignmanager360/reports/standard | Get a Campaign Manager 360 standard report
 *AnalyticsApi* | [**getContentDecay**](docs/AnalyticsApi.md#getContentDecay) | **GET** /v1/analytics/content-decay | Get content performance decay
 *AnalyticsApi* | [**getContentDecayWithHttpInfo**](docs/AnalyticsApi.md#getContentDecayWithHttpInfo) | **GET** /v1/analytics/content-decay | Get content performance decay
 *AnalyticsApi* | [**getDailyMetrics**](docs/AnalyticsApi.md#getDailyMetrics) | **GET** /v1/analytics/daily-metrics | Get daily aggregated metrics
@@ -3674,6 +3678,7 @@ Class | Method | HTTP request | Description
  - [CampaignDraftCommentsInner](docs/CampaignDraftCommentsInner.md)
  - [CampaignDraftCounts](docs/CampaignDraftCounts.md)
  - [CampaignLedgerEntry](docs/CampaignLedgerEntry.md)
+ - [CampaignManagerReportMeta](docs/CampaignManagerReportMeta.md)
  - [CampaignMetricRow](docs/CampaignMetricRow.md)
  - [CampaignMetricRowDailyInner](docs/CampaignMetricRowDailyInner.md)
  - [CampaignMetricsResponse](docs/CampaignMetricsResponse.md)
@@ -4802,6 +4807,10 @@ Class | Method | HTTP request | Description
  - [GetCampaignBidding200Response](docs/GetCampaignBidding200Response.md)
  - [GetCampaignConversionGoals200Response](docs/GetCampaignConversionGoals200Response.md)
  - [GetCampaignDraft200Response](docs/GetCampaignDraft200Response.md)
+ - [GetCampaignManagerFloodlightReport200Response](docs/GetCampaignManagerFloodlightReport200Response.md)
+ - [GetCampaignManagerFloodlightReport200ResponseDataInner](docs/GetCampaignManagerFloodlightReport200ResponseDataInner.md)
+ - [GetCampaignManagerStandardReport200Response](docs/GetCampaignManagerStandardReport200Response.md)
+ - [GetCampaignManagerStandardReport200ResponseDataInner](docs/GetCampaignManagerStandardReport200ResponseDataInner.md)
  - [GetCampaignParticipant200Response](docs/GetCampaignParticipant200Response.md)
  - [GetCampaignReport200Response](docs/GetCampaignReport200Response.md)
  - [GetCampaignResultEvents200Response](docs/GetCampaignResultEvents200Response.md)
@@ -5402,9 +5411,10 @@ Class | Method | HTTP request | Description
  - [InlineObject3](docs/InlineObject3.md)
  - [InlineObject4](docs/InlineObject4.md)
  - [InlineObject5](docs/InlineObject5.md)
- - [InlineObject5Details](docs/InlineObject5Details.md)
  - [InlineObject6](docs/InlineObject6.md)
  - [InlineObject6Details](docs/InlineObject6Details.md)
+ - [InlineObject7](docs/InlineObject7.md)
+ - [InlineObject7Details](docs/InlineObject7Details.md)
  - [InlineObjectAllOfDetails](docs/InlineObjectAllOfDetails.md)
  - [InsightMetricRow](docs/InsightMetricRow.md)
  - [InsightMetricsResponse](docs/InsightMetricsResponse.md)

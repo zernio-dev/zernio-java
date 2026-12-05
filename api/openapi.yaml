@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261205.163059
+  version: 1.20261205.164558
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -9564,6 +9564,189 @@ paths:
       x-platforms:
       - googlesearchconsole
       x-content-type: application/json
+      x-accepts:
+      - application/json
+  /v1/analytics/campaignmanager360/reports/standard:
+    get:
+      description: |
+        Impressions, clicks, media cost and total conversions of one CM360 advertiser, by day and campaign, from a CM360 standard report.
+
+        Coming soon: until Zernio enables Campaign Manager 360 reports, every call answers 403 `campaignmanager360_reconnect_for_reports`. Once enabled, accounts connected before must reconnect to grant reports access.
+
+        CM360 builds reports asynchronously. Zernio starts the run and waits up to about 20 seconds: a finished report answers 200 with its rows, a longer one answers 202 with `Retry-After`.
+
+        Send the same request again after that many seconds to collect it; the run is not started twice. Finished rows are cached for 10 minutes.
+
+        Zernio reruns one saved report per CM360 user profile, named `Zernio API standard report`, instead of creating a new report on every call.
+
+        The connection needs the reports scope: without it the call answers 403 `campaignmanager360_reconnect_for_reports` until it reconnects. `metadata.campaignmanager360.reportsEnabled` on the account says whether it has it.
+      operationId: getCampaignManagerStandardReport
+      parameters:
+      - description: Zernio account ID of the Campaign Manager 360 connection.
+        explode: true
+        in: query
+        name: accountId
+        required: true
+        schema:
+          type: string
+        style: form
+      - description: "CM360 advertiser ID, as listed in `adAccountId` by GET /v1/ads/conversions/destinations."
+        explode: true
+        in: query
+        name: advertiserId
+        required: true
+        schema:
+          pattern: "^\\d{1,20}$"
+          type: string
+        style: form
+      - description: "First day, inclusive (YYYY-MM-DD). Defaults to 28 days before\
+          \ toDate."
+        explode: true
+        in: query
+        name: fromDate
+        required: false
+        schema:
+          format: date
+          type: string
+        style: form
+      - description: "Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific\
+          \ time. At most 366 days after fromDate."
+        explode: true
+        in: query
+        name: toDate
+        required: false
+        schema:
+          format: date
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/getCampaignManagerStandardReport_200_response"
+          description: The report rows
+        "202":
+          $ref: "#/components/responses/CampaignManagerReportProcessing"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/CampaignManagerReportForbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          description: The date range is longer than 366 days (`query_too_large`).
+            Split it into shorter windows.
+          x-summary: "The date range is longer than 366 days: split it."
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "502":
+          description: "Campaign Manager 360 could not be reached, or failed to build\
+            \ the report. Retry shortly, or narrow the date range."
+          x-summary: "CM360 could not be reached or failed the report: retry shortly."
+      security:
+      - bearerAuth: []
+      summary: Get a Campaign Manager 360 standard report
+      tags:
+      - Analytics
+      x-resource-group: analytics
+      x-oauth-scopes:
+      - analytics:read
+      - analytics:write
+      x-platforms:
+      - campaignmanager360
+      x-accepts:
+      - application/json
+  /v1/analytics/campaignmanager360/reports/floodlight:
+    get:
+      description: |
+        Conversions and revenue of each Floodlight activity of one Floodlight configuration, by day, from a CM360 Floodlight report. Click-through and view-through conversions are split out.
+
+        Coming soon: until Zernio enables Campaign Manager 360 reports, every call answers 403 `campaignmanager360_reconnect_for_reports`. Once enabled, accounts connected before must reconnect to grant reports access.
+
+        Runs like the standard report: 200 with the rows when CM360 finishes within about 20 seconds, otherwise 202 with `Retry-After`, and the same request later collects the run. Zernio reruns one saved report per CM360 user profile, named `Zernio API floodlight report`.
+
+        Needs the reports scope: 403 `campaignmanager360_reconnect_for_reports` on a connection without it.
+      operationId: getCampaignManagerFloodlightReport
+      parameters:
+      - description: Zernio account ID of the Campaign Manager 360 connection.
+        explode: true
+        in: query
+        name: accountId
+        required: true
+        schema:
+          type: string
+        style: form
+      - description: "Floodlight configuration ID: the part before the colon of a\
+          \ destination `id` from GET /v1/ads/conversions/destinations."
+        explode: true
+        in: query
+        name: floodlightConfigurationId
+        required: true
+        schema:
+          pattern: "^\\d{1,20}$"
+          type: string
+        style: form
+      - description: "First day, inclusive (YYYY-MM-DD). Defaults to 28 days before\
+          \ toDate."
+        explode: true
+        in: query
+        name: fromDate
+        required: false
+        schema:
+          format: date
+          type: string
+        style: form
+      - description: "Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific\
+          \ time. At most 366 days after fromDate."
+        explode: true
+        in: query
+        name: toDate
+        required: false
+        schema:
+          format: date
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/getCampaignManagerFloodlightReport_200_response"
+          description: The report rows
+        "202":
+          $ref: "#/components/responses/CampaignManagerReportProcessing"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/CampaignManagerReportForbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          description: The date range is longer than 366 days (`query_too_large`).
+            Split it into shorter windows.
+          x-summary: "The date range is longer than 366 days: split it."
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "502":
+          description: "Campaign Manager 360 could not be reached, or failed to build\
+            \ the report. Retry shortly, or narrow the date range."
+          x-summary: "CM360 could not be reached or failed the report: retry shortly."
+      security:
+      - bearerAuth: []
+      summary: Get a Campaign Manager 360 Floodlight report
+      tags:
+      - Analytics
+      x-resource-group: analytics
+      x-oauth-scopes:
+      - analytics:read
+      - analytics:write
+      x-platforms:
+      - campaignmanager360
       x-accepts:
       - application/json
   /v1/analytics/tracking:
@@ -20835,7 +21018,12 @@ paths:
       description: |
         Starts Google OAuth for Campaign Manager 360 (Floodlight). Each connected CM360 user profile becomes an account with platform `campaignmanager360`; it receives the conversions you forward to its Floodlight activities and does not post.
 
-        Requested scopes: `https://www.googleapis.com/auth/datamanager` (conversions go through Google's Data Manager API) and `https://www.googleapis.com/auth/dfatrafficking` (only to list advertisers and Floodlight activities; Campaign Manager has no read-only trafficking scope).
+        Requested scopes:
+
+        - `https://www.googleapis.com/auth/datamanager`: conversions go through Google's Data Manager API.
+        - `https://www.googleapis.com/auth/dfatrafficking`: only to list advertisers and Floodlight activities; Campaign Manager has no read-only trafficking scope.
+
+        Campaign Manager 360 reports are coming: once Zernio enables them, the connect also asks for `https://www.googleapis.com/auth/dfareporting`, and accounts connected before that must reconnect to read reports. `metadata.campaignmanager360.reportsEnabled` says whether an account has it.
 
         ### Flow
 
@@ -20854,7 +21042,7 @@ paths:
 
         On failure the redirect carries `error`, `platform=campaignmanager360` and `error_message`. Errors include:
 
-        - `campaignmanager360_scope_missing`: the user unticked one of the two permissions.
+        - `campaignmanager360_scope_missing`: the user unticked the conversions or the Floodlight permission.
         - `campaignmanager360_no_profiles`: the Google account has no Campaign Manager 360 user profile.
         - `campaignmanager360_no_refresh_token`: Google returned no refresh token; connect again.
       operationId: getCampaignManagerConnectUrl
@@ -107902,6 +108090,42 @@ components:
         3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events).
       x-summary: "A restricted key cannot do this: enable the resource group on a\
         \ new key, or use a full-access key for admin operations."
+    CampaignManagerReportProcessing:
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/inline_object_5"
+      description: CM360 is still building the report. Send the same request again
+        after `Retry-After` seconds to collect it; the run is not started twice.
+      headers:
+        Retry-After:
+          description: Seconds to wait before asking again.
+          explode: false
+          schema:
+            type: integer
+          style: simple
+      x-summary: "CM360 is still building the report: send the same request again\
+        \ after Retry-After seconds."
+    CampaignManagerReportForbidden:
+      content:
+        application/json:
+          example:
+            error: This Campaign Manager 360 connection was made without reports access.
+              Reconnect Campaign Manager 360 and allow it to see your reports; sending
+              conversions keeps working meanwhile.
+            type: permission_error
+            code: campaignmanager360_reconnect_for_reports
+            platform: campaignmanager360
+            details:
+              reconnect: GET /v1/connect/campaignmanager360?profileId=6650f1c2a1b2c3d4e5f60700&reconnectAccountId=6650f1c2a1b2c3d4e5f60789
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+      description: |-
+        `campaignmanager360_reconnect_for_reports`: Campaign Manager 360 reports are not enabled yet, or the connection was made without the reports scope (`dfareporting`). Sending conversions keeps working. Once reports are enabled, reconnect Campaign Manager 360 (`details.reconnect`) to read them; the account id stays the same.
+
+        `insufficient_permissions`: CM360 refused the connected Google user, who may lack access to this advertiser or Floodlight configuration, or the Reporting permission in CM360.
+      x-summary: "Reconnect Campaign Manager 360 to grant reports access (`campaignmanager360_reconnect_for_reports`),\
+        \ or give the connected user access to this advertiser."
     RateLimited:
       content:
         application/json:
@@ -107963,7 +108187,7 @@ components:
               scope: campaign-analytics
               window: 30 s
           schema:
-            $ref: "#/components/schemas/inline_object_5"
+            $ref: "#/components/schemas/inline_object_6"
       description: |
         A limit on your request rate was reached. `details.scope` says which one:
 
@@ -108090,7 +108314,7 @@ components:
                   effective_account_limit: 2000
                   current_account_count: 2000
           schema:
-            $ref: "#/components/schemas/inline_object_6"
+            $ref: "#/components/schemas/inline_object_7"
       description: |
         Payment method or enterprise contract required: the authenticated account hit a billing gate before the connection could proceed. Switch on `reason` to render the right prompt:
 
@@ -108107,6 +108331,38 @@ components:
       x-summary: "Billing blocked the request: redirect the user to `dashboard_url`\
         \ to add or verify a card or use the enterprise form."
   schemas:
+    CampaignManagerReportMeta:
+      example:
+        fromDate: 2000-01-23
+        accountId: accountId
+        cmProfileId: cmProfileId
+        kind: standard
+        toDate: 2000-01-23
+        advertiserId: advertiserId
+        floodlightConfigurationId: floodlightConfigurationId
+      properties:
+        accountId:
+          type: string
+        cmProfileId:
+          description: The CM360 user profile the report runs as.
+          type: string
+        kind:
+          enum:
+          - standard
+          - floodlight
+          type: string
+        advertiserId:
+          description: Standard reports only.
+          type: string
+        floodlightConfigurationId:
+          description: Floodlight reports only.
+          type: string
+        fromDate:
+          format: date
+          type: string
+        toDate:
+          format: date
+          type: string
     WhatsAppConnectWarning:
       description: "Present when the number is live on another app (Meta reports it\
         \ CONNECTED on the Cloud API, or another app is subscribed on its WABA). The\
@@ -170159,6 +170415,144 @@ components:
           $ref: "#/components/schemas/inspectGoogleSearchConsoleUrl_200_response_data"
         meta:
           $ref: "#/components/schemas/listGoogleSearchConsoleSitemaps_200_response_meta"
+    getCampaignManagerStandardReport_200_response_data_inner:
+      example:
+        date: 2000-01-23
+        totalConversions: 17
+        campaignId: "24680135"
+        clicks: 340
+        impressions: 12000
+        mediaCost: 812.5
+        campaignName: Black Friday EU
+      properties:
+        date:
+          format: date
+          type: string
+        campaignId:
+          example: "24680135"
+          type: string
+        campaignName:
+          example: Black Friday EU
+          type: string
+        impressions:
+          example: 12000
+          type: number
+        clicks:
+          example: 340
+          type: number
+        mediaCost:
+          description: In the advertiser's currency.
+          example: 812.5
+          type: number
+        totalConversions:
+          example: 17
+          type: number
+    getCampaignManagerStandardReport_200_response:
+      example:
+        data:
+        - date: 2000-01-23
+          totalConversions: 17
+          campaignId: "24680135"
+          clicks: 340
+          impressions: 12000
+          mediaCost: 812.5
+          campaignName: Black Friday EU
+        - date: 2000-01-23
+          totalConversions: 17
+          campaignId: "24680135"
+          clicks: 340
+          impressions: 12000
+          mediaCost: 812.5
+          campaignName: Black Friday EU
+        meta:
+          fromDate: 2000-01-23
+          accountId: accountId
+          cmProfileId: cmProfileId
+          kind: standard
+          toDate: 2000-01-23
+          advertiserId: advertiserId
+          floodlightConfigurationId: floodlightConfigurationId
+        status: ready
+      properties:
+        status:
+          enum:
+          - ready
+          type: string
+        data:
+          items:
+            $ref: "#/components/schemas/getCampaignManagerStandardReport_200_response_data_inner"
+          type: array
+        meta:
+          $ref: "#/components/schemas/CampaignManagerReportMeta"
+    getCampaignManagerFloodlightReport_200_response_data_inner:
+      example:
+        date: 2000-01-23
+        activityId: "8101234"
+        totalConversions: 12
+        revenue: 1450.9
+        clickThroughConversions: 9
+        viewThroughConversions: 3
+        activityName: Purchase
+      properties:
+        date:
+          format: date
+          type: string
+        activityId:
+          example: "8101234"
+          type: string
+        activityName:
+          example: Purchase
+          type: string
+        totalConversions:
+          example: 12
+          type: number
+        clickThroughConversions:
+          example: 9
+          type: number
+        viewThroughConversions:
+          example: 3
+          type: number
+        revenue:
+          description: "Total Floodlight revenue, in the advertiser's currency."
+          example: 1450.9
+          type: number
+    getCampaignManagerFloodlightReport_200_response:
+      example:
+        data:
+        - date: 2000-01-23
+          activityId: "8101234"
+          totalConversions: 12
+          revenue: 1450.9
+          clickThroughConversions: 9
+          viewThroughConversions: 3
+          activityName: Purchase
+        - date: 2000-01-23
+          activityId: "8101234"
+          totalConversions: 12
+          revenue: 1450.9
+          clickThroughConversions: 9
+          viewThroughConversions: 3
+          activityName: Purchase
+        meta:
+          fromDate: 2000-01-23
+          accountId: accountId
+          cmProfileId: cmProfileId
+          kind: standard
+          toDate: 2000-01-23
+          advertiserId: advertiserId
+          floodlightConfigurationId: floodlightConfigurationId
+        status: ready
+      properties:
+        status:
+          enum:
+          - ready
+          type: string
+        data:
+          items:
+            $ref: "#/components/schemas/getCampaignManagerFloodlightReport_200_response_data_inner"
+          type: array
+        meta:
+          $ref: "#/components/schemas/CampaignManagerReportMeta"
     listTrackingWindows_200_response:
       example:
         windows:
@@ -285131,7 +285525,29 @@ components:
           - calendar
           - files
           type: string
-    inline_object_5_details:
+    inline_object_5:
+      example:
+        meta:
+          fromDate: 2000-01-23
+          accountId: accountId
+          cmProfileId: cmProfileId
+          kind: standard
+          toDate: 2000-01-23
+          advertiserId: advertiserId
+          floodlightConfigurationId: floodlightConfigurationId
+        retryAfterSeconds: 10
+        status: processing
+      properties:
+        status:
+          enum:
+          - processing
+          type: string
+        retryAfterSeconds:
+          example: 10
+          type: integer
+        meta:
+          $ref: "#/components/schemas/CampaignManagerReportMeta"
+    inline_object_6_details:
       example:
         currentCount: 9
         retryAfterSeconds: 2
@@ -285156,7 +285572,7 @@ components:
           type: string
         window:
           type: string
-    inline_object_5:
+    inline_object_6:
       example:
         details:
           currentCount: 9
@@ -285169,8 +285585,8 @@ components:
         error:
           type: string
         details:
-          $ref: "#/components/schemas/inline_object_5_details"
-    inline_object_6_details:
+          $ref: "#/components/schemas/inline_object_6_details"
+    inline_object_7_details:
       description: Structured context for SDK clients that want to render their own
         UX. Keys vary by `reason`.
       example:
@@ -285212,7 +285628,7 @@ components:
             set when reason=enterprise_required.
           example: 2000
           type: integer
-    inline_object_6:
+    inline_object_7:
       example:
         reason: free_tier_exceeded
         code: PAYMENT_REQUIRED
@@ -285263,7 +285679,7 @@ components:
           format: uri
           type: string
         details:
-          $ref: "#/components/schemas/inline_object_6_details"
+          $ref: "#/components/schemas/inline_object_7_details"
       required:
       - code
       - error
