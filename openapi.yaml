@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261205.180812"
+  version: "1.20261205.182632"
   description: |
     API reference for Zernio. Authenticate with a Bearer API key, or with an
     OAuth 2.1 access token when your app acts on another Zernio user's workspace
@@ -234,7 +234,7 @@ x-documentation:
     - `campaign.budget.depleted` - A campaign Zernio already tracked ran out of budget (TikTok, the only network that reports it on the ad)
     - `ad_account.status_changed` - An ad account Zernio already tracked became `active`, `restricted`, `disabled` or `closed` (Meta, Google, TikTok, X)
     - `campaign.status_changed` - The sync saw a campaign Zernio already tracked change its platform status (Google `primary_status`, Meta `effective_status`) or, on Google, the reasons behind it. Values are the platform's own
-    - `ad.video.processed` - Meta finished processing a video uploaded with `POST /v1/ads/videos` and `async: true`. `video.status` is `ready` (usable as `video.id`) or `error`
+    - `ad.video.processed` - Meta finished processing a video uploaded with `POST /v1/ads/videos` and `async: true` (or a `videoUrl` file over 500 MB). `video.status` is `ready` (usable as `video.id`) or `error`, also when sending the bytes failed
     - `ad_rule.triggered` - A scheduled ad rule run found campaigns, ad sets, ads, Google keywords or Google search terms meeting every condition, once per object per cooldown. `objects` lists the objects acted on
     - `automation.check.completed` - One scheduled check of an automation finished (ad rules today): its outcome, how many objects it read and how many actions it took
     - `automation.action.applied`, `automation.action.failed`, `automation.action.unknown` - One change an automation made or tried, with the value before and the value it sets (`previous`, `target`). Refusals arrive as `failed` with status `skipped`; `unknown` means the platform did not answer and the next check reads the result back
@@ -117227,18 +117227,21 @@ paths:
 
         By default the endpoint waits until Meta reports the video ready and answers 201. Chunked upload + transcode can take minutes; the handler runs up to 800 s.
 
-        When the transfer leaves too little of that time for Meta to finish processing, the endpoint answers 202 with `video.status: processing` and the video id instead of timing out. Then poll `GET /v1/ads/videos/{videoId}` until `status` is `ready`. No `ad.video.processed` webhook fires for a video uploaded without `async: true`.
+        A `videoUrl` file over 500 MB always answers 202 with `video.status: processing` as soon as Meta opens the upload session. The bytes are sent after the response, as in async mode.
+
+        Such files can take more than 10 minutes to send, so Meta is often still processing when the request's 800 s run out. Then no `ad.video.processed` webhook fires: poll `GET /v1/ads/videos/{videoId}`.
+
+        When the transfer leaves too little of that time for Meta to finish processing, the endpoint answers 202 with `video.status: processing` and the video id instead of timing out. Then poll `GET /v1/ads/videos/{videoId}` until `status` is `ready`. No `ad.video.processed` webhook fires for that case.
 
         ### Async mode
 
-        Send `async: true` to get a 202 as soon as Meta has accepted the bytes, with `video.status: processing`. Then either:
+        Send `async: true` to get a 202 with `video.status: processing`: for `videoUrl` as soon as Meta opens the upload session, before the bytes are sent; for `videoBase64` once Meta has the bytes. Then either:
 
         - poll `GET /v1/ads/videos/{videoId}` until `status` is `ready`, or
-        - subscribe to the `ad.video.processed` webhook.
+        - subscribe to the `ad.video.processed` webhook. It also fires with `video.status: error` when sending the bytes fails or runs out of time; Zernio then deletes the partial video.
 
         A create call that references the video while it is still processing waits up to 30 s, then answers 409 `invalid_resource_state` naming the status endpoint.
 
-        With `videoUrl` the download and byte transfer still happen inside the request; only Meta's transcode is skipped.
       security:
         - bearerAuth: []
       requestBody:
@@ -117255,7 +117258,7 @@ paths:
                 videoBase64: { type: string, description: "Raw base64 video bytes, or a full data URL (the data:video/...;base64, prefix is stripped). Capped by Vercel's body limit (~4.5 MB payload). Provide exactly one of videoUrl or videoBase64." }
                 filename: { type: string, maxLength: 255, description: "Optional file name, sent to Meta as the video's name and title so it shows and is searchable in the Ads Manager media library. Applies to both videoUrl and videoBase64. Without it (and without name), a videoUrl upload is named after the last path segment of the URL." }
                 name: { type: string, maxLength: 255, description: "Optional video name shown in the Ads Manager media library. Takes precedence over filename." }
-                async: { type: boolean, default: false, description: "true: answer 202 once Meta accepts the upload instead of waiting for processing. Poll GET /v1/ads/videos/{videoId} or subscribe to ad.video.processed." }
+                async: { type: boolean, default: false, description: "true: answer 202 once Meta opens the upload session (videoUrl) or has the bytes (videoBase64), instead of waiting for processing. Poll GET /v1/ads/videos/{videoId} or subscribe to ad.video.processed." }
       responses:
         '403': { $ref: '#/components/responses/AdAccountNotSelected' }
         '409': { $ref: '#/components/responses/AccountConnectionRequired' }
@@ -117275,7 +117278,7 @@ paths:
                       status: { type: string, enum: [ready] }
                       thumbnailUrl: { type: [string, "null"], description: "Meta-hosted poster URL if available; null when Meta has not produced a poster yet." }
         '202':
-          description: "async: true, or the request ran out of time while Meta was still processing. Meta accepted the upload and is processing it"
+          description: "async: true, a videoUrl file over 500 MB, or the request ran out of time while Meta was still processing. The video id is final; the bytes may still be on their way to Meta"
           content:
             application/json:
               schema:
