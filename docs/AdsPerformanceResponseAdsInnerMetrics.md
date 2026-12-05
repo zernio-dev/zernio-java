@@ -17,7 +17,7 @@
 |**costPerConversion** | **BigDecimal** |  |  [optional] |
 |**purchaseValue** | **BigDecimal** |  |  [optional] |
 |**roas** | **BigDecimal** |  |  [optional] |
-|**conversionsByType** | **Map&lt;String, BigDecimal&gt;** | &#x60;conversions&#x60; split by what was counted (Meta action_type or Google conversion action name). |  [optional] |
+|**conversionsByType** | **Map&lt;String, BigDecimal&gt;** | &#x60;conversions&#x60; split by what was counted (Meta action_type, Google conversion action name or Microsoft Ads conversion goal name). Reddit lists every standard event (&#x60;purchase&#x60;, &#x60;lead&#x60;, &#x60;sign_up&#x60;, &#x60;add_to_cart&#x60;, &#x60;add_to_wishlist&#x60;, &#x60;page_visit&#x60;, &#x60;view_content&#x60;, &#x60;search&#x60;, &#x60;custom&#x60;), each click-through plus view-through, so only the key event&#39;s entry is part of &#x60;conversions&#x60;. |  [optional] |
 
 
 
