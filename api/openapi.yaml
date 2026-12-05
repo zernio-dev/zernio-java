@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261205.938
+  version: 1.20261205.3859
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -19353,6 +19353,8 @@ paths:
     post:
       description: |
         "Create an ad account with Zernio": opens a Meta or Google ad account that Zernio owns and pays for, in the profile, funded from your balance. USD only. Every call opens another account: send an `Idempotency-Key` to retry one safely.
+
+        Google Ads (`googleads`) is available to every workspace. Meta (`metaads`) is not offered yet and answers 404.
 
         - 201 `state: open`: the account is open. `account.accountId` is the ads account id to use with the other ads endpoints.
         - 202 `state: requested`: it opens on its own. `waitingFor` says why: `enrollment` (the workspace's application, `POST /v1/ads/managed/enrollment`, is not approved yet), `capacity` (the network has no room yet) or `provisioning` (being created, usually minutes). Follow it with `GET /v1/ads/budget` until its `state` is `open`.
@@ -79420,6 +79422,10 @@ paths:
         Writes through /v1/ads endpoints to an ad account with `selected: false` answer `403 ad_account_not_selected`. Add it to the selection first (dashboard picker, or `GET /v1/connect/{platform}/ads` with `adAccountIds`).
 
         The list includes unselected ad accounts by default, except on a Meta or TikTok connection with a selection, which lists them only with `live=true`. Pass `inScopeOnly=true` to get only the ones this connection can use.
+
+        ### Ad accounts by Zernio
+
+        A connection opened with `POST /v1/connect/{platform}/zernio-managed` lists exactly one ad account, its own, with `managedByZernio: true`. `live`, `inScopeOnly` and `limit` do not change that.
       operationId: listAdAccounts
       parameters:
       - description: Account ID
@@ -81955,6 +81961,14 @@ paths:
         Click-to-Message ads use POST /v1/ads/messaging.
 
         Works across Meta, Google Ads, Pinterest, TikTok, X, LinkedIn, OpenAI Ads (ChatGPT Ads), Reddit Ads, Microsoft Ads, Snapchat Ads and Amazon Ads (Sponsored Products, Sponsored Brands and Sponsored Display, see `AmazonAdsPlatformData`). Per-platform required fields, budget minimums, and video-ad rules are documented on each property below.
+
+        ### Ad accounts by Zernio
+
+        On an ad account opened with `POST /v1/connect/{platform}/zernio-managed`, the ad is created paused and goes through the Zernio check, then Meta review or Google review, before it delivers.
+
+        - The response carries `managedReview` (`status: pending`). The decision arrives as `ad.review.approved` or `ad.review.rejected`, and in `GET /v1/ads/managed/reviews`.
+        - Not available on these accounts (`400`): ads about credit, financial products, gambling, social issues or politics, targeting Singapore or Taiwan, and Reach & Frequency (`buyingType: RESERVED`). `GET /v1/ads/managed/capabilities` lists them.
+        - An account paused for a low balance answers `409` until you top up.
 
         ### Request shapes
 
@@ -139617,9 +139631,26 @@ components:
       required:
       - accountId
       - metrics
+    ManagedAdReview:
+      description: "Only on an ad account by Zernio. The Zernio check of the new ads:\
+        \ they stay paused until they pass it."
+      example:
+        reason: reason
+        status: pending
+      properties:
+        status:
+          description: "Always `pending` here: the decision arrives as `ad.review.approved`\
+            \ or `ad.review.rejected` and in GET /v1/ads/managed/reviews."
+          enum:
+          - pending
+          type: string
+        reason:
+          nullable: true
+          type: string
     SocialAccount:
       example:
         profileUrl: profileUrl
+        managedByZernio: true
         scopeAreas:
         - scopeAreas
         - scopeAreas
@@ -139829,6 +139860,10 @@ components:
 
             Off by default; set it with `PUT /v1/accounts/{accountId}`. Synced active ads count on the managed ads meter like ads from a Meta Ads connection.
           type: boolean
+        managedByZernio:
+          description: |
+            Present (always `true`) only on a `metaads` or `googleads` account opened with `POST /v1/connect/{platform}/zernio-managed`: an ad account by Zernio, paid from your Zernio balance. It works with every `/v1/ads` endpoint, cannot be reconnected, and is not counted as a connected account on your plan. Absent on every other account.
+          type: boolean
         rateLimitedUntil:
           description: |
             End of the account's publishing cooldown. Compare it with the current time: a value in the past means the cooldown has ended (the field is cleared on the next successful publish); null means no cooldown since the last successful publish.
@@ -139917,6 +139952,7 @@ components:
             $ref: "#/components/schemas/AccountWithFollowerStats_allOf_accountStats"
       example:
         profileUrl: profileUrl
+        managedByZernio: true
         metadata: "{}"
         followersLastUpdated: 2000-01-23T04:56:07.000+00:00
         displayName: displayName
@@ -143761,6 +143797,7 @@ components:
             nullable: true
       example:
         profileUrl: profileUrl
+        managedByZernio: true
         scopeAreas:
         - scopeAreas
         - scopeAreas
@@ -143826,6 +143863,7 @@ components:
         warning: warning
         accounts:
         - profileUrl: profileUrl
+          managedByZernio: true
           scopeAreas:
           - scopeAreas
           - scopeAreas
@@ -143876,6 +143914,7 @@ components:
           followersCount: 1.4658129805029452
           username: username
         - profileUrl: profileUrl
+          managedByZernio: true
           scopeAreas:
           - scopeAreas
           - scopeAreas
@@ -143977,6 +144016,7 @@ components:
         warning: warning
         accounts:
         - profileUrl: profileUrl
+          managedByZernio: true
           metadata: "{}"
           followersLastUpdated: 2000-01-23T04:56:07.000+00:00
           displayName: displayName
@@ -144044,6 +144084,7 @@ components:
           growthPercentage: 5.962133916683182
           username: username
         - profileUrl: profileUrl
+          managedByZernio: true
           metadata: "{}"
           followersLastUpdated: 2000-01-23T04:56:07.000+00:00
           displayName: displayName
@@ -172038,6 +172079,7 @@ components:
       example:
         account:
           profileUrl: profileUrl
+          managedByZernio: true
           scopeAreas:
           - scopeAreas
           - scopeAreas
@@ -180125,6 +180167,7 @@ components:
         message: message
         account:
           profileUrl: profileUrl
+          managedByZernio: true
           scopeAreas:
           - scopeAreas
           - scopeAreas
@@ -234401,6 +234444,7 @@ components:
       example:
         approvalStatus: approvalStatus
         disableReason: 0
+        managedByZernio: true
         timezone: timezone
         selectable: true
         businessId: businessId
@@ -234539,12 +234583,19 @@ components:
             - Writes to an ad account with `selected: false` answer 403 `ad_account_not_selected`.
             - `inScopeOnly=true` lists only the selected ones.
           type: boolean
+        managedByZernio:
+          description: "Present (always `true`) only on an ad account by Zernio, opened\
+            \ with POST /v1/connect/{platform}/zernio-managed. Such a connection lists\
+            \ only its own ad account, never other accounts of the business or manager\
+            \ behind it."
+          type: boolean
     listAdAccounts_200_response:
       example:
         stale: true
         accounts:
         - approvalStatus: approvalStatus
           disableReason: 0
+          managedByZernio: true
           timezone: timezone
           selectable: true
           businessId: businessId
@@ -234571,6 +234622,7 @@ components:
           status: status
         - approvalStatus: approvalStatus
           disableReason: 0
+          managedByZernio: true
           timezone: timezone
           selectable: true
           businessId: businessId
@@ -240374,6 +240426,9 @@ components:
           campaignName: campaignName
           platformAdAccountId: platformAdAccountId
           status: ""
+        managedReview:
+          reason: reason
+          status: pending
         warnings:
         - warnings
         - warnings
@@ -240410,6 +240465,8 @@ components:
           items:
             $ref: "#/components/schemas/MetaRecoveredWrites_inner"
           type: array
+        managedReview:
+          $ref: "#/components/schemas/ManagedAdReview"
         warnings:
           description: |
             Meta and Google Search, present only when needed. The create itself succeeded.
@@ -240444,6 +240501,8 @@ components:
           items:
             $ref: "#/components/schemas/MetaRecoveredWrites_inner"
           type: array
+        managedReview:
+          $ref: "#/components/schemas/ManagedAdReview"
         warnings:
           description: |
             Meta only, present only when needed.

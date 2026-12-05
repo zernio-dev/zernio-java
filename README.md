@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261205.938
+- API version: 1.20261205.3859
 
-- Build date: 2026-12-05T00:28:28.629877455Z[Etc/UTC]
+- Build date: 2026-12-05T00:56:53.915994126Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -62,7 +62,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.20261205.938</version>
+  <version>1.20261205.3859</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -72,7 +72,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.20261205.938"
+compile "dev.zernio:zernio-sdk:1.20261205.3859"
 ```
 
 ### Others
@@ -85,7 +85,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.20261205.938.jar`
+- `target/zernio-sdk-1.20261205.3859.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -5925,6 +5925,7 @@ Class | Method | HTTP request | Description
  - [ManagedAdAccount](docs/ManagedAdAccount.md)
  - [ManagedAdAccountState](docs/ManagedAdAccountState.md)
  - [ManagedAdAccountStatus](docs/ManagedAdAccountStatus.md)
+ - [ManagedAdReview](docs/ManagedAdReview.md)
  - [ManagedAdReviewState](docs/ManagedAdReviewState.md)
  - [ManagedAdsEnrollment](docs/ManagedAdsEnrollment.md)
  - [ManagedMerchantCenter](docs/ManagedMerchantCenter.md)

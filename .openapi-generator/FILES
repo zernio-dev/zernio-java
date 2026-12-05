@@ -2891,6 +2891,7 @@ docs/LookupSmsNumber200Response.md
 docs/ManagedAdAccount.md
 docs/ManagedAdAccountState.md
 docs/ManagedAdAccountStatus.md
+docs/ManagedAdReview.md
 docs/ManagedAdReviewState.md
 docs/ManagedAdsEnrollment.md
 docs/ManagedMerchantCenter.md
@@ -7455,6 +7456,7 @@ src/main/java/dev/zernio/model/LookupSmsNumber200Response.java
 src/main/java/dev/zernio/model/ManagedAdAccount.java
 src/main/java/dev/zernio/model/ManagedAdAccountState.java
 src/main/java/dev/zernio/model/ManagedAdAccountStatus.java
+src/main/java/dev/zernio/model/ManagedAdReview.java
 src/main/java/dev/zernio/model/ManagedAdReviewState.java
 src/main/java/dev/zernio/model/ManagedAdsEnrollment.java
 src/main/java/dev/zernio/model/ManagedMerchantCenter.java
@@ -9035,3 +9037,4 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/ManagedAdReviewTest.java
