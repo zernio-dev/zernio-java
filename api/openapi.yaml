@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261205.3859
+  version: 1.20261205.4842
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -112026,14 +112026,14 @@ components:
       description: "A tracking site's page views over a period, as approximate distinct\
         \ counts."
       example:
-        visits: 5
-        bots: 9
-        recovered: 9
-        checkouts: 3
-        held: 9
-        purchases: 8
+        visits: 9
+        bots: 6
+        recovered: 3
+        checkouts: 1
+        held: 8
+        purchases: 6
         leads: 6
-        consented: 6
+        consented: 9
       properties:
         visits:
           description: Page views without bots or hits held as suspicious.
@@ -245748,14 +245748,24 @@ components:
       description: "Today's events the destination did not get, by reason."
       example:
         consentDenied: 3
-        invalid: 4
+        invalid: 1
         consentMissing: 2
+        clickExpired: 4
+        braidOnePerClick: 7
       properties:
         consentDenied:
           description: The visitor denied a consent signal the platform needs.
           type: integer
         consentMissing:
           description: "A visitor in the EEA, UK or CH with no consent given."
+          type: integer
+        clickExpired:
+          description: "Google: the ad click is older than the conversion action's\
+            \ click-through window."
+          type: integer
+        braidOnePerClick:
+          description: "Google: a gbraid or wbraid was the only click id, and the\
+            \ action counts one conversion per click, which takes neither."
           type: integer
         invalid:
           description: Refused before sending as invalid (also counted in `failedToday`).
@@ -245775,8 +245785,10 @@ components:
         destinationName: destinationName
         droppedToday:
           consentDenied: 3
-          invalid: 4
+          invalid: 1
           consentMissing: 2
+          clickExpired: 4
+          braidOnePerClick: 7
         fixUrl: fixUrl
       properties:
         profileId:
@@ -245825,7 +245837,7 @@ components:
     getEventsOverview_200_response_sources_inner:
       example:
         lastSeenAt: 2000-01-23T04:56:07.000+00:00
-        eventsToday: 7
+        eventsToday: 1
         source: source
         label: label
         state: "on"
@@ -245870,10 +245882,10 @@ components:
         serverPlatforms:
         - serverPlatforms
         - serverPlatforms
-        visits: 7
-        recovered: 1
-        conversions: 1
-        bots: 1
+        visits: 4
+        recovered: 6
+        conversions: 7
+        bots: 5
         steps:
         - name: name
           count: 1
@@ -245881,7 +245893,7 @@ components:
         - name: name
           count: 1
           label: label
-        consented: 6
+        consented: 1
       properties:
         steps:
           description: "The funnel: page views, product views, add to cart, checkouts\
@@ -245915,32 +245927,32 @@ components:
         \ ending today (UTC)."
       example:
         today:
-          visits: 5
-          bots: 9
-          recovered: 9
-          checkouts: 3
-          held: 9
-          purchases: 8
+          visits: 9
+          bots: 6
+          recovered: 3
+          checkouts: 1
+          held: 8
+          purchases: 6
           leads: 6
-          consented: 6
+          consented: 9
         "30d":
-          visits: 5
-          bots: 9
-          recovered: 9
-          checkouts: 3
-          held: 9
-          purchases: 8
+          visits: 9
+          bots: 6
+          recovered: 3
+          checkouts: 1
+          held: 8
+          purchases: 6
           leads: 6
-          consented: 6
+          consented: 9
         "7d":
-          visits: 5
-          bots: 9
-          recovered: 9
-          checkouts: 3
-          held: 9
-          purchases: 8
+          visits: 9
+          bots: 6
+          recovered: 3
+          checkouts: 1
+          held: 8
+          purchases: 6
           leads: 6
-          consented: 6
+          consented: 9
       properties:
         today:
           $ref: "#/components/schemas/TrackingSitePeriodTotals"
@@ -245958,33 +245970,33 @@ components:
         siteId: siteId
         totals:
           today:
-            visits: 5
-            bots: 9
-            recovered: 9
-            checkouts: 3
-            held: 9
-            purchases: 8
+            visits: 9
+            bots: 6
+            recovered: 3
+            checkouts: 1
+            held: 8
+            purchases: 6
             leads: 6
-            consented: 6
+            consented: 9
           "30d":
-            visits: 5
-            bots: 9
-            recovered: 9
-            checkouts: 3
-            held: 9
-            purchases: 8
+            visits: 9
+            bots: 6
+            recovered: 3
+            checkouts: 1
+            held: 8
+            purchases: 6
             leads: 6
-            consented: 6
+            consented: 9
           "7d":
-            visits: 5
-            bots: 9
-            recovered: 9
-            checkouts: 3
-            held: 9
-            purchases: 8
+            visits: 9
+            bots: 6
+            recovered: 3
+            checkouts: 1
+            held: 8
+            purchases: 6
             leads: 6
-            consented: 6
-        hitsToday: 4
+            consented: 9
+        hitsToday: 9
         sendsNowhere: true
       properties:
         siteId:
@@ -246016,9 +246028,9 @@ components:
           type: boolean
     getEventsOverview_200_response_eventNames_inner:
       example:
-        websiteToday: 6
+        websiteToday: 2
         fromWebsite: true
-        serverToday: 1
+        serverToday: 6
         eventName: eventName
         serverSources:
         - serverSources
@@ -246047,10 +246059,10 @@ components:
           serverPlatforms:
           - serverPlatforms
           - serverPlatforms
-          visits: 7
-          recovered: 1
-          conversions: 1
-          bots: 1
+          visits: 4
+          recovered: 6
+          conversions: 7
+          bots: 5
           steps:
           - name: name
             count: 1
@@ -246058,15 +246070,15 @@ components:
           - name: name
             count: 1
             label: label
-          consented: 6
+          consented: 1
         sources:
         - lastSeenAt: 2000-01-23T04:56:07.000+00:00
-          eventsToday: 7
+          eventsToday: 1
           source: source
           label: label
           state: "on"
         - lastSeenAt: 2000-01-23T04:56:07.000+00:00
-          eventsToday: 7
+          eventsToday: 1
           source: source
           label: label
           state: "on"
@@ -246087,33 +246099,33 @@ components:
           siteId: siteId
           totals:
             today:
-              visits: 5
-              bots: 9
-              recovered: 9
-              checkouts: 3
-              held: 9
-              purchases: 8
+              visits: 9
+              bots: 6
+              recovered: 3
+              checkouts: 1
+              held: 8
+              purchases: 6
               leads: 6
-              consented: 6
+              consented: 9
             "30d":
-              visits: 5
-              bots: 9
-              recovered: 9
-              checkouts: 3
-              held: 9
-              purchases: 8
+              visits: 9
+              bots: 6
+              recovered: 3
+              checkouts: 1
+              held: 8
+              purchases: 6
               leads: 6
-              consented: 6
+              consented: 9
             "7d":
-              visits: 5
-              bots: 9
-              recovered: 9
-              checkouts: 3
-              held: 9
-              purchases: 8
+              visits: 9
+              bots: 6
+              recovered: 3
+              checkouts: 1
+              held: 8
+              purchases: 6
               leads: 6
-              consented: 6
-          hitsToday: 4
+              consented: 9
+          hitsToday: 9
           sendsNowhere: true
         - lastActiveOn: 2000-01-23
           profileId: profileId
@@ -246123,45 +246135,45 @@ components:
           siteId: siteId
           totals:
             today:
-              visits: 5
-              bots: 9
-              recovered: 9
-              checkouts: 3
-              held: 9
-              purchases: 8
+              visits: 9
+              bots: 6
+              recovered: 3
+              checkouts: 1
+              held: 8
+              purchases: 6
               leads: 6
-              consented: 6
+              consented: 9
             "30d":
-              visits: 5
-              bots: 9
-              recovered: 9
-              checkouts: 3
-              held: 9
-              purchases: 8
+              visits: 9
+              bots: 6
+              recovered: 3
+              checkouts: 1
+              held: 8
+              purchases: 6
               leads: 6
-              consented: 6
+              consented: 9
             "7d":
-              visits: 5
-              bots: 9
-              recovered: 9
-              checkouts: 3
-              held: 9
-              purchases: 8
+              visits: 9
+              bots: 6
+              recovered: 3
+              checkouts: 1
+              held: 8
+              purchases: 6
               leads: 6
-              consented: 6
-          hitsToday: 4
+              consented: 9
+          hitsToday: 9
           sendsNowhere: true
         eventNames:
-        - websiteToday: 6
+        - websiteToday: 2
           fromWebsite: true
-          serverToday: 1
+          serverToday: 6
           eventName: eventName
           serverSources:
           - serverSources
           - serverSources
-        - websiteToday: 6
+        - websiteToday: 2
           fromWebsite: true
-          serverToday: 1
+          serverToday: 6
           eventName: eventName
           serverSources:
           - serverSources
@@ -246180,8 +246192,10 @@ components:
           destinationName: destinationName
           droppedToday:
             consentDenied: 3
-            invalid: 4
+            invalid: 1
             consentMissing: 2
+            clickExpired: 4
+            braidOnePerClick: 7
           fixUrl: fixUrl
         - lastError: lastError
           accountName: accountName
@@ -246196,8 +246210,10 @@ components:
           destinationName: destinationName
           droppedToday:
             consentDenied: 3
-            invalid: 4
+            invalid: 1
             consentMissing: 2
+            clickExpired: 4
+            braidOnePerClick: 7
           fixUrl: fixUrl
       properties:
         today:
