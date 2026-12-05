@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261205.10707
+- API version: 1.20261205.15426
 
-- Build date: 2026-12-05T01:27:07.207996053Z[Etc/UTC]
+- Build date: 2026-12-05T02:17:00.825918143Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -62,7 +62,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.20261205.10707</version>
+  <version>1.20261205.15426</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -72,7 +72,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.20261205.10707"
+compile "dev.zernio:zernio-sdk:1.20261205.15426"
 ```
 
 ### Others
@@ -85,7 +85,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.20261205.10707.jar`
+- `target/zernio-sdk-1.20261205.15426.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -299,6 +299,8 @@ Class | Method | HTTP request | Description
 *AdAccountsApi* | [**checkManagedMerchantCenterWithHttpInfo**](docs/AdAccountsApi.md#checkManagedMerchantCenterWithHttpInfo) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/merchant-center/check | Check the Merchant Center website now
 *AdAccountsApi* | [**closeManagedAdAccount**](docs/AdAccountsApi.md#closeManagedAdAccount) | **POST** /v1/ads/accounts/{accountId}/close | Close an ad account by Zernio
 *AdAccountsApi* | [**closeManagedAdAccountWithHttpInfo**](docs/AdAccountsApi.md#closeManagedAdAccountWithHttpInfo) | **POST** /v1/ads/accounts/{accountId}/close | Close an ad account by Zernio
+*AdAccountsApi* | [**connectManagedAdAccountConversions**](docs/AdAccountsApi.md#connectManagedAdAccountConversions) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/conversions | Connect conversion tracking to an ad account by Zernio
+*AdAccountsApi* | [**connectManagedAdAccountConversionsWithHttpInfo**](docs/AdAccountsApi.md#connectManagedAdAccountConversionsWithHttpInfo) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/conversions | Connect conversion tracking to an ad account by Zernio
 *AdAccountsApi* | [**connectManagedAdAccountPage**](docs/AdAccountsApi.md#connectManagedAdAccountPage) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page | Connect a Page to a Meta ad account by Zernio
 *AdAccountsApi* | [**connectManagedAdAccountPageWithHttpInfo**](docs/AdAccountsApi.md#connectManagedAdAccountPageWithHttpInfo) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page | Connect a Page to a Meta ad account by Zernio
 *AdAccountsApi* | [**createAdAccount**](docs/AdAccountsApi.md#createAdAccount) | **POST** /v1/ads/accounts | Create ad account
@@ -3861,6 +3863,7 @@ Class | Method | HTTP request | Description
  - [ConnectLineCredentialsRequest](docs/ConnectLineCredentialsRequest.md)
  - [ConnectMailchimpCredentials200Response](docs/ConnectMailchimpCredentials200Response.md)
  - [ConnectMailchimpCredentialsRequest](docs/ConnectMailchimpCredentialsRequest.md)
+ - [ConnectManagedAdAccountConversions200Response](docs/ConnectManagedAdAccountConversions200Response.md)
  - [ConnectManagedAdAccountPage200Response](docs/ConnectManagedAdAccountPage200Response.md)
  - [ConnectManagedAdAccountPageRequest](docs/ConnectManagedAdAccountPageRequest.md)
  - [ConnectOpenAIAdsCredentials200Response](docs/ConnectOpenAIAdsCredentials200Response.md)
@@ -5930,6 +5933,9 @@ Class | Method | HTTP request | Description
  - [ManagedAdReview](docs/ManagedAdReview.md)
  - [ManagedAdReviewState](docs/ManagedAdReviewState.md)
  - [ManagedAdsEnrollment](docs/ManagedAdsEnrollment.md)
+ - [ManagedConversions](docs/ManagedConversions.md)
+ - [ManagedConversionsDestinationsInner](docs/ManagedConversionsDestinationsInner.md)
+ - [ManagedConversionsMissedEventsInner](docs/ManagedConversionsMissedEventsInner.md)
  - [ManagedMerchantCenter](docs/ManagedMerchantCenter.md)
  - [ManagedMerchantCenterOneClick](docs/ManagedMerchantCenterOneClick.md)
  - [ManagedMerchantCenterVerification](docs/ManagedMerchantCenterVerification.md)
@@ -6059,6 +6065,7 @@ Class | Method | HTTP request | Description
  - [OpenedManagedAdAccountAccount](docs/OpenedManagedAdAccountAccount.md)
  - [OpenedManagedAdAccountConversions](docs/OpenedManagedAdAccountConversions.md)
  - [OpenedManagedAdAccountConversionsDestinationsInner](docs/OpenedManagedAdAccountConversionsDestinationsInner.md)
+ - [OpenedManagedAdAccountConversionsMissedEventsInner](docs/OpenedManagedAdAccountConversionsMissedEventsInner.md)
  - [OpenedManagedAdAccountEnrollment](docs/OpenedManagedAdAccountEnrollment.md)
  - [OrderImessageSender202Response](docs/OrderImessageSender202Response.md)
  - [OrderImessageSenderRequest](docs/OrderImessageSenderRequest.md)

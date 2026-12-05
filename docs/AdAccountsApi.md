@@ -28,6 +28,8 @@ All URIs are relative to *https://zernio.com/api*
 | [**checkManagedMerchantCenterWithHttpInfo**](AdAccountsApi.md#checkManagedMerchantCenterWithHttpInfo) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/merchant-center/check | Check the Merchant Center website now |
 | [**closeManagedAdAccount**](AdAccountsApi.md#closeManagedAdAccount) | **POST** /v1/ads/accounts/{accountId}/close | Close an ad account by Zernio |
 | [**closeManagedAdAccountWithHttpInfo**](AdAccountsApi.md#closeManagedAdAccountWithHttpInfo) | **POST** /v1/ads/accounts/{accountId}/close | Close an ad account by Zernio |
+| [**connectManagedAdAccountConversions**](AdAccountsApi.md#connectManagedAdAccountConversions) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/conversions | Connect conversion tracking to an ad account by Zernio |
+| [**connectManagedAdAccountConversionsWithHttpInfo**](AdAccountsApi.md#connectManagedAdAccountConversionsWithHttpInfo) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/conversions | Connect conversion tracking to an ad account by Zernio |
 | [**connectManagedAdAccountPage**](AdAccountsApi.md#connectManagedAdAccountPage) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page | Connect a Page to a Meta ad account by Zernio |
 | [**connectManagedAdAccountPageWithHttpInfo**](AdAccountsApi.md#connectManagedAdAccountPageWithHttpInfo) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page | Connect a Page to a Meta ad account by Zernio |
 | [**createAdAccount**](AdAccountsApi.md#createAdAccount) | **POST** /v1/ads/accounts | Create ad account |
@@ -1949,7 +1951,7 @@ ApiResponse<[**StartManagedMerchantCenter200Response**](StartManagedMerchantCent
 
 Close an ad account by Zernio
 
-Closes an ad account by Zernio: ads stop now, spend the network reports late is charged for about 72 hours (&#x60;state: settling&#x60;, &#x60;settlesAt&#x60;), then the account closes. Unspent money stays in your balance. Repeating it answers the account as it stands.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;accountId&#x60;: not an ad account by Zernio. - 409 &#x60;invalid_resource_state&#x60;: the account is still being created. Close it once it is open.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+Closes an ad account by Zernio: ads stop now, spend the network reports late is charged for about 72 hours (&#x60;state: settling&#x60;, &#x60;settlesAt&#x60;), then the account closes (&#x60;state: closed&#x60;) and leaves your profile. Works on a running, paused or suspended account.  Unspent money stays in your balance. Repeating it answers the account as it stands; it cannot be undone.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;accountId&#x60;: not an ad account by Zernio. - 409 &#x60;invalid_resource_state&#x60;: the account is still being created. Close it once it is open.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
 
 ### Example
 
@@ -2024,7 +2026,7 @@ public class Example {
 
 Close an ad account by Zernio
 
-Closes an ad account by Zernio: ads stop now, spend the network reports late is charged for about 72 hours (&#x60;state: settling&#x60;, &#x60;settlesAt&#x60;), then the account closes. Unspent money stays in your balance. Repeating it answers the account as it stands.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;accountId&#x60;: not an ad account by Zernio. - 409 &#x60;invalid_resource_state&#x60;: the account is still being created. Close it once it is open.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+Closes an ad account by Zernio: ads stop now, spend the network reports late is charged for about 72 hours (&#x60;state: settling&#x60;, &#x60;settlesAt&#x60;), then the account closes (&#x60;state: closed&#x60;) and leaves your profile. Works on a running, paused or suspended account.  Unspent money stays in your balance. Repeating it answers the account as it stands; it cannot be undone.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;accountId&#x60;: not an ad account by Zernio. - 409 &#x60;invalid_resource_state&#x60;: the account is still being created. Close it once it is open.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
 
 ### Example
 
@@ -2095,6 +2097,164 @@ ApiResponse<[**SetManagedAdAccountMonthlyCap200Response**](SetManagedAdAccountMo
 | **403** | Code &#x60;insufficient_permissions&#x60;: the caller does not manage the workspace&#39;s billing, lacks access to every profile, or uses a profile-scoped key. |  -  |
 | **404** | Resource not found |  -  |
 | **409** | Code &#x60;invalid_resource_state&#x60;: the account is still being created. |  -  |
+
+
+## connectManagedAdAccountConversions
+
+> ConnectManagedAdAccountConversions200Response connectManagedAdAccountConversions(platform, managedAdAccountId)
+
+Connect conversion tracking to an ad account by Zernio
+
+Sends the profile&#39;s tracked sales and leads to this ad account by Zernio too, now, and answers where its conversions stand after. Zernio already tries this when the account opens; call it after adding the tracking tag, or to retry.  - &#x60;connected&#x60;: conversions reach the account. Already connected answers as it stands. - &#x60;needs_tag&#x60;: the profile tracks no site yet. Add the tracking tag, then call it again. - &#x60;not_connected&#x60;: &#x60;reason&#x60; says why.  ### Errors  - 409 &#x60;invalid_resource_state&#x60;: the account is not open yet. - On Google, when Google refuses every conversion action, the call fails with Google&#39;s error and nothing is connected.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String platform = "metaads"; // String | 
+        String managedAdAccountId = "managedAdAccountId_example"; // String | The ad account by Zernio's id.
+        try {
+            ConnectManagedAdAccountConversions200Response result = apiInstance.connectManagedAdAccountConversions(platform, managedAdAccountId);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#connectManagedAdAccountConversions");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **platform** | **String**|  | [enum: metaads, googleads] |
+| **managedAdAccountId** | **String**| The ad account by Zernio&#39;s id. | |
+
+### Return type
+
+[**ConnectManagedAdAccountConversions200Response**](ConnectManagedAdAccountConversions200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Where the account&#39;s conversions stand |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60;: the caller does not manage the workspace&#39;s billing, lacks access to every profile, or uses a profile-scoped key. |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: the account is not open yet. |  -  |
+
+## connectManagedAdAccountConversionsWithHttpInfo
+
+> ApiResponse<ConnectManagedAdAccountConversions200Response> connectManagedAdAccountConversions connectManagedAdAccountConversionsWithHttpInfo(platform, managedAdAccountId)
+
+Connect conversion tracking to an ad account by Zernio
+
+Sends the profile&#39;s tracked sales and leads to this ad account by Zernio too, now, and answers where its conversions stand after. Zernio already tries this when the account opens; call it after adding the tracking tag, or to retry.  - &#x60;connected&#x60;: conversions reach the account. Already connected answers as it stands. - &#x60;needs_tag&#x60;: the profile tracks no site yet. Add the tracking tag, then call it again. - &#x60;not_connected&#x60;: &#x60;reason&#x60; says why.  ### Errors  - 409 &#x60;invalid_resource_state&#x60;: the account is not open yet. - On Google, when Google refuses every conversion action, the call fails with Google&#39;s error and nothing is connected.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.AdAccountsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String platform = "metaads"; // String | 
+        String managedAdAccountId = "managedAdAccountId_example"; // String | The ad account by Zernio's id.
+        try {
+            ApiResponse<ConnectManagedAdAccountConversions200Response> response = apiInstance.connectManagedAdAccountConversionsWithHttpInfo(platform, managedAdAccountId);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AdAccountsApi#connectManagedAdAccountConversions");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **platform** | **String**|  | [enum: metaads, googleads] |
+| **managedAdAccountId** | **String**| The ad account by Zernio&#39;s id. | |
+
+### Return type
+
+ApiResponse<[**ConnectManagedAdAccountConversions200Response**](ConnectManagedAdAccountConversions200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Where the account&#39;s conversions stand |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Code &#x60;insufficient_permissions&#x60;: the caller does not manage the workspace&#39;s billing, lacks access to every profile, or uses a profile-scoped key. |  -  |
+| **404** | Resource not found |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: the account is not open yet. |  -  |
 
 
 ## connectManagedAdAccountPage
@@ -3233,7 +3393,7 @@ ApiResponse<[**ConnectManagedAdAccountPage200Response**](ConnectManagedAdAccount
 
 Get an upload link for a verification document
 
-A 15-minute upload link for a document Google&#39;s advertiser verification asks for (a &#x60;googleVerifications&#x60; entry is &#x60;documents_needed&#x60;): the representative&#39;s photo ID or the company registration document, as a PDF, JPEG or PNG of up to 10 MB.  PUT the file to &#x60;uploadUrl&#x60; with exactly &#x60;contentType&#x60;, then send &#x60;documentKey&#x60; as &#x60;representativeIdDocumentKey&#x60; or &#x60;registrationDocumentKey&#x60; to &#x60;PATCH /v1/ads/managed/enrollment&#x60;. Only Zernio staff can read the file. An upload never attached expires after 7 days.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+A 15-minute upload link for a document Google&#39;s advertiser verification uses, as a PDF, JPEG or PNG of up to 10 MB.  - A business&#39;s company registration document, sent with the application. - What Google asks for later (a &#x60;googleVerifications&#x60; entry is &#x60;documents_needed&#x60;): the representative&#39;s photo ID or a missing registration document.  PUT the file to &#x60;uploadUrl&#x60; with exactly &#x60;contentType&#x60;, then send &#x60;documentKey&#x60; as &#x60;registrationDocumentKey&#x60; to &#x60;POST /v1/ads/managed/enrollment&#x60;, or as &#x60;representativeIdDocumentKey&#x60; or &#x60;registrationDocumentKey&#x60; to &#x60;PATCH /v1/ads/managed/enrollment&#x60;. Only Zernio staff can read the file. An upload never attached expires after 7 days.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
 
 ### Example
 
@@ -3307,7 +3467,7 @@ public class Example {
 
 Get an upload link for a verification document
 
-A 15-minute upload link for a document Google&#39;s advertiser verification asks for (a &#x60;googleVerifications&#x60; entry is &#x60;documents_needed&#x60;): the representative&#39;s photo ID or the company registration document, as a PDF, JPEG or PNG of up to 10 MB.  PUT the file to &#x60;uploadUrl&#x60; with exactly &#x60;contentType&#x60;, then send &#x60;documentKey&#x60; as &#x60;representativeIdDocumentKey&#x60; or &#x60;registrationDocumentKey&#x60; to &#x60;PATCH /v1/ads/managed/enrollment&#x60;. Only Zernio staff can read the file. An upload never attached expires after 7 days.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+A 15-minute upload link for a document Google&#39;s advertiser verification uses, as a PDF, JPEG or PNG of up to 10 MB.  - A business&#39;s company registration document, sent with the application. - What Google asks for later (a &#x60;googleVerifications&#x60; entry is &#x60;documents_needed&#x60;): the representative&#39;s photo ID or a missing registration document.  PUT the file to &#x60;uploadUrl&#x60; with exactly &#x60;contentType&#x60;, then send &#x60;documentKey&#x60; as &#x60;registrationDocumentKey&#x60; to &#x60;POST /v1/ads/managed/enrollment&#x60;, or as &#x60;representativeIdDocumentKey&#x60; or &#x60;registrationDocumentKey&#x60; to &#x60;PATCH /v1/ads/managed/enrollment&#x60;. Only Zernio staff can read the file. An upload never attached expires after 7 days.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
 
 ### Example
 
@@ -3385,7 +3545,7 @@ ApiResponse<[**CreateManagedAdsDocumentUpload201Response**](CreateManagedAdsDocu
 
 Apply for ad accounts by Zernio
 
-Applies for ad accounts by Zernio: Meta and Google ad accounts Zernio opens and pays for, funded from your balance, with a fee on media spend (&#x60;feeBps&#x60;). One live application per workspace.  Unless the contact email is your own verified login, a 6-digit code is emailed to &#x60;contactEmail&#x60; and the application waits (&#x60;status: awaiting_email_verification&#x60;) until you send it to &#x60;POST /v1/ads/managed/enrollment/verify-email&#x60;.  The contact email must be on the website&#39;s domain to approve automatically. A clean application (tax id confirmed, contact email proven, unrestricted industry) is approved at once; any other waits for Zernio&#39;s review (&#x60;pending&#x60;).  Ad accounts by Zernio are paid from the usage balance, so the workspace must be on usage-based billing. Send &#x60;switchBilling: true&#x60; to switch a per-seat workspace in the same request, with the rules and permission of &#x60;POST /v1/billing/upgrade-to-metronome&#x60;.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;industry&#x60;: a restricted industry (crypto, gambling, finance, health, weight loss, political, dating, adult, weapons, tobacco). Connect your own ad account instead. - 402 &#x60;payment_method_required&#x60;: &#x60;switchBilling&#x60; needs a card first. Nothing changed; &#x60;details.switch&#x60; and &#x60;details.pricing&#x60; say so. - 409 &#x60;invalid_resource_state&#x60;: the workspace already applied or is approved. - 409 &#x60;usage_billing_required&#x60;: the workspace pays per seat and &#x60;switchBilling&#x60; was not sent. &#x60;details.pricing&#x60; compares the plan with usage-based billing.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+Applies for ad accounts by Zernio: Meta and Google ad accounts Zernio opens and pays for, funded from your balance, with a fee on media spend (&#x60;feeBps&#x60;). One live application per workspace.  Unless the contact email is your own verified login, a 6-digit code is emailed to &#x60;contactEmail&#x60; and the application waits (&#x60;status: awaiting_email_verification&#x60;) until you send it to &#x60;POST /v1/ads/managed/enrollment/verify-email&#x60;.  The contact email must be on the website&#39;s domain to approve automatically. A clean application (tax id confirmed, contact email proven, unrestricted industry) is approved at once; any other waits for Zernio&#39;s review (&#x60;pending&#x60;).  Ad accounts by Zernio are paid from the usage balance, so the workspace must be on usage-based billing. Send &#x60;switchBilling: true&#x60; to switch a per-seat workspace in the same request, with the rules and permission of &#x60;POST /v1/billing/upgrade-to-metronome&#x60;.  - A business (&#x60;entityType: business&#x60;, the default) sends its tax id (&#x60;vatId&#x60;). It can attach its registration document (&#x60;registrationDocumentKey&#x60;, uploaded with &#x60;POST /v1/ads/managed/enrollment/document&#x60;) for Google&#39;s advertiser verification. - A person (&#x60;entityType: individual&#x60;, a sole trader for example) sends their full legal name as &#x60;legalName&#x60; and may leave &#x60;vatId&#x60; out (the application then waits for review). They send no document: Google verifies the person through a link Zernio shares later (&#x60;googleVerifications&#x60;).  ### Errors  - 400 &#x60;missing_required_field&#x60; on &#x60;vatId&#x60;: a business sends its VAT ID or EIN. - 400 &#x60;invalid_field_value&#x60; on &#x60;industry&#x60;: a restricted industry (crypto, gambling, finance, health, weight loss, political, dating, adult, weapons, tobacco). Connect your own ad account instead. - 400 &#x60;invalid_field_value&#x60; on &#x60;registrationDocumentKey&#x60;: sent with &#x60;entityType: individual&#x60;, or not an upload of this workspace that is in place (a PDF, JPEG or PNG of at most 10 MB). - 402 &#x60;payment_method_required&#x60;: &#x60;switchBilling&#x60; needs a card first. Nothing changed; &#x60;details.switch&#x60; and &#x60;details.pricing&#x60; say so. - 409 &#x60;invalid_resource_state&#x60;: the workspace already applied or is approved. - 409 &#x60;usage_billing_required&#x60;: the workspace pays per seat and &#x60;switchBilling&#x60; was not sent. &#x60;details.pricing&#x60; compares the plan with usage-based billing.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
 
 ### Example
 
@@ -3462,7 +3622,7 @@ public class Example {
 
 Apply for ad accounts by Zernio
 
-Applies for ad accounts by Zernio: Meta and Google ad accounts Zernio opens and pays for, funded from your balance, with a fee on media spend (&#x60;feeBps&#x60;). One live application per workspace.  Unless the contact email is your own verified login, a 6-digit code is emailed to &#x60;contactEmail&#x60; and the application waits (&#x60;status: awaiting_email_verification&#x60;) until you send it to &#x60;POST /v1/ads/managed/enrollment/verify-email&#x60;.  The contact email must be on the website&#39;s domain to approve automatically. A clean application (tax id confirmed, contact email proven, unrestricted industry) is approved at once; any other waits for Zernio&#39;s review (&#x60;pending&#x60;).  Ad accounts by Zernio are paid from the usage balance, so the workspace must be on usage-based billing. Send &#x60;switchBilling: true&#x60; to switch a per-seat workspace in the same request, with the rules and permission of &#x60;POST /v1/billing/upgrade-to-metronome&#x60;.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;industry&#x60;: a restricted industry (crypto, gambling, finance, health, weight loss, political, dating, adult, weapons, tobacco). Connect your own ad account instead. - 402 &#x60;payment_method_required&#x60;: &#x60;switchBilling&#x60; needs a card first. Nothing changed; &#x60;details.switch&#x60; and &#x60;details.pricing&#x60; say so. - 409 &#x60;invalid_resource_state&#x60;: the workspace already applied or is approved. - 409 &#x60;usage_billing_required&#x60;: the workspace pays per seat and &#x60;switchBilling&#x60; was not sent. &#x60;details.pricing&#x60; compares the plan with usage-based billing.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+Applies for ad accounts by Zernio: Meta and Google ad accounts Zernio opens and pays for, funded from your balance, with a fee on media spend (&#x60;feeBps&#x60;). One live application per workspace.  Unless the contact email is your own verified login, a 6-digit code is emailed to &#x60;contactEmail&#x60; and the application waits (&#x60;status: awaiting_email_verification&#x60;) until you send it to &#x60;POST /v1/ads/managed/enrollment/verify-email&#x60;.  The contact email must be on the website&#39;s domain to approve automatically. A clean application (tax id confirmed, contact email proven, unrestricted industry) is approved at once; any other waits for Zernio&#39;s review (&#x60;pending&#x60;).  Ad accounts by Zernio are paid from the usage balance, so the workspace must be on usage-based billing. Send &#x60;switchBilling: true&#x60; to switch a per-seat workspace in the same request, with the rules and permission of &#x60;POST /v1/billing/upgrade-to-metronome&#x60;.  - A business (&#x60;entityType: business&#x60;, the default) sends its tax id (&#x60;vatId&#x60;). It can attach its registration document (&#x60;registrationDocumentKey&#x60;, uploaded with &#x60;POST /v1/ads/managed/enrollment/document&#x60;) for Google&#39;s advertiser verification. - A person (&#x60;entityType: individual&#x60;, a sole trader for example) sends their full legal name as &#x60;legalName&#x60; and may leave &#x60;vatId&#x60; out (the application then waits for review). They send no document: Google verifies the person through a link Zernio shares later (&#x60;googleVerifications&#x60;).  ### Errors  - 400 &#x60;missing_required_field&#x60; on &#x60;vatId&#x60;: a business sends its VAT ID or EIN. - 400 &#x60;invalid_field_value&#x60; on &#x60;industry&#x60;: a restricted industry (crypto, gambling, finance, health, weight loss, political, dating, adult, weapons, tobacco). Connect your own ad account instead. - 400 &#x60;invalid_field_value&#x60; on &#x60;registrationDocumentKey&#x60;: sent with &#x60;entityType: individual&#x60;, or not an upload of this workspace that is in place (a PDF, JPEG or PNG of at most 10 MB). - 402 &#x60;payment_method_required&#x60;: &#x60;switchBilling&#x60; needs a card first. Nothing changed; &#x60;details.switch&#x60; and &#x60;details.pricing&#x60; say so. - 409 &#x60;invalid_resource_state&#x60;: the workspace already applied or is approved. - 409 &#x60;usage_billing_required&#x60;: the workspace pays per seat and &#x60;switchBilling&#x60; was not sent. &#x60;details.pricing&#x60; compares the plan with usage-based billing.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
 
 ### Example
 
@@ -4638,7 +4798,7 @@ public class Example {
 | **200** | The review |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | A profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;ads&#x60; resource group, or a role that does not manage the workspace&#39;s billing (&#x60;workspace_billing_forbidden&#x60;). |  -  |
+| **403** | A profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;ads&#x60; resource group, or a role other than owner, admin or billing admin (&#x60;workspace_billing_forbidden&#x60;). |  -  |
 | **404** | Resource not found |  -  |
 | **409** | Code &#x60;invalid_resource_state&#x60;: the ad did not fail the check, or the review changed meanwhile. |  -  |
 
@@ -4718,7 +4878,7 @@ ApiResponse<[**DisputeManagedAdReview200Response**](DisputeManagedAdReview200Res
 | **200** | The review |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | A profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;ads&#x60; resource group, or a role that does not manage the workspace&#39;s billing (&#x60;workspace_billing_forbidden&#x60;). |  -  |
+| **403** | A profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;ads&#x60; resource group, or a role other than owner, admin or billing admin (&#x60;workspace_billing_forbidden&#x60;). |  -  |
 | **404** | Resource not found |  -  |
 | **409** | Code &#x60;invalid_resource_state&#x60;: the ad did not fail the check, or the review changed meanwhile. |  -  |
 
@@ -5721,7 +5881,7 @@ ApiResponse<[**GetAdAccountLiveEntities200Response**](GetAdAccountLiveEntities20
 
 Get the ad budget of ad accounts by Zernio
 
-Your balance seen from ads: what ad accounts by Zernio spent today and this month, the Zernio fee, the days of spend the balance still covers, and each account with where it stands.  This is how to follow an account you opened with &#x60;POST /v1/connect/{platform}/zernio-managed&#x60;: poll it until the account&#39;s &#x60;state&#x60; is &#x60;open&#x60; (its &#x60;accountId&#x60; is then set), reading &#x60;waitingFor&#x60; and &#x60;message&#x60; while it is &#x60;requested&#x60;.  &#x60;accounts&#x60; lists only accounts in profiles you can see; the totals are the workspace&#39;s.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and a role that manages the workspace&#39;s billing. 
+Your balance seen from ads: what ad accounts by Zernio spent today and this month, the Zernio fee, the days of spend the balance still covers, and each account with where it stands.  This is how to follow an account you opened with &#x60;POST /v1/connect/{platform}/zernio-managed&#x60;: poll it until the account&#39;s &#x60;state&#x60; is &#x60;open&#x60; (its &#x60;accountId&#x60; is then set), reading &#x60;waitingFor&#x60; and &#x60;message&#x60; while it is &#x60;requested&#x60;.  &#x60;accounts&#x60; lists only accounts in profiles you can see; the totals are the workspace&#39;s. A workspace with no billing set up yet answers &#x60;state: not_enrolled&#x60; with no accounts.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and the workspace&#39;s owner, an admin or a billing admin. 
 
 ### Example
 
@@ -5781,7 +5941,7 @@ This endpoint does not need any parameter.
 |-------------|-------------|------------------|
 | **200** | The ad budget |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | A profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;money&#x60; resource group, or a role that does not manage the workspace&#39;s billing (&#x60;workspace_billing_forbidden&#x60;). |  -  |
+| **403** | A profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;money&#x60; resource group, or a role other than owner, admin or billing admin (&#x60;workspace_billing_forbidden&#x60;). |  -  |
 | **404** | Resource not found |  -  |
 
 ## getAdBudgetWithHttpInfo
@@ -5790,7 +5950,7 @@ This endpoint does not need any parameter.
 
 Get the ad budget of ad accounts by Zernio
 
-Your balance seen from ads: what ad accounts by Zernio spent today and this month, the Zernio fee, the days of spend the balance still covers, and each account with where it stands.  This is how to follow an account you opened with &#x60;POST /v1/connect/{platform}/zernio-managed&#x60;: poll it until the account&#39;s &#x60;state&#x60; is &#x60;open&#x60; (its &#x60;accountId&#x60; is then set), reading &#x60;waitingFor&#x60; and &#x60;message&#x60; while it is &#x60;requested&#x60;.  &#x60;accounts&#x60; lists only accounts in profiles you can see; the totals are the workspace&#39;s.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and a role that manages the workspace&#39;s billing. 
+Your balance seen from ads: what ad accounts by Zernio spent today and this month, the Zernio fee, the days of spend the balance still covers, and each account with where it stands.  This is how to follow an account you opened with &#x60;POST /v1/connect/{platform}/zernio-managed&#x60;: poll it until the account&#39;s &#x60;state&#x60; is &#x60;open&#x60; (its &#x60;accountId&#x60; is then set), reading &#x60;waitingFor&#x60; and &#x60;message&#x60; while it is &#x60;requested&#x60;.  &#x60;accounts&#x60; lists only accounts in profiles you can see; the totals are the workspace&#39;s. A workspace with no billing set up yet answers &#x60;state: not_enrolled&#x60; with no accounts.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and the workspace&#39;s owner, an admin or a billing admin. 
 
 ### Example
 
@@ -5853,7 +6013,7 @@ ApiResponse<[**GetAdBudget200Response**](GetAdBudget200Response.md)>
 |-------------|-------------|------------------|
 | **200** | The ad budget |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | A profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;money&#x60; resource group, or a role that does not manage the workspace&#39;s billing (&#x60;workspace_billing_forbidden&#x60;). |  -  |
+| **403** | A profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;money&#x60; resource group, or a role other than owner, admin or billing admin (&#x60;workspace_billing_forbidden&#x60;). |  -  |
 | **404** | Resource not found |  -  |
 
 
@@ -6213,7 +6373,7 @@ ApiResponse<[**GetAdNegativeKeywordList200Response**](GetAdNegativeKeywordList20
 
 Get the ad spend statement
 
-What ad accounts by Zernio charged to your balance over &#x60;[from, to)&#x60;, media spend and the Zernio fee itemized apart, per account and per day.  A day is &#x60;final&#x60; once the networks&#39; late reporting is in; until then a true-up may still adjust it. Not a tax invoice: VAT was invoiced on the top-ups that funded the balance.  With &#x60;currency: usd&#x60;, &#x60;owedCents&#x60; and &#x60;owedExplanation&#x60; say what the balance owes now.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs usage-based billing (403 &#x60;feature_not_available&#x60; otherwise), and a full-access key or a signed-in session (a profile-scoped key answers 403) with a role that manages the workspace&#39;s billing. 
+What ad accounts by Zernio charged to your balance over &#x60;[from, to)&#x60;, media spend and the Zernio fee itemized apart, per account and per day.  A day is &#x60;final&#x60; once the networks&#39; late reporting is in; until then a true-up may still adjust it. Not a tax invoice: VAT was invoiced on the top-ups that funded the balance.  With &#x60;currency: usd&#x60;, &#x60;owedCents&#x60; and &#x60;owedExplanation&#x60; say what the balance owes now.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs usage-based billing (403 &#x60;feature_not_available&#x60; otherwise), and a full-access key or a signed-in session (a profile-scoped key answers 403) of the workspace&#39;s owner, an admin or a billing admin. 
 
 ### Example
 
@@ -6283,7 +6443,7 @@ public class Example {
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **402** | Payment method or enterprise contract required: the authenticated account hit a billing gate before the connection could proceed. Switch on &#x60;reason&#x60; to render the right prompt:  - &#x60;free_tier_exceeded&#x60;: the team has connected more accounts than the free tier allows. Add a payment method to continue (billed per additional connected account). - &#x60;twitter_passthrough&#x60;: connecting an X account requires a card on file, even the 1st one, because X API calls are passed through per call. Prepaid-balance accounts never get it: they pay X calls from the balance. - &#x60;enterprise_required&#x60;: the team&#39;s enterprise contract sets a connected-account cap and it has been reached. Self-service teams have NO cap (the $1/account rate continues at any scale). The user already has a card on file; this gate is about contract terms. - &#x60;card_verification_required&#x60;: the card on file was flagged at add time (prepaid, or issued in a different country than the billing address). A one-time verification charge of &#x60;details.verification_amount_cents&#x60; (USD) is pending; it is credited to the team&#39;s usage balance, not a fee. - &#x60;workspace_billing_required&#x60;: the profile belongs to a workspace that has no billing set up yet. &#x60;details.workspace_id&#x60; names it; billing is set up for that workspace in the dashboard.  **What to do:** redirect the end-user to &#x60;dashboard_url&#x60;.  - &#x60;free_tier_exceeded&#x60;, &#x60;twitter_passthrough&#x60;, &#x60;card_verification_required&#x60;: it opens the Zernio billing page (the add-payment-method drawer, or the verification step). The request succeeds once the card is on file (or verified, or paid). - &#x60;enterprise_required&#x60;: it opens the enterprise contact form (not the billing tab), to adjust the contract&#39;s limit.  |  -  |
-| **403** | Not on usage-based billing (&#x60;feature_not_available&#x60;), a profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;money&#x60; resource group, or a role that does not manage the workspace&#39;s billing (&#x60;workspace_billing_forbidden&#x60;). |  -  |
+| **403** | Not on usage-based billing (&#x60;feature_not_available&#x60;), a profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;money&#x60; resource group, or a role other than owner, admin or billing admin (&#x60;workspace_billing_forbidden&#x60;). |  -  |
 | **404** | Resource not found |  -  |
 
 ## getAdSpendStatementWithHttpInfo
@@ -6292,7 +6452,7 @@ public class Example {
 
 Get the ad spend statement
 
-What ad accounts by Zernio charged to your balance over &#x60;[from, to)&#x60;, media spend and the Zernio fee itemized apart, per account and per day.  A day is &#x60;final&#x60; once the networks&#39; late reporting is in; until then a true-up may still adjust it. Not a tax invoice: VAT was invoiced on the top-ups that funded the balance.  With &#x60;currency: usd&#x60;, &#x60;owedCents&#x60; and &#x60;owedExplanation&#x60; say what the balance owes now.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs usage-based billing (403 &#x60;feature_not_available&#x60; otherwise), and a full-access key or a signed-in session (a profile-scoped key answers 403) with a role that manages the workspace&#39;s billing. 
+What ad accounts by Zernio charged to your balance over &#x60;[from, to)&#x60;, media spend and the Zernio fee itemized apart, per account and per day.  A day is &#x60;final&#x60; once the networks&#39; late reporting is in; until then a true-up may still adjust it. Not a tax invoice: VAT was invoiced on the top-ups that funded the balance.  With &#x60;currency: usd&#x60;, &#x60;owedCents&#x60; and &#x60;owedExplanation&#x60; say what the balance owes now.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs usage-based billing (403 &#x60;feature_not_available&#x60; otherwise), and a full-access key or a signed-in session (a profile-scoped key answers 403) of the workspace&#39;s owner, an admin or a billing admin. 
 
 ### Example
 
@@ -6365,7 +6525,7 @@ ApiResponse<[**GetAdSpendStatement200Response**](GetAdSpendStatement200Response.
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **402** | Payment method or enterprise contract required: the authenticated account hit a billing gate before the connection could proceed. Switch on &#x60;reason&#x60; to render the right prompt:  - &#x60;free_tier_exceeded&#x60;: the team has connected more accounts than the free tier allows. Add a payment method to continue (billed per additional connected account). - &#x60;twitter_passthrough&#x60;: connecting an X account requires a card on file, even the 1st one, because X API calls are passed through per call. Prepaid-balance accounts never get it: they pay X calls from the balance. - &#x60;enterprise_required&#x60;: the team&#39;s enterprise contract sets a connected-account cap and it has been reached. Self-service teams have NO cap (the $1/account rate continues at any scale). The user already has a card on file; this gate is about contract terms. - &#x60;card_verification_required&#x60;: the card on file was flagged at add time (prepaid, or issued in a different country than the billing address). A one-time verification charge of &#x60;details.verification_amount_cents&#x60; (USD) is pending; it is credited to the team&#39;s usage balance, not a fee. - &#x60;workspace_billing_required&#x60;: the profile belongs to a workspace that has no billing set up yet. &#x60;details.workspace_id&#x60; names it; billing is set up for that workspace in the dashboard.  **What to do:** redirect the end-user to &#x60;dashboard_url&#x60;.  - &#x60;free_tier_exceeded&#x60;, &#x60;twitter_passthrough&#x60;, &#x60;card_verification_required&#x60;: it opens the Zernio billing page (the add-payment-method drawer, or the verification step). The request succeeds once the card is on file (or verified, or paid). - &#x60;enterprise_required&#x60;: it opens the enterprise contact form (not the billing tab), to adjust the contract&#39;s limit.  |  -  |
-| **403** | Not on usage-based billing (&#x60;feature_not_available&#x60;), a profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;money&#x60; resource group, or a role that does not manage the workspace&#39;s billing (&#x60;workspace_billing_forbidden&#x60;). |  -  |
+| **403** | Not on usage-based billing (&#x60;feature_not_available&#x60;), a profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;money&#x60; resource group, or a role other than owner, admin or billing admin (&#x60;workspace_billing_forbidden&#x60;). |  -  |
 | **404** | Resource not found |  -  |
 
 
@@ -7327,7 +7487,7 @@ ApiResponse<[**GetManagedAdsCapabilities200Response**](GetManagedAdsCapabilities
 
 Get the application for ad accounts by Zernio
 
-The workspace&#39;s application for ad accounts by Zernio (Zernio-managed ad accounts, paid from your balance), what Google&#39;s advertiser verification still asks for on its Google accounts, and the billing address to suggest as the registered address.  - &#x60;enrollment&#x60;: null until the workspace applies (&#x60;POST /v1/ads/managed/enrollment&#x60;). - &#x60;googleVerifications&#x60;: one entry per Google ad account by Zernio. &#x60;display: documents_needed&#x60; lists the documents to upload (&#x60;needs&#x60;) before &#x60;deadline&#x60;; upload them with &#x60;POST /v1/ads/managed/enrollment/document&#x60;, then attach them with &#x60;PATCH /v1/ads/managed/enrollment&#x60;.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and a role that manages the workspace&#39;s billing. 
+The workspace&#39;s application for ad accounts by Zernio (Zernio-managed ad accounts, paid from your balance), what Google&#39;s advertiser verification still asks for on its Google accounts, and the billing address to suggest as the registered address.  - &#x60;enrollment&#x60;: null until the workspace applies (&#x60;POST /v1/ads/managed/enrollment&#x60;). - &#x60;googleVerifications&#x60;: one entry per Google ad account by Zernio. &#x60;display: documents_needed&#x60; lists the documents to upload (&#x60;needs&#x60;) before &#x60;deadline&#x60;; upload them with &#x60;POST /v1/ads/managed/enrollment/document&#x60;, then attach them with &#x60;PATCH /v1/ads/managed/enrollment&#x60;. &#x60;display: verify_with_google&#x60;: once Zernio shares Google&#39;s verification link (usually for an individual), verify at &#x60;link&#x60; before &#x60;deadline&#x60;.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and the workspace&#39;s owner, an admin or a billing admin. 
 
 ### Example
 
@@ -7387,7 +7547,7 @@ This endpoint does not need any parameter.
 |-------------|-------------|------------------|
 | **200** | The application and the verification follow-ups |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | A profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;ads&#x60; resource group, or a role that does not manage the workspace&#39;s billing (&#x60;workspace_billing_forbidden&#x60;). |  -  |
+| **403** | A profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;ads&#x60; resource group, or a role other than owner, admin or billing admin (&#x60;workspace_billing_forbidden&#x60;). |  -  |
 | **404** | Resource not found |  -  |
 
 ## getManagedAdsEnrollmentWithHttpInfo
@@ -7396,7 +7556,7 @@ This endpoint does not need any parameter.
 
 Get the application for ad accounts by Zernio
 
-The workspace&#39;s application for ad accounts by Zernio (Zernio-managed ad accounts, paid from your balance), what Google&#39;s advertiser verification still asks for on its Google accounts, and the billing address to suggest as the registered address.  - &#x60;enrollment&#x60;: null until the workspace applies (&#x60;POST /v1/ads/managed/enrollment&#x60;). - &#x60;googleVerifications&#x60;: one entry per Google ad account by Zernio. &#x60;display: documents_needed&#x60; lists the documents to upload (&#x60;needs&#x60;) before &#x60;deadline&#x60;; upload them with &#x60;POST /v1/ads/managed/enrollment/document&#x60;, then attach them with &#x60;PATCH /v1/ads/managed/enrollment&#x60;.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and a role that manages the workspace&#39;s billing. 
+The workspace&#39;s application for ad accounts by Zernio (Zernio-managed ad accounts, paid from your balance), what Google&#39;s advertiser verification still asks for on its Google accounts, and the billing address to suggest as the registered address.  - &#x60;enrollment&#x60;: null until the workspace applies (&#x60;POST /v1/ads/managed/enrollment&#x60;). - &#x60;googleVerifications&#x60;: one entry per Google ad account by Zernio. &#x60;display: documents_needed&#x60; lists the documents to upload (&#x60;needs&#x60;) before &#x60;deadline&#x60;; upload them with &#x60;POST /v1/ads/managed/enrollment/document&#x60;, then attach them with &#x60;PATCH /v1/ads/managed/enrollment&#x60;. &#x60;display: verify_with_google&#x60;: once Zernio shares Google&#39;s verification link (usually for an individual), verify at &#x60;link&#x60; before &#x60;deadline&#x60;.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and the workspace&#39;s owner, an admin or a billing admin. 
 
 ### Example
 
@@ -7459,7 +7619,7 @@ ApiResponse<[**GetManagedAdsEnrollment200Response**](GetManagedAdsEnrollment200R
 |-------------|-------------|------------------|
 | **200** | The application and the verification follow-ups |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | A profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;ads&#x60; resource group, or a role that does not manage the workspace&#39;s billing (&#x60;workspace_billing_forbidden&#x60;). |  -  |
+| **403** | A profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;ads&#x60; resource group, or a role other than owner, admin or billing admin (&#x60;workspace_billing_forbidden&#x60;). |  -  |
 | **404** | Resource not found |  -  |
 
 
@@ -11474,7 +11634,7 @@ public class Example {
 | **200** | The reviews |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | A profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;ads&#x60; resource group, or a role that does not manage the workspace&#39;s billing (&#x60;workspace_billing_forbidden&#x60;). |  -  |
+| **403** | A profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;ads&#x60; resource group, or a role other than owner, admin or billing admin (&#x60;workspace_billing_forbidden&#x60;). |  -  |
 | **404** | Resource not found |  -  |
 
 ## listManagedAdReviewsWithHttpInfo
@@ -11551,7 +11711,7 @@ ApiResponse<[**ListManagedAdReviews200Response**](ListManagedAdReviews200Respons
 | **200** | The reviews |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | A profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;ads&#x60; resource group, or a role that does not manage the workspace&#39;s billing (&#x60;workspace_billing_forbidden&#x60;). |  -  |
+| **403** | A profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;ads&#x60; resource group, or a role other than owner, admin or billing admin (&#x60;workspace_billing_forbidden&#x60;). |  -  |
 | **404** | Resource not found |  -  |
 
 
@@ -12387,7 +12547,7 @@ ApiResponse<[**ListValueRuleSets200Response**](ListValueRuleSets200Response.md)>
 
 Pause an ad account by Zernio
 
-Pauses a whole ad account by Zernio: every running campaign stops now and comes back on when you resume it (&#x60;POST /v1/ads/accounts/{accountId}/resume&#x60;). A paused account spends nothing.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;accountId&#x60;: not an ad account by Zernio. - 409 &#x60;invalid_resource_state&#x60;: the account is not delivering or budget-paused.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace. Needs the Ads add-on. 
+Pauses a whole ad account by Zernio: every running campaign stops now and comes back on when you resume it (&#x60;POST /v1/ads/accounts/{accountId}/resume&#x60;). A paused account spends nothing.  Works on an account that is running or paused for its budget (&#x60;canPause&#x60;); an account you already paused is returned as it stands.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;accountId&#x60;: not an ad account by Zernio. - 409 &#x60;invalid_resource_state&#x60;: the account is neither running nor paused for its budget (still opening, paused by Zernio after a policy check, suspended, closing or closed). The message says which.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace. Needs the Ads add-on. 
 
 ### Example
 
@@ -12462,7 +12622,7 @@ public class Example {
 
 Pause an ad account by Zernio
 
-Pauses a whole ad account by Zernio: every running campaign stops now and comes back on when you resume it (&#x60;POST /v1/ads/accounts/{accountId}/resume&#x60;). A paused account spends nothing.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;accountId&#x60;: not an ad account by Zernio. - 409 &#x60;invalid_resource_state&#x60;: the account is not delivering or budget-paused.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace. Needs the Ads add-on. 
+Pauses a whole ad account by Zernio: every running campaign stops now and comes back on when you resume it (&#x60;POST /v1/ads/accounts/{accountId}/resume&#x60;). A paused account spends nothing.  Works on an account that is running or paused for its budget (&#x60;canPause&#x60;); an account you already paused is returned as it stands.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;accountId&#x60;: not an ad account by Zernio. - 409 &#x60;invalid_resource_state&#x60;: the account is neither running nor paused for its budget (still opening, paused by Zernio after a policy check, suspended, closing or closed). The message says which.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace. Needs the Ads add-on. 
 
 ### Example
 
@@ -12760,7 +12920,7 @@ public class Example {
 | **200** | The review after the check |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | A profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;ads&#x60; resource group, or a role that does not manage the workspace&#39;s billing (&#x60;workspace_billing_forbidden&#x60;). |  -  |
+| **403** | A profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;ads&#x60; resource group, or a role other than owner, admin or billing admin (&#x60;workspace_billing_forbidden&#x60;). |  -  |
 | **404** | Resource not found |  -  |
 | **409** | Code &#x60;invalid_resource_state&#x60;: the ad is not paused by Zernio, or it already passed its recheck. |  -  |
 | **429** | Code &#x60;rate_limited&#x60;: checked less than 15 minutes ago, or kept paused today. |  -  |
@@ -12839,7 +12999,7 @@ ApiResponse<[**RecheckManagedAdReview200Response**](RecheckManagedAdReview200Res
 | **200** | The review after the check |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | A profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;ads&#x60; resource group, or a role that does not manage the workspace&#39;s billing (&#x60;workspace_billing_forbidden&#x60;). |  -  |
+| **403** | A profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;ads&#x60; resource group, or a role other than owner, admin or billing admin (&#x60;workspace_billing_forbidden&#x60;). |  -  |
 | **404** | Resource not found |  -  |
 | **409** | Code &#x60;invalid_resource_state&#x60;: the ad is not paused by Zernio, or it already passed its recheck. |  -  |
 | **429** | Code &#x60;rate_limited&#x60;: checked less than 15 minutes ago, or kept paused today. |  -  |
@@ -14547,7 +14707,7 @@ ApiResponse<[**UpdateManagedAdsEnrollment200Response**](UpdateManagedAdsEnrollme
 
 Resume an ad account by Zernio
 
-Ends your pause of an ad account by Zernio: its campaigns switch back on within about 30 minutes, once the balance allows.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;accountId&#x60;: not an ad account by Zernio. - 409 &#x60;invalid_resource_state&#x60;: the account is not paused by you.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace. Needs the Ads add-on. 
+Ends your pause of an ad account by Zernio (&#x60;canResume&#x60;): the campaigns that were running when you paused it switch back on within about 30 minutes, once the balance allows. An account that is running or paused for its budget (balance or spend limit) is returned as it stands.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;accountId&#x60;: not an ad account by Zernio. - 409 &#x60;invalid_resource_state&#x60;: the account is not paused by you and not running (still opening, paused by Zernio after a policy check, suspended, closing or closed). The message says which.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace. Needs the Ads add-on. 
 
 ### Example
 
@@ -14622,7 +14782,7 @@ public class Example {
 
 Resume an ad account by Zernio
 
-Ends your pause of an ad account by Zernio: its campaigns switch back on within about 30 minutes, once the balance allows.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;accountId&#x60;: not an ad account by Zernio. - 409 &#x60;invalid_resource_state&#x60;: the account is not paused by you.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace. Needs the Ads add-on. 
+Ends your pause of an ad account by Zernio (&#x60;canResume&#x60;): the campaigns that were running when you paused it switch back on within about 30 minutes, once the balance allows. An account that is running or paused for its budget (balance or spend limit) is returned as it stands.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;accountId&#x60;: not an ad account by Zernio. - 409 &#x60;invalid_resource_state&#x60;: the account is not paused by you and not running (still opening, paused by Zernio after a policy check, suspended, closing or closed). The message says which.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace. Needs the Ads add-on. 
 
 ### Example
 
@@ -14871,7 +15031,7 @@ ApiResponse<[**RevokeAdAccountUserInvitation200Response**](RevokeAdAccountUserIn
 
 Set the monthly cap of an ad account by Zernio
 
-Sets, or removes with null, your own monthly spend cap on an ad account by Zernio, in USD cents. Zernio pauses the account before it passes the cap and switches it back on on the 1st of the month, or once the cap is raised.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;accountId&#x60;: not an ad account by Zernio. - 409 &#x60;invalid_resource_state&#x60;: the account is closed.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+Sets, or removes with null, your own monthly spend cap on an ad account by Zernio, in USD cents. The month is the calendar month in the account&#39;s time zone.  Zernio pauses the account before it passes the cap (&#x60;GET /v1/ads/budget&#x60; shows &#x60;pause.reason: monthly_limit&#x60;) and switches it back on on the 1st of the month, once the cap is removed, or once it is raised so this month&#39;s spend sits more than 10% below it.  Spend the network reports late can still land a little over it.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;accountId&#x60;: not an ad account by Zernio. - 409 &#x60;invalid_resource_state&#x60;: the account is closed.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
 
 ### Example
 
@@ -14948,7 +15108,7 @@ public class Example {
 
 Set the monthly cap of an ad account by Zernio
 
-Sets, or removes with null, your own monthly spend cap on an ad account by Zernio, in USD cents. Zernio pauses the account before it passes the cap and switches it back on on the 1st of the month, or once the cap is raised.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;accountId&#x60;: not an ad account by Zernio. - 409 &#x60;invalid_resource_state&#x60;: the account is closed.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+Sets, or removes with null, your own monthly spend cap on an ad account by Zernio, in USD cents. The month is the calendar month in the account&#39;s time zone.  Zernio pauses the account before it passes the cap (&#x60;GET /v1/ads/budget&#x60; shows &#x60;pause.reason: monthly_limit&#x60;) and switches it back on on the 1st of the month, once the cap is removed, or once it is raised so this month&#39;s spend sits more than 10% below it.  Spend the network reports late can still land a little over it.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;accountId&#x60;: not an ad account by Zernio. - 409 &#x60;invalid_resource_state&#x60;: the account is closed.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
 
 ### Example
 
@@ -15355,7 +15515,7 @@ ApiResponse<[**StartManagedMerchantCenter200Response**](StartManagedMerchantCent
 
 Stop all ad spend on an ad account by Zernio
 
-\&quot;Stop all ad spend\&quot;: pauses every running campaign of an ad account by Zernio and leaves the account open. Switch campaigns back on one by one. To pause and later resume the whole account, use &#x60;POST /v1/ads/accounts/{accountId}/pause&#x60;.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;accountId&#x60;: not an ad account by Zernio. - 409 &#x60;invalid_resource_state&#x60;: the account is not open.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace. Needs the Ads add-on. 
+\&quot;Stop all ad spend\&quot;: pauses every running campaign of an ad account by Zernio and leaves the account open. Switch campaigns back on one by one. To pause and later resume the whole account, use &#x60;POST /v1/ads/accounts/{accountId}/pause&#x60;.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;accountId&#x60;: not an ad account by Zernio. - 409 &#x60;invalid_resource_state&#x60;: the account is closed or was never created at the network.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace. Needs the Ads add-on. 
 
 ### Example
 
@@ -15422,7 +15582,7 @@ public class Example {
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | No ads access (the Ads add-on), or a restricted key without the &#x60;ads&#x60; resource group. |  -  |
 | **404** | Resource not found |  -  |
-| **409** | Code &#x60;invalid_resource_state&#x60;: the account is not open. |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: the account is closed or was never created at the network. |  -  |
 
 ## stopManagedAdAccountSpendWithHttpInfo
 
@@ -15430,7 +15590,7 @@ public class Example {
 
 Stop all ad spend on an ad account by Zernio
 
-\&quot;Stop all ad spend\&quot;: pauses every running campaign of an ad account by Zernio and leaves the account open. Switch campaigns back on one by one. To pause and later resume the whole account, use &#x60;POST /v1/ads/accounts/{accountId}/pause&#x60;.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;accountId&#x60;: not an ad account by Zernio. - 409 &#x60;invalid_resource_state&#x60;: the account is not open.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace. Needs the Ads add-on. 
+\&quot;Stop all ad spend\&quot;: pauses every running campaign of an ad account by Zernio and leaves the account open. Switch campaigns back on one by one. To pause and later resume the whole account, use &#x60;POST /v1/ads/accounts/{accountId}/pause&#x60;.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;accountId&#x60;: not an ad account by Zernio. - 409 &#x60;invalid_resource_state&#x60;: the account is closed or was never created at the network.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace. Needs the Ads add-on. 
 
 ### Example
 
@@ -15500,7 +15660,7 @@ ApiResponse<[**SetManagedAdAccountMonthlyCap200Response**](SetManagedAdAccountMo
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | No ads access (the Ads add-on), or a restricted key without the &#x60;ads&#x60; resource group. |  -  |
 | **404** | Resource not found |  -  |
-| **409** | Code &#x60;invalid_resource_state&#x60;: the account is not open. |  -  |
+| **409** | Code &#x60;invalid_resource_state&#x60;: the account is closed or was never created at the network. |  -  |
 
 
 ## updateAccountCallAssets

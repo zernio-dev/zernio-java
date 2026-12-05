@@ -7,18 +7,29 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**legalName** | **String** | The business&#39;s registered name. |  |
+|**entityType** | [**EntityTypeEnum**](#EntityTypeEnum) | Who applies: a &#x60;business&#x60;, or an &#x60;individual&#x60; (a sole trader, for example). |  [optional] |
+|**legalName** | **String** | The business&#39;s registered name, or the person&#39;s full legal name with &#x60;entityType: individual&#x60;. |  |
 |**website** | **URI** | The business&#39;s website (http or https). |  |
 |**industry** | [**IndustryEnum**](#IndustryEnum) | The business&#39;s industry. &#x60;crypto&#x60;, &#x60;gambling&#x60;, &#x60;finance&#x60;, &#x60;health&#x60;, &#x60;weight_loss&#x60;, &#x60;political&#x60;, &#x60;dating&#x60;, &#x60;adult&#x60;, &#x60;weapons&#x60; and &#x60;tobacco&#x60; are refused (400): Meta and Google restrict them. |  |
-|**vatId** | **String** | An EU VAT number (checked with VIES), or the business&#39;s tax id elsewhere. |  |
+|**vatId** | **String** | An EU VAT number (checked with VIES), or the business&#39;s tax id elsewhere. Required of a business; optional with &#x60;entityType: individual&#x60;, where an application without it waits for review. |  [optional] |
 |**country** | **String** | Two-letter country code of the business. |  |
 |**currency** | [**CurrencyEnum**](#CurrencyEnum) | Only USD for now (the default). |  [optional] |
 |**contactName** | **String** |  |  |
 |**contactEmail** | **String** | An address on the website&#39;s domain. A code to confirm it is emailed to it. |  |
 |**contactPhone** | **String** |  |  [optional] |
 |**registeredAddress** | **String** | The registered address. Defaults to the workspace&#39;s billing address. |  [optional] |
+|**registrationDocumentKey** | **String** | A business only: the &#x60;documentKey&#x60; of its company registration document, uploaded with &#x60;POST /v1/ads/managed/enrollment/document&#x60;. |  [optional] |
 |**acceptFee** | **Boolean** | Must be true: accepts the Zernio fee on media spend. |  |
 |**switchBilling** | **Boolean** | True to switch a per-seat workspace to usage-based billing in the same request. |  [optional] |
+
+
+
+## Enum: EntityTypeEnum
+
+| Name | Value |
+|---- | -----|
+| BUSINESS | &quot;business&quot; |
+| INDIVIDUAL | &quot;individual&quot; |
 
 
 

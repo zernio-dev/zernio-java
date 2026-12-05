@@ -22,6 +22,7 @@ Why the account is not delivering, with the sentence to show. Null while it may 
 | CHARGE_FAILED | &quot;charge_failed&quot; |
 | POLICY | &quot;policy&quot; |
 | PAUSED_BY_YOU | &quot;paused_by_you&quot; |
+| PAUSED_BY_API | &quot;paused_by_api&quot; |
 | SUSPENDED | &quot;suspended&quot; |
 | VERIFICATION_DEADLINE | &quot;verification_deadline&quot; |
 | VERIFICATION_FAILED | &quot;verification_failed&quot; |

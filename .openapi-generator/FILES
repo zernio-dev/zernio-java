@@ -798,6 +798,7 @@ docs/ConnectLineCredentials200ResponseWebhook.md
 docs/ConnectLineCredentialsRequest.md
 docs/ConnectMailchimpCredentials200Response.md
 docs/ConnectMailchimpCredentialsRequest.md
+docs/ConnectManagedAdAccountConversions200Response.md
 docs/ConnectManagedAdAccountPage200Response.md
 docs/ConnectManagedAdAccountPageRequest.md
 docs/ConnectOpenAIAdsCredentials200Response.md
@@ -2896,6 +2897,9 @@ docs/ManagedAdAccountStatus.md
 docs/ManagedAdReview.md
 docs/ManagedAdReviewState.md
 docs/ManagedAdsEnrollment.md
+docs/ManagedConversions.md
+docs/ManagedConversionsDestinationsInner.md
+docs/ManagedConversionsMissedEventsInner.md
 docs/ManagedMerchantCenter.md
 docs/ManagedMerchantCenterOneClick.md
 docs/ManagedMerchantCenterVerification.md
@@ -3031,6 +3035,7 @@ docs/OpenedManagedAdAccount.md
 docs/OpenedManagedAdAccountAccount.md
 docs/OpenedManagedAdAccountConversions.md
 docs/OpenedManagedAdAccountConversionsDestinationsInner.md
+docs/OpenedManagedAdAccountConversionsMissedEventsInner.md
 docs/OpenedManagedAdAccountEnrollment.md
 docs/OrderImessageSender202Response.md
 docs/OrderImessageSenderRequest.md
@@ -5394,6 +5399,7 @@ src/main/java/dev/zernio/model/ConnectLineCredentials200ResponseWebhook.java
 src/main/java/dev/zernio/model/ConnectLineCredentialsRequest.java
 src/main/java/dev/zernio/model/ConnectMailchimpCredentials200Response.java
 src/main/java/dev/zernio/model/ConnectMailchimpCredentialsRequest.java
+src/main/java/dev/zernio/model/ConnectManagedAdAccountConversions200Response.java
 src/main/java/dev/zernio/model/ConnectManagedAdAccountPage200Response.java
 src/main/java/dev/zernio/model/ConnectManagedAdAccountPageRequest.java
 src/main/java/dev/zernio/model/ConnectOpenAIAdsCredentials200Response.java
@@ -7463,6 +7469,9 @@ src/main/java/dev/zernio/model/ManagedAdAccountStatus.java
 src/main/java/dev/zernio/model/ManagedAdReview.java
 src/main/java/dev/zernio/model/ManagedAdReviewState.java
 src/main/java/dev/zernio/model/ManagedAdsEnrollment.java
+src/main/java/dev/zernio/model/ManagedConversions.java
+src/main/java/dev/zernio/model/ManagedConversionsDestinationsInner.java
+src/main/java/dev/zernio/model/ManagedConversionsMissedEventsInner.java
 src/main/java/dev/zernio/model/ManagedMerchantCenter.java
 src/main/java/dev/zernio/model/ManagedMerchantCenterOneClick.java
 src/main/java/dev/zernio/model/ManagedMerchantCenterVerification.java
@@ -7592,6 +7601,7 @@ src/main/java/dev/zernio/model/OpenedManagedAdAccount.java
 src/main/java/dev/zernio/model/OpenedManagedAdAccountAccount.java
 src/main/java/dev/zernio/model/OpenedManagedAdAccountConversions.java
 src/main/java/dev/zernio/model/OpenedManagedAdAccountConversionsDestinationsInner.java
+src/main/java/dev/zernio/model/OpenedManagedAdAccountConversionsMissedEventsInner.java
 src/main/java/dev/zernio/model/OpenedManagedAdAccountEnrollment.java
 src/main/java/dev/zernio/model/OrderImessageSender202Response.java
 src/main/java/dev/zernio/model/OrderImessageSenderRequest.java
@@ -9041,5 +9051,8 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
-src/test/java/dev/zernio/model/GetAdBudget200ResponseAdBudgetNegativeBreakdownTest.java
-src/test/java/dev/zernio/model/GetBalance200ResponseNegativeBreakdownTest.java
+src/test/java/dev/zernio/model/ConnectManagedAdAccountConversions200ResponseTest.java
+src/test/java/dev/zernio/model/ManagedConversionsDestinationsInnerTest.java
+src/test/java/dev/zernio/model/ManagedConversionsMissedEventsInnerTest.java
+src/test/java/dev/zernio/model/ManagedConversionsTest.java
+src/test/java/dev/zernio/model/OpenedManagedAdAccountConversionsMissedEventsInnerTest.java

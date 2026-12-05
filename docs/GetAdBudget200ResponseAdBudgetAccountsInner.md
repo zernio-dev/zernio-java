@@ -29,7 +29,8 @@
 |**monthlyCapCents** | **Integer** | Your own monthly cap on the account, in cents. Null when none. |  |
 |**spendMonthCents** | **Integer** | The account&#39;s media spend charged this calendar month (UTC), in cents. |  |
 |**resumedAt** | **OffsetDateTime** | When Zernio last switched the account&#39;s campaigns back on after a pause. |  |
-|**createdAt** | **OffsetDateTime** | When the account was asked for. |  [optional] |
+|**createdAt** | **OffsetDateTime** | When the account was asked for. |  |
+|**conversions** | [**ManagedConversions**](ManagedConversions.md) |  |  |
 
 
 

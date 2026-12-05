@@ -10,10 +10,11 @@ The workspace's application for ad accounts by Zernio (Zernio-managed ad account
 |------------ | ------------- | ------------- | -------------|
 |**id** | **String** |  |  |
 |**status** | [**StatusEnum**](#StatusEnum) | &#x60;awaiting_email_verification&#x60; until the code emailed to &#x60;contactEmail&#x60; is confirmed (&#x60;POST /v1/ads/managed/enrollment/verify-email&#x60;). Then &#x60;approved&#x60; when the checks passed, or &#x60;pending&#x60; while Zernio reviews it. &#x60;rejected&#x60; gives &#x60;decisionReason&#x60;. |  |
+|**entityType** | [**EntityTypeEnum**](#EntityTypeEnum) | Who applied: a business, or a person (a sole trader, for example). |  |
 |**legalName** | **String** |  |  |
 |**website** | **String** |  |  |
 |**industry** | **String** | One of the industry ids &#x60;POST /v1/ads/managed/enrollment&#x60; accepts. |  |
-|**vatId** | **String** | The tax id applied with: an EU VAT number, or the business&#39;s tax id elsewhere. |  |
+|**vatId** | **String** | The tax id applied with: an EU VAT number, or the business&#39;s tax id elsewhere. An empty string when an individual applied without one. |  |
 |**country** | **String** | Two-letter country code. |  |
 |**currency** | **String** | Always &#x60;USD&#x60; for now. |  |
 |**contactName** | **String** |  |  |
@@ -41,6 +42,15 @@ The workspace's application for ad accounts by Zernio (Zernio-managed ad account
 | PENDING | &quot;pending&quot; |
 | APPROVED | &quot;approved&quot; |
 | REJECTED | &quot;rejected&quot; |
+
+
+
+## Enum: EntityTypeEnum
+
+| Name | Value |
+|---- | -----|
+| BUSINESS | &quot;business&quot; |
+| INDIVIDUAL | &quot;individual&quot; |
 
 
 
