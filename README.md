@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261205.4842
+- API version: 1.20261205.10707
 
-- Build date: 2026-12-05T01:07:43.615201915Z[Etc/UTC]
+- Build date: 2026-12-05T01:27:07.207996053Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -62,7 +62,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.20261205.4842</version>
+  <version>1.20261205.10707</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -72,7 +72,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.20261205.4842"
+compile "dev.zernio:zernio-sdk:1.20261205.10707"
 ```
 
 ### Others
@@ -85,7 +85,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.20261205.4842.jar`
+- `target/zernio-sdk-1.20261205.10707.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -4684,6 +4684,7 @@ Class | Method | HTTP request | Description
  - [GetAdBudget200ResponseAdBudgetAccountsInner](docs/GetAdBudget200ResponseAdBudgetAccountsInner.md)
  - [GetAdBudget200ResponseAdBudgetAccountsInnerAllOfPause](docs/GetAdBudget200ResponseAdBudgetAccountsInnerAllOfPause.md)
  - [GetAdBudget200ResponseAdBudgetEnrollment](docs/GetAdBudget200ResponseAdBudgetEnrollment.md)
+ - [GetAdBudget200ResponseAdBudgetNegativeBreakdown](docs/GetAdBudget200ResponseAdBudgetNegativeBreakdown.md)
  - [GetAdCampaignDetails200Response](docs/GetAdCampaignDetails200Response.md)
  - [GetAdCatalogBatch200Response](docs/GetAdCatalogBatch200Response.md)
  - [GetAdCatalogBatch200ResponseBatch](docs/GetAdCatalogBatch200ResponseBatch.md)
@@ -4759,6 +4760,7 @@ Class | Method | HTTP request | Description
  - [GetAutomationTestSample200ResponseSample](docs/GetAutomationTestSample200ResponseSample.md)
  - [GetBalance200Response](docs/GetBalance200Response.md)
  - [GetBalance200ResponseHeld](docs/GetBalance200ResponseHeld.md)
+ - [GetBalance200ResponseNegativeBreakdown](docs/GetBalance200ResponseNegativeBreakdown.md)
  - [GetBalance200ResponsePayoutLocksInner](docs/GetBalance200ResponsePayoutLocksInner.md)
  - [GetBalance200ResponsePendingReleasesInner](docs/GetBalance200ResponsePendingReleasesInner.md)
  - [GetBalance200ResponseRecentCreditRechargesInner](docs/GetBalance200ResponseRecentCreditRechargesInner.md)

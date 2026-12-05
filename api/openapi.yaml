@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261205.4842
+  version: 1.20261205.10707
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -113153,21 +113153,21 @@ components:
       - variantTitle
     TreasuryTopup:
       example:
-        chargedCents: 1
+        chargedCents: 7
         feeCents: 1
         succeededAt: 2000-01-23T04:56:07.000+00:00
         method: card
         purpose: balance
-        netCents: 7
+        netCents: 4
         hasInvoice: true
-        taxCents: 1
+        taxCents: 6
         payoutBatch:
           campaignId: campaignId
           id: id
-        bonusCents: 1
+        bonusCents: 5
         createdAt: 2000-01-23T04:56:07.000+00:00
-        amountCents: 7
-        stripeFeeCents: 6
+        amountCents: 1
+        stripeFeeCents: 1
         id: id
         feeCoveredByZernio: true
         status: pending
@@ -167421,14 +167421,35 @@ components:
           type: array
         pagination:
           $ref: "#/components/schemas/listLedgerEntries_200_response_pagination"
+    getBalance_200_response_negativeBreakdown:
+      description: "Only while availableCents is below zero (absent otherwise): what\
+        \ made it negative. Counts the latest charges back to when the balance was\
+        \ last at or above $0; a payment into the balance pays the oldest charges\
+        \ first. The two parts add up to minus availableCents."
+      example:
+        otherUsageCents: 1
+        adSpendCents: 6
+      properties:
+        adSpendCents:
+          description: "Spend of ad accounts by Zernio and its fee, in USD cents,\
+            \ including spend the ad network reported after your ads paused."
+          type: integer
+        otherUsageCents:
+          description: "Everything else, in USD cents: pay-per-use such as X API,\
+            \ SMS, calls and phone numbers, and any refunded or disputed payment into\
+            \ the balance."
+          type: integer
+      required:
+      - adSpendCents
+      - otherUsageCents
     getBalance_200_response_held:
       description: "Balance billing only (absent otherwise). First months set aside\
         \ from availableCents for phone numbers under review (KYC). Billed when the\
         \ number activates, returned if it is declined. Not part of availableCents\
         \ or spendableCents."
       example:
-        count: 2
-        cents: 5
+        count: 9
+        cents: 7
       properties:
         cents:
           description: "Total held, in USD cents."
@@ -167441,7 +167462,7 @@ components:
       - count
     getBalance_200_response_payoutLocks_inner:
       example:
-        amountCents: 9
+        amountCents: 2
         chargedAt: 2000-01-23T04:56:07.000+00:00
         topupId: topupId
         unlocksAt: 2000-01-23T04:56:07.000+00:00
@@ -167464,7 +167485,7 @@ components:
       - unlocksAt
     getBalance_200_response_pendingReleases_inner:
       example:
-        amountCents: 2
+        amountCents: 7
         topupId: topupId
         availableAt: 2000-01-23T04:56:07.000+00:00
       properties:
@@ -167483,7 +167504,7 @@ components:
     getBalance_200_response_recentCreditRecharges_inner:
       example:
         createdAt: 2000-01-23T04:56:07.000+00:00
-        amountCents: 4
+        amountCents: 9
         id: id
       properties:
         id:
@@ -167502,76 +167523,79 @@ components:
       example:
         availableCents: 0
         held:
-          count: 2
-          cents: 5
+          count: 9
+          cents: 7
         recentTopups:
-        - chargedCents: 1
+        - chargedCents: 7
           feeCents: 1
           succeededAt: 2000-01-23T04:56:07.000+00:00
           method: card
           purpose: balance
-          netCents: 7
+          netCents: 4
           hasInvoice: true
-          taxCents: 1
+          taxCents: 6
           payoutBatch:
             campaignId: campaignId
             id: id
-          bonusCents: 1
+          bonusCents: 5
           createdAt: 2000-01-23T04:56:07.000+00:00
-          amountCents: 7
-          stripeFeeCents: 6
+          amountCents: 1
+          stripeFeeCents: 1
           id: id
           feeCoveredByZernio: true
           status: pending
-        - chargedCents: 1
+        - chargedCents: 7
           feeCents: 1
           succeededAt: 2000-01-23T04:56:07.000+00:00
           method: card
           purpose: balance
-          netCents: 7
+          netCents: 4
           hasInvoice: true
-          taxCents: 1
+          taxCents: 6
           payoutBatch:
             campaignId: campaignId
             id: id
-          bonusCents: 1
+          bonusCents: 5
           createdAt: 2000-01-23T04:56:07.000+00:00
-          amountCents: 7
-          stripeFeeCents: 6
+          amountCents: 1
+          stripeFeeCents: 1
           id: id
           feeCoveredByZernio: true
           status: pending
-        spendableCents: 6
+        spendableCents: 5
         payoutLocks:
-        - amountCents: 9
+        - amountCents: 2
           chargedAt: 2000-01-23T04:56:07.000+00:00
           topupId: topupId
           unlocksAt: 2000-01-23T04:56:07.000+00:00
-        - amountCents: 9
+        - amountCents: 2
           chargedAt: 2000-01-23T04:56:07.000+00:00
           topupId: topupId
           unlocksAt: 2000-01-23T04:56:07.000+00:00
-        bonusCents: 5
-        pendingTopupCents: 4
+        bonusCents: 2
+        pendingTopupCents: 1
         balanceBilling: true
         pendingReleases:
-        - amountCents: 2
+        - amountCents: 7
           topupId: topupId
           availableAt: 2000-01-23T04:56:07.000+00:00
-        - amountCents: 2
+        - amountCents: 7
           topupId: topupId
           availableAt: 2000-01-23T04:56:07.000+00:00
         recentCreditRecharges:
         - createdAt: 2000-01-23T04:56:07.000+00:00
-          amountCents: 4
+          amountCents: 9
           id: id
         - createdAt: 2000-01-23T04:56:07.000+00:00
-          amountCents: 4
+          amountCents: 9
           id: id
-        promoCents: 1
-        payoutLockedCents: 7
+        promoCents: 5
+        payoutLockedCents: 3
         currency: usd
-        pendingCents: 3
+        pendingCents: 4
+        negativeBreakdown:
+          otherUsageCents: 1
+          adSpendCents: 6
       properties:
         availableCents:
           description: "Your balance. It goes negative after a dispute or refund of\
@@ -167579,6 +167603,8 @@ components:
             \ zero. The next funds you add cover it. New payout batches are refused\
             \ while it is negative."
           type: integer
+        negativeBreakdown:
+          $ref: "#/components/schemas/getBalance_200_response_negativeBreakdown"
         balanceBilling:
           description: "True when the account pays pay-per-use from this prepaid balance\
             \ (new signups). Absent otherwise: that pay-per-use is on the monthly\
@@ -167684,39 +167710,39 @@ components:
     listTopups_200_response:
       example:
         topups:
-        - chargedCents: 1
+        - chargedCents: 7
           feeCents: 1
           succeededAt: 2000-01-23T04:56:07.000+00:00
           method: card
           purpose: balance
-          netCents: 7
+          netCents: 4
           hasInvoice: true
-          taxCents: 1
+          taxCents: 6
           payoutBatch:
             campaignId: campaignId
             id: id
-          bonusCents: 1
+          bonusCents: 5
           createdAt: 2000-01-23T04:56:07.000+00:00
-          amountCents: 7
-          stripeFeeCents: 6
+          amountCents: 1
+          stripeFeeCents: 1
           id: id
           feeCoveredByZernio: true
           status: pending
-        - chargedCents: 1
+        - chargedCents: 7
           feeCents: 1
           succeededAt: 2000-01-23T04:56:07.000+00:00
           method: card
           purpose: balance
-          netCents: 7
+          netCents: 4
           hasInvoice: true
-          taxCents: 1
+          taxCents: 6
           payoutBatch:
             campaignId: campaignId
             id: id
-          bonusCents: 1
+          bonusCents: 5
           createdAt: 2000-01-23T04:56:07.000+00:00
-          amountCents: 7
-          stripeFeeCents: 6
+          amountCents: 1
+          stripeFeeCents: 1
           id: id
           feeCoveredByZernio: true
           status: pending
@@ -235606,6 +235632,26 @@ components:
       required:
       - passed
       - review
+    getAdBudget_200_response_adBudget_negativeBreakdown:
+      description: "Only while owedCents is above 0 (absent otherwise): how much of\
+        \ what is owed is ad spend and how much other usage. Counts the latest charges\
+        \ back to when the balance was last at or above $0. The two parts add up to\
+        \ owedCents."
+      example:
+        otherUsageCents: 5
+        adSpendCents: 1
+      properties:
+        adSpendCents:
+          description: "Spend of ad accounts by Zernio and its fee, including spend\
+            \ the ad network reported after your ads paused."
+          type: integer
+        otherUsageCents:
+          description: "Everything else: pay-per-use such as X API, SMS, calls and\
+            \ phone numbers, and any refunded or disputed payment into the balance."
+          type: integer
+      required:
+      - adSpendCents
+      - otherUsageCents
     getAdBudget_200_response_adBudget_enrollment:
       description: The application. Null before applying.
       example:
@@ -235715,12 +235761,12 @@ components:
         closesUnusedAt: 2000-01-23T04:56:07.000+00:00
         platformStatus: platformStatus
         message: message
-        spendMonthCents: 2
+        spendMonthCents: 7
         platform: metaads
         pause:
           reason: budget
           message: message
-        monthlyCapCents: 3
+        monthlyCapCents: 4
         accountId: accountId
         createdAt: 2000-01-23T04:56:07.000+00:00
         canResume: true
@@ -235737,17 +235783,17 @@ components:
     getAdBudget_200_response_adBudget:
       example:
         owedExplanation: owedExplanation
-        feeMonthCents: 7
-        feeTodayCents: 5
-        runwayDays: 9
-        spendMonthCents: 2
-        spendTodayCents: 5
+        feeMonthCents: 3
+        feeTodayCents: 7
+        runwayDays: 2
+        spendMonthCents: 9
+        spendTodayCents: 2
         enrollment:
           legalName: legalName
           reason: reason
           feeAcceptedAt: 2000-01-23T04:56:07.000+00:00
           status: pending
-        feeBps: 1
+        feeBps: 5
         owedCents: 6
         balanceCents: 0
         currency: currency
@@ -235759,12 +235805,12 @@ components:
           closesUnusedAt: 2000-01-23T04:56:07.000+00:00
           platformStatus: platformStatus
           message: message
-          spendMonthCents: 2
+          spendMonthCents: 7
           platform: metaads
           pause:
             reason: budget
             message: message
-          monthlyCapCents: 3
+          monthlyCapCents: 4
           accountId: accountId
           createdAt: 2000-01-23T04:56:07.000+00:00
           canResume: true
@@ -235784,12 +235830,12 @@ components:
           closesUnusedAt: 2000-01-23T04:56:07.000+00:00
           platformStatus: platformStatus
           message: message
-          spendMonthCents: 2
+          spendMonthCents: 7
           platform: metaads
           pause:
             reason: budget
             message: message
-          monthlyCapCents: 3
+          monthlyCapCents: 4
           accountId: accountId
           createdAt: 2000-01-23T04:56:07.000+00:00
           canResume: true
@@ -235804,6 +235850,9 @@ components:
           platformAdAccountId: platformAdAccountId
           status: requested
         lowBalance: low
+        negativeBreakdown:
+          otherUsageCents: 5
+          adSpendCents: 1
       properties:
         state:
           description: "`not_enrolled` before applying, `in_review` while the application\
@@ -235833,6 +235882,8 @@ components:
           description: The sentence to show while something is owed.
           nullable: true
           type: string
+        negativeBreakdown:
+          $ref: "#/components/schemas/getAdBudget_200_response_adBudget_negativeBreakdown"
         feeBps:
           description: "The Zernio fee on media spend, in basis points (500 = 5%)."
           type: integer
@@ -235882,17 +235933,17 @@ components:
       example:
         adBudget:
           owedExplanation: owedExplanation
-          feeMonthCents: 7
-          feeTodayCents: 5
-          runwayDays: 9
-          spendMonthCents: 2
-          spendTodayCents: 5
+          feeMonthCents: 3
+          feeTodayCents: 7
+          runwayDays: 2
+          spendMonthCents: 9
+          spendTodayCents: 2
           enrollment:
             legalName: legalName
             reason: reason
             feeAcceptedAt: 2000-01-23T04:56:07.000+00:00
             status: pending
-          feeBps: 1
+          feeBps: 5
           owedCents: 6
           balanceCents: 0
           currency: currency
@@ -235904,12 +235955,12 @@ components:
             closesUnusedAt: 2000-01-23T04:56:07.000+00:00
             platformStatus: platformStatus
             message: message
-            spendMonthCents: 2
+            spendMonthCents: 7
             platform: metaads
             pause:
               reason: budget
               message: message
-            monthlyCapCents: 3
+            monthlyCapCents: 4
             accountId: accountId
             createdAt: 2000-01-23T04:56:07.000+00:00
             canResume: true
@@ -235929,12 +235980,12 @@ components:
             closesUnusedAt: 2000-01-23T04:56:07.000+00:00
             platformStatus: platformStatus
             message: message
-            spendMonthCents: 2
+            spendMonthCents: 7
             platform: metaads
             pause:
               reason: budget
               message: message
-            monthlyCapCents: 3
+            monthlyCapCents: 4
             accountId: accountId
             createdAt: 2000-01-23T04:56:07.000+00:00
             canResume: true
@@ -235949,6 +236000,9 @@ components:
             platformAdAccountId: platformAdAccountId
             status: requested
           lowBalance: low
+          negativeBreakdown:
+            otherUsageCents: 5
+            adSpendCents: 1
       properties:
         adBudget:
           $ref: "#/components/schemas/getAdBudget_200_response_adBudget"

@@ -1634,6 +1634,7 @@ docs/GetAdBudget200ResponseAdBudget.md
 docs/GetAdBudget200ResponseAdBudgetAccountsInner.md
 docs/GetAdBudget200ResponseAdBudgetAccountsInnerAllOfPause.md
 docs/GetAdBudget200ResponseAdBudgetEnrollment.md
+docs/GetAdBudget200ResponseAdBudgetNegativeBreakdown.md
 docs/GetAdCampaignDetails200Response.md
 docs/GetAdCatalogBatch200Response.md
 docs/GetAdCatalogBatch200ResponseBatch.md
@@ -1709,6 +1710,7 @@ docs/GetAutomationTestSample200Response.md
 docs/GetAutomationTestSample200ResponseSample.md
 docs/GetBalance200Response.md
 docs/GetBalance200ResponseHeld.md
+docs/GetBalance200ResponseNegativeBreakdown.md
 docs/GetBalance200ResponsePayoutLocksInner.md
 docs/GetBalance200ResponsePendingReleasesInner.md
 docs/GetBalance200ResponseRecentCreditRechargesInner.md
@@ -6215,6 +6217,7 @@ src/main/java/dev/zernio/model/GetAdBudget200ResponseAdBudget.java
 src/main/java/dev/zernio/model/GetAdBudget200ResponseAdBudgetAccountsInner.java
 src/main/java/dev/zernio/model/GetAdBudget200ResponseAdBudgetAccountsInnerAllOfPause.java
 src/main/java/dev/zernio/model/GetAdBudget200ResponseAdBudgetEnrollment.java
+src/main/java/dev/zernio/model/GetAdBudget200ResponseAdBudgetNegativeBreakdown.java
 src/main/java/dev/zernio/model/GetAdCampaignDetails200Response.java
 src/main/java/dev/zernio/model/GetAdCatalogBatch200Response.java
 src/main/java/dev/zernio/model/GetAdCatalogBatch200ResponseBatch.java
@@ -6290,6 +6293,7 @@ src/main/java/dev/zernio/model/GetAutomationTestSample200Response.java
 src/main/java/dev/zernio/model/GetAutomationTestSample200ResponseSample.java
 src/main/java/dev/zernio/model/GetBalance200Response.java
 src/main/java/dev/zernio/model/GetBalance200ResponseHeld.java
+src/main/java/dev/zernio/model/GetBalance200ResponseNegativeBreakdown.java
 src/main/java/dev/zernio/model/GetBalance200ResponsePayoutLocksInner.java
 src/main/java/dev/zernio/model/GetBalance200ResponsePendingReleasesInner.java
 src/main/java/dev/zernio/model/GetBalance200ResponseRecentCreditRechargesInner.java
@@ -9037,3 +9041,5 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/GetAdBudget200ResponseAdBudgetNegativeBreakdownTest.java
+src/test/java/dev/zernio/model/GetBalance200ResponseNegativeBreakdownTest.java

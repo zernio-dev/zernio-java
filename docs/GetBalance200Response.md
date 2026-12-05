@@ -8,6 +8,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**availableCents** | **Integer** | Your balance. It goes negative after a dispute or refund of funds already spent, or when pay-per-use already in flight lands past zero. The next funds you add cover it. New payout batches are refused while it is negative. |  [optional] |
+|**negativeBreakdown** | [**GetBalance200ResponseNegativeBreakdown**](GetBalance200ResponseNegativeBreakdown.md) |  |  [optional] |
 |**balanceBilling** | **Boolean** | True when the account pays pay-per-use from this prepaid balance (new signups). Absent otherwise: that pay-per-use is on the monthly invoice. |  [optional] |
 |**spendableCents** | **Integer** | Balance billing only (absent otherwise). What pay-per-use can still spend: availableCents plus promoCents plus bonusCents, minus usage not yet posted. At 0 or below, new pay-per-use answers 402 &#x60;insufficient_balance&#x60;. |  [optional] |
 |**promoCents** | **Integer** | Balance billing only (absent otherwise). Promotional and support credit Zernio added to your balance. Pay-per-use spends it before availableCents. It is never paid out to payees and is not part of availableCents. |  [optional] |

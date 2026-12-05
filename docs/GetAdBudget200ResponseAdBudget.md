@@ -12,6 +12,7 @@
 |**balanceCents** | **Integer** | The balance available, in cents. Negative while something is owed. |  |
 |**owedCents** | **Integer** | What the balance is below zero (usually ad spend reported late); the next top-up pays it first. 0 when nothing is owed. |  |
 |**owedExplanation** | **String** | The sentence to show while something is owed. |  |
+|**negativeBreakdown** | [**GetAdBudget200ResponseAdBudgetNegativeBreakdown**](GetAdBudget200ResponseAdBudgetNegativeBreakdown.md) |  |  [optional] |
 |**feeBps** | **Integer** | The Zernio fee on media spend, in basis points (500 &#x3D; 5%). |  |
 |**spendTodayCents** | **Integer** |  |  |
 |**feeTodayCents** | **Integer** |  |  |
