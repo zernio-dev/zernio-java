@@ -8,7 +8,7 @@ The application. Null before applying.
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**status** | [**StatusEnum**](#StatusEnum) |  |  [optional] |
+|**status** | [**StatusEnum**](#StatusEnum) | &#x60;awaiting_email_verification&#x60; until the code emailed to the contact email is confirmed, as &#x60;GET /v1/ads/managed/enrollment&#x60; says. |  [optional] |
 |**reason** | **String** |  |  [optional] |
 |**legalName** | **String** |  |  [optional] |
 |**feeAcceptedAt** | **OffsetDateTime** |  |  [optional] |
@@ -20,6 +20,7 @@ The application. Null before applying.
 
 | Name | Value |
 |---- | -----|
+| AWAITING_EMAIL_VERIFICATION | &quot;awaiting_email_verification&quot; |
 | PENDING | &quot;pending&quot; |
 | APPROVED | &quot;approved&quot; |
 | REJECTED | &quot;rejected&quot; |

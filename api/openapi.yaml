@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261205.175053
+  version: 1.20261205.180812
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -236893,10 +236893,13 @@ components:
         reason: reason
         review: automatic
         feeAcceptedAt: 2000-01-23T04:56:07.000+00:00
-        status: pending
+        status: awaiting_email_verification
       properties:
         status:
+          description: "`awaiting_email_verification` until the code emailed to the\
+            \ contact email is confirmed, as `GET /v1/ads/managed/enrollment` says."
           enum:
+          - awaiting_email_verification
           - pending
           - approved
           - rejected
@@ -237046,7 +237049,7 @@ components:
           reason: reason
           review: automatic
           feeAcceptedAt: 2000-01-23T04:56:07.000+00:00
-          status: pending
+          status: awaiting_email_verification
         feeBps: 5
         owedCents: 6
         balanceCents: 0
@@ -237216,7 +237219,7 @@ components:
             reason: reason
             review: automatic
             feeAcceptedAt: 2000-01-23T04:56:07.000+00:00
-            status: pending
+            status: awaiting_email_verification
           feeBps: 5
           owedCents: 6
           balanceCents: 0

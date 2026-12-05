@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261205.175053"
+  version: "1.20261205.180812"
   description: |
     API reference for Zernio. Authenticate with a Bearer API key, or with an
     OAuth 2.1 access token when your app acts on another Zernio user's workspace
@@ -112906,7 +112906,7 @@ paths:
                         type: [object, "null"]
                         description: 'The application. Null before applying.'
                         properties:
-                          status: { type: string, enum: [pending, approved, rejected] }
+                          status: { type: string, enum: [awaiting_email_verification, pending, approved, rejected], description: '`awaiting_email_verification` until the code emailed to the contact email is confirmed, as `GET /v1/ads/managed/enrollment` says.' }
                           reason: { type: [string, "null"] }
                           legalName: { type: string }
                           feeAcceptedAt: { type: string, format: date-time }
