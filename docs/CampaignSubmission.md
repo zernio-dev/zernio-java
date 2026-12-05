@@ -35,6 +35,7 @@
 |**lastAccruedViews** | **Integer** |  |  |
 |**accruedCents** | **Integer** |  |  |
 |**approvedCents** | **Integer** |  |  |
+|**viewBonusCents** | **Integer** | The part of &#x60;accruedCents&#x60; that view bonus tiers paid (see &#x60;viewBonuses&#x60; on per-post economics). |  |
 |**authenticityScore** | **Integer** |  |  |
 |**authenticityConfidence** | **BigDecimal** |  |  |
 |**flags** | [**List&lt;CampaignSubmissionFlag&gt;**](CampaignSubmissionFlag.md) |  |  |

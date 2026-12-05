@@ -78,6 +78,7 @@
 | TABOOLAADS | &quot;taboolaads&quot; |
 | OUTBRAINADS | &quot;outbrainads&quot; |
 | CRITEOADS | &quot;criteoads&quot; |
+| SPOTIFYADS | &quot;spotifyads&quot; |
 | KLAVIYO | &quot;klaviyo&quot; |
 | ATTENTIVE | &quot;attentive&quot; |
 | MAILCHIMP | &quot;mailchimp&quot; |

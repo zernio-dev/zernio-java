@@ -9,7 +9,9 @@
 |------------ | ------------- | ------------- | -------------|
 |**type** | [**TypeEnum**](#TypeEnum) |  |  |
 |**perApprovedPostCents** | **Integer** |  |  |
-|**maxPostsPerParticipant** | **Integer** |  |  [optional] |
+|**maxPostsPerParticipant** | **Integer** | The most posts per participant that earn &#x60;perApprovedPostCents&#x60;. Posts past it can still be approved: they earn no base pay, but still earn view bonuses. |  [optional] |
+|**maxPostsPeriod** | [**MaxPostsPeriodEnum**](#MaxPostsPeriodEnum) | What &#x60;maxPostsPerParticipant&#x60; counts over. &#x60;campaign&#x60; (the default when left out) counts every approved post of the participant.  &#x60;week&#x60; counts approved posts published in the same Monday-to-Sunday UTC week, by publish time (submission time when the platform reports none). It needs &#x60;maxPostsPerParticipant&#x60;.  |  [optional] |
+|**viewBonuses** | [**CreatorCampaignViewBonuses**](CreatorCampaignViewBonuses.md) |  |  [optional] |
 |**budgetCents** | **Integer** |  |  |
 
 
@@ -19,6 +21,15 @@
 | Name | Value |
 |---- | -----|
 | PER_POST | &quot;per_post&quot; |
+
+
+
+## Enum: MaxPostsPeriodEnum
+
+| Name | Value |
+|---- | -----|
+| CAMPAIGN | &quot;campaign&quot; |
+| WEEK | &quot;week&quot; |
 
 
 

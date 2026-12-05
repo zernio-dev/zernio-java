@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261205.44130
+  version: 1.20261205.45538
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -16315,6 +16315,7 @@ paths:
           - taboolaads
           - outbrainads
           - criteoads
+          - spotifyads
           - klaviyo
           - attentive
           - mailchimp
@@ -26649,6 +26650,63 @@ paths:
           description: This profile already has another Criteo partner connected (code
             profile_platform_conflict).
       summary: Connect a Criteo partner
+      tags:
+      - Connect
+      x-resource-group: accounts
+      x-oauth-scopes:
+      - accounts:write
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /v1/connect/spotify-ads/credentials:
+    post:
+      description: |
+        Connect a Spotify Ads Conversions API connection with its Connection ID and the long-lived access token Spotify Ads Manager generates for it (Events, Connect data source, Conversions API, Generate token; Business Admins only). The token is stored encrypted.
+
+        - Spotify cannot check a token without an event, and a new one can take 20 minutes to work, so it is not checked here.
+        - Events Spotify refuses in the first 30 minutes are sent again. After that, a refused token makes the connection ask to be reconnected.
+
+        The account then receives the conversion events you forward to it (`POST /v1/events`, forwarding rules).
+
+        - Each event needs `ipAddress`, an `email` or a `phone` (both sent SHA-256 hashed).
+        - `eventId` is sent as Spotify's `event_id`, so the same event from the Spotify Pixel and from Zernio counts once.
+        - `PageView`, `ViewContent`, `AddToCart`, `InitiateCheckout`, `Purchase`, `Lead` and `CompleteRegistration` map to Spotify's events; `CUSTOM_EVENT_1` to `CUSTOM_EVENT_5` pass through.
+
+        Requires the Ads add-on.
+      operationId: connectSpotifyAdsCredentials
+      requestBody:
+        content:
+          application/json:
+            example:
+              accessToken: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0In0.c2lnbmF0dXJl
+              spotifyConnectionId: 0f8fad5b-d9cb-469f-a165-70867728950e
+              profileId: 6507a1b2c3d4e5f6a7b8c9d0
+            schema:
+              $ref: "#/components/schemas/connectSpotifyAdsCredentials_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              example:
+                accountId: 6507a1b2c3d4e5f6a7b8c9d0
+                spotifyConnectionId: 0f8fad5b-d9cb-469f-a165-70867728950e
+                accountName: Spotify Ads connection 0f8fad5b
+              schema:
+                $ref: "#/components/schemas/connectSpotifyAdsCredentials_200_response"
+          description: Spotify Ads connected
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "402":
+          $ref: "#/components/responses/PaymentRequired"
+        "403":
+          description: Ads add-on required.
+        "409":
+          description: This profile already has another Spotify Ads connection (code
+            profile_platform_conflict).
+      summary: Connect Spotify Ads conversions
       tags:
       - Connect
       x-resource-group: accounts
@@ -86832,6 +86890,7 @@ paths:
         - Taboola (`taboolaads`) via its S2S postback (`GET https://trc.taboola.com/actions-handler/log/3/s2s-action`), one request per event
         - Outbrain (`outbrainads`) via its S2S pixel (`GET https://tr.outbrain.com/unifiedPixel`), one request per event
         - Criteo (`criteoads`) via its S2S website events endpoint (`POST https://widget.criteo.com/m/event`), one request per event
+        - Spotify Ads (`spotifyads`) via the Spotify Conversions API (`POST https://capi.spotify.com/capi-direct/events/`), one request per event
         - Klaviyo (`klaviyo`) via the Events API (`POST https://a.klaviyo.com/api/events`)
         - Attentive (`attentive`) via the eCommerce and Custom Events APIs
         - Impact (`impact`) via the Conversions API (`POST /Advertisers/{AccountSID}/Conversions`)
@@ -86862,6 +86921,9 @@ paths:
         - Outbrain: the connection's Outbrain marketer id, e.g. `00f4b02153ee75f3c9dc4fc128ab0419ab`. Each event needs `clickIds.ob_click_id`. `eventName` is sent as is and must equal the name of an Event-Based Conversion in Amplify (case-sensitive). Outbrain has no test mode, so an event with `testCode` is not sent (code `TEST_MODE_UNSUPPORTED`).
         - Criteo: the connection's numeric Criteo partner ID, e.g. `12345`. Each event needs an `email` (sent SHA-256 hashed), `ipAddress` and `sourceUrl`. Criteo has no test mode, so an event with `testCode` is not sent (code `TEST_MODE_UNSUPPORTED`).
         - Criteo events: `Purchase` is `trackTransaction`, `AddToCart` `addToCart`, `InitiateCheckout` `beginCheckout`, `AddPaymentInfo` `addPaymentInfo`, `ViewContent` `viewItem`, `PageView` `viewPage`; any other name is refused. `Purchase`, `AddToCart` and `InitiateCheckout` need `items` with `id` and `price`.
+        - Spotify Ads: the connection's Spotify connection ID, a UUID. Each event needs `ipAddress`, an `email` or a `phone` (sent SHA-256 hashed). Events older than 30 days are refused.
+        - Spotify Ads dedup and tests: `eventId` is Spotify's `event_id`, so a server event and the same Spotify Pixel event count once. Spotify has no test mode, so an event with `testCode` is not sent (code `TEST_MODE_UNSUPPORTED`).
+        - Spotify Ads events: `PageView` is `VIEW`, `ViewContent` `PRODUCT`, `AddToCart` `ADD_TO_CART`, `InitiateCheckout` `CHECK_OUT`, `Purchase` `PURCHASE`, `Lead` `LEAD`, `CompleteRegistration` `SIGN_UP`; Spotify's own names (`CUSTOM_EVENT_1` to `CUSTOM_EVENT_5`) pass through; any other name is refused. `Purchase` needs `value` other than 0 and `currency`.
         - Klaviyo: the connection's Klaviyo account id. Each event needs an unhashed `email`, a `phone` with its country code, or an `externalId`; `eventId` is the `unique_id`. Klaviyo has no test mode, so an event with `testCode` is not sent (code `TEST_MODE_UNSUPPORTED`).
         - Klaviyo metrics: `Purchase` is `Placed Order`, `InitiateCheckout` `Started Checkout`, `ViewContent` `Viewed Product`, `AddToCart` `Added to Cart`; any other name is a metric of that name.
         - Attentive: the connection's Attentive company id. `Purchase`, `AddToCart` and `ViewContent` with priced `items` go to the eCommerce endpoints; every other event goes out as a custom event named `eventName`. Each event needs an unhashed `email`, a `phone` with its country code, or an `externalId`. A `testCode` is refused.
@@ -87957,6 +88019,7 @@ paths:
       - taboolaads
       - outbrainads
       - criteoads
+      - spotifyads
       - klaviyo
       - attentive
       - mailchimp
@@ -88082,6 +88145,7 @@ paths:
       - taboolaads
       - outbrainads
       - criteoads
+      - spotifyads
       - klaviyo
       - attentive
       - mailchimp
@@ -88861,6 +88925,7 @@ paths:
       - taboolaads
       - outbrainads
       - criteoads
+      - spotifyads
       - klaviyo
       - attentive
       - mailchimp
@@ -112868,6 +112933,7 @@ components:
       - $ref: "#/components/schemas/CreatorPortalEconomics_oneOf"
     CreatorPortalSubmission:
       example:
+        viewBonusCents: 5
         draftId: draftId
         publishedAt: 2000-01-23T04:56:07.000+00:00
         flags:
@@ -112932,6 +112998,9 @@ components:
           type: integer
         earnedCents:
           type: integer
+        viewBonusCents:
+          description: The part of `earnedCents` that view bonuses paid.
+          type: integer
         rejectReason:
           nullable: true
           type: string
@@ -112968,6 +113037,7 @@ components:
       - submittedAt
       - trackingEndsAt
       - url
+      - viewBonusCents
       - views
       - viewsFromAds
     CreatorPortalPayoutSetup:
@@ -122875,7 +122945,7 @@ components:
         Every type carries `budgetCents`, the most the campaign can pay out in total. Once earnings reach it, the campaign stops accruing and `creator_campaign.budget_exhausted` fires.
 
         - `cpm`: `ratePer1kCents` per 1,000 of the counted `metric` (views by default), earned once a post reaches `minViewsToEarn` of it, capped per post by `maxPayoutPerClipCents`.
-        - `per_post`: `perApprovedPostCents` for each approved post, at most `maxPostsPerParticipant` per participant.
+        - `per_post`: `perApprovedPostCents` for each approved post, at most `maxPostsPerParticipant` per participant over the campaign, or per week with `maxPostsPeriod: week`. Optional `viewBonuses` pay stacked bonuses as each post's own views reach each tier.
         - `pool`: `budgetCents` is split at close among approved posts by eligible views; a post needs `minViewsToQualify` views to share.
         - `ad_performance`: pays on the results of the ads that run each post (see `GET /v1/creator-campaigns/{campaignId}/ad-results`), counted once a day through the previous UTC day. Only Instagram, Facebook and TikTok posts.
         - `retainer`: `amountCents` per `period` once the creator has `requiredApprovedPosts` approved posts in it. `mode: smart` tops the period's commission up to `amountCents`.
@@ -123055,8 +123125,22 @@ components:
           minimum: 1
           type: integer
         maxPostsPerParticipant:
+          description: "The most posts per participant that earn `perApprovedPostCents`.\
+            \ Posts past it can still be approved: they earn no base pay, but still\
+            \ earn view bonuses."
           minimum: 1
           type: integer
+        maxPostsPeriod:
+          description: |
+            What `maxPostsPerParticipant` counts over. `campaign` (the default when left out) counts every approved post of the participant.
+
+            `week` counts approved posts published in the same Monday-to-Sunday UTC week, by publish time (submission time when the platform reports none). It needs `maxPostsPerParticipant`.
+          enum:
+          - campaign
+          - week
+          type: string
+        viewBonuses:
+          $ref: "#/components/schemas/CreatorCampaignViewBonuses"
         budgetCents:
           minimum: 0
           type: integer
@@ -123065,6 +123149,41 @@ components:
       - perApprovedPostCents
       - type
       title: Per post
+    CreatorCampaignViewBonuses:
+      description: |
+        Stacked bonuses a post earns as its own counted views reach each tier, on top of `perApprovedPostCents`.
+
+        - Each tier pays once, as its own ledger entry (cause like `$25 bonus: 20k views`), when the post's views first reach it inside its tracking window (`trackingDays`).
+        - Views of different posts are never added together. Views that drop later never take a paid bonus back.
+        - Bonuses count against `budgetCents` and wait out `holdDays`: before approval they accrue, on approval they become owed.
+        - A tier the remaining budget cannot cover whole waits for a budget raise.
+        - Rejecting the post reverses its bonuses with the rest of its earnings.
+      example:
+        tiers:
+        - views: 20000
+          cents: 2500
+        - views: 50000
+          cents: 2500
+        - views: 100000
+          cents: 10000
+        - views: 500000
+          cents: 10000
+        maxCentsPerPost: 25000
+      properties:
+        tiers:
+          description: "From fewest to most views, each tier above the last."
+          items:
+            $ref: "#/components/schemas/CreatorCampaignViewBonuses_tiers_inner"
+          maxItems: 10
+          minItems: 1
+          type: array
+        maxCentsPerPost:
+          description: The most all tiers together pay one post. The tier that would
+            pass it pays only up to it. Unset means the sum of the tiers.
+          minimum: 1
+          type: integer
+      required:
+      - tiers
     CreatorCampaignEconomicsPool:
       properties:
         type:
@@ -124359,7 +124478,7 @@ components:
         reviewRound: 0
         trackingWindowId: trackingWindowId
         viewsAtSubmission: 6
-        authenticityConfidence: 4.145608029883936
+        authenticityConfidence: 7.386281948385884
         creatorId: creatorId
         reviewedAt: 2000-01-23T04:56:07.000+00:00
         flags:
@@ -124370,7 +124489,7 @@ components:
           raisedAt: 2000-01-23T04:56:07.000+00:00
           detail: detail
         viewsLatest: 1
-        paidOutCents: 6
+        paidOutCents: 7
         externalPostId: externalPostId
         accruedCents: 9
         platform: tiktok
@@ -124383,15 +124502,16 @@ components:
           accountHandle: accountHandle
           caption: caption
           thumbnailUrl: thumbnailUrl
-        authenticityScore: 20
+        authenticityScore: 41
         platformPostUrl: platformPostUrl
         id: id
         submittedAt: 2000-01-23T04:56:07.000+00:00
         viewsEligible: 5
         mediaHash: mediaHash
         viewsPaid: 2
-        releasedCents: 1
+        releasedCents: 6
         updatedAt: 2000-01-23T04:56:07.000+00:00
+        viewBonusCents: 2
         draftId: draftId
         creator:
           avatarUrl: avatarUrl
@@ -124400,11 +124520,11 @@ components:
         approvedCents: 3
         campaignId: campaignId
         authenticity:
-          score: 7
+          score: 1
           reasons:
           - ""
           - ""
-          confidence: 1.2315135367772556
+          confidence: 1.0246457001441578
         paidViewsReadAt: 2000-01-23T04:56:07.000+00:00
         lastAccruedViews: 7
         reviewedBy: reviewedBy
@@ -124535,6 +124655,10 @@ components:
           type: integer
         approvedCents:
           type: integer
+        viewBonusCents:
+          description: The part of `accruedCents` that view bonus tiers paid (see
+            `viewBonuses` on per-post economics).
+          type: integer
         authenticityScore:
           maximum: 100
           minimum: 0
@@ -124614,6 +124738,7 @@ components:
       - submittedAt
       - trackingWindowId
       - updatedAt
+      - viewBonusCents
       - viewsAtSubmission
       - viewsEligible
       - viewsLatest
@@ -124634,7 +124759,7 @@ components:
         reviewRound: 0
         trackingWindowId: trackingWindowId
         viewsAtSubmission: 6
-        authenticityConfidence: 4.145608029883936
+        authenticityConfidence: 7.386281948385884
         creatorId: creatorId
         reviewedAt: 2000-01-23T04:56:07.000+00:00
         flags:
@@ -124658,7 +124783,7 @@ components:
           accountHandle: accountHandle
           caption: caption
           thumbnailUrl: thumbnailUrl
-        authenticityScore: 20
+        authenticityScore: 41
         platformPostUrl: platformPostUrl
         id: id
         submittedAt: 2000-01-23T04:56:07.000+00:00
@@ -124667,6 +124792,7 @@ components:
         viewsPaid: 2
         releasedCents: 1
         updatedAt: 2000-01-23T04:56:07.000+00:00
+        viewBonusCents: 2
         draftId: draftId
         creator:
           avatarUrl: avatarUrl
@@ -124675,29 +124801,29 @@ components:
         approvedCents: 3
         campaignId: campaignId
         authenticity:
-          score: 7
+          score: 1
           reasons:
           - ""
           - ""
-          confidence: 1.2315135367772556
+          confidence: 1.0246457001441578
         paidViewsReadAt: 2000-01-23T04:56:07.000+00:00
         lastAccruedViews: 7
         reviewedBy: reviewedBy
         samples:
-        - shares: 1
-          comments: 7
-          saves: 4
+        - shares: 4
+          comments: 1
+          saves: 5
           syncedAt: 2000-01-23T04:56:07.000+00:00
-          views: 1
-          likes: 6
-        - shares: 1
-          comments: 7
-          saves: 4
+          views: 6
+          likes: 7
+        - shares: 4
+          comments: 1
+          saves: 5
           syncedAt: 2000-01-23T04:56:07.000+00:00
-          views: 1
-          likes: 6
+          views: 6
+          likes: 7
         accountId: accountId
-        earnedCents: 7
+        earnedCents: 1
         window:
           id: id
           endsAt: 2000-01-23T04:56:07.000+00:00
@@ -139999,6 +140125,7 @@ components:
           - taboolaads
           - outbrainads
           - criteoads
+          - spotifyads
           - klaviyo
           - attentive
           - mailchimp
@@ -168664,6 +168791,7 @@ components:
     submitCreatorPost_201_response:
       example:
         submission:
+          viewBonusCents: 5
           draftId: draftId
           publishedAt: 2000-01-23T04:56:07.000+00:00
           flags:
@@ -181324,6 +181452,50 @@ components:
         accountId:
           type: string
         criteoPartnerId:
+          type: string
+        accountName:
+          type: string
+        redirectUrl:
+          type: string
+    connectSpotifyAdsCredentials_request:
+      properties:
+        accessToken:
+          description: The Conversions API access token generated for this connection
+            in Spotify Ads Manager. Not the Ads API OAuth token.
+          type: string
+        spotifyConnectionId:
+          description: "The Connection ID from View Conversions API Instructions in\
+            \ Spotify Ads Manager, a UUID."
+          format: uuid
+          type: string
+        name:
+          description: Optional display name for the connection.
+          maxLength: 100
+          type: string
+        profileId:
+          description: Your Zernio profile ID
+          type: string
+        state:
+          description: Optional state passthrough for the connect flow.
+          type: string
+        redirect_url:
+          description: "Optional URL to redirect to after a successful connection,\
+            \ echoed back as redirectUrl."
+          type: string
+      required:
+      - accessToken
+      - profileId
+      - spotifyConnectionId
+    connectSpotifyAdsCredentials_200_response:
+      example:
+        spotifyConnectionId: spotifyConnectionId
+        accountId: accountId
+        redirectUrl: redirectUrl
+        accountName: accountName
+      properties:
+        accountId:
+          type: string
+        spotifyConnectionId:
           type: string
         accountName:
           type: string
@@ -244419,6 +244591,7 @@ components:
           - taboolaads
           - outbrainads
           - criteoads
+          - spotifyads
           - googleanalytics
           - klaviyo
           - attentive
@@ -245557,6 +245730,7 @@ components:
           - taboolaads
           - outbrainads
           - criteoads
+          - spotifyads
           - googleanalytics
           - klaviyo
           - attentive
@@ -247267,6 +247441,7 @@ components:
           - taboolaads
           - outbrainads
           - criteoads
+          - spotifyads
           - googleanalytics
           - klaviyo
           - attentive
@@ -248481,6 +248656,8 @@ components:
             Snap Pixel ID (a UUID). Taboola: numeric
             Account ID. Outbrain: marketer id. Criteo:
             partner ID.
+
+            Spotify Ads: connection ID (a UUID).
           type: string
         name:
           type: string
@@ -248573,6 +248750,7 @@ components:
           - taboolaads
           - outbrainads
           - criteoads
+          - spotifyads
           - googleanalytics
           - klaviyo
           - attentive
@@ -257783,12 +257961,12 @@ components:
       - inviteUrl
     listCampaignSubmissions_200_response:
       example:
-        total: 7
+        total: 1
         submissions:
         - reviewRound: 0
           trackingWindowId: trackingWindowId
           viewsAtSubmission: 6
-          authenticityConfidence: 4.145608029883936
+          authenticityConfidence: 7.386281948385884
           creatorId: creatorId
           reviewedAt: 2000-01-23T04:56:07.000+00:00
           flags:
@@ -257799,7 +257977,7 @@ components:
             raisedAt: 2000-01-23T04:56:07.000+00:00
             detail: detail
           viewsLatest: 1
-          paidOutCents: 6
+          paidOutCents: 7
           externalPostId: externalPostId
           accruedCents: 9
           platform: tiktok
@@ -257812,15 +257990,16 @@ components:
             accountHandle: accountHandle
             caption: caption
             thumbnailUrl: thumbnailUrl
-          authenticityScore: 20
+          authenticityScore: 41
           platformPostUrl: platformPostUrl
           id: id
           submittedAt: 2000-01-23T04:56:07.000+00:00
           viewsEligible: 5
           mediaHash: mediaHash
           viewsPaid: 2
-          releasedCents: 1
+          releasedCents: 6
           updatedAt: 2000-01-23T04:56:07.000+00:00
+          viewBonusCents: 2
           draftId: draftId
           creator:
             avatarUrl: avatarUrl
@@ -257829,11 +258008,11 @@ components:
           approvedCents: 3
           campaignId: campaignId
           authenticity:
-            score: 7
+            score: 1
             reasons:
             - ""
             - ""
-            confidence: 1.2315135367772556
+            confidence: 1.0246457001441578
           paidViewsReadAt: 2000-01-23T04:56:07.000+00:00
           lastAccruedViews: 7
           reviewedBy: reviewedBy
@@ -257850,7 +258029,7 @@ components:
         - reviewRound: 0
           trackingWindowId: trackingWindowId
           viewsAtSubmission: 6
-          authenticityConfidence: 4.145608029883936
+          authenticityConfidence: 7.386281948385884
           creatorId: creatorId
           reviewedAt: 2000-01-23T04:56:07.000+00:00
           flags:
@@ -257861,7 +258040,7 @@ components:
             raisedAt: 2000-01-23T04:56:07.000+00:00
             detail: detail
           viewsLatest: 1
-          paidOutCents: 6
+          paidOutCents: 7
           externalPostId: externalPostId
           accruedCents: 9
           platform: tiktok
@@ -257874,15 +258053,16 @@ components:
             accountHandle: accountHandle
             caption: caption
             thumbnailUrl: thumbnailUrl
-          authenticityScore: 20
+          authenticityScore: 41
           platformPostUrl: platformPostUrl
           id: id
           submittedAt: 2000-01-23T04:56:07.000+00:00
           viewsEligible: 5
           mediaHash: mediaHash
           viewsPaid: 2
-          releasedCents: 1
+          releasedCents: 6
           updatedAt: 2000-01-23T04:56:07.000+00:00
+          viewBonusCents: 2
           draftId: draftId
           creator:
             avatarUrl: avatarUrl
@@ -257891,11 +258071,11 @@ components:
           approvedCents: 3
           campaignId: campaignId
           authenticity:
-            score: 7
+            score: 1
             reasons:
             - ""
             - ""
-            confidence: 1.2315135367772556
+            confidence: 1.0246457001441578
           paidViewsReadAt: 2000-01-23T04:56:07.000+00:00
           lastAccruedViews: 7
           reviewedBy: reviewedBy
@@ -257925,7 +258105,7 @@ components:
           reviewRound: 0
           trackingWindowId: trackingWindowId
           viewsAtSubmission: 6
-          authenticityConfidence: 4.145608029883936
+          authenticityConfidence: 7.386281948385884
           creatorId: creatorId
           reviewedAt: 2000-01-23T04:56:07.000+00:00
           flags:
@@ -257949,7 +258129,7 @@ components:
             accountHandle: accountHandle
             caption: caption
             thumbnailUrl: thumbnailUrl
-          authenticityScore: 20
+          authenticityScore: 41
           platformPostUrl: platformPostUrl
           id: id
           submittedAt: 2000-01-23T04:56:07.000+00:00
@@ -257958,6 +258138,7 @@ components:
           viewsPaid: 2
           releasedCents: 1
           updatedAt: 2000-01-23T04:56:07.000+00:00
+          viewBonusCents: 2
           draftId: draftId
           creator:
             avatarUrl: avatarUrl
@@ -257966,29 +258147,29 @@ components:
           approvedCents: 3
           campaignId: campaignId
           authenticity:
-            score: 7
+            score: 1
             reasons:
             - ""
             - ""
-            confidence: 1.2315135367772556
+            confidence: 1.0246457001441578
           paidViewsReadAt: 2000-01-23T04:56:07.000+00:00
           lastAccruedViews: 7
           reviewedBy: reviewedBy
           samples:
-          - shares: 1
-            comments: 7
-            saves: 4
+          - shares: 4
+            comments: 1
+            saves: 5
             syncedAt: 2000-01-23T04:56:07.000+00:00
-            views: 1
-            likes: 6
-          - shares: 1
-            comments: 7
-            saves: 4
+            views: 6
+            likes: 7
+          - shares: 4
+            comments: 1
+            saves: 5
             syncedAt: 2000-01-23T04:56:07.000+00:00
-            views: 1
-            likes: 6
+            views: 6
+            likes: 7
           accountId: accountId
-          earnedCents: 7
+          earnedCents: 1
           window:
             id: id
             endsAt: 2000-01-23T04:56:07.000+00:00
@@ -258008,7 +258189,7 @@ components:
           reviewRound: 0
           trackingWindowId: trackingWindowId
           viewsAtSubmission: 6
-          authenticityConfidence: 4.145608029883936
+          authenticityConfidence: 7.386281948385884
           creatorId: creatorId
           reviewedAt: 2000-01-23T04:56:07.000+00:00
           flags:
@@ -258019,7 +258200,7 @@ components:
             raisedAt: 2000-01-23T04:56:07.000+00:00
             detail: detail
           viewsLatest: 1
-          paidOutCents: 6
+          paidOutCents: 7
           externalPostId: externalPostId
           accruedCents: 9
           platform: tiktok
@@ -258032,15 +258213,16 @@ components:
             accountHandle: accountHandle
             caption: caption
             thumbnailUrl: thumbnailUrl
-          authenticityScore: 20
+          authenticityScore: 41
           platformPostUrl: platformPostUrl
           id: id
           submittedAt: 2000-01-23T04:56:07.000+00:00
           viewsEligible: 5
           mediaHash: mediaHash
           viewsPaid: 2
-          releasedCents: 1
+          releasedCents: 6
           updatedAt: 2000-01-23T04:56:07.000+00:00
+          viewBonusCents: 2
           draftId: draftId
           creator:
             avatarUrl: avatarUrl
@@ -258049,11 +258231,11 @@ components:
           approvedCents: 3
           campaignId: campaignId
           authenticity:
-            score: 7
+            score: 1
             reasons:
             - ""
             - ""
-            confidence: 1.2315135367772556
+            confidence: 1.0246457001441578
           paidViewsReadAt: 2000-01-23T04:56:07.000+00:00
           lastAccruedViews: 7
           reviewedBy: reviewedBy
@@ -262347,6 +262529,14 @@ components:
           type: integer
         maxPostsPerParticipant:
           type: integer
+        maxPostsPeriod:
+          description: What `maxPostsPerParticipant` counts over. Unset means `campaign`.
+          enum:
+          - campaign
+          - week
+          type: string
+        viewBonuses:
+          $ref: "#/components/schemas/CreatorCampaignViewBonuses"
       required:
       - perApprovedPostCents
       - type
@@ -266041,6 +266231,19 @@ components:
       - trackingUrl
       - variantId
       - variantTitle
+    CreatorCampaignViewBonuses_tiers_inner:
+      properties:
+        views:
+          description: Counted views the post needs.
+          minimum: 1
+          type: integer
+        cents:
+          description: "What reaching this tier adds, in cents."
+          minimum: 1
+          type: integer
+      required:
+      - cents
+      - views
     CreatorCampaignAdResults_totals:
       allOf:
       - $ref: "#/components/schemas/CreatorCampaignAdResultFigures"
@@ -266368,11 +266571,11 @@ components:
       description: "0 to 100, where 100 means the view pattern looks organic. Null\
         \ until the post is scored."
       example:
-        score: 7
+        score: 1
         reasons:
         - ""
         - ""
-        confidence: 1.2315135367772556
+        confidence: 1.0246457001441578
       properties:
         score:
           type: integer
@@ -266436,12 +266639,12 @@ components:
       - thumbnailUrl
     CampaignSubmissionDetail_allOf_samples:
       example:
-        shares: 1
-        comments: 7
-        saves: 4
+        shares: 4
+        comments: 1
+        saves: 5
         syncedAt: 2000-01-23T04:56:07.000+00:00
-        views: 1
-        likes: 6
+        views: 6
+        likes: 7
       properties:
         syncedAt:
           format: date-time
