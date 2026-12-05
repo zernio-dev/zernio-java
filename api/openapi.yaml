@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261205.152837
+  version: 1.20261205.163059
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -166100,6 +166100,7 @@ components:
         contactEmailVerificationSentAt: contactEmailVerificationSentAt
         registrationDocumentUploaded: true
         contactEmailVerified: true
+        review: automatic
         decidedAt: 2000-01-23T04:56:07.000+00:00
         currency: currency
         id: id
@@ -166121,6 +166122,16 @@ components:
           - pending
           - approved
           - rejected
+          type: string
+        review:
+          description: "While pending: `automatic` (the automatic check, usually a\
+            \ few minutes) or `person` (a person at Zernio, usually within a business\
+            \ day: for example a contact email at a public provider). Null once decided."
+          enum:
+          - automatic
+          - person
+          - null
+          nullable: true
           type: string
         entityType:
           description: "Who applied: a business, or a person (a sole trader, for example)."
@@ -235906,6 +235917,7 @@ components:
           contactEmailVerificationSentAt: contactEmailVerificationSentAt
           registrationDocumentUploaded: true
           contactEmailVerified: true
+          review: automatic
           decidedAt: 2000-01-23T04:56:07.000+00:00
           currency: currency
           id: id
@@ -236002,6 +236014,7 @@ components:
           contactEmailVerificationSentAt: contactEmailVerificationSentAt
           registrationDocumentUploaded: true
           contactEmailVerified: true
+          review: automatic
           decidedAt: 2000-01-23T04:56:07.000+00:00
           currency: currency
           id: id
@@ -236482,6 +236495,7 @@ components:
       example:
         legalName: legalName
         reason: reason
+        review: automatic
         feeAcceptedAt: 2000-01-23T04:56:07.000+00:00
         status: pending
       properties:
@@ -236498,6 +236512,16 @@ components:
           type: string
         feeAcceptedAt:
           format: date-time
+          type: string
+        review:
+          description: "While `pending`: `automatic` while the automatic check decides\
+            \ it (usually a few minutes), `person` once a person at Zernio reviews\
+            \ it (usually within a business day). Null once decided."
+          enum:
+          - automatic
+          - person
+          - null
+          nullable: true
           type: string
     getAdBudget_200_response_adBudget_accounts_inner_allOf_pause:
       description: "Why the account is not delivering, with the sentence to show.\
@@ -236624,6 +236648,7 @@ components:
         enrollment:
           legalName: legalName
           reason: reason
+          review: automatic
           feeAcceptedAt: 2000-01-23T04:56:07.000+00:00
           status: pending
         feeBps: 5
@@ -236793,6 +236818,7 @@ components:
           enrollment:
             legalName: legalName
             reason: reason
+            review: automatic
             feeAcceptedAt: 2000-01-23T04:56:07.000+00:00
             status: pending
           feeBps: 5

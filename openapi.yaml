@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261205.152837"
+  version: "1.20261205.163059"
   description: |
     API reference for Zernio. Authenticate with a Bearer API key, or with an
     OAuth 2.1 access token when your app acts on another Zernio user's workspace
@@ -29866,6 +29866,7 @@ components:
           type: string
           enum: [awaiting_email_verification, pending, approved, rejected]
           description: '`awaiting_email_verification` until the code emailed to `contactEmail` is confirmed (`POST /v1/ads/managed/enrollment/verify-email`). Then `approved` when the checks passed, or `pending` while Zernio reviews it. `rejected` gives `decisionReason`.'
+        review: { type: [string, "null"], enum: [automatic, person, null], description: 'While pending: `automatic` (the automatic check, usually a few minutes) or `person` (a person at Zernio, usually within a business day: for example a contact email at a public provider). Null once decided.' }
         entityType: { type: string, enum: [business, individual], description: 'Who applied: a business, or a person (a sole trader, for example).' }
         legalName: { type: string }
         website: { type: string }
@@ -112609,6 +112610,7 @@ paths:
                           reason: { type: [string, "null"] }
                           legalName: { type: string }
                           feeAcceptedAt: { type: string, format: date-time }
+                          review: { type: [string, "null"], enum: [automatic, person, null], description: 'While `pending`: `automatic` while the automatic check decides it (usually a few minutes), `person` once a person at Zernio reviews it (usually within a business day). Null once decided.' }
                       accounts:
                         type: array
                         items:
