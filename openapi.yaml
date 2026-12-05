@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261205.125645"
+  version: "1.20261205.130816"
   description: |
     API reference for Zernio. Authenticate with a Bearer API key, or with an
     OAuth 2.1 access token when your app acts on another Zernio user's workspace
@@ -62436,9 +62436,15 @@ paths:
       tags: [Connect]
       summary: Connect a Taboola account
       description: |
-        Connect a Taboola advertiser account by its numeric Account ID from Taboola Realize. Taboola's S2S postback takes no credential, so nothing secret is stored and nothing is checked with Taboola.
+        Connect a Taboola advertiser account by its numeric Account ID from Taboola Realize. Taboola's S2S postback takes no credential, so with the Account ID alone nothing secret is stored and nothing is checked with Taboola.
 
         The account then receives the conversion events you forward to it (`POST /v1/events`, forwarding rules). Each event needs the Taboola click ID (`clickIds.tblci`).
+
+        Send `clientId` and `clientSecret` (the Backstage API credentials your Taboola account manager gives you) to also read the account's results. Zernio checks them with Taboola and stores them encrypted. Connecting again without them keeps the stored ones.
+
+        Zernio then reads spend, clicks, viewable impressions, conversions and conversion value per campaign and day into the ads analytics (`GET /v1/ads/campaigns`, `/v1/ads/tree`, `/v1/ads/performance` with `platform=taboola`).
+
+        The first read covers the last 90 days. Later reads, every 6 hours, re-read the last 30 days, because Taboola restates conversions for 30 days.
 
         Taboola counts an event only when its name equals the Event Name of a conversion rule in Realize. Rename events in the forwarding rule when they differ.
 
@@ -62454,6 +62460,12 @@ paths:
                 taboolaAccountId:
                   type: string
                   description: 'Numeric Taboola Account ID, shown in Realize under the account name.'
+                clientId:
+                  type: string
+                  description: 'Backstage API client ID. Send it with clientSecret to sync the account''s spend, clicks, impressions and conversions.'
+                clientSecret:
+                  type: string
+                  description: 'Backstage API client secret, sent with clientId. Stored encrypted.'
                 name:
                   type: string
                   maxLength: 100
@@ -62469,6 +62481,8 @@ paths:
                   description: 'Optional URL to redirect to after a successful connection, echoed back as redirectUrl.'
             example:
               taboolaAccountId: "1234567"
+              clientId: "a1b2c3d4e5f6"
+              clientSecret: "f6e5d4c3b2a1"
               profileId: "6507a1b2c3d4e5f6a7b8c9d0"
       responses:
         '200':
@@ -62481,18 +62495,30 @@ paths:
                   accountId: { type: string }
                   taboolaAccountId: { type: string }
                   accountName: { type: string }
+                  syncsMetrics: { type: boolean, description: 'Whether the connection holds Backstage API credentials, so its campaign results sync into the ads analytics.' }
                   redirectUrl: { type: string }
               example:
                 accountId: "6507a1b2c3d4e5f6a7b8c9d0"
                 taboolaAccountId: "1234567"
                 accountName: "Taboola account 1234567"
-        '400': { $ref: '#/components/responses/BadRequest' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
+                syncsMetrics: true
+        '400':
+          description: 'Invalid request, clientId sent without clientSecret (or the reverse), or Backstage API credentials that do not reach this Account ID (param taboolaAccountId).'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorResponse' }
+        '401':
+          description: 'Not authenticated, or Taboola refused the clientId and clientSecret (code invalid_credentials). Nothing was saved.'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorResponse' }
         '402': { $ref: '#/components/responses/PaymentRequired' }
         '403':
           description: Ads add-on required.
         '409':
           description: This profile already has another Taboola account connected (code profile_platform_conflict).
+        '502':
+          description: 'Taboola could not be reached to check the credentials. Nothing was saved.'
 
   /v1/connect/outbrain-ads/credentials:
     post:
@@ -94459,7 +94485,7 @@ paths:
         - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 500, default: 50 } }
         - { name: source, in: query, schema: { type: string, enum: [zernio, all], default: all }, description: "all (default) = Zernio-created + platform-discovered ads. zernio = restrict to Zernio-created only." }
         - { name: status, in: query, schema: { $ref: '#/components/schemas/AdStatus' } }
-        - { name: platform, in: query, schema: { type: string, enum: [facebook, instagram, tiktok, linkedin, pinterest, google, twitter, openai, reddit, microsoft, amazon, tradedesk, snapchat] } }
+        - { name: platform, in: query, schema: { type: string, enum: [facebook, instagram, tiktok, linkedin, pinterest, google, twitter, openai, reddit, microsoft, amazon, tradedesk, snapchat, taboola] } }
         - { name: accountId, in: query, schema: { type: string }, description: Account ID }
         - { name: adAccountId, in: query, schema: { type: string }, description: "Platform ad account ID (e.g. act_123 for Meta). Mirrors the same filter on /v1/ads/campaigns and /v1/ads/tree." }
         - { name: pageId, in: query, schema: { type: string }, description: "Meta only: Facebook Page ID. Returns only ads whose creative is backed by this Page (a Meta ad account serves ads for every Page in the Business Manager). Matches each ad's `creative.pageId`; ads with no page signal (rare IG-only creatives) never match. Mirrors the same filter on /v1/ads/campaigns and /v1/ads/tree." }
@@ -98847,7 +98873,7 @@ paths:
         - $ref: '#/components/parameters/PageParam'
         - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 20 } }
         - { name: source, in: query, schema: { type: string, enum: [zernio, all], default: all }, description: "`all` (default) returns both Zernio-created ads and those discovered from the platform's ad manager. Matches the web UI's default view. Pass `zernio` to restrict to isExternal=false only. Status is NOT filtered by default; use the `status` param for that." }
-        - { name: platform, in: query, schema: { type: string, enum: [facebook, instagram, tiktok, linkedin, pinterest, google, twitter, openai, reddit, microsoft, amazon, tradedesk, snapchat] } }
+        - { name: platform, in: query, schema: { type: string, enum: [facebook, instagram, tiktok, linkedin, pinterest, google, twitter, openai, reddit, microsoft, amazon, tradedesk, snapchat, taboola] } }
         - { name: status, in: query, schema: { anyOf: [{ $ref: '#/components/schemas/AdStatus' }, { type: string, enum: [not_deleted] }] }, description: 'Filter by derived campaign status (post-aggregation). `not_deleted` keeps every status except `cancelled`.' }
         - { name: adAccountId, in: query, schema: { type: string }, description: Platform ad account ID (e.g. act_123 for Meta) }
         - { name: campaignId, in: query, schema: { type: string }, description: "Platform campaign ID (the `platformCampaignId` on each returned campaign), or up to 100 comma-separated (`?campaignId=123,456`). Returns only those campaigns, or an empty list when none is visible to the caller. Same list format as on /v1/ads/tree." }
@@ -101817,7 +101843,7 @@ paths:
         - $ref: '#/components/parameters/PageParam'
         - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 20 }, description: Campaigns per page }
         - { name: source, in: query, schema: { type: string, enum: [zernio, all], default: all }, description: "`all` (default) returns both Zernio-created ads and those discovered from the platform's ad manager. Matches the web UI's default view. Pass `zernio` to restrict to isExternal=false only. Status is NOT filtered by default; use the `status` param for that." }
-        - { name: platform, in: query, schema: { type: string, enum: [facebook, instagram, tiktok, linkedin, pinterest, google, twitter, openai, reddit, microsoft, amazon, tradedesk, snapchat] } }
+        - { name: platform, in: query, schema: { type: string, enum: [facebook, instagram, tiktok, linkedin, pinterest, google, twitter, openai, reddit, microsoft, amazon, tradedesk, snapchat, taboola] } }
         - { name: status, in: query, schema: { anyOf: [{ $ref: '#/components/schemas/AdStatus' }, { type: string, enum: [not_deleted] }] }, description: 'Filter by derived campaign status (post-aggregation). `not_deleted` keeps every status except `cancelled`.' }
         - { name: adAccountId, in: query, schema: { type: string }, description: "One or more platform ad account IDs to scope the tree to (agency profiles connect a whole Business Manager, but a team usually cares about a subset).\n\n- Comma-separate for multiple (`?adAccountId=act_1,act_2,act_3`); a single value keeps its old shape.\n- Max 50 accounts per request.\n- The plural aliases `adAccountIds` and `platformAdAccountIds` are rejected with a 400, so they cannot silently return the unfiltered fleet." }
         - { name: pageId, in: query, schema: { type: string }, description: "Meta only: Facebook Page ID. Prunes the tree to ads whose creative is backed by this Page: campaigns and ad sets with no ad on the Page drop out, and rolled-up metrics cover only the Page's ads. Mirrors the same filter on /v1/ads and /v1/ads/campaigns." }
@@ -101887,7 +101913,7 @@ paths:
         - { name: adAccountId, in: query, schema: { type: string }, description: "Optional platform-native ad account ID (e.g. Meta `act_…`) to rank one ad account only." }
         - { name: fromDate, in: query, required: true, schema: { type: string, format: date }, description: "Inclusive start of the range (YYYY-MM-DD)." }
         - { name: toDate, in: query, required: true, schema: { type: string, format: date }, description: "Inclusive end of the range (YYYY-MM-DD). Max 730-day range." }
-        - { name: platform, in: query, schema: { type: string, enum: [facebook, instagram, tiktok, linkedin, pinterest, google, twitter, openai, reddit, microsoft, amazon, applovin, snapchat] }, description: Restrict to one platform. }
+        - { name: platform, in: query, schema: { type: string, enum: [facebook, instagram, tiktok, linkedin, pinterest, google, twitter, openai, reddit, microsoft, amazon, applovin, snapchat, taboola] }, description: Restrict to one platform. }
         - { name: sortBy, in: query, schema: { type: string, enum: [spend, impressions, clicks, conversions, roas], default: spend }, description: "Metric the ads are ranked by, highest first." }
         - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 50 }, description: "How many ads to return." }
       responses:

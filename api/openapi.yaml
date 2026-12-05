@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261205.125645
+  version: 1.20261205.130816
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -26606,9 +26606,15 @@ paths:
   /v1/connect/taboola-ads/credentials:
     post:
       description: |
-        Connect a Taboola advertiser account by its numeric Account ID from Taboola Realize. Taboola's S2S postback takes no credential, so nothing secret is stored and nothing is checked with Taboola.
+        Connect a Taboola advertiser account by its numeric Account ID from Taboola Realize. Taboola's S2S postback takes no credential, so with the Account ID alone nothing secret is stored and nothing is checked with Taboola.
 
         The account then receives the conversion events you forward to it (`POST /v1/events`, forwarding rules). Each event needs the Taboola click ID (`clickIds.tblci`).
+
+        Send `clientId` and `clientSecret` (the Backstage API credentials your Taboola account manager gives you) to also read the account's results. Zernio checks them with Taboola and stores them encrypted. Connecting again without them keeps the stored ones.
+
+        Zernio then reads spend, clicks, viewable impressions, conversions and conversion value per campaign and day into the ads analytics (`GET /v1/ads/campaigns`, `/v1/ads/tree`, `/v1/ads/performance` with `platform=taboola`).
+
+        The first read covers the last 90 days. Later reads, every 6 hours, re-read the last 30 days, because Taboola restates conversions for 30 days.
 
         Taboola counts an event only when its name equals the Event Name of a conversion rule in Realize. Rename events in the forwarding rule when they differ.
 
@@ -26619,6 +26625,8 @@ paths:
           application/json:
             example:
               taboolaAccountId: "1234567"
+              clientId: a1b2c3d4e5f6
+              clientSecret: f6e5d4c3b2a1
               profileId: 6507a1b2c3d4e5f6a7b8c9d0
             schema:
               $ref: "#/components/schemas/connectTaboolaAdsCredentials_request"
@@ -26631,13 +26639,25 @@ paths:
                 accountId: 6507a1b2c3d4e5f6a7b8c9d0
                 taboolaAccountId: "1234567"
                 accountName: Taboola account 1234567
+                syncsMetrics: true
               schema:
                 $ref: "#/components/schemas/connectTaboolaAdsCredentials_200_response"
           description: Taboola account connected
         "400":
-          $ref: "#/components/responses/BadRequest"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: "Invalid request, clientId sent without clientSecret (or the\
+            \ reverse), or Backstage API credentials that do not reach this Account\
+            \ ID (param taboolaAccountId)."
         "401":
-          $ref: "#/components/responses/Unauthorized"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: "Not authenticated, or Taboola refused the clientId and clientSecret\
+            \ (code invalid_credentials). Nothing was saved."
         "402":
           $ref: "#/components/responses/PaymentRequired"
         "403":
@@ -26645,6 +26665,9 @@ paths:
         "409":
           description: This profile already has another Taboola account connected
             (code profile_platform_conflict).
+        "502":
+          description: Taboola could not be reached to check the credentials. Nothing
+            was saved.
       summary: Connect a Taboola account
       tags:
       - Connect
@@ -60200,6 +60223,7 @@ paths:
           - amazon
           - tradedesk
           - snapchat
+          - taboola
           type: string
         style: form
       - description: Account ID
@@ -65929,6 +65953,7 @@ paths:
           - amazon
           - tradedesk
           - snapchat
+          - taboola
           type: string
         style: form
       - description: Filter by derived campaign status (post-aggregation). `not_deleted`
@@ -68857,6 +68882,7 @@ paths:
           - amazon
           - tradedesk
           - snapchat
+          - taboola
           type: string
         style: form
       - description: Filter by derived campaign status (post-aggregation). `not_deleted`
@@ -69235,6 +69261,7 @@ paths:
           - amazon
           - applovin
           - snapchat
+          - taboola
           type: string
         style: form
       - description: "Metric the ads are ranked by, highest first."
@@ -181477,6 +181504,13 @@ components:
           description: "Numeric Taboola Account ID, shown in Realize under the account\
             \ name."
           type: string
+        clientId:
+          description: "Backstage API client ID. Send it with clientSecret to sync\
+            \ the account's spend, clicks, impressions and conversions."
+          type: string
+        clientSecret:
+          description: "Backstage API client secret, sent with clientId. Stored encrypted."
+          type: string
         name:
           description: Optional display name for the account.
           maxLength: 100
@@ -181499,6 +181533,7 @@ components:
         accountId: accountId
         redirectUrl: redirectUrl
         accountName: accountName
+        syncsMetrics: true
         taboolaAccountId: taboolaAccountId
       properties:
         accountId:
@@ -181507,6 +181542,10 @@ components:
           type: string
         accountName:
           type: string
+        syncsMetrics:
+          description: "Whether the connection holds Backstage API credentials, so\
+            \ its campaign results sync into the ads analytics."
+          type: boolean
         redirectUrl:
           type: string
     connectOutbrainAdsCredentials_request:
