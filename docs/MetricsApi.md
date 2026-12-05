@@ -1341,7 +1341,7 @@ ApiResponse<[**InsightMetricsResponse**](InsightMetricsResponse.md)>
 
 List the metrics, groupings and limits of each metrics endpoint
 
-Describes each metrics endpoint (&#x60;GET /v1/metrics/posts&#x60;, &#x60;/accounts&#x60;, &#x60;/insights&#x60;, &#x60;/inbox&#x60;, &#x60;/ads&#x60;, &#x60;/campaigns&#x60; and &#x60;/ad-accounts&#x60;): the scope it needs, the most ids per scope, the longest and default date window, the granularities, sorts, includes, groupBy values, attributions and every metric with its unit, platforms and freshness.  Read it once and cache it: it changes only when Zernio adds a metric or a grouping. Filter with &#x60;entity&#x60; and &#x60;platform&#x60; to get only what one screen needs. No analytics add-on is needed to read it.
+Describes each metrics endpoint (&#x60;GET /v1/metrics/posts&#x60;, &#x60;/accounts&#x60;, &#x60;/insights&#x60;, &#x60;/inbox&#x60;, &#x60;/ads&#x60;, &#x60;/campaigns&#x60; and &#x60;/ad-accounts&#x60;): the scope it needs, the most ids per scope, the longest and default date window, the granularities, sorts, includes, groupBy values, attributions and every metric with its unit, platforms and freshness.  Read it once and cache it: it changes only when Zernio adds a metric or a grouping. Filter with &#x60;entity&#x60; and &#x60;platform&#x60; to get only what one screen needs. No analytics access is needed to read it.
 
 ### Example
 
@@ -1417,7 +1417,7 @@ public class Example {
 
 List the metrics, groupings and limits of each metrics endpoint
 
-Describes each metrics endpoint (&#x60;GET /v1/metrics/posts&#x60;, &#x60;/accounts&#x60;, &#x60;/insights&#x60;, &#x60;/inbox&#x60;, &#x60;/ads&#x60;, &#x60;/campaigns&#x60; and &#x60;/ad-accounts&#x60;): the scope it needs, the most ids per scope, the longest and default date window, the granularities, sorts, includes, groupBy values, attributions and every metric with its unit, platforms and freshness.  Read it once and cache it: it changes only when Zernio adds a metric or a grouping. Filter with &#x60;entity&#x60; and &#x60;platform&#x60; to get only what one screen needs. No analytics add-on is needed to read it.
+Describes each metrics endpoint (&#x60;GET /v1/metrics/posts&#x60;, &#x60;/accounts&#x60;, &#x60;/insights&#x60;, &#x60;/inbox&#x60;, &#x60;/ads&#x60;, &#x60;/campaigns&#x60; and &#x60;/ad-accounts&#x60;): the scope it needs, the most ids per scope, the longest and default date window, the granularities, sorts, includes, groupBy values, attributions and every metric with its unit, platforms and freshness.  Read it once and cache it: it changes only when Zernio adds a metric or a grouping. Filter with &#x60;entity&#x60; and &#x60;platform&#x60; to get only what one screen needs. No analytics access is needed to read it.
 
 ### Example
 
@@ -1867,7 +1867,7 @@ ApiResponse<[**PlatformQueryPage**](PlatformQueryPage.md)>
 
 Run a GA4 standard or realtime report on one property
 
-Runs a GA4 &#x60;standard&#x60; report over up to 4 date ranges, paged, or a &#x60;realtime&#x60; report on the last 30 minutes. Needs the Analytics add-on.  Runs a native query on the platform with the account&#39;s own token and answers the platform&#39;s rows unchanged, with its own field names, plus its headers, counts and quota in &#x60;meta&#x60;. Use it for what &#x60;/v1/metrics/_*&#x60; does not store; the stored metrics stay cheaper and faster.  - Up to 120 reads per hour per platform target (the Zernio account plus the ad account or property); past it, 429 with &#x60;details.scope&#x60; &#x60;platform_query_target&#x60;.  - Up to 10 queries in flight per team.  - A query must answer within 25 seconds.  - An account of another source answers 400 on &#x60;accountId&#x60; with the route it belongs to.  - The next page goes in &#x60;cursor&#x60;, from &#x60;pagination.nextCursor&#x60;.
+Runs a GA4 &#x60;standard&#x60; report over up to 4 date ranges, paged, or a &#x60;realtime&#x60; report on the last 30 minutes. Analytics access is included on usage-based plans; legacy plans need the Analytics add-on.  Runs a native query on the platform with the account&#39;s own token and answers the platform&#39;s rows unchanged, with its own field names, plus its headers, counts and quota in &#x60;meta&#x60;. Use it for what &#x60;/v1/metrics/_*&#x60; does not store; the stored metrics stay cheaper and faster.  - Up to 120 reads per hour per platform target (the Zernio account plus the ad account or property); past it, 429 with &#x60;details.scope&#x60; &#x60;platform_query_target&#x60;.  - Up to 10 queries in flight per team.  - A query must answer within 25 seconds.  - An account of another source answers 400 on &#x60;accountId&#x60; with the route it belongs to.  - The next page goes in &#x60;cursor&#x60;, from &#x60;pagination.nextCursor&#x60;.
 
 ### Example
 
@@ -1943,7 +1943,7 @@ public class Example {
 
 Run a GA4 standard or realtime report on one property
 
-Runs a GA4 &#x60;standard&#x60; report over up to 4 date ranges, paged, or a &#x60;realtime&#x60; report on the last 30 minutes. Needs the Analytics add-on.  Runs a native query on the platform with the account&#39;s own token and answers the platform&#39;s rows unchanged, with its own field names, plus its headers, counts and quota in &#x60;meta&#x60;. Use it for what &#x60;/v1/metrics/_*&#x60; does not store; the stored metrics stay cheaper and faster.  - Up to 120 reads per hour per platform target (the Zernio account plus the ad account or property); past it, 429 with &#x60;details.scope&#x60; &#x60;platform_query_target&#x60;.  - Up to 10 queries in flight per team.  - A query must answer within 25 seconds.  - An account of another source answers 400 on &#x60;accountId&#x60; with the route it belongs to.  - The next page goes in &#x60;cursor&#x60;, from &#x60;pagination.nextCursor&#x60;.
+Runs a GA4 &#x60;standard&#x60; report over up to 4 date ranges, paged, or a &#x60;realtime&#x60; report on the last 30 minutes. Analytics access is included on usage-based plans; legacy plans need the Analytics add-on.  Runs a native query on the platform with the account&#39;s own token and answers the platform&#39;s rows unchanged, with its own field names, plus its headers, counts and quota in &#x60;meta&#x60;. Use it for what &#x60;/v1/metrics/_*&#x60; does not store; the stored metrics stay cheaper and faster.  - Up to 120 reads per hour per platform target (the Zernio account plus the ad account or property); past it, 429 with &#x60;details.scope&#x60; &#x60;platform_query_target&#x60;.  - Up to 10 queries in flight per team.  - A query must answer within 25 seconds.  - An account of another source answers 400 on &#x60;accountId&#x60; with the route it belongs to.  - The next page goes in &#x60;cursor&#x60;, from &#x60;pagination.nextCursor&#x60;.
 
 ### Example
 

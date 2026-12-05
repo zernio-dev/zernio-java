@@ -1502,7 +1502,7 @@ public class Example {
 | **200** | Number moved, or already on that profile. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | No access to the source or destination profile, or the Inbox add-on is not active. |  -  |
+| **403** | No access to the source or destination profile, or the team has no inbox access. |  -  |
 | **404** | Number not found, or the destination profile does not exist. |  -  |
 | **409** | The number cannot move, for example because the same number is already connected on the destination profile. |  -  |
 
@@ -1582,7 +1582,7 @@ ApiResponse<[**MoveWhatsAppNumberToProfile200Response**](MoveWhatsAppNumberToPro
 | **200** | Number moved, or already on that profile. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | No access to the source or destination profile, or the Inbox add-on is not active. |  -  |
+| **403** | No access to the source or destination profile, or the team has no inbox access. |  -  |
 | **404** | Number not found, or the destination profile does not exist. |  -  |
 | **409** | The number cannot move, for example because the same number is already connected on the destination profile. |  -  |
 
