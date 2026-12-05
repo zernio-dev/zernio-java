@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261204.235037
+  version: 1.20261205.938
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -160925,8 +160925,8 @@ components:
           - DENIED
           type: string
     ConsentDrop:
-      description: An event the destination did not get because the visitor did not
-        consent.
+      description: "An event the destination did not get: the visitor did not consent,\
+        \ or (Google) its click is one the conversion action would refuse."
       example:
         eventId: eventId
         reason: consent_denied
@@ -160940,12 +160940,16 @@ components:
         eventId:
           type: string
         reason:
-          description: "`consent_denied`: a signal the platform needs is `DENIED`.\
-            \ `consent_missing`: the visitor is in the EEA, UK or CH and the signal\
-            \ was never given."
+          description: |
+            - `consent_denied`: a signal the platform needs is `DENIED`.
+            - `consent_missing`: the visitor is in the EEA, UK or CH and the signal was never given.
+            - `click_expired` (Google): the ad click is older than the conversion action's click-through window.
+            - `braid_one_per_click` (Google): a gbraid or wbraid was the only click id, and the action counts one conversion per click, which takes neither.
           enum:
           - consent_denied
           - consent_missing
+          - click_expired
+          - braid_one_per_click
           type: string
     ConversionEvent:
       description: |
@@ -246697,8 +246701,8 @@ components:
           nullable: true
           type: string
         status:
-          description: "`dropped`: not sent because the visitor did not consent; `errorCode`\
-            \ says why (`consent_denied` or `consent_missing`)."
+          description: "`dropped`: not sent; `errorCode` says why (`consent_denied`\
+            \ or `consent_missing`; Google also `click_expired` or `braid_one_per_click`)."
           enum:
           - sent
           - retrying

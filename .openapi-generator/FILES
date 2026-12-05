@@ -9035,11 +9035,3 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
-src/test/java/dev/zernio/api/OAuthServerApiTest.java
-src/test/java/dev/zernio/model/ExchangeOAuthTokenRequestTest.java
-src/test/java/dev/zernio/model/GetOAuthUserInfo200ResponseTest.java
-src/test/java/dev/zernio/model/OAuthClientRegistrationTest.java
-src/test/java/dev/zernio/model/OAuthErrorTest.java
-src/test/java/dev/zernio/model/OAuthTokenResponseTest.java
-src/test/java/dev/zernio/model/RegisterOAuthClientRequestTest.java
-src/test/java/dev/zernio/model/RevokeOAuthTokenRequestTest.java

@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261204.235037"
+  version: "1.20261205.938"
   description: |
     API reference for Zernio. Authenticate with a Bearer API key, or with an
     OAuth 2.1 access token when your app acts on another Zernio user's workspace
@@ -27901,14 +27901,18 @@ components:
         analyticsStorage: { type: string, enum: [GRANTED, DENIED], description: 'Analytics cookies (`analytics_storage`): Google Analytics only.' }
     ConsentDrop:
       type: object
-      description: An event the destination did not get because the visitor did not consent.
+      description: 'An event the destination did not get: the visitor did not consent, or (Google) its click is one the conversion action would refuse.'
       properties:
         eventIndex: { type: integer, description: 'Position of the event in the request''s `events` array, counted from 0, also when repeats or events this destination does not take were left out.' }
         eventId: { type: string }
         reason:
           type: string
-          enum: [consent_denied, consent_missing]
-          description: '`consent_denied`: a signal the platform needs is `DENIED`. `consent_missing`: the visitor is in the EEA, UK or CH and the signal was never given.'
+          enum: [consent_denied, consent_missing, click_expired, braid_one_per_click]
+          description: |
+            - `consent_denied`: a signal the platform needs is `DENIED`.
+            - `consent_missing`: the visitor is in the EEA, UK or CH and the signal was never given.
+            - `click_expired` (Google): the ad click is older than the conversion action's click-through window.
+            - `braid_one_per_click` (Google): a gbraid or wbraid was the only click id, and the action counts one conversion per click, which takes neither.
     ConversionEvent:
       type: object
       description: |
@@ -120784,7 +120788,7 @@ paths:
                         accountId: { type: string }
                         destinationId: { type: string }
                         platform: { type: [string, "null"], enum: [metaads, googleads, linkedinads, tiktokads, openaiads, pinterestads, redditads, applovinads, microsoftads, xads, snapchatads, taboolaads, outbrainads, criteoads, googleanalytics, klaviyo, attentive, impact, awin, campaignmanager360, tradedeskads, amazonads, hubspot, salesforce, mailchimp, customendpoint, null] }
-                        status: { type: string, enum: [sent, retrying, failed, dropped], description: '`dropped`: not sent because the visitor did not consent; `errorCode` says why (`consent_denied` or `consent_missing`).' }
+                        status: { type: string, enum: [sent, retrying, failed, dropped], description: '`dropped`: not sent; `errorCode` says why (`consent_denied` or `consent_missing`; Google also `click_expired` or `braid_one_per_click`).' }
                         attempt: { type: integer, description: 'Send attempt (1 = the first).' }
                         error: { type: [string, "null"] }
                         errorCode: { type: [string, "null"] }
