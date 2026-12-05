@@ -9079,10 +9079,3 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
-src/test/java/dev/zernio/model/CampaignManagerReportMetaTest.java
-src/test/java/dev/zernio/model/GetCampaignManagerFloodlightReport200ResponseDataInnerTest.java
-src/test/java/dev/zernio/model/GetCampaignManagerFloodlightReport200ResponseTest.java
-src/test/java/dev/zernio/model/GetCampaignManagerStandardReport200ResponseDataInnerTest.java
-src/test/java/dev/zernio/model/GetCampaignManagerStandardReport200ResponseTest.java
-src/test/java/dev/zernio/model/InlineObject7DetailsTest.java
-src/test/java/dev/zernio/model/InlineObject7Test.java
