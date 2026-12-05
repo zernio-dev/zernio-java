@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261205.43057
+  version: 1.20261205.44130
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -112701,6 +112701,7 @@ components:
         startedAt: 2000-01-23T04:56:07.000+00:00
         holdDays: 5
         logoUrl: logoUrl
+        trackingFrom: submission
         requireDraftApproval: true
         platforms:
         - platforms
@@ -112801,6 +112802,13 @@ components:
         trackingDays:
           description: Days each submitted post is tracked for views.
           type: integer
+        trackingFrom:
+          description: "When those days start for each post: `submission`, when it\
+            \ is submitted, or `publish`, when the post went live."
+          enum:
+          - submission
+          - publish
+          type: string
         maxAccountsPerParticipant:
           description: How many connected accounts can submit posts. Null means no
             limit.
@@ -112848,6 +112856,7 @@ components:
       - status
       - theme
       - trackingDays
+      - trackingFrom
     CreatorPortalEconomics:
       description: "How the campaign pays, without its budget. Amounts in cents. A\
         \ pool campaign shows the pool size as `poolCents`."
@@ -113075,6 +113084,7 @@ components:
           startedAt: 2000-01-23T04:56:07.000+00:00
           holdDays: 5
           logoUrl: logoUrl
+          trackingFrom: submission
           requireDraftApproval: true
           platforms:
           - platforms
@@ -123467,6 +123477,7 @@ components:
           declined: 5
           pending: 2
         userId: userId
+        trackingFrom: submission
         requireDraftApproval: true
         submissionCounts:
           approved: 4
@@ -123570,6 +123581,13 @@ components:
         trackingDays:
           description: How long each submitted post is tracked.
           type: integer
+        trackingFrom:
+          description: "Where each post's `trackingDays` start: `submission` (the\
+            \ default) or `publish`, when the post went live."
+          enum:
+          - submission
+          - publish
+          type: string
         holdDays:
           description: Days approved earnings are held before they become payable.
           type: integer
@@ -123742,6 +123760,7 @@ components:
       - storeAccountId
       - submissionCounts
       - trackingDays
+      - trackingFrom
       - type
       - updatedAt
       - userId
@@ -123770,6 +123789,7 @@ components:
         contentRules: contentRules
         brandName: brandName
         storeAccountId: storeAccountId
+        trackingFrom: submission
         requireDraftApproval: false
         creatorPortalUrl: https://openapi-generator.tech
         economics:
@@ -123848,6 +123868,15 @@ components:
           maximum: 365
           minimum: 1
           type: integer
+        trackingFrom:
+          default: submission
+          description: "`submission` (the default) counts `trackingDays` from when\
+            \ a post is submitted. `publish` counts them from when it went live: later\
+            \ views never count, and an older post is refused."
+          enum:
+          - submission
+          - publish
+          type: string
         holdDays:
           default: 10
           maximum: 90
@@ -123962,9 +123991,14 @@ components:
         enabled:
           type: boolean
         cadence:
+          description: "When the payout batch goes out, at 15:00 UTC. `weekly`: every\
+            \ Monday. `daily`: every day. `biweekly`: every other Monday, the Mondays\
+            \ an even number of whole weeks after Monday 1970-01-05 (for example 2026-11-09\
+            \ and 2026-11-23)."
           enum:
           - weekly
           - daily
+          - biweekly
           type: string
       required:
       - cadence
@@ -123973,13 +124007,9 @@ components:
       description: Every field is optional; send at least one. `economics` can only
         change while the campaign is a draft.
       example:
-        contentRules: contentRules
         trackingDays: 30
-        brandName: brandName
-        storeAccountId: storeAccountId
         branding: ""
         holdDays: 54
-        requireDraftApproval: true
         platforms:
         - tiktok
         - tiktok
@@ -123990,9 +124020,24 @@ components:
           maxXReadSpendCents: 1
           authenticityThreshold: 73.86281948385884
           maxParticipants: 1
-        creatorPortalUrl: https://openapi-generator.tech
         codeDiscountPercent: 60
         maxPostAgeMinutes: 1
+        creatorReturnOrigins:
+        - creatorReturnOrigins
+        - creatorReturnOrigins
+        - creatorReturnOrigins
+        - creatorReturnOrigins
+        - creatorReturnOrigins
+        hostedJoinPage: true
+        startsAt: 2000-01-23T04:56:07.000+00:00
+        endsAt: 2000-01-23T04:56:07.000+00:00
+        landingUrl: https://openapi-generator.tech
+        contentRules: contentRules
+        brandName: brandName
+        storeAccountId: storeAccountId
+        trackingFrom: submission
+        requireDraftApproval: true
+        creatorPortalUrl: https://openapi-generator.tech
         economics:
           maxPayoutPerClipCents: 1
           metric: views
@@ -124011,19 +124056,9 @@ components:
         - sampleProductIds
         - sampleProductIds
         - sampleProductIds
-        creatorReturnOrigins:
-        - creatorReturnOrigins
-        - creatorReturnOrigins
-        - creatorReturnOrigins
-        - creatorReturnOrigins
-        - creatorReturnOrigins
         name: name
         sampleContentDueDays: 206
-        hostedJoinPage: true
-        startsAt: 2000-01-23T04:56:07.000+00:00
         autoPayout: ""
-        endsAt: 2000-01-23T04:56:07.000+00:00
-        landingUrl: https://openapi-generator.tech
       minProperties: 1
       properties:
         name:
@@ -124062,6 +124097,14 @@ components:
           maximum: 365
           minimum: 1
           type: integer
+        trackingFrom:
+          description: "`submission` counts `trackingDays` from when a post is submitted,\
+            \ `publish` from when it went live. Changes only while the campaign is\
+            \ a draft; once live it answers 409."
+          enum:
+          - submission
+          - publish
+          type: string
         holdDays:
           maximum: 90
           minimum: 0
@@ -239567,7 +239610,7 @@ components:
           description: |-
             The ad's call-to-action button.
 
-            - **Meta:** required on legacy + attach shapes. Accepts every call to action type Meta itself accepts (the enum lists them), including values such as SEE_DETAILS that ads synced from Meta carry.
+            - **Meta:** required on legacy + attach shapes. Accepts every call to action type Meta itself accepts (the enum lists them), including values such as SEE_DETAILS that ads synced from Meta carry. WHATSAPP_MESSAGE returns 400 on single image or video, text option, carousel and creatives[] ads: use POST /v1/ads/messaging (destination whatsapp) instead.
             - **TikTok:** honoured, passed through to the Spark Ad creative's `call_to_action`.
             - **LinkedIn:** the CTA button on the ad; defaults to LEARN_MORE when `linkUrl` is set. Accepts LEARN_MORE, SIGN_UP, DOWNLOAD, SUBSCRIBE, REGISTER, JOIN, ATTEND, REQUEST_DEMO, VIEW_QUOTE, APPLY, SEE_MORE, SHOP_NOW, BUY_NOW.
             - **Reddit** (image, video and carousel ads): accepts LEARN_MORE, SHOP_NOW, SIGN_UP, CONTACT_US, DOWNLOAD, GET_QUOTE, SUBSCRIBE, APPLY_NOW, BOOK_NOW, BUY_TICKETS, DONATE_NOW, GET_DIRECTIONS, GET_SHOWTIMES, LISTEN_NOW, ORDER_NOW, SEE_MENU, INSTALL_MOBILE_APP. Other values return 400.
@@ -256922,6 +256965,7 @@ components:
             declined: 5
             pending: 2
           userId: userId
+          trackingFrom: submission
           requireDraftApproval: true
           submissionCounts:
             approved: 4
@@ -257017,6 +257061,7 @@ components:
             declined: 5
             pending: 2
           userId: userId
+          trackingFrom: submission
           requireDraftApproval: true
           submissionCounts:
             approved: 4
@@ -257125,6 +257170,7 @@ components:
             declined: 5
             pending: 2
           userId: userId
+          trackingFrom: submission
           requireDraftApproval: true
           submissionCounts:
             approved: 4

@@ -17,6 +17,7 @@
 |**startsAt** | **OffsetDateTime** |  |  [optional] |
 |**endsAt** | **OffsetDateTime** |  |  [optional] |
 |**trackingDays** | **Integer** |  |  [optional] |
+|**trackingFrom** | [**TrackingFromEnum**](#TrackingFromEnum) | &#x60;submission&#x60; (the default) counts &#x60;trackingDays&#x60; from when a post is submitted. &#x60;publish&#x60; counts them from when it went live: later views never count, and an older post is refused. |  [optional] |
 |**holdDays** | **Integer** |  |  [optional] |
 |**maxPostAgeMinutes** | **Integer** | Optional maximum age in minutes of a post when it is submitted. Null or omitted (the default) accepts any age. Posts published before the campaign started are always refused. |  [optional] |
 |**settlement** | [**SettlementEnum**](#SettlementEnum) |  |  [optional] |
@@ -46,6 +47,15 @@
 | PINTEREST | &quot;pinterest&quot; |
 | FACEBOOK | &quot;facebook&quot; |
 | TWITTER | &quot;twitter&quot; |
+
+
+
+## Enum: TrackingFromEnum
+
+| Name | Value |
+|---- | -----|
+| SUBMISSION | &quot;submission&quot; |
+| PUBLISH | &quot;publish&quot; |
 
 
 

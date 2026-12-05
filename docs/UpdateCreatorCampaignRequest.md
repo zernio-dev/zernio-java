@@ -15,6 +15,7 @@ Every field is optional; send at least one. `economics` can only change while th
 |**startsAt** | **OffsetDateTime** |  |  [optional] |
 |**endsAt** | **OffsetDateTime** |  |  [optional] |
 |**trackingDays** | **Integer** |  |  [optional] |
+|**trackingFrom** | [**TrackingFromEnum**](#TrackingFromEnum) | &#x60;submission&#x60; counts &#x60;trackingDays&#x60; from when a post is submitted, &#x60;publish&#x60; from when it went live. Changes only while the campaign is a draft; once live it answers 409. |  [optional] |
 |**holdDays** | **Integer** |  |  [optional] |
 |**maxPostAgeMinutes** | **Integer** | Null removes the limit. |  [optional] |
 |**settlement** | [**SettlementEnum**](#SettlementEnum) |  |  [optional] |
@@ -46,6 +47,15 @@ Every field is optional; send at least one. `economics` can only change while th
 | PINTEREST | &quot;pinterest&quot; |
 | FACEBOOK | &quot;facebook&quot; |
 | TWITTER | &quot;twitter&quot; |
+
+
+
+## Enum: TrackingFromEnum
+
+| Name | Value |
+|---- | -----|
+| SUBMISSION | &quot;submission&quot; |
+| PUBLISH | &quot;publish&quot; |
 
 
 

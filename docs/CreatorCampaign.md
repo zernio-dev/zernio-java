@@ -21,6 +21,7 @@
 |**startsAt** | **OffsetDateTime** |  |  |
 |**endsAt** | **OffsetDateTime** | No new submissions after this time; the campaign closes once every tracking window had its final read. |  |
 |**trackingDays** | **Integer** | How long each submitted post is tracked. |  |
+|**trackingFrom** | [**TrackingFromEnum**](#TrackingFromEnum) | Where each post&#39;s &#x60;trackingDays&#x60; start: &#x60;submission&#x60; (the default) or &#x60;publish&#x60;, when the post went live. |  |
 |**holdDays** | **Integer** | Days approved earnings are held before they become payable. |  |
 |**maxPostAgeMinutes** | **Integer** | A post older than this many minutes when submitted is refused. Null (the default) accepts any age. Either way, a post published before the campaign started (&#x60;startsAt&#x60;, or &#x60;activatedAt&#x60; without one) is refused. |  |
 |**activatedAt** | **OffsetDateTime** | When the campaign was first activated. Without &#x60;startsAt&#x60;, posts must be published after this moment. |  |
@@ -90,6 +91,15 @@
 | PINTEREST | &quot;pinterest&quot; |
 | FACEBOOK | &quot;facebook&quot; |
 | TWITTER | &quot;twitter&quot; |
+
+
+
+## Enum: TrackingFromEnum
+
+| Name | Value |
+|---- | -----|
+| SUBMISSION | &quot;submission&quot; |
+| PUBLISH | &quot;publish&quot; |
 
 
 
