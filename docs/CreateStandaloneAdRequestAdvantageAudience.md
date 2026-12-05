@@ -2,7 +2,7 @@
 
 # CreateStandaloneAdRequestAdvantageAudience
 
-Meta only. Controls the Advantage audience feature (targeting_automation). 0 or false = disabled (default), 1 or true = enabled (booleans are sent to Meta as 1/0). Meta Marketing API requires this field on all ad set creation requests.
+Meta only. Controls the Advantage audience feature (targeting_automation). 0 or false = disabled (default), 1 or true = enabled (booleans are sent to Meta as 1/0). Required by Meta on every ad set create. With 1, ageMin must be 18 to 25 and ageMax 65, else 400.
 
 ## oneOf schemas
 * [Boolean](Boolean.md)
