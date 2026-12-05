@@ -4885,11 +4885,11 @@ ApiResponse<[**GetLtvCohorts200Response**](GetLtvCohorts200Response.md)>
 
 ## getSurveyAnswers
 
-> GetSurveyAnswers200Response getSurveyAnswers(fromDate, toDate, profileId)
+> GetSurveyAnswers200Response getSurveyAnswers(fromDate, toDate, profileId, limit)
 
 Get post-purchase survey answers
 
-How buyers said they heard about the store, from the \&quot;How did you hear about us?\&quot; block on the Shopify thank-you page. Each answer comes with its orders and their revenue.  Revenue is what the orders are worth now (refunds taken off), summed across currencies as sent. Without &#x60;profileId&#x60; it covers every profile you can access. Requires the Ads add-on. 
+How buyers said they heard about the store, from the \&quot;How did you hear about us?\&quot; block on the Shopify thank-you page. Each answer comes with its orders and their revenue.  Every answer comes back by default. With &#x60;limit&#x60;, the most given answers up to &#x60;limit&#x60; come one by one in &#x60;answers&#x60; and any past them are added up in &#x60;other&#x60;.  Revenue is what the orders are worth now (refunds taken off), summed across currencies as sent. Without &#x60;profileId&#x60; it covers every profile you can access. Requires the Ads add-on. 
 
 ### Example
 
@@ -4915,8 +4915,9 @@ public class Example {
         LocalDate fromDate = LocalDate.now(); // LocalDate | First day an answer was given.
         LocalDate toDate = LocalDate.now(); // LocalDate | Inclusive. At most 400 days after `fromDate`.
         String profileId = "profileId_example"; // String | The profile to read. Omit for every profile you can access.
+        Integer limit = 56; // Integer | Name at most this many answers, most given first, and add up the rest in `other`. Omit for every answer.
         try {
-            GetSurveyAnswers200Response result = apiInstance.getSurveyAnswers(fromDate, toDate, profileId);
+            GetSurveyAnswers200Response result = apiInstance.getSurveyAnswers(fromDate, toDate, profileId, limit);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling ConversionsApi#getSurveyAnswers");
@@ -4937,6 +4938,7 @@ public class Example {
 | **fromDate** | **LocalDate**| First day an answer was given. | |
 | **toDate** | **LocalDate**| Inclusive. At most 400 days after &#x60;fromDate&#x60;. | |
 | **profileId** | **String**| The profile to read. Omit for every profile you can access. | [optional] |
+| **limit** | **Integer**| Name at most this many answers, most given first, and add up the rest in &#x60;other&#x60;. Omit for every answer. | [optional] |
 
 ### Return type
 
@@ -4961,11 +4963,11 @@ public class Example {
 
 ## getSurveyAnswersWithHttpInfo
 
-> ApiResponse<GetSurveyAnswers200Response> getSurveyAnswers getSurveyAnswersWithHttpInfo(fromDate, toDate, profileId)
+> ApiResponse<GetSurveyAnswers200Response> getSurveyAnswers getSurveyAnswersWithHttpInfo(fromDate, toDate, profileId, limit)
 
 Get post-purchase survey answers
 
-How buyers said they heard about the store, from the \&quot;How did you hear about us?\&quot; block on the Shopify thank-you page. Each answer comes with its orders and their revenue.  Revenue is what the orders are worth now (refunds taken off), summed across currencies as sent. Without &#x60;profileId&#x60; it covers every profile you can access. Requires the Ads add-on. 
+How buyers said they heard about the store, from the \&quot;How did you hear about us?\&quot; block on the Shopify thank-you page. Each answer comes with its orders and their revenue.  Every answer comes back by default. With &#x60;limit&#x60;, the most given answers up to &#x60;limit&#x60; come one by one in &#x60;answers&#x60; and any past them are added up in &#x60;other&#x60;.  Revenue is what the orders are worth now (refunds taken off), summed across currencies as sent. Without &#x60;profileId&#x60; it covers every profile you can access. Requires the Ads add-on. 
 
 ### Example
 
@@ -4992,8 +4994,9 @@ public class Example {
         LocalDate fromDate = LocalDate.now(); // LocalDate | First day an answer was given.
         LocalDate toDate = LocalDate.now(); // LocalDate | Inclusive. At most 400 days after `fromDate`.
         String profileId = "profileId_example"; // String | The profile to read. Omit for every profile you can access.
+        Integer limit = 56; // Integer | Name at most this many answers, most given first, and add up the rest in `other`. Omit for every answer.
         try {
-            ApiResponse<GetSurveyAnswers200Response> response = apiInstance.getSurveyAnswersWithHttpInfo(fromDate, toDate, profileId);
+            ApiResponse<GetSurveyAnswers200Response> response = apiInstance.getSurveyAnswersWithHttpInfo(fromDate, toDate, profileId, limit);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -5016,6 +5019,7 @@ public class Example {
 | **fromDate** | **LocalDate**| First day an answer was given. | |
 | **toDate** | **LocalDate**| Inclusive. At most 400 days after &#x60;fromDate&#x60;. | |
 | **profileId** | **String**| The profile to read. Omit for every profile you can access. | [optional] |
+| **limit** | **Integer**| Name at most this many answers, most given first, and add up the rest in &#x60;other&#x60;. Omit for every answer. | [optional] |
 
 ### Return type
 

@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261205.23852
+- API version: 1.20261205.30409
 
-- Build date: 2026-12-05T02:58:34.008212368Z[Etc/UTC]
+- Build date: 2026-12-05T03:33:44.761159031Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -62,7 +62,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.20261205.23852</version>
+  <version>1.20261205.30409</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -72,7 +72,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.20261205.23852"
+compile "dev.zernio:zernio-sdk:1.20261205.30409"
 ```
 
 ### Others
@@ -85,7 +85,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.20261205.23852.jar`
+- `target/zernio-sdk-1.20261205.30409.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -5115,6 +5115,7 @@ Class | Method | HTTP request | Description
  - [GetSubredditRules200ResponseRulesInner](docs/GetSubredditRules200ResponseRulesInner.md)
  - [GetSurveyAnswers200Response](docs/GetSurveyAnswers200Response.md)
  - [GetSurveyAnswers200ResponseAnswersInner](docs/GetSurveyAnswers200ResponseAnswersInner.md)
+ - [GetSurveyAnswers200ResponseOther](docs/GetSurveyAnswers200ResponseOther.md)
  - [GetTagNewAds200Response](docs/GetTagNewAds200Response.md)
  - [GetTelegramCommands200Response](docs/GetTelegramCommands200Response.md)
  - [GetTelegramCommands200ResponseDataInner](docs/GetTelegramCommands200ResponseDataInner.md)

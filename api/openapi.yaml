@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261205.23852
+  version: 1.20261205.30409
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -88166,6 +88166,8 @@ paths:
       description: |
         How buyers said they heard about the store, from the "How did you hear about us?" block on the Shopify thank-you page. Each answer comes with its orders and their revenue.
 
+        Every answer comes back by default. With `limit`, the most given answers up to `limit` come one by one in `answers` and any past them are added up in `other`.
+
         Revenue is what the orders are worth now (refunds taken off), summed across currencies as sent. Without `profileId` it covers every profile you can access. Requires the Ads add-on.
       operationId: getSurveyAnswers
       parameters:
@@ -88194,6 +88196,17 @@ paths:
         schema:
           format: date
           type: string
+        style: form
+      - description: "Name at most this many answers, most given first, and add up\
+          \ the rest in `other`. Omit for every answer."
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          maximum: 1000
+          minimum: 1
+          type: integer
         style: form
       responses:
         "200":
@@ -245686,9 +245699,34 @@ components:
       - answer
       - orders
       - revenue
+    getSurveyAnswers_200_response_other:
+      description: "Only with `limit`. The answers past the `limit` most given, added\
+        \ up. Null when there are no more."
+      example:
+        revenue: 5.637376656633329
+        answers: 1
+        orders: 5
+      properties:
+        answers:
+          description: How many different answers are added up here.
+          type: integer
+        orders:
+          description: How many orders gave one of them.
+          type: integer
+        revenue:
+          description: "What those orders are worth now, as sent."
+          type: number
+      required:
+      - answers
+      - orders
+      - revenue
     getSurveyAnswers_200_response:
       example:
         fromDate: 2000-01-23
+        other:
+          revenue: 5.637376656633329
+          answers: 1
+          orders: 5
         toDate: 2000-01-23
         answers:
         - revenue: 6.027456183070403
@@ -245708,6 +245746,8 @@ components:
           items:
             $ref: "#/components/schemas/getSurveyAnswers_200_response_answers_inner"
           type: array
+        other:
+          $ref: "#/components/schemas/getSurveyAnswers_200_response_other"
       required:
       - answers
       - fromDate
