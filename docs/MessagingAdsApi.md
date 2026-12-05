@@ -10,6 +10,8 @@ All URIs are relative to *https://zernio.com/api*
 | [**createCtwaAdWithHttpInfo**](MessagingAdsApi.md#createCtwaAdWithHttpInfo) | **POST** /v1/ads/ctwa | Create CTWA ad (deprecated) |
 | [**createMessagingAd**](MessagingAdsApi.md#createMessagingAd) | **POST** /v1/ads/messaging | Create messaging ad |
 | [**createMessagingAdWithHttpInfo**](MessagingAdsApi.md#createMessagingAdWithHttpInfo) | **POST** /v1/ads/messaging | Create messaging ad |
+| [**listAdPresets**](MessagingAdsApi.md#listAdPresets) | **GET** /v1/ads/presets | List ad presets |
+| [**listAdPresetsWithHttpInfo**](MessagingAdsApi.md#listAdPresetsWithHttpInfo) | **GET** /v1/ads/presets | List ad presets |
 
 
 
@@ -347,7 +349,7 @@ ApiResponse<[**CreateMessagingAd201Response**](CreateMessagingAd201Response.md)>
 
 Create messaging ad
 
-Creates a Meta ad that opens a chat with you on WhatsApp, Messenger or Instagram Direct when someone taps it: a Click-to-Message ad (Click-to-WhatsApp, Click-to-Messenger, Click-to-Instagram Direct).  ### Destinations  &#x60;destination&#x60; selects where the tapped ad opens a conversation:  - WhatsApp - the Page&#39;s Messenger inbox - the linked Instagram account&#39;s Direct inbox  &#x60;destinations&#x60; puts two or three of them on one ad set and lets Meta pick the app per viewer.  The ad set is created with the matching destination_type and CONVERSATIONS optimization by default (see &#x60;optimizationGoal&#x60; for LEAD_GENERATION). The campaign objective defaults to OUTCOME_ENGAGEMENT (OUTCOME_LEADS with LEAD_GENERATION).  This endpoint supersedes POST /v1/ads/ctwa (deprecated, equivalent to &#x60;destination: whatsapp&#x60;).  ### Creatives and connections  Supports single-creative and multi-creative shapes.  - Existing posts and reels are supported through &#x60;platformPostId&#x60; (alias &#x60;existingPostId&#x60;) or &#x60;objectStoryId&#x60;, either per creative or at the top level. Omit fresh media and copy for that creative. - Optional &#x60;whatsappPhoneNumber&#x60; selects a number already paired with the Page (WhatsApp destination only). - &#x60;accountId&#x60; is a Facebook, Instagram or Meta ads (business login) connection. - &#x60;pageId&#x60; picks the Page when that connection was granted several.  ### Required fields per shape  A missing one is a 400 naming it in &#x60;param&#x60;.  - Always &#x60;accountId&#x60;, &#x60;adAccountId&#x60;, &#x60;name&#x60;, and exactly one of &#x60;destination&#x60; / &#x60;destinations&#x60;. - &#x60;budgetAmount&#x60; and &#x60;budgetType&#x60; unless &#x60;adSetId&#x60; or &#x60;existingCampaignId&#x60; is set, plus &#x60;endDate&#x60; for a lifetime budget. - Single image or video: &#x60;headline&#x60;, &#x60;body&#x60;, and exactly one of &#x60;imageUrl&#x60; / &#x60;video&#x60;. With &#x60;placementAssets&#x60;, &#x60;headline&#x60; and &#x60;body&#x60; only (the media comes from &#x60;placementAssets&#x60;). - &#x60;carouselCards&#x60;: &#x60;body&#x60; and the 2-10 cards; &#x60;headline&#x60; is optional, &#x60;imageUrl&#x60; / &#x60;video&#x60; / top-level &#x60;description&#x60; are a 400. - Existing post (&#x60;platformPostId&#x60; or &#x60;objectStoryId&#x60;): no copy or media fields. - &#x60;creatives[]&#x60;: the same rules per entry, with no top-level creative fields. - &#x60;welcomeMessage&#x60;, when sent: &#x60;text&#x60; plus exactly one of &#x60;prefillText&#x60; / &#x60;quickReplies&#x60;.  ### WhatsApp number prerequisite  For the WhatsApp destination, link the WhatsApp number to the Facebook Page used for the ad before creating it: Meta checks the pairing at creation. Link it from either:  - the WhatsApp Business app (Settings &gt; Business tools &gt; Facebook &amp; Instagram) - the Page settings (Linked accounts &gt; WhatsApp)  Linking does not affect the number&#39;s WhatsApp connection in Zernio (Cloud API or coexistence), so no reconnect or re-sync is needed.  If Meta creates a new ad set without the requested &#x60;whatsappPhoneNumber&#x60;, the 201 response carries a &#x60;warnings&#x60; entry. This can happen even when the number is linked (Meta can drop a Page&#39;s second linked number).  A field this endpoint does not accept (for example &#x60;bodies&#x60; or &#x60;headlines&#x60; arrays) does not fail the request: the response lists it in &#x60;ignoredFields&#x60;, with a &#x60;warnings&#x60; entry, and nothing is applied from it.  ### Idempotency  This endpoint is not idempotent at the platform level: a blind retry creates a second campaign/ad set/ad. Send an &#x60;Idempotency-Key&#x60; header to make retries safe.  The first request with a given key creates the ad and we store the response. A retry with the same key replays that exact response (with &#x60;Idempotent-Replayed: true&#x60;) instead of creating duplicates.  - Reusing a key with a different body returns 422. - A key whose first request is still in flight returns 409 (retry after a short backoff). - If the first request is cut off mid-create (for example by a function timeout), its key can stay in progress and keep returning 409 until it expires. Use a new key to retry sooner, after checking whether the ad was created.  Keys are scoped to your credential and expire after 24h. 
+Creates a Meta ad that opens a chat with you on WhatsApp, Messenger or Instagram Direct when someone taps it: a Click-to-Message ad (Click-to-WhatsApp, Click-to-Messenger, Click-to-Instagram Direct).  ### Destinations  &#x60;destination&#x60; selects where the tapped ad opens a conversation:  - WhatsApp - the Page&#39;s Messenger inbox - the linked Instagram account&#39;s Direct inbox  &#x60;destinations&#x60; puts two or three of them on one ad set and lets Meta pick the app per viewer.  The ad set is created with the matching destination_type and CONVERSATIONS optimization by default (see &#x60;optimizationGoal&#x60; for LEAD_GENERATION). The campaign objective defaults to OUTCOME_ENGAGEMENT (OUTCOME_LEADS with LEAD_GENERATION).  This endpoint supersedes POST /v1/ads/ctwa (deprecated, equivalent to &#x60;destination: whatsapp&#x60;).  ### Click-to-WhatsApp preset  &#x60;preset: click_to_whatsapp&#x60; is the preset the dashboard offers first when GET /v1/ads/presets lists it for the ad account and Page:  - &#x60;destination&#x60; defaults to &#x60;whatsapp&#x60; and &#x60;optimizationGoal&#x60; to &#x60;CONVERSATIONS&#x60; (another destination, &#x60;destinations&#x60;, &#x60;LEAD_GENERATION&#x60; or &#x60;adSetId&#x60; is a 400). - &#x60;whatsappPhoneNumber&#x60; defaults to your connected WhatsApp number linked to the Page, else one in the same Business Manager. Without one, Meta uses the Page&#39;s own pairing. - &#x60;welcomeMessage&#x60; defaults to a greeting and a prefilled first message, on every creative that does not send its own.  ### Creatives and connections  Supports single-creative and multi-creative shapes.  - Existing posts and reels are supported through &#x60;platformPostId&#x60; (alias &#x60;existingPostId&#x60;) or &#x60;objectStoryId&#x60;, either per creative or at the top level. Omit fresh media and copy for that creative. - Optional &#x60;whatsappPhoneNumber&#x60; selects a number already paired with the Page (WhatsApp destination only). - &#x60;accountId&#x60; is a Facebook, Instagram or Meta ads (business login) connection. - &#x60;pageId&#x60; picks the Page when that connection was granted several.  ### Required fields per shape  A missing one is a 400 naming it in &#x60;param&#x60;.  - Always &#x60;accountId&#x60;, &#x60;adAccountId&#x60;, &#x60;name&#x60;, and exactly one of &#x60;destination&#x60; / &#x60;destinations&#x60; (or &#x60;preset&#x60;, which implies &#x60;destination: whatsapp&#x60;). - &#x60;budgetAmount&#x60; and &#x60;budgetType&#x60; unless &#x60;adSetId&#x60; or &#x60;existingCampaignId&#x60; is set, plus &#x60;endDate&#x60; for a lifetime budget. - Single image or video: &#x60;headline&#x60;, &#x60;body&#x60;, and exactly one of &#x60;imageUrl&#x60; / &#x60;video&#x60;. With &#x60;placementAssets&#x60;, &#x60;headline&#x60; and &#x60;body&#x60; only (the media comes from &#x60;placementAssets&#x60;). - &#x60;carouselCards&#x60;: &#x60;body&#x60; and the 2-10 cards; &#x60;headline&#x60; is optional, &#x60;imageUrl&#x60; / &#x60;video&#x60; / top-level &#x60;description&#x60; are a 400. - Existing post (&#x60;platformPostId&#x60; or &#x60;objectStoryId&#x60;): no copy or media fields. - &#x60;creatives[]&#x60;: the same rules per entry, with no top-level creative fields. - &#x60;welcomeMessage&#x60;, when sent: &#x60;text&#x60; plus exactly one of &#x60;prefillText&#x60; / &#x60;quickReplies&#x60;.  ### WhatsApp number prerequisite  For the WhatsApp destination, link the WhatsApp number to the Facebook Page used for the ad before creating it: Meta checks the pairing at creation. Link it from either:  - the WhatsApp Business app (Settings &gt; Business tools &gt; Facebook &amp; Instagram) - the Page settings (Linked accounts &gt; WhatsApp)  Linking does not affect the number&#39;s WhatsApp connection in Zernio (Cloud API or coexistence), so no reconnect or re-sync is needed.  If Meta creates a new ad set without the requested &#x60;whatsappPhoneNumber&#x60;, the 201 response carries a &#x60;warnings&#x60; entry. This can happen even when the number is linked (Meta can drop a Page&#39;s second linked number).  A field this endpoint does not accept (for example &#x60;bodies&#x60; or &#x60;headlines&#x60; arrays) does not fail the request: the response lists it in &#x60;ignoredFields&#x60;, with a &#x60;warnings&#x60; entry, and nothing is applied from it.  ### Idempotency  This endpoint is not idempotent at the platform level: a blind retry creates a second campaign/ad set/ad. Send an &#x60;Idempotency-Key&#x60; header to make retries safe.  The first request with a given key creates the ad and we store the response. A retry with the same key replays that exact response (with &#x60;Idempotent-Replayed: true&#x60;) instead of creating duplicates.  - Reusing a key with a different body returns 422. - A key whose first request is still in flight returns 409 (retry after a short backoff). - If the first request is cut off mid-create (for example by a function timeout), its key can stay in progress and keep returning 409 until it expires. Use a new key to retry sooner, after checking whether the ad was created.  Keys are scoped to your credential and expire after 24h. 
 
 ### Example
 
@@ -428,7 +430,7 @@ public class Example {
 
 Create messaging ad
 
-Creates a Meta ad that opens a chat with you on WhatsApp, Messenger or Instagram Direct when someone taps it: a Click-to-Message ad (Click-to-WhatsApp, Click-to-Messenger, Click-to-Instagram Direct).  ### Destinations  &#x60;destination&#x60; selects where the tapped ad opens a conversation:  - WhatsApp - the Page&#39;s Messenger inbox - the linked Instagram account&#39;s Direct inbox  &#x60;destinations&#x60; puts two or three of them on one ad set and lets Meta pick the app per viewer.  The ad set is created with the matching destination_type and CONVERSATIONS optimization by default (see &#x60;optimizationGoal&#x60; for LEAD_GENERATION). The campaign objective defaults to OUTCOME_ENGAGEMENT (OUTCOME_LEADS with LEAD_GENERATION).  This endpoint supersedes POST /v1/ads/ctwa (deprecated, equivalent to &#x60;destination: whatsapp&#x60;).  ### Creatives and connections  Supports single-creative and multi-creative shapes.  - Existing posts and reels are supported through &#x60;platformPostId&#x60; (alias &#x60;existingPostId&#x60;) or &#x60;objectStoryId&#x60;, either per creative or at the top level. Omit fresh media and copy for that creative. - Optional &#x60;whatsappPhoneNumber&#x60; selects a number already paired with the Page (WhatsApp destination only). - &#x60;accountId&#x60; is a Facebook, Instagram or Meta ads (business login) connection. - &#x60;pageId&#x60; picks the Page when that connection was granted several.  ### Required fields per shape  A missing one is a 400 naming it in &#x60;param&#x60;.  - Always &#x60;accountId&#x60;, &#x60;adAccountId&#x60;, &#x60;name&#x60;, and exactly one of &#x60;destination&#x60; / &#x60;destinations&#x60;. - &#x60;budgetAmount&#x60; and &#x60;budgetType&#x60; unless &#x60;adSetId&#x60; or &#x60;existingCampaignId&#x60; is set, plus &#x60;endDate&#x60; for a lifetime budget. - Single image or video: &#x60;headline&#x60;, &#x60;body&#x60;, and exactly one of &#x60;imageUrl&#x60; / &#x60;video&#x60;. With &#x60;placementAssets&#x60;, &#x60;headline&#x60; and &#x60;body&#x60; only (the media comes from &#x60;placementAssets&#x60;). - &#x60;carouselCards&#x60;: &#x60;body&#x60; and the 2-10 cards; &#x60;headline&#x60; is optional, &#x60;imageUrl&#x60; / &#x60;video&#x60; / top-level &#x60;description&#x60; are a 400. - Existing post (&#x60;platformPostId&#x60; or &#x60;objectStoryId&#x60;): no copy or media fields. - &#x60;creatives[]&#x60;: the same rules per entry, with no top-level creative fields. - &#x60;welcomeMessage&#x60;, when sent: &#x60;text&#x60; plus exactly one of &#x60;prefillText&#x60; / &#x60;quickReplies&#x60;.  ### WhatsApp number prerequisite  For the WhatsApp destination, link the WhatsApp number to the Facebook Page used for the ad before creating it: Meta checks the pairing at creation. Link it from either:  - the WhatsApp Business app (Settings &gt; Business tools &gt; Facebook &amp; Instagram) - the Page settings (Linked accounts &gt; WhatsApp)  Linking does not affect the number&#39;s WhatsApp connection in Zernio (Cloud API or coexistence), so no reconnect or re-sync is needed.  If Meta creates a new ad set without the requested &#x60;whatsappPhoneNumber&#x60;, the 201 response carries a &#x60;warnings&#x60; entry. This can happen even when the number is linked (Meta can drop a Page&#39;s second linked number).  A field this endpoint does not accept (for example &#x60;bodies&#x60; or &#x60;headlines&#x60; arrays) does not fail the request: the response lists it in &#x60;ignoredFields&#x60;, with a &#x60;warnings&#x60; entry, and nothing is applied from it.  ### Idempotency  This endpoint is not idempotent at the platform level: a blind retry creates a second campaign/ad set/ad. Send an &#x60;Idempotency-Key&#x60; header to make retries safe.  The first request with a given key creates the ad and we store the response. A retry with the same key replays that exact response (with &#x60;Idempotent-Replayed: true&#x60;) instead of creating duplicates.  - Reusing a key with a different body returns 422. - A key whose first request is still in flight returns 409 (retry after a short backoff). - If the first request is cut off mid-create (for example by a function timeout), its key can stay in progress and keep returning 409 until it expires. Use a new key to retry sooner, after checking whether the ad was created.  Keys are scoped to your credential and expire after 24h. 
+Creates a Meta ad that opens a chat with you on WhatsApp, Messenger or Instagram Direct when someone taps it: a Click-to-Message ad (Click-to-WhatsApp, Click-to-Messenger, Click-to-Instagram Direct).  ### Destinations  &#x60;destination&#x60; selects where the tapped ad opens a conversation:  - WhatsApp - the Page&#39;s Messenger inbox - the linked Instagram account&#39;s Direct inbox  &#x60;destinations&#x60; puts two or three of them on one ad set and lets Meta pick the app per viewer.  The ad set is created with the matching destination_type and CONVERSATIONS optimization by default (see &#x60;optimizationGoal&#x60; for LEAD_GENERATION). The campaign objective defaults to OUTCOME_ENGAGEMENT (OUTCOME_LEADS with LEAD_GENERATION).  This endpoint supersedes POST /v1/ads/ctwa (deprecated, equivalent to &#x60;destination: whatsapp&#x60;).  ### Click-to-WhatsApp preset  &#x60;preset: click_to_whatsapp&#x60; is the preset the dashboard offers first when GET /v1/ads/presets lists it for the ad account and Page:  - &#x60;destination&#x60; defaults to &#x60;whatsapp&#x60; and &#x60;optimizationGoal&#x60; to &#x60;CONVERSATIONS&#x60; (another destination, &#x60;destinations&#x60;, &#x60;LEAD_GENERATION&#x60; or &#x60;adSetId&#x60; is a 400). - &#x60;whatsappPhoneNumber&#x60; defaults to your connected WhatsApp number linked to the Page, else one in the same Business Manager. Without one, Meta uses the Page&#39;s own pairing. - &#x60;welcomeMessage&#x60; defaults to a greeting and a prefilled first message, on every creative that does not send its own.  ### Creatives and connections  Supports single-creative and multi-creative shapes.  - Existing posts and reels are supported through &#x60;platformPostId&#x60; (alias &#x60;existingPostId&#x60;) or &#x60;objectStoryId&#x60;, either per creative or at the top level. Omit fresh media and copy for that creative. - Optional &#x60;whatsappPhoneNumber&#x60; selects a number already paired with the Page (WhatsApp destination only). - &#x60;accountId&#x60; is a Facebook, Instagram or Meta ads (business login) connection. - &#x60;pageId&#x60; picks the Page when that connection was granted several.  ### Required fields per shape  A missing one is a 400 naming it in &#x60;param&#x60;.  - Always &#x60;accountId&#x60;, &#x60;adAccountId&#x60;, &#x60;name&#x60;, and exactly one of &#x60;destination&#x60; / &#x60;destinations&#x60; (or &#x60;preset&#x60;, which implies &#x60;destination: whatsapp&#x60;). - &#x60;budgetAmount&#x60; and &#x60;budgetType&#x60; unless &#x60;adSetId&#x60; or &#x60;existingCampaignId&#x60; is set, plus &#x60;endDate&#x60; for a lifetime budget. - Single image or video: &#x60;headline&#x60;, &#x60;body&#x60;, and exactly one of &#x60;imageUrl&#x60; / &#x60;video&#x60;. With &#x60;placementAssets&#x60;, &#x60;headline&#x60; and &#x60;body&#x60; only (the media comes from &#x60;placementAssets&#x60;). - &#x60;carouselCards&#x60;: &#x60;body&#x60; and the 2-10 cards; &#x60;headline&#x60; is optional, &#x60;imageUrl&#x60; / &#x60;video&#x60; / top-level &#x60;description&#x60; are a 400. - Existing post (&#x60;platformPostId&#x60; or &#x60;objectStoryId&#x60;): no copy or media fields. - &#x60;creatives[]&#x60;: the same rules per entry, with no top-level creative fields. - &#x60;welcomeMessage&#x60;, when sent: &#x60;text&#x60; plus exactly one of &#x60;prefillText&#x60; / &#x60;quickReplies&#x60;.  ### WhatsApp number prerequisite  For the WhatsApp destination, link the WhatsApp number to the Facebook Page used for the ad before creating it: Meta checks the pairing at creation. Link it from either:  - the WhatsApp Business app (Settings &gt; Business tools &gt; Facebook &amp; Instagram) - the Page settings (Linked accounts &gt; WhatsApp)  Linking does not affect the number&#39;s WhatsApp connection in Zernio (Cloud API or coexistence), so no reconnect or re-sync is needed.  If Meta creates a new ad set without the requested &#x60;whatsappPhoneNumber&#x60;, the 201 response carries a &#x60;warnings&#x60; entry. This can happen even when the number is linked (Meta can drop a Page&#39;s second linked number).  A field this endpoint does not accept (for example &#x60;bodies&#x60; or &#x60;headlines&#x60; arrays) does not fail the request: the response lists it in &#x60;ignoredFields&#x60;, with a &#x60;warnings&#x60; entry, and nothing is applied from it.  ### Idempotency  This endpoint is not idempotent at the platform level: a blind retry creates a second campaign/ad set/ad. Send an &#x60;Idempotency-Key&#x60; header to make retries safe.  The first request with a given key creates the ad and we store the response. A retry with the same key replays that exact response (with &#x60;Idempotent-Replayed: true&#x60;) instead of creating duplicates.  - Reusing a key with a different body returns 422. - A key whose first request is still in flight returns 409 (retry after a short backoff). - If the first request is cut off mid-create (for example by a function timeout), its key can stay in progress and keep returning 409 until it expires. Use a new key to retry sooner, after checking whether the ad was created.  Keys are scoped to your credential and expire after 24h. 
 
 ### Example
 
@@ -505,4 +507,164 @@ ApiResponse<[**CreateMessagingAd200Response**](CreateMessagingAd200Response.md)>
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **422** | No Facebook Page resolved for the account |  -  |
 | **502** | Meta accepted the request then failed to produce the media (upload session, chunk transfer, processing timeout, or a response with no image hash). Inspect &#x60;platformError.reason&#x60;. |  -  |
+
+
+## listAdPresets
+
+> ListAdPresets200Response listAdPresets(accountId, adAccountId, pageId)
+
+List ad presets
+
+Lists the presets a Meta ad account and Facebook Page can run, in the order the dashboard offers them. Empty when none applies.  Today the one preset is &#x60;click_to_whatsapp&#x60;. It is listed when the workspace has a connected WhatsApp number that is linked to the Page. &#x60;linkedBy&#x60; says which way it matched.  When Meta does not show the Page&#39;s number, a number whose WhatsApp Business Account belongs to the Business Manager of the ad account or the Page counts too.  Send the preset to POST /v1/ads/messaging as &#x60;preset: click_to_whatsapp&#x60;, with fresh media or a &#x60;platformPostId&#x60; to boost a post. The response carries the values the preset applies, so you can show or change them first.  A workspace without a connected WhatsApp number gets an empty list without any call to Meta. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.MessagingAdsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        MessagingAdsApi apiInstance = new MessagingAdsApi(defaultClient);
+        String accountId = "accountId_example"; // String | A Facebook, Instagram or Meta ads (business login) connection.
+        String adAccountId = "adAccountId_example"; // String | Meta ad account id, with the act_ prefix.
+        String pageId = "pageId_example"; // String | The Facebook Page when the connection was granted several. Defaults to the Page bound to the connection.
+        try {
+            ListAdPresets200Response result = apiInstance.listAdPresets(accountId, adAccountId, pageId);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling MessagingAdsApi#listAdPresets");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **accountId** | **String**| A Facebook, Instagram or Meta ads (business login) connection. | |
+| **adAccountId** | **String**| Meta ad account id, with the act_ prefix. | |
+| **pageId** | **String**| The Facebook Page when the connection was granted several. Defaults to the Page bound to the connection. | [optional] |
+
+### Return type
+
+[**ListAdPresets200Response**](ListAdPresets200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The presets, first one first. Empty when none applies. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | &#x60;ad_account_not_selected&#x60;: the connection has selected ad accounts and this one is not among them. |  -  |
+| **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
+
+## listAdPresetsWithHttpInfo
+
+> ApiResponse<ListAdPresets200Response> listAdPresets listAdPresetsWithHttpInfo(accountId, adAccountId, pageId)
+
+List ad presets
+
+Lists the presets a Meta ad account and Facebook Page can run, in the order the dashboard offers them. Empty when none applies.  Today the one preset is &#x60;click_to_whatsapp&#x60;. It is listed when the workspace has a connected WhatsApp number that is linked to the Page. &#x60;linkedBy&#x60; says which way it matched.  When Meta does not show the Page&#39;s number, a number whose WhatsApp Business Account belongs to the Business Manager of the ad account or the Page counts too.  Send the preset to POST /v1/ads/messaging as &#x60;preset: click_to_whatsapp&#x60;, with fresh media or a &#x60;platformPostId&#x60; to boost a post. The response carries the values the preset applies, so you can show or change them first.  A workspace without a connected WhatsApp number gets an empty list without any call to Meta. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.MessagingAdsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        MessagingAdsApi apiInstance = new MessagingAdsApi(defaultClient);
+        String accountId = "accountId_example"; // String | A Facebook, Instagram or Meta ads (business login) connection.
+        String adAccountId = "adAccountId_example"; // String | Meta ad account id, with the act_ prefix.
+        String pageId = "pageId_example"; // String | The Facebook Page when the connection was granted several. Defaults to the Page bound to the connection.
+        try {
+            ApiResponse<ListAdPresets200Response> response = apiInstance.listAdPresetsWithHttpInfo(accountId, adAccountId, pageId);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling MessagingAdsApi#listAdPresets");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **accountId** | **String**| A Facebook, Instagram or Meta ads (business login) connection. | |
+| **adAccountId** | **String**| Meta ad account id, with the act_ prefix. | |
+| **pageId** | **String**| The Facebook Page when the connection was granted several. Defaults to the Page bound to the connection. | [optional] |
+
+### Return type
+
+ApiResponse<[**ListAdPresets200Response**](ListAdPresets200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The presets, first one first. Empty when none applies. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | &#x60;ad_account_not_selected&#x60;: the connection has selected ad accounts and this one is not among them. |  -  |
+| **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 

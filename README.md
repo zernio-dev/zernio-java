@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261205.41123
+- API version: 1.20261205.43057
 
-- Build date: 2026-12-05T04:29:05.261093974Z[Etc/UTC]
+- Build date: 2026-12-05T04:51:06.456603319Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -62,7 +62,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.20261205.41123</version>
+  <version>1.20261205.43057</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -72,7 +72,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.20261205.41123"
+compile "dev.zernio:zernio-sdk:1.20261205.43057"
 ```
 
 ### Others
@@ -85,7 +85,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.20261205.41123.jar`
+- `target/zernio-sdk-1.20261205.43057.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -2333,6 +2333,8 @@ Class | Method | HTTP request | Description
 *MessagingAdsApi* | [**createCtwaAdWithHttpInfo**](docs/MessagingAdsApi.md#createCtwaAdWithHttpInfo) | **POST** /v1/ads/ctwa | Create CTWA ad (deprecated)
 *MessagingAdsApi* | [**createMessagingAd**](docs/MessagingAdsApi.md#createMessagingAd) | **POST** /v1/ads/messaging | Create messaging ad
 *MessagingAdsApi* | [**createMessagingAdWithHttpInfo**](docs/MessagingAdsApi.md#createMessagingAdWithHttpInfo) | **POST** /v1/ads/messaging | Create messaging ad
+*MessagingAdsApi* | [**listAdPresets**](docs/MessagingAdsApi.md#listAdPresets) | **GET** /v1/ads/presets | List ad presets
+*MessagingAdsApi* | [**listAdPresetsWithHttpInfo**](docs/MessagingAdsApi.md#listAdPresetsWithHttpInfo) | **GET** /v1/ads/presets | List ad presets
 *MetricsApi* | [**getAccountMetrics**](docs/MetricsApi.md#getAccountMetrics) | **GET** /v1/metrics/accounts | Read follower and post totals per account, platform or scope over time
 *MetricsApi* | [**getAccountMetricsWithHttpInfo**](docs/MetricsApi.md#getAccountMetricsWithHttpInfo) | **GET** /v1/metrics/accounts | Read follower and post totals per account, platform or scope over time
 *MetricsApi* | [**getAdAccountMetrics**](docs/MetricsApi.md#getAdAccountMetrics) | **GET** /v1/metrics/ad-accounts | Read the uploaded results summed across ad accounts
@@ -5541,6 +5543,9 @@ Class | Method | HTTP request | Description
  - [ListAdLabels200ResponseDataInner](docs/ListAdLabels200ResponseDataInner.md)
  - [ListAdLabels200ResponsePaging](docs/ListAdLabels200ResponsePaging.md)
  - [ListAdNegativeKeywordLists200Response](docs/ListAdNegativeKeywordLists200Response.md)
+ - [ListAdPresets200Response](docs/ListAdPresets200Response.md)
+ - [ListAdPresets200ResponsePresetsInner](docs/ListAdPresets200ResponsePresetsInner.md)
+ - [ListAdPresets200ResponsePresetsInnerWelcomeMessage](docs/ListAdPresets200ResponsePresetsInnerWelcomeMessage.md)
  - [ListAdRuleActivity200Response](docs/ListAdRuleActivity200Response.md)
  - [ListAdRuleAlerts200Response](docs/ListAdRuleAlerts200Response.md)
  - [ListAdRuleAlerts200ResponseAlertsInner](docs/ListAdRuleAlerts200ResponseAlertsInner.md)

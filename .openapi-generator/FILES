@@ -2504,6 +2504,9 @@ docs/ListAdLabels200Response.md
 docs/ListAdLabels200ResponseDataInner.md
 docs/ListAdLabels200ResponsePaging.md
 docs/ListAdNegativeKeywordLists200Response.md
+docs/ListAdPresets200Response.md
+docs/ListAdPresets200ResponsePresetsInner.md
+docs/ListAdPresets200ResponsePresetsInnerWelcomeMessage.md
 docs/ListAdRuleActivity200Response.md
 docs/ListAdRuleAlerts200Response.md
 docs/ListAdRuleAlerts200ResponseAlertsInner.md
@@ -7078,6 +7081,9 @@ src/main/java/dev/zernio/model/ListAdLabels200Response.java
 src/main/java/dev/zernio/model/ListAdLabels200ResponseDataInner.java
 src/main/java/dev/zernio/model/ListAdLabels200ResponsePaging.java
 src/main/java/dev/zernio/model/ListAdNegativeKeywordLists200Response.java
+src/main/java/dev/zernio/model/ListAdPresets200Response.java
+src/main/java/dev/zernio/model/ListAdPresets200ResponsePresetsInner.java
+src/main/java/dev/zernio/model/ListAdPresets200ResponsePresetsInnerWelcomeMessage.java
 src/main/java/dev/zernio/model/ListAdRuleActivity200Response.java
 src/main/java/dev/zernio/model/ListAdRuleAlerts200Response.java
 src/main/java/dev/zernio/model/ListAdRuleAlerts200ResponseAlertsInner.java
@@ -9053,3 +9059,6 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/ListAdPresets200ResponsePresetsInnerTest.java
+src/test/java/dev/zernio/model/ListAdPresets200ResponsePresetsInnerWelcomeMessageTest.java
+src/test/java/dev/zernio/model/ListAdPresets200ResponseTest.java
