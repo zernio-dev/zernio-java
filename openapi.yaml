@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261205.140020"
+  version: "1.20261205.140934"
   description: |
     API reference for Zernio. Authenticate with a Bearer API key, or with an
     OAuth 2.1 access token when your app acts on another Zernio user's workspace
@@ -19877,7 +19877,7 @@ components:
       properties:
         id: { type: string, example: ps_3f2a9c0d1e7b4a6c8d9e0f1a, description: 'Public session id, echoed as `pickerSessionId` on the redirect and as `picker.sessionId` on the webhook.' }
         url: { type: string, format: uri, description: 'The hosted picker page. Open it in the end user''s browser (redirect or new tab, not an iframe). It is a credential: single-use and valid until `expiresAt`.' }
-        expiresAt: { type: string, format: date-time, description: '30 minutes after creation.' }
+        expiresAt: { type: string, format: date-time, description: '2 hours after creation.' }
     WebhookPayloadFile:
       type: object
       description: 'Webhook payload for file.created, file.updated and file.deleted. Carries the provider file id and the change only; read the file with `GET /v1/files/{id}`.'
@@ -73956,7 +73956,7 @@ paths:
 
         ### Limits
 
-        - The URL is single-use and expires after 30 minutes; create a new session for every pick.
+        - The URL is single-use and expires after 2 hours; create a new session for every pick.
         - Google accounts only: Microsoft accounts answer 400 `platform_not_supported` because OneDrive needs no picker.
         - Picks are permanent grants: once picked, a file stays readable through the Files endpoints until the user removes Zernio from their Google account.
       security: [{ bearerAuth: [] }]
