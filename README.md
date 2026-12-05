@@ -2,13 +2,15 @@
 
 Zernio API
 
-- API version: 1.20261204.231818
+- API version: 1.20261204.235037
 
-- Build date: 2026-12-04T23:38:12.656794093Z[Etc/UTC]
+- Build date: 2026-12-05T00:08:34.585454673Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
-API reference for Zernio. Authenticate with a Bearer API key.
+API reference for Zernio. Authenticate with a Bearer API key, or with an
+OAuth 2.1 access token when your app acts on another Zernio user's workspace
+(see the OAuth Server operations and https://docs.zernio.com/oauth).
 Base URL: https://zernio.com/api
 
 Versioning and deprecation: all endpoints are versioned in the URL path
@@ -60,7 +62,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.20261204.231818</version>
+  <version>1.20261204.235037</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +72,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.20261204.231818"
+compile "dev.zernio:zernio-sdk:1.20261204.235037"
 ```
 
 ### Others
@@ -83,7 +85,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.20261204.231818.jar`
+- `target/zernio-sdk-1.20261204.235037.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -2355,6 +2357,14 @@ Class | Method | HTTP request | Description
 *MetricsApi* | [**queryMetaAdsWithHttpInfo**](docs/MetricsApi.md#queryMetaAdsWithHttpInfo) | **POST** /v1/metrics/platform-queries/meta-ads | Run a Meta Marketing API insights query on one ad account
 *MetricsApi* | [**queryTikTokAds**](docs/MetricsApi.md#queryTikTokAds) | **POST** /v1/metrics/platform-queries/tiktok-ads | Run a TikTok Marketing API report on one advertiser
 *MetricsApi* | [**queryTikTokAdsWithHttpInfo**](docs/MetricsApi.md#queryTikTokAdsWithHttpInfo) | **POST** /v1/metrics/platform-queries/tiktok-ads | Run a TikTok Marketing API report on one advertiser
+*OAuthServerApi* | [**exchangeOAuthToken**](docs/OAuthServerApi.md#exchangeOAuthToken) | **POST** /oauth/token | Exchange a code or refresh token
+*OAuthServerApi* | [**exchangeOAuthTokenWithHttpInfo**](docs/OAuthServerApi.md#exchangeOAuthTokenWithHttpInfo) | **POST** /oauth/token | Exchange a code or refresh token
+*OAuthServerApi* | [**getOAuthUserInfo**](docs/OAuthServerApi.md#getOAuthUserInfo) | **GET** /oauth/userinfo | Get the signed-in user
+*OAuthServerApi* | [**getOAuthUserInfoWithHttpInfo**](docs/OAuthServerApi.md#getOAuthUserInfoWithHttpInfo) | **GET** /oauth/userinfo | Get the signed-in user
+*OAuthServerApi* | [**registerOAuthClient**](docs/OAuthServerApi.md#registerOAuthClient) | **POST** /oauth/register | Register an OAuth client
+*OAuthServerApi* | [**registerOAuthClientWithHttpInfo**](docs/OAuthServerApi.md#registerOAuthClientWithHttpInfo) | **POST** /oauth/register | Register an OAuth client
+*OAuthServerApi* | [**revokeOAuthToken**](docs/OAuthServerApi.md#revokeOAuthToken) | **POST** /oauth/revoke | Revoke a token
+*OAuthServerApi* | [**revokeOAuthTokenWithHttpInfo**](docs/OAuthServerApi.md#revokeOAuthTokenWithHttpInfo) | **POST** /oauth/revoke | Revoke a token
 *PhoneNumbersApi* | [**cancelPhoneNumberPortIn**](docs/PhoneNumbersApi.md#cancelPhoneNumberPortIn) | **DELETE** /v1/phone-numbers/port-in/{id} | Cancel a port-in
 *PhoneNumbersApi* | [**cancelPhoneNumberPortInWithHttpInfo**](docs/PhoneNumbersApi.md#cancelPhoneNumberPortInWithHttpInfo) | **DELETE** /v1/phone-numbers/port-in/{id} | Cancel a port-in
 *PhoneNumbersApi* | [**checkPhoneNumberAvailability**](docs/PhoneNumbersApi.md#checkPhoneNumberAvailability) | **GET** /v1/phone-numbers/availability | Check country availability
@@ -4560,6 +4570,7 @@ Class | Method | HTTP request | Description
  - [EventConsent](docs/EventConsent.md)
  - [EventCorrection](docs/EventCorrection.md)
  - [EventDestination](docs/EventDestination.md)
+ - [ExchangeOAuthTokenRequest](docs/ExchangeOAuthTokenRequest.md)
  - [Expired](docs/Expired.md)
  - [ExternalPostMediaItem](docs/ExternalPostMediaItem.md)
  - [ExternalPostSummary](docs/ExternalPostSummary.md)
@@ -5036,6 +5047,7 @@ Class | Method | HTTP request | Description
  - [GetMessengerIceBreakers200Response](docs/GetMessengerIceBreakers200Response.md)
  - [GetMessengerMenu200Response](docs/GetMessengerMenu200Response.md)
  - [GetMetaSavedAudience200Response](docs/GetMetaSavedAudience200Response.md)
+ - [GetOAuthUserInfo200Response](docs/GetOAuthUserInfo200Response.md)
  - [GetPaddleSettings200Response](docs/GetPaddleSettings200Response.md)
  - [GetPageWebhookSubscription200Response](docs/GetPageWebhookSubscription200Response.md)
  - [GetPayoutBatch200Response](docs/GetPayoutBatch200Response.md)
@@ -6003,6 +6015,9 @@ Class | Method | HTTP request | Description
  - [OAuthAppSlackEvents](docs/OAuthAppSlackEvents.md)
  - [OAuthAppWebhook](docs/OAuthAppWebhook.md)
  - [OAuthAppWebhookObject](docs/OAuthAppWebhookObject.md)
+ - [OAuthClientRegistration](docs/OAuthClientRegistration.md)
+ - [OAuthError](docs/OAuthError.md)
+ - [OAuthTokenResponse](docs/OAuthTokenResponse.md)
  - [OnBrandedCallingIdentityActionRequiredRequest](docs/OnBrandedCallingIdentityActionRequiredRequest.md)
  - [OnBrandedCallingIdentityActionRequiredRequestIdentity](docs/OnBrandedCallingIdentityActionRequiredRequestIdentity.md)
  - [OnBrandedCallingIdentityStatusUpdatedRequest](docs/OnBrandedCallingIdentityStatusUpdatedRequest.md)
@@ -6221,6 +6236,7 @@ Class | Method | HTTP request | Description
  - [RedeliverWebhookEventRequest](docs/RedeliverWebhookEventRequest.md)
  - [RegisterImessageSender200Response](docs/RegisterImessageSender200Response.md)
  - [RegisterImessageSenderRequest](docs/RegisterImessageSenderRequest.md)
+ - [RegisterOAuthClientRequest](docs/RegisterOAuthClientRequest.md)
  - [RegisterWhatsAppNumber200Response](docs/RegisterWhatsAppNumber200Response.md)
  - [RegisterWhatsAppNumberRequest](docs/RegisterWhatsAppNumberRequest.md)
  - [RejectCampaignDraftRequest](docs/RejectCampaignDraftRequest.md)
@@ -6333,6 +6349,7 @@ Class | Method | HTTP request | Description
  - [RevokeAdAccountUserInvitation200Response](docs/RevokeAdAccountUserInvitation200Response.md)
  - [RevokeBusinessPartner200Response](docs/RevokeBusinessPartner200Response.md)
  - [RevokeConnectedApp200Response](docs/RevokeConnectedApp200Response.md)
+ - [RevokeOAuthTokenRequest](docs/RevokeOAuthTokenRequest.md)
  - [RfPrediction](docs/RfPrediction.md)
  - [RotateSipTrunkCredentials200Response](docs/RotateSipTrunkCredentials200Response.md)
  - [RsvpCalendarEventRequest](docs/RsvpCalendarEventRequest.md)
@@ -7499,7 +7516,39 @@ Authentication schemes defined for the API:
 ### bearerAuth
 
 
-- **Type**: HTTP Bearer Token authentication (JWT)
+- **Type**: HTTP Bearer Token authentication
+
+<a id="oauth2"></a>
+### oauth2
+
+
+- **Type**: OAuth
+- **Flow**: accessCode
+- **Authorization URL**: https://zernio.com/oauth/authorize
+- **Scopes**: 
+  - posts:read: Read your scheduled and published posts
+  - posts:write: Create, schedule, edit and delete posts
+  - accounts:read: Read connected social accounts and profiles, and usage
+  - accounts:write: Connect and disconnect social accounts
+  - analytics:read: Read performance metrics for posts and ads
+  - ads:write: Read, create, edit and run ad campaigns. Can spend ad budget
+  - messaging:write: Read the inbox and mailboxes, and send messages, emails, comment replies and broadcasts
+  - automations:write: Read and manage contacts, CRM records, leads, SMS opt-outs and webhooks
+  - commerce:write: Read and manage the connected shop: orders, returns, refunds, catalog and promotions
+  - calendar:write: Read, create, edit and RSVP to calendar events
+  - files:write: List, download, upload and share files in Google Drive and OneDrive
+  - campaigns:write: Create and run creator campaigns and record payouts
+  - money:write: Read the balance, add funds and transfer money to payees
+  - ads:read: Read ad accounts, campaigns, audiences and results
+  - contacts:read: Read contacts, CRM records and leads (older read scope, prefer automations:read)
+  - messaging:read: Read the inbox and mailboxes. Cannot send
+  - commerce:read: Read orders, returns, products and promotions of the connected shop
+  - calendar:read: Read calendar events and availability
+  - files:read: List and download files in Google Drive and OneDrive
+  - campaigns:read: Read creator campaigns, creators, their posts and payouts
+  - money:read: Read the balance, ledger, transfers and payees
+  - automations:read: Read contacts, CRM records, leads, webhooks and their delivery logs
+  - email: Read the user&#39;s email address from /oauth/userinfo
 
 <a id="connectToken"></a>
 ### connectToken

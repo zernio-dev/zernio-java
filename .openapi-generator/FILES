@@ -1518,6 +1518,7 @@ docs/EventAutomationDefinitionStepsInner.md
 docs/EventConsent.md
 docs/EventCorrection.md
 docs/EventDestination.md
+docs/ExchangeOAuthTokenRequest.md
 docs/Expired.md
 docs/ExternalPostMediaItem.md
 docs/ExternalPostSummary.md
@@ -1996,6 +1997,7 @@ docs/GetMessengerGreeting200Response.md
 docs/GetMessengerIceBreakers200Response.md
 docs/GetMessengerMenu200Response.md
 docs/GetMetaSavedAudience200Response.md
+docs/GetOAuthUserInfo200Response.md
 docs/GetPaddleSettings200Response.md
 docs/GetPageWebhookSubscription200Response.md
 docs/GetPayoutBatch200Response.md
@@ -2984,6 +2986,10 @@ docs/OAuthAppSetupScopeAreasInner.md
 docs/OAuthAppSlackEvents.md
 docs/OAuthAppWebhook.md
 docs/OAuthAppWebhookObject.md
+docs/OAuthClientRegistration.md
+docs/OAuthError.md
+docs/OAuthServerApi.md
+docs/OAuthTokenResponse.md
 docs/OnBrandedCallingIdentityActionRequiredRequest.md
 docs/OnBrandedCallingIdentityActionRequiredRequestIdentity.md
 docs/OnBrandedCallingIdentityStatusUpdatedRequest.md
@@ -3211,6 +3217,7 @@ docs/RedditSearchApi.md
 docs/RedeliverWebhookEventRequest.md
 docs/RegisterImessageSender200Response.md
 docs/RegisterImessageSenderRequest.md
+docs/RegisterOAuthClientRequest.md
 docs/RegisterWhatsAppNumber200Response.md
 docs/RegisterWhatsAppNumberRequest.md
 docs/RejectCampaignDraftRequest.md
@@ -3324,6 +3331,7 @@ docs/ReviewsApi.md
 docs/RevokeAdAccountUserInvitation200Response.md
 docs/RevokeBusinessPartner200Response.md
 docs/RevokeConnectedApp200Response.md
+docs/RevokeOAuthTokenRequest.md
 docs/RfPrediction.md
 docs/RotateSipTrunkCredentials200Response.md
 docs/RsvpCalendarEventRequest.md
@@ -4582,6 +4590,7 @@ src/main/java/dev/zernio/api/MentionsApi.java
 src/main/java/dev/zernio/api/MessagesApi.java
 src/main/java/dev/zernio/api/MessagingAdsApi.java
 src/main/java/dev/zernio/api/MetricsApi.java
+src/main/java/dev/zernio/api/OAuthServerApi.java
 src/main/java/dev/zernio/api/PhoneNumbersApi.java
 src/main/java/dev/zernio/api/PostsApi.java
 src/main/java/dev/zernio/api/ProductCatalogsApi.java
@@ -6091,6 +6100,7 @@ src/main/java/dev/zernio/model/EventAutomationDefinitionStepsInner.java
 src/main/java/dev/zernio/model/EventConsent.java
 src/main/java/dev/zernio/model/EventCorrection.java
 src/main/java/dev/zernio/model/EventDestination.java
+src/main/java/dev/zernio/model/ExchangeOAuthTokenRequest.java
 src/main/java/dev/zernio/model/Expired.java
 src/main/java/dev/zernio/model/ExternalPostMediaItem.java
 src/main/java/dev/zernio/model/ExternalPostSummary.java
@@ -6567,6 +6577,7 @@ src/main/java/dev/zernio/model/GetMessengerGreeting200Response.java
 src/main/java/dev/zernio/model/GetMessengerIceBreakers200Response.java
 src/main/java/dev/zernio/model/GetMessengerMenu200Response.java
 src/main/java/dev/zernio/model/GetMetaSavedAudience200Response.java
+src/main/java/dev/zernio/model/GetOAuthUserInfo200Response.java
 src/main/java/dev/zernio/model/GetPaddleSettings200Response.java
 src/main/java/dev/zernio/model/GetPageWebhookSubscription200Response.java
 src/main/java/dev/zernio/model/GetPayoutBatch200Response.java
@@ -7534,6 +7545,9 @@ src/main/java/dev/zernio/model/OAuthAppSetupScopeAreasInner.java
 src/main/java/dev/zernio/model/OAuthAppSlackEvents.java
 src/main/java/dev/zernio/model/OAuthAppWebhook.java
 src/main/java/dev/zernio/model/OAuthAppWebhookObject.java
+src/main/java/dev/zernio/model/OAuthClientRegistration.java
+src/main/java/dev/zernio/model/OAuthError.java
+src/main/java/dev/zernio/model/OAuthTokenResponse.java
 src/main/java/dev/zernio/model/OnBrandedCallingIdentityActionRequiredRequest.java
 src/main/java/dev/zernio/model/OnBrandedCallingIdentityActionRequiredRequestIdentity.java
 src/main/java/dev/zernio/model/OnBrandedCallingIdentityStatusUpdatedRequest.java
@@ -7752,6 +7766,7 @@ src/main/java/dev/zernio/model/RedditPost.java
 src/main/java/dev/zernio/model/RedeliverWebhookEventRequest.java
 src/main/java/dev/zernio/model/RegisterImessageSender200Response.java
 src/main/java/dev/zernio/model/RegisterImessageSenderRequest.java
+src/main/java/dev/zernio/model/RegisterOAuthClientRequest.java
 src/main/java/dev/zernio/model/RegisterWhatsAppNumber200Response.java
 src/main/java/dev/zernio/model/RegisterWhatsAppNumberRequest.java
 src/main/java/dev/zernio/model/RejectCampaignDraftRequest.java
@@ -7864,6 +7879,7 @@ src/main/java/dev/zernio/model/ReviewWebhookReviewReviewer.java
 src/main/java/dev/zernio/model/RevokeAdAccountUserInvitation200Response.java
 src/main/java/dev/zernio/model/RevokeBusinessPartner200Response.java
 src/main/java/dev/zernio/model/RevokeConnectedApp200Response.java
+src/main/java/dev/zernio/model/RevokeOAuthTokenRequest.java
 src/main/java/dev/zernio/model/RfPrediction.java
 src/main/java/dev/zernio/model/RotateSipTrunkCredentials200Response.java
 src/main/java/dev/zernio/model/RsvpCalendarEventRequest.java
@@ -9019,3 +9035,11 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/api/OAuthServerApiTest.java
+src/test/java/dev/zernio/model/ExchangeOAuthTokenRequestTest.java
+src/test/java/dev/zernio/model/GetOAuthUserInfo200ResponseTest.java
+src/test/java/dev/zernio/model/OAuthClientRegistrationTest.java
+src/test/java/dev/zernio/model/OAuthErrorTest.java
+src/test/java/dev/zernio/model/OAuthTokenResponseTest.java
+src/test/java/dev/zernio/model/RegisterOAuthClientRequestTest.java
+src/test/java/dev/zernio/model/RevokeOAuthTokenRequestTest.java
