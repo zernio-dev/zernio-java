@@ -5,7 +5,6 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import dev.zernio.v2.ApiException;
-import java.net.http.HttpHeaders;
 import java.net.http.HttpTimeoutException;
 import java.util.Collections;
 import java.util.List;
@@ -13,7 +12,6 @@ import java.util.Map;
 
 public class ZernioV2Error extends RuntimeException {
   private static final ObjectMapper MAPPER = new ObjectMapper();
-  private static final HttpHeaders NO_HEADERS = HttpHeaders.of(Map.of(), (name, value) -> true);
 
   private final int status;
   private final String code;
@@ -44,20 +42,24 @@ public class ZernioV2Error extends RuntimeException {
     if (exception.getCode() == 0) {
       return connectionError(exception);
     }
-    HttpHeaders headers =
-        exception.getResponseHeaders() == null ? NO_HEADERS : exception.getResponseHeaders();
-    Fields fields = fieldsFromResponse(exception.getCode(), exception.getResponseBody(), headers);
+    ResponseParts response =
+        new ResponseParts()
+            .status(exception.getCode())
+            .body(exception.getResponseBody())
+            .headers(exception.getResponseHeaders());
+    Fields fields = fieldsFromResponse(response);
     fields.cause = exception;
     return new ZernioV2Error(fields);
   }
 
-  public static ZernioV2Error fromResponse(int status, String body, HttpHeaders headers) {
-    return new ZernioV2Error(fieldsFromResponse(status, body, headers));
+  public static ZernioV2Error fromResponse(ResponseParts response) {
+    return new ZernioV2Error(fieldsFromResponse(response));
   }
 
-  private static Fields fieldsFromResponse(int status, String body, HttpHeaders headers) {
-    JsonNode envelope = parse(body).path("error");
-    String headerRequestId = headers.firstValue("x-request-id").orElse(null);
+  private static Fields fieldsFromResponse(ResponseParts response) {
+    int status = response.status();
+    JsonNode envelope = parse(response.body()).path("error");
+    String headerRequestId = response.headers().firstValue("x-request-id").orElse(null);
     if (!envelope.path("code").isTextual()) {
       Fields fields = new Fields(status, "http_" + status, "api_error");
       fields.message = envelope.isTextual() ? envelope.asText() : "HTTP " + status;

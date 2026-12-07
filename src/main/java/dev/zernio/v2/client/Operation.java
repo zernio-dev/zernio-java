@@ -11,19 +11,22 @@ public final class Operation {
   private final Pattern pathPattern;
   private final int pathParameterCount;
 
-  Operation(
-      String operationId,
-      String method,
-      String pathTemplate,
-      boolean idempotencyRequired,
-      CursorLocation cursorLocation) {
-    this.operationId = operationId;
-    this.method = method;
-    this.pathTemplate = pathTemplate;
-    this.idempotencyRequired = idempotencyRequired;
-    this.cursorLocation = cursorLocation;
+  private Operation(String[] columns) {
+    this.operationId = columns[0];
+    this.method = columns[1];
+    this.pathTemplate = columns[2];
+    this.idempotencyRequired = Boolean.parseBoolean(columns[3]);
+    this.cursorLocation = CursorLocation.valueOf(columns[4]);
     this.pathPattern = Pattern.compile(templateToRegex(pathTemplate));
     this.pathParameterCount = pathTemplate.split("\\{", -1).length - 1;
+  }
+
+  static Operation fromTableRow(String row) {
+    String[] columns = row.split("\t", -1);
+    if (columns.length != 5) {
+      throw new IllegalArgumentException("Malformed operation table row: " + row);
+    }
+    return new Operation(columns);
   }
 
   public String operationId() {

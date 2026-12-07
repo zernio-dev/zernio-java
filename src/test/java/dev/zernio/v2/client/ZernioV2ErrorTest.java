@@ -53,7 +53,10 @@ class ZernioV2ErrorTest {
 
     ZernioV2Error error =
         ZernioV2Error.fromResponse(
-            404, "{\"error\":{\"code\":\"not_found\",\"message\":\"No such post\"}}", headers);
+            new ResponseParts()
+                .status(404)
+                .body("{\"error\":{\"code\":\"not_found\",\"message\":\"No such post\"}}")
+                .headers(headers));
 
     assertEquals("req_header", error.requestId());
     assertEquals("api_error", error.type());
@@ -62,9 +65,9 @@ class ZernioV2ErrorTest {
 
   @Test
   void aBodyWithoutTheEnvelopeGetsAnHttpStatusCode() {
-    HttpHeaders headers = HttpHeaders.of(Map.of(), (k, v) -> true);
-
-    ZernioV2Error error = ZernioV2Error.fromResponse(502, "<html>Bad gateway</html>", headers);
+    ZernioV2Error error =
+        ZernioV2Error.fromResponse(
+            new ResponseParts().status(502).body("<html>Bad gateway</html>"));
 
     assertEquals("http_502", error.code());
     assertEquals("HTTP 502", error.getMessage());

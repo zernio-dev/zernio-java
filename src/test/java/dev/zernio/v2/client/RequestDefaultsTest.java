@@ -54,7 +54,7 @@ class RequestDefaultsTest {
 
   @Test
   void reusesTheKeyWhenTheSameRequestIsPreparedAgain() {
-    RequestDefaults defaults = new RequestDefaults("sk_test", "ua", "/v2");
+    RequestDefaults defaults = new RequestDefaults("sk_test", URI.create("https://api.zernio.com/v2"));
     HttpRequest.Builder builder =
         HttpRequest.newBuilder(URI.create("https://api.zernio.com/v2/posts"))
             .POST(HttpRequest.BodyPublishers.ofString("{}"));
@@ -75,5 +75,8 @@ class RequestDefaultsTest {
     assertEquals("/posts/validations", validation.pathTemplate());
     assertEquals("/posts/{postId}", update.pathTemplate());
     assertFalse(Operations.find("GET", "/does-not-exist").isPresent());
+    assertFalse(Operations.all().isEmpty());
+    assertEquals(CursorLocation.QUERY, Operations.byId("listAccounts").orElseThrow().cursorLocation());
+    assertTrue(Operations.byId("createPost").orElseThrow().idempotencyRequired());
   }
 }

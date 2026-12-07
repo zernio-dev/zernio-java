@@ -15,7 +15,10 @@ final class ErrorConversion implements Consumer<HttpResponse<InputStream>> {
       return;
     }
     throw ZernioV2Error.fromResponse(
-        response.statusCode(), readBody(response), response.headers());
+        new ResponseParts()
+            .status(response.statusCode())
+            .body(readBody(response))
+            .headers(response.headers()));
   }
 
   private static String readBody(HttpResponse<InputStream> response) {

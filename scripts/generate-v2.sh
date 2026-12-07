@@ -18,7 +18,7 @@ ${GENERATOR_LOCK:+flock "$GENERATOR_LOCK"} "$java_bin" ${GENERATOR_JAVA_OPTS:--X
   -o "$work/out" \
   --skip-validate-spec \
   --global-property apiTests=false,modelTests=false,apiDocs=false,modelDocs=false,skipFormModel=false \
-  --additional-properties=artifactId=zernio-sdk,groupId=com.zernio,apiPackage=dev.zernio.v2.api,modelPackage=dev.zernio.v2.model,invokerPackage=dev.zernio.v2,library=native \
+  --additional-properties=artifactId=zernio-sdk,groupId=com.zernio,apiPackage=dev.zernio.v2.api,modelPackage=dev.zernio.v2.model,invokerPackage=dev.zernio.v2,library=native,hideGenerationTimestamp=true \
   > "$work/generate.log" 2>&1 || { tail -50 "$work/generate.log"; exit 1; }
 
 target="$repo_root/src/main/java/dev/zernio/v2"
@@ -27,12 +27,8 @@ rm -rf "$target/api" "$target/model"
 find "$target" -maxdepth 1 -name '*.java' -delete
 cp -R "$work/out/src/main/java/dev/zernio/v2/." "$target/"
 
-table="$target/client/OperationTable.java"
-mkdir -p "$target/client"
-{
-  printf 'package dev.zernio.v2.client;\n\nimport java.util.List;\n\nfinal class OperationTable {\n  private OperationTable() {}\n\n  static final List<Operation> OPERATIONS = List.of(\n'
-  jq -r -f "$repo_root/scripts/operation-table.jq" "$spec" | sed '$ s/,$//'
-  printf '  );\n}\n'
-} > "$table"
+table="$repo_root/src/main/resources/dev/zernio/v2/client/operations.tsv"
+mkdir -p "$(dirname "$table")"
+jq -r -f "$repo_root/scripts/operation-table.jq" "$spec" > "$table"
 
-echo "v2 generated from $(jq -r '.info.version' "$spec"): $(ls "$target/api" | wc -l) api classes, $(ls "$target/model" | wc -l) models, $(grep -c 'new Operation(' "$table") operations"
+echo "v2 generated from $(jq -r '.info.version' "$spec"): $(ls "$target/api" | wc -l) api classes, $(ls "$target/model" | wc -l) models, $(wc -l < "$table") operations"

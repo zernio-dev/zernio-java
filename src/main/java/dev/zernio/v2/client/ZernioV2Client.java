@@ -27,8 +27,7 @@ public final class ZernioV2Client {
             baseUrl);
     apiClient.setConnectTimeout(builder.timeout);
     apiClient.setReadTimeout(builder.timeout);
-    apiClient.setRequestInterceptor(
-        new RequestDefaults(builder.apiKey, USER_AGENT, URI.create(baseUrl).getRawPath()));
+    apiClient.setRequestInterceptor(new RequestDefaults(builder.apiKey, URI.create(baseUrl)));
     apiClient.setResponseInterceptor(new ErrorConversion());
   }
 

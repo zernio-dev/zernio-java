@@ -88,8 +88,6 @@ Then manually install the following JARs:
 - `target/zernio-sdk-1.20261207.121933.jar`
 - `target/lib/*.jar`
 
-
-
 ## v2
 
 Version 0.1.0 adds a client for the Zernio API v2 (`https://api.zernio.com/v2`) in the packages `dev.zernio.v2.*`. The v1 classes in `dev.zernio.api` and `dev.zernio.model` do not change, and both use the same API key.
