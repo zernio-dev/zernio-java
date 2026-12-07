@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   CreatorCampaignPayTerms.JSON_PROPERTY_STATE,
   CreatorCampaignPayTerms.JSON_PROPERTY_REASON
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T14:55:44.810091620Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T15:43:25.688009555Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreatorCampaignPayTerms {
   /**
    * &#x60;open&#x60;: any change. &#x60;increase_only&#x60;: a creator joined, so only changes that pay creators more. &#x60;locked&#x60;: none.

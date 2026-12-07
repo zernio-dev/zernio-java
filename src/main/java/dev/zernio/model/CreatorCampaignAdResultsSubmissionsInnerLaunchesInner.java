@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   CreatorCampaignAdResultsSubmissionsInnerLaunchesInner.JSON_PROPERTY_ERROR,
   CreatorCampaignAdResultsSubmissionsInnerLaunchesInner.JSON_PROPERTY_UPDATED_AT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T14:55:44.810091620Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T15:43:25.688009555Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreatorCampaignAdResultsSubmissionsInnerLaunchesInner {
   public static final String JSON_PROPERTY_PLACEMENT_KEY = "placementKey";
   @javax.annotation.Nonnull

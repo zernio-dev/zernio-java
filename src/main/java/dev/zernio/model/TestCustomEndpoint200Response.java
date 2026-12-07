@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   TestCustomEndpoint200Response.JSON_PROPERTY_STATUS_CODE,
   TestCustomEndpoint200Response.JSON_PROPERTY_ERROR
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T14:55:44.810091620Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T15:43:25.688009555Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class TestCustomEndpoint200Response {
   public static final String JSON_PROPERTY_DELIVERED = "delivered";
   @javax.annotation.Nonnull

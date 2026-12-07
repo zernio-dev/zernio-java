@@ -45,7 +45,7 @@ import dev.zernio.ApiClient;
   GetAdAccountHealth200Response.JSON_PROPERTY_CHECKED_AT,
   GetAdAccountHealth200Response.JSON_PROPERTY_CHECKS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T14:55:44.810091620Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T15:43:25.688009555Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAdAccountHealth200Response {
   public static final String JSON_PROPERTY_AD_ACCOUNT_ID = "adAccountId";
   @javax.annotation.Nullable
