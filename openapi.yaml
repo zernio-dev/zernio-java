@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261207.124250"
+  version: "1.20261207.130533"
   description: |
     API reference for Zernio. Authenticate with a Bearer API key, or with an
     OAuth 2.1 access token when your app acts on another Zernio user's workspace
@@ -18575,7 +18575,8 @@ components:
                       properties:
                         type: { type: string }
                         value:
-                          oneOf:
+                          description: "A string for a single-value clause, or the nested `{ type, value }` clauses of an audience clause (`views`, `purchases`, `audience`)."
+                          anyOf:
                             - type: string
                             - type: array
                               items:
