@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261207.121933"
+  version: "1.20261207.130533"
   description: |
     API reference for Zernio. Authenticate with a Bearer API key, or with an
     OAuth 2.1 access token when your app acts on another Zernio user's workspace
@@ -18575,7 +18575,8 @@ components:
                       properties:
                         type: { type: string }
                         value:
-                          oneOf:
+                          description: "A string for a single-value clause, or the nested `{ type, value }` clauses of an audience clause (`views`, `purchases`, `audience`)."
+                          anyOf:
                             - type: string
                             - type: array
                               items:
@@ -124415,7 +124416,7 @@ paths:
 
         ### How the audience gets filled
 
-        - `customer_list` is created empty. Add members with `POST /v1/ads/audiences/{audienceId}/users`. On TikTok and Pinterest the audience is provisioned lazily on that first upload (until then its status is `pending`).
+        - `customer_list` is created empty. Add members with `POST /v1/ads/audiences/{audienceId}/users`. On TikTok and Pinterest the audience is provisioned lazily on that first upload (until then its status is `pending`). On Microsoft Ads members stay 30 days unless you set `retentionDays` (1-390, or -1 for no expiry).
         - `company_list` is filled AT CREATION from the `companies` array below, which is required. To change the list afterwards, send the new full list to `POST /v1/ads/audiences/{audienceId}/companies` (a replace, not a merge). The `/users` endpoint rejects these audiences with a 422.
         - `website`, `website_retargeting`, `engagement`, `meta_engagement`, `tiktok_engagement`, `pinterest_engagement` and `lookalike` fill themselves from the pixel, engagement source or seed audience you point them at. They take no member upload at all.
 
@@ -124510,7 +124511,14 @@ paths:
                           website: { type: string, maxLength: 100 }
                           linkedinPageUrl: { type: string }
                     pixelId: { type: string, description: "website: the Meta pixel, TikTok pixel, Pinterest tag or Reddit pixel id. Required on those four, rejected on Google." }
-                    retentionDays: { type: integer, minimum: 1, maximum: 540, description: "Required for website (Meta max 180, TikTok 7/14/30/60/90/180, Reddit max 90, Pinterest and Google max 540), meta_engagement (max 365) and tiktok_engagement (7/14/30/60/90/180; organic and live video and most business-account events only 7/14/30)." }
+                    retentionDays:
+                      anyOf:
+                        - { type: integer, minimum: 1, maximum: 540 }
+                        - { type: integer, const: -1 }
+                      description: |-
+                        Required for website (Meta max 180, TikTok 7/14/30/60/90/180, Reddit max 90, Pinterest and Google max 540), meta_engagement (max 365) and tiktok_engagement (7/14/30/60/90/180; organic and live video and most business-account events only 7/14/30).
+
+                        Optional on a Microsoft Ads customer_list: days each member stays on the list, 1-390, or -1 for no expiry. Microsoft keeps members 30 days when it is left out. Ignored on every other network's customer_list.
                     engagementSource:
                       type: string
                       enum: [page, instagram, video]

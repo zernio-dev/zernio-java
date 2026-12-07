@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261207.121933
+- API version: 1.20261207.130533
 
-- Build date: 2026-12-07T12:51:17.429884129Z[Etc/UTC]
+- Build date: 2026-12-07T13:39:02.283536040Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -62,7 +62,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.20261207.121933</version>
+  <version>1.20261207.130533</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -72,7 +72,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.20261207.121933"
+compile "dev.zernio:zernio-sdk:1.20261207.130533"
 ```
 
 ### Others
@@ -85,7 +85,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.20261207.121933.jar`
+- `target/zernio-sdk-1.20261207.130533.jar`
 - `target/lib/*.jar`
 
 ## v2
@@ -7392,6 +7392,7 @@ Class | Method | HTTP request | Description
  - [UploadedOrDerivedAudience](docs/UploadedOrDerivedAudience.md)
  - [UploadedOrDerivedAudienceCompaniesInner](docs/UploadedOrDerivedAudienceCompaniesInner.md)
  - [UploadedOrDerivedAudienceMatchRulesInner](docs/UploadedOrDerivedAudienceMatchRulesInner.md)
+ - [UploadedOrDerivedAudienceRetentionDays](docs/UploadedOrDerivedAudienceRetentionDays.md)
  - [UpsertCommerceMarketingActivity200Response](docs/UpsertCommerceMarketingActivity200Response.md)
  - [UpsertCommerceMarketingActivity200ResponseMarketingActivity](docs/UpsertCommerceMarketingActivity200ResponseMarketingActivity.md)
  - [UpsertCommerceMarketingActivityRequest](docs/UpsertCommerceMarketingActivityRequest.md)
