@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   OnVerificationFailedRequest.JSON_PROPERTY_VERIFICATION,
   OnVerificationFailedRequest.JSON_PROPERTY_REASON
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T18:07:25.032290786Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T18:23:17.539310806Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class OnVerificationFailedRequest {
   public static final String JSON_PROPERTY_TEST = "test";
   @javax.annotation.Nullable
