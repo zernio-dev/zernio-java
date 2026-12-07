@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   TikTokDryRunVerdictTiktokInner.JSON_PROPERTY_ALREADY_POSTED_TODAY,
   TikTokDryRunVerdictTiktokInner.JSON_PROPERTY_REASON
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T16:11:59.882142317Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T16:55:24.945475993Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class TikTokDryRunVerdictTiktokInner {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nonnull

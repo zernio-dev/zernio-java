@@ -290,6 +290,7 @@ getManagedAdsCapabilities	GET	/ads/managed-capabilities	false	NONE
 getManagedAdAccountPage	GET	/ads/managed-accounts/{managedAdAccountId}/page	false	NONE
 getManagedAdAccountMerchantCenter	GET	/ads/managed-accounts/{managedAdAccountId}/merchant-center	false	NONE
 getAdAccountAppAuthorization	GET	/ad-accounts/{adAccountId}/app-authorizations/{appId}	false	NONE
+setAdAccountMonthlyCap	PATCH	/ad-accounts/{adAccountId}/monthly-cap	true	NONE
 listAdAccountHighDemandPeriods	GET	/ad-accounts/{adAccountId}/high-demand-periods	false	QUERY
 createAdAccountHighDemandPeriod	POST	/ad-accounts/{adAccountId}/high-demand-periods	true	NONE
 listAdAccountValueRuleSets	GET	/ad-accounts/{adAccountId}/value-rule-sets	false	QUERY
@@ -853,6 +854,7 @@ cancelPayoutBatch	POST	/payouts/batches/{batchId}/cancel	true	NONE
 getBalance	GET	/balance	false	NONE
 listBalanceTopUps	GET	/balance/top-ups	false	QUERY
 createBalanceTopUp	POST	/balance/top-ups	true	NONE
+createBalanceHostedTopUp	POST	/balance/hosted-top-ups	false	NONE
 previewBalanceTopUp	POST	/balance/top-up-previews	false	NONE
 confirmBalanceTopUp	POST	/balance/top-ups/{topupId}/confirm	true	NONE
 cancelBalanceTopUp	POST	/balance/top-ups/{topupId}/cancel	true	NONE

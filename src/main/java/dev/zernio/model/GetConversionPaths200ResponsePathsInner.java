@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   GetConversionPaths200ResponsePathsInner.JSON_PROPERTY_REVENUE,
   GetConversionPaths200ResponsePathsInner.JSON_PROPERTY_AVG_DAYS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T16:11:59.882142317Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T16:55:24.945475993Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetConversionPaths200ResponsePathsInner {
   public static final String JSON_PROPERTY_STEPS = "steps";
   @javax.annotation.Nullable
