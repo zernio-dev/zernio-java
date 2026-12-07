@@ -29,5 +29,7 @@ jobs:
           python3 -m pip install --quiet --break-system-packages pyyaml
           python3 -m unittest discover -s scripts -p 'test_*.py'
 
-      - name: Build
-        run: mvn compile -q
+      - name: Build and test
+        run: mvn -B -q test
+        env:
+          ZERNIO_V2_API_KEY: ${{ secrets.ZERNIO_V2_API_KEY }}

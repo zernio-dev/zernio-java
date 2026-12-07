@@ -78,8 +78,38 @@ jobs:
           rm -f .github/workflows/maven.yml || true
           git checkout .github/workflows/generate.yml
 
-      - name: Build
-        run: mvn compile -q
+      - name: Add v2 section to README
+        run: python3 scripts/insert-readme-v2.py
+
+      - name: Fetch v2 SDK spec
+        id: v2spec
+        env:
+          V2_SPEC_URL: ${{ github.event.client_payload.sdkV2Url || 'https://zernio.com/openapi-v2.sdk.json' }}
+        run: |
+          if curl -f --retry 5 --retry-delay 2 --retry-all-errors --max-time 60 -o "$RUNNER_TEMP/openapi-v2.sdk.json" "$V2_SPEC_URL" \
+            && jq -e '.openapi and .paths' "$RUNNER_TEMP/openapi-v2.sdk.json" > /dev/null; then
+            cp "$RUNNER_TEMP/openapi-v2.sdk.json" openapi-v2.sdk.json
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Could not fetch the v2 SDK spec from $V2_SPEC_URL; keeping the committed v2 client."
+            echo "available=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Download openapi-generator 7.23.0 for v2
+        if: steps.v2spec.outputs.available == 'true'
+        run: |
+          curl -fsSL --retry 6 --retry-delay 10 --retry-all-errors --retry-max-time 600 --max-time 180 \
+            -o "$RUNNER_TEMP/openapi-generator-cli-7.23.0.jar" \
+            "https://repo1.maven.org/maven2/org/openapitools/openapi-generator-cli/7.23.0/openapi-generator-cli-7.23.0.jar"
+
+      - name: Generate SDK v2
+        if: steps.v2spec.outputs.available == 'true'
+        env:
+          OPENAPI_GENERATOR_JAR: ${{ runner.temp }}/openapi-generator-cli-7.23.0.jar
+        run: scripts/generate-v2.sh
+
+      - name: Build and test
+        run: mvn -B -q test
 
       - name: Check for changes
         id: changes
@@ -92,7 +122,6 @@ jobs:
           fi
 
       - name: Get next version
-        if: steps.changes.outputs.has_changes == 'true'
         id: version
         run: |
           # Base = max(highest tag, highest published Maven version). git
@@ -102,21 +131,35 @@ jobs:
           TAG_VERSION=$(git tag -l 'v*' | sed 's/^v//' | sort -V | tail -1)
           CENTRAL_PUBLISHED=$(curl -sf --retry 3 https://repo1.maven.org/maven2/com/zernio/zernio-sdk/maven-metadata.xml | sed -n 's:.*<latest>\([^<]*\)</latest>.*:\1:p' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' || echo "0.0.0")
           BASE=$(printf '%s\n' "${TAG_VERSION:-0.0.0}" "$CENTRAL_PUBLISHED" | sort -V | tail -1)
-          MVN_VERSION=$(echo "$BASE" | awk -F. '{printf "%d.%d.%d", $1, $2, $3+1}')
+          NEXT_PATCH=$(echo "$BASE" | awk -F. '{printf "%d.%d.%d", $1, $2, $3+1}')
+          COMMITTED=$(mvn -q help:evaluate -Dexpression=project.version -DforceStdout | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' || true)
+          MVN_VERSION=$(printf '%s\n' "$NEXT_PATCH" "${COMMITTED:-0.0.0}" | sort -V | tail -1)
+          UNRELEASED=false
+          if [ "$(printf '%s\n' "$BASE" "${COMMITTED:-0.0.0}" | sort -V | tail -1)" != "$BASE" ]; then UNRELEASED=true; fi
+          if [ "${{ steps.changes.outputs.has_changes }}" = "true" ] || [ "$UNRELEASED" = "true" ]; then
+            echo "release=true" >> $GITHUB_OUTPUT
+          else
+            echo "release=false" >> $GITHUB_OUTPUT
+          fi
+          echo "Base $BASE, committed ${COMMITTED:-none}, next $MVN_VERSION, changes ${{ steps.changes.outputs.has_changes }}"
           echo "new_version=v$MVN_VERSION" >> $GITHUB_OUTPUT
           echo "mvn_version=$MVN_VERSION" >> $GITHUB_OUTPUT
 
       - name: Update pom version
-        if: steps.changes.outputs.has_changes == 'true'
+        if: steps.version.outputs.release == 'true'
         run: |
           mvn versions:set -DnewVersion=${{ steps.version.outputs.mvn_version }} -DgenerateBackupPoms=false || true
 
       - name: Commit and push
-        if: steps.changes.outputs.has_changes == 'true'
+        if: steps.version.outputs.release == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A
+          if git diff --staged --quiet; then
+            echo "Nothing to commit; releasing the committed version ${{ steps.version.outputs.new_version }}"
+            exit 0
+          fi
           git commit -m "chore: regenerate from OpenAPI spec
 
           - Auto-generated SDK updates
@@ -133,7 +176,7 @@ jobs:
           done
 
       - name: Create GitHub Release
-        if: steps.changes.outputs.has_changes == 'true'
+        if: steps.version.outputs.release == 'true'
         uses: softprops/action-gh-release@v1
         with:
           tag_name: ${{ steps.version.outputs.new_version }}
@@ -176,7 +219,7 @@ jobs:
         # workflows (GitHub anti-recursion rule), so publish.yml never ran on
         # auto-releases and Maven Central sat at 0.0.307 (2026-06-01) while
         # GitHub releases advanced. workflow_dispatch is exempt from that rule.
-        if: steps.changes.outputs.has_changes == 'true'
+        if: steps.version.outputs.release == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh workflow run publish.yml --ref main
