@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261207.220412
+  version: 1.20261207.222546
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -113278,13 +113278,15 @@ paths:
   /v1/conversion-audit:
     get:
       description: |
-        Scan any public URL for ad-platform conversion tracking, score how much conversion signal it leaks before the ad platforms see it, and get a fix prompt to hand to a coding agent.
+        Scan any public URL for ad-platform conversion tracking, score its conversion tracking setup, and get a fix prompt to hand to a coding agent.
 
         The API key is optional. Without one, a caller's IP address gets 20 scans a minute. The Zernio MCP server always needs a key, because its sign-in covers the whole connection.
 
-        The scan fetches the page (SSRF-guarded) and its Google Tag Manager containers, and can render it in a headless browser. It finds every ad platform's browser pixel, checks for visible server-side (Conversions API) tracking, and estimates the signal lost to ad blockers, browser limits and short cookie windows.
+        The scan fetches the page (SSRF-guarded) and its Google Tag Manager containers, and can render it in a headless browser. It finds every ad platform's browser pixel and checks for visible server-side (Conversions API) tracking.
 
-        Visitors who decline consent are never counted as lost.
+        It names the networks that depend on the browser alone, where ad blockers and browser privacy limits can stop conversions. It estimates no share of lost conversions.
+
+        Visitors who decline consent are never treated as a leak.
 
         The scan reads the page only and changes nothing on the site. Like the free page, it publishes the result as the host's public report.
 
@@ -113293,7 +113295,7 @@ paths:
         - `report.visibility: "limited"` means some pixels load through a tag manager or a store platform, so only part of the setup is visible from outside. It does not mean the tracking failed or is missing.
         - `status: "warn"` (browser-only) is the leak: the platform is tracked in the browser but not server-side.
         - `status: "good"` (server-side) means conversions reach the platform server-side, which recovers most of that signal.
-        - `networks` and `topFixes` are the per-network setup, leak and ordered fixes exactly as the public report page
+        - `networks` and `topFixes` are the per-network setup and ordered fixes exactly as the public report page
         computes them; read them instead of deriving your own from `report`.
 
         - `fixPrompt` is the same fix prompt the Conversion Leak Report page shows: this scan's findings, then the steps to send conversions server-side with `POST /v1/events` and to verify them.
@@ -118563,8 +118565,8 @@ components:
         report:
           $ref: "#/components/schemas/ConversionAuditReport"
         networks:
-          description: "Each ad network with its final setup and leak, computed exactly\
-            \ as the public report page shows them, best setup first. Empty when `report.scannerBlocked`\
+          description: "Each ad network with its final setup, computed exactly as\
+            \ the public report page shows them, best setup first. Empty when `report.scannerBlocked`\
             \ is set: the scan could not see any network."
           items:
             $ref: "#/components/schemas/ConversionAuditAnswer_networks_inner"
@@ -118728,7 +118730,7 @@ components:
           type: string
         score:
           description: "Conversion tracking score, 0-100. Higher means a more complete\
-            \ setup and less signal at risk."
+            \ setup: server paths, consent handling, firing tags and matching."
           maximum: 100
           minimum: 0
           type: number
@@ -118744,19 +118746,18 @@ components:
         scoreRange:
           $ref: "#/components/schemas/ConversionAuditReport_scoreRange"
         estimatedSignalLossPct:
-          description: "Share of the conversions across every network that fires which\
-            \ is at risk if the networks without a verified server path run browser-only,\
-            \ 0-100. A verified network counts as 0. Consent checks and tags that\
-            \ never fire are not counted here; `gradeReason` says how they affect\
-            \ the grade."
+          deprecated: true
+          description: "Deprecated: shown on no report, kept so existing integrations\
+            \ keep working. The per-network shares averaged over the networks that\
+            \ fire, 0-100, from fixed per-network constants with no cited source,\
+            \ the same for every site. Use `networks[].setup` instead."
           maximum: 100
           minimum: 0
           type: number
         gradeReason:
-          description: "One plain line tying the grade to `estimatedSignalLossPct`:\
-            \ whether the grade comes mostly from the conversions at risk or from\
-            \ what that share leaves out (consent, tags not firing, matching), named.\
-            \ Absent when the score lost no points."
+          description: "One plain line naming what cost the grade points (networks\
+            \ with no verified server path, consent, tags not firing, matching). Absent\
+            \ when the score lost no points."
           type: string
         platforms:
           description: One finding per ad platform the scan looked for.
@@ -280362,9 +280363,11 @@ components:
           - missing
           type: string
         leakPct:
-          description: "Share of this network's conversions at risk, 0-100 (0 once\
-            \ a server path is verified). Null when the network has no working browser\
-            \ pixel to measure."
+          deprecated: true
+          description: "Deprecated: shown on no report, kept so existing integrations\
+            \ keep working. This network's share, 0-100, null without a working browser\
+            \ pixel, from fixed per-network constants with no cited source, the same\
+            \ for every site. Use `networks[].setup` instead."
           maximum: 100
           minimum: 0
           nullable: true
@@ -280518,8 +280521,11 @@ components:
           - configured
           type: string
         estimatedLossBrowserOnly:
-          description: "Share of conversions typically lost when this platform runs\
-            \ browser-only, 0-1."
+          deprecated: true
+          description: "Deprecated: shown on no report, kept so existing integrations\
+            \ keep working. A per-network share, 0-1, from fixed per-network constants\
+            \ with no cited source, the same for every site. Use `networks[].setup`\
+            \ instead."
           type: number
         note:
           description: Short explanation of the finding.
