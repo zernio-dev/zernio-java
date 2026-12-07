@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   GetInstagramOnlineFollowers200Response.JSON_PROPERTY_DAYS,
   GetInstagramOnlineFollowers200Response.JSON_PROPERTY_NOTE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T17:06:21.722421201Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T17:44:42.821109011Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetInstagramOnlineFollowers200Response {
   public static final String JSON_PROPERTY_SUCCESS = "success";
   @javax.annotation.Nullable

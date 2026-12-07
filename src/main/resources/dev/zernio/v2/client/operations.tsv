@@ -1,3 +1,4 @@
+createCustomEndpointTest	POST	/accounts/{accountId}/custom-endpoint-tests	false	NONE
 discoverImapSettings	POST	/connections/imap/discovery	false	NONE
 connectImapMailbox	POST	/connections/imap	false	NONE
 listEmailSendAs	GET	/email/send-as	false	NONE
@@ -234,6 +235,8 @@ lookupManagedAdsRegistry	POST	/ads/managed-registry-lookups	false	NONE
 createManagedAdsDocumentUpload	POST	/ads/managed-document-uploads	false	NONE
 askManagedAdsOwners	POST	/ads/managed-owner-requests	false	NONE
 openManagedAdAccount	POST	/ads/managed-ad-accounts	true	NONE
+listManagedAdAccounts	GET	/ads/managed-ad-accounts	false	QUERY
+getManagedAdAccount	GET	/ads/managed-ad-accounts/{managedAdAccountId}	false	NONE
 getManagedAdBudget	GET	/ads/managed-budget	false	NONE
 getManagedAdSpendStatement	GET	/ads/managed-spend-statement	false	NONE
 getAdUrlTags	GET	/ads/{adId}/url-tags	false	NONE
@@ -379,6 +382,9 @@ getAccountMetrics	GET	/metrics/accounts	false	QUERY
 getInsightsMetrics	GET	/metrics/insights	false	QUERY
 getInboxMetrics	GET	/metrics/inbox	false	QUERY
 queryGoogleAnalytics	POST	/metrics/platform-queries/google-analytics	false	BODY
+getGoogleAnalyticsMetadata	GET	/metrics/platform-queries/google-analytics/metadata	false	NONE
+listSearchConsoleSitemaps	GET	/metrics/platform-queries/google-search-console/sitemaps	false	NONE
+createSearchConsoleUrlInspection	POST	/metrics/platform-queries/google-search-console/url-inspections	false	NONE
 createMetricReport	POST	/metrics/jobs	true	NONE
 getJobResult	GET	/jobs/{jobId}/result	false	QUERY
 listAutomationTemplates	GET	/automations/templates	false	QUERY
@@ -968,6 +974,15 @@ deleteTrackingSite	DELETE	/tracking/sites/{siteId}	false	NONE
 rotateTrackingSiteKey	POST	/tracking/sites/{siteId}/key-rotations	true	NONE
 getTrackingSiteDnsSetup	GET	/tracking/sites/{siteId}/dns-setup	false	NONE
 listTrackingSiteRecentHits	GET	/tracking/sites/{siteId}/recent-hits	false	NONE
+createTrackingSiteCheck	POST	/tracking/sites/{siteId}/checks	false	NONE
+createTrackingSiteTagManagerInstall	POST	/tracking/sites/{siteId}/tag-manager-installs	true	NONE
+createTrackingSiteInstallRetry	POST	/tracking/sites/{siteId}/install-retries	false	NONE
+createTrackingSiteInstallEmail	POST	/tracking/sites/{siteId}/install-emails	true	NONE
+listTrackingSiteSeenEvents	GET	/tracking/sites/{siteId}/seen-events	false	NONE
+listTrackingSiteAdClicks	GET	/tracking/sites/{siteId}/ad-clicks	false	NONE
+listTrackingAdAccounts	GET	/tracking/ad-accounts	false	NONE
+createTrackingAdAccountLink	POST	/tracking/ad-account-links	true	NONE
+listTrackingTagManagerContainers	GET	/tracking/tag-manager-containers	false	NONE
 listTrackingLinks	GET	/tracking/links	false	QUERY
 createTrackingLink	POST	/tracking/links	true	NONE
 getTrackingLink	GET	/tracking/links/{linkId}	false	NONE
@@ -1024,6 +1039,7 @@ getTrackingTagAudit	GET	/tracking/tags/{tagId}/audit	false	NONE
 listTrackingTagPartners	GET	/tracking/tags/{tagId}/partners	false	NONE
 listTrackingTagUsers	GET	/tracking/tags/{tagId}/users	false	NONE
 assignTrackingTagUser	PATCH	/tracking/tags/{tagId}/users/{userId}	false	NONE
+removeTrackingTagUser	DELETE	/tracking/tags/{tagId}/users/{userId}	false	NONE
 listTrackingTagSharedAccounts	GET	/tracking/tags/{tagId}/shared-accounts	false	NONE
 shareTrackingTag	POST	/tracking/tags/{tagId}/shared-accounts	false	NONE
 unshareTrackingTag	DELETE	/tracking/tags/{tagId}/shared-accounts/{targetAdAccountId}	false	NONE

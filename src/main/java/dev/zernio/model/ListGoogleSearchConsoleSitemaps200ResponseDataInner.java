@@ -47,7 +47,7 @@ import dev.zernio.ApiClient;
   ListGoogleSearchConsoleSitemaps200ResponseDataInner.JSON_PROPERTY_ERRORS,
   ListGoogleSearchConsoleSitemaps200ResponseDataInner.JSON_PROPERTY_CONTENTS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T17:06:21.722421201Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T17:44:42.821109011Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListGoogleSearchConsoleSitemaps200ResponseDataInner {
   public static final String JSON_PROPERTY_PATH = "path";
   @javax.annotation.Nullable

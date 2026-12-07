@@ -35,7 +35,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   UpdateRedditSubredditsRequest.JSON_PROPERTY_DEFAULT_SUBREDDIT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T17:06:21.722421201Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T17:44:42.821109011Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateRedditSubredditsRequest {
   public static final String JSON_PROPERTY_DEFAULT_SUBREDDIT = "defaultSubreddit";
   @javax.annotation.Nonnull
