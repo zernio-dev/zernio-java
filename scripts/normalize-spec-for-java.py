@@ -24,11 +24,24 @@ def maps_to_generic_java_type(branch):
         return False
     types = branch.get("type")
     types = types if isinstance(types, list) else [types]
-    return "array" in types or bool(branch.get("additionalProperties"))
+    additional = branch.get("additionalProperties", False)
+    return "array" in types or additional is not False
 
 
 def is_null_branch(branch):
     return isinstance(branch, dict) and branch.get("type") == "null"
+
+
+def is_integral_number(value):
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and value == int(value)
+
+
+def type_integral_number_literals_as_integer(node):
+    if node.get("type") != "number":
+        return
+    literals = list(node.get("enum") or []) + ([node["const"]] if "const" in node else [])
+    if literals and all(is_integral_number(value) for value in literals):
+        node["type"] = "integer"
 
 
 def collapse_unexpressible_unions(node, path, collapsed):
@@ -45,6 +58,8 @@ def collapse_unexpressible_unions(node, path, collapsed):
         # native Java's Set<Enum> addItem helper constructs HashSet<String>.
         # Use List<Enum>; the API still enforces uniqueness on the wire.
         del node["uniqueItems"]
+
+    type_integral_number_literals_as_integer(node)
 
     for keyword in COMPOSED_KEYWORDS:
         branches = node.get(keyword)
