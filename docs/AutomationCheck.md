@@ -6,6 +6,7 @@ One check, shaped by the automation's kind.
 
 ## oneOf schemas
 * [AdRuleAutomationCheck](AdRuleAutomationCheck.md)
+* [CommentAutomationCheck](CommentAutomationCheck.md)
 * [EventAutomationCheck](EventAutomationCheck.md)
 * [ScheduledAutomationCheck](ScheduledAutomationCheck.md)
 
@@ -14,6 +15,7 @@ One check, shaped by the automation's kind.
 // Import classes:
 import dev.zernio.model.AutomationCheck;
 import dev.zernio.model.AdRuleAutomationCheck;
+import dev.zernio.model.CommentAutomationCheck;
 import dev.zernio.model.EventAutomationCheck;
 import dev.zernio.model.ScheduledAutomationCheck;
 
@@ -27,6 +29,13 @@ public class Example {
         exampleAutomationCheck.setActualInstance(exampleAdRuleAutomationCheck);
         // to get back the AdRuleAutomationCheck set earlier
         AdRuleAutomationCheck testAdRuleAutomationCheck = (AdRuleAutomationCheck) exampleAutomationCheck.getActualInstance();
+
+        // create a new CommentAutomationCheck
+        CommentAutomationCheck exampleCommentAutomationCheck = new CommentAutomationCheck();
+        // set AutomationCheck to CommentAutomationCheck
+        exampleAutomationCheck.setActualInstance(exampleCommentAutomationCheck);
+        // to get back the CommentAutomationCheck set earlier
+        CommentAutomationCheck testCommentAutomationCheck = (CommentAutomationCheck) exampleAutomationCheck.getActualInstance();
 
         // create a new EventAutomationCheck
         EventAutomationCheck exampleEventAutomationCheck = new EventAutomationCheck();

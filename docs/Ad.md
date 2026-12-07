@@ -2,12 +2,12 @@
 
 # Ad
 
+An ad as list responses return it (GET /v1/ads, the ad nodes of GET /v1/ads/tree), its id in `_id`.
 
 ## Properties
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**id** | **String** |  |  [optional] |
 |**name** | **String** |  |  [optional] |
 |**platform** | [**PlatformEnum**](#PlatformEnum) |  |  [optional] |
 |**profileId** | **String** | Profile the row belongs to: the profile of its owning connection (&#x60;accountId&#x60;); when that connection no longer exists, the requested profile (&#x60;profileId&#x60; filter) that reaches the row ad account, else the profile of the oldest connection of the row owner that reaches it. |  [optional] |
@@ -20,7 +20,7 @@
 |**goal** | [**GoalEnum**](#GoalEnum) | Available goals vary by platform:  - **Meta (Facebook/Instagram):** all 11, including &#x60;lead_conversion&#x60; (website pixel lead optimization), &#x60;catalog_sales&#x60; (Advantage+ catalog ads), &#x60;page_likes&#x60; (Page Likes conversion location under Engagement) and &#x60;page_visits&#x60; (Page visits and followers under Traffic). - **TikTok:** engagement, traffic, awareness, video_views, lead_generation, conversions, app_promotion. - **LinkedIn:** all Meta goals except app_promotion / lead_conversion / catalog_sales / page_likes / page_visits. - **X:** engagement, traffic, awareness, video_views, app_promotion. - **Pinterest:** only engagement, traffic, awareness, video_views. - **Google Ads:** only engagement, traffic, awareness (video_views is rejected at create with 422 FEATURE_NOT_AVAILABLE). |  [optional] |
 |**isExternal** | **Boolean** | True for ads synced from platform ad managers |  [optional] |
 |**synced** | **Boolean** | Only on GET /v1/ads/{adId}. True when the ad comes from Zernio&#39;s synced store; false when it was read live from Meta because it is not synced yet (request made with &#x60;accountId&#x60;). An unsynced ad has no &#x60;id&#x60;. |  [optional] |
-|**budget** | [**AdBudget**](AdBudget.md) |  |  [optional] |
+|**budget** | [**AdFieldsBudget**](AdFieldsBudget.md) |  |  [optional] |
 |**metrics** | [**AdMetrics**](AdMetrics.md) |  |  [optional] |
 |**platformAdId** | **String** |  |  [optional] |
 |**platformAdAccountId** | **String** |  |  [optional] |
@@ -38,13 +38,37 @@
 |**bidAmount** | **BigDecimal** | Bid amount in WHOLE currency units of the ad account (USD: 5 &#x3D; $5.00; JPY: 100 &#x3D; ¥100).  - Meta: &#x60;bid_amount&#x60; on the ad set (smallest-denomination int, decoded here). Populated when bidStrategy is &#x60;LOWEST_COST_WITH_BID_CAP&#x60; or &#x60;COST_CAP&#x60;; &#x60;null&#x60; for auto-bid (&#x60;LOWEST_COST_WITHOUT_CAP&#x60;). - TikTok: priority order &#x60;bid_price&#x60; -&gt; &#x60;conversion_bid_price&#x60; -&gt; &#x60;deep_cpa_bid&#x60; (whichever is set on the ad group). TikTok stores all three in whole currency units. - LinkedIn: the campaign&#39;s EFFECTIVE &#x60;unitCost&#x60;, refreshed on every sync rather than echoing what was passed on create. Its meaning depends on the bidding mode implied by &#x60;optimizationGoal&#x60;: bid amount (manual), target cost, or cost cap. - LinkedIn pairing: it pairs with &#x60;costType&#x60;, NOT with &#x60;bidStrategy&#x60;, which LinkedIn does not have. A value of &#x60;0&#x60; is a real, delivery-stopping configuration, not \&quot;unset\&quot;, so do not gate this field on &#x60;bidStrategy&#x60; for LinkedIn ads.  Source: facebook-business-sdk-codegen api_specs/specs/AdSet.json (&#x60;bid_amount&#x60;).  |  [optional] |
 |**roasAverageFloor** | **BigDecimal** | Minimum ROAS as a decimal multiplier (2.0 &#x3D; 2.0x ROAS). Populated when bidStrategy is &#x60;LOWEST_COST_WITH_MIN_ROAS&#x60;.  - Meta source: decoded from &#x60;bid_constraints.roas_average_floor&#x60; (Meta stores as   fixed-point int × 10000; we return the decimal). - TikTok source: &#x60;roas_bid&#x60; on the ad group (already a decimal).  Source: facebook-business-sdk-codegen api_specs/specs/AdCampaignBidConstraint.json.  |  [optional] |
 |**specialAdCategories** | **List&lt;String&gt;** | Special ad categories declared when Zernio created this ad (&#x60;specialAdCategories&#x60; on POST /v1/ads/create or /v1/ads/boost), e.g. [\&quot;HOUSING\&quot;]. Empty or absent when none was declared or the ad was created outside Zernio. |  [optional] |
-|**promotedObject** | [**AdPromotedObject**](AdPromotedObject.md) |  |  [optional] |
-|**creative** | [**AdCreative**](AdCreative.md) |  |  [optional] |
+|**promotedObject** | [**AdFieldsPromotedObject**](AdFieldsPromotedObject.md) |  |  [optional] |
+|**creative** | [**AdFieldsCreative**](AdFieldsCreative.md) |  |  [optional] |
 |**targeting** | **Object** | The ad set&#39;s targeting (age, gender, geo, interests, placements, audience inclusions/exclusions). May be absent if the ad set exposes no targeting or the lookup fails.  - Ads created through Zernio: the spec you supplied. - External ads (synced from Meta Ads Manager, &#x60;isExternal: true&#x60;): targeting lives at the ad set and isn&#39;t stored at ingest. On the first &#x60;GET /v1/ads/{adId}&#x60; Zernio resolves it live from Meta and caches it on the ad. - External ads, value shape: Meta&#39;s raw &#x60;targeting&#x60; shape (snake_case, e.g. &#x60;geo_locations&#x60;, &#x60;age_min&#x60;), the same object Ads Manager shows.  |  [optional] |
-|**schedule** | [**AdSchedule**](AdSchedule.md) |  |  [optional] |
+|**schedule** | [**AdFieldsSchedule**](AdFieldsSchedule.md) |  |  [optional] |
 |**rejectionReason** | **String** |  |  [optional] |
 |**createdAt** | **OffsetDateTime** |  |  [optional] |
 |**updatedAt** | **OffsetDateTime** |  |  [optional] |
+|**userId** | **String** | The Zernio user that owns the ad. |  [optional] |
+|**accountId** | **String** | The connected account the ad was created or synced through: the posting account for ads created with POST /v1/ads/create or /v1/ads/boost, the ads account for synced ones. |  [optional] |
+|**postId** | [**AdFieldsPostId**](AdFieldsPostId.md) |  |  [optional] |
+|**platformPostId** | **String** | Boosted ads only. The platform id of the boosted post. |  [optional] |
+|**workflowId** | **String** | The workflow bound to a Meta messaging ad. |  [optional] |
+|**platformStatus** | **String** | The raw platform status the delivery &#x60;status&#x60; was derived from (e.g. Meta &#x60;effective_status&#x60;). |  [optional] |
+|**platformCampaignStatus** | **String** | The raw platform status of the parent campaign. |  [optional] |
+|**campaignIssuesInfo** | **List&lt;Object&gt;** | The platform issues reported on the parent campaign (Meta &#x60;issues_info&#x60;). |  [optional] |
+|**advertisingChannelType** | **String** | Google campaign channel type (e.g. SEARCH, PERFORMANCE_MAX). |  [optional] |
+|**isSmartPlus** | **Boolean** | TikTok Smart+ campaign. |  [optional] |
+|**campaignBudget** | [**AdFieldsCampaignBudget**](AdFieldsCampaignBudget.md) |  |  [optional] |
+|**adSetBudget** | [**AdFieldsAdSetBudget**](AdFieldsAdSetBudget.md) |  |  [optional] |
+|**budgetLevel** | [**BudgetLevelEnum**](#BudgetLevelEnum) | Where the budget lives. |  [optional] |
+|**isBudgetScheduleEnabled** | **Boolean** | Meta budget scheduling is on for the campaign. |  [optional] |
+|**currency** | **String** | Currency of the ad account, as an ISO 4217 code. |  [optional] |
+|**tracking** | [**AdFieldsTracking**](AdFieldsTracking.md) |  |  [optional] |
+|**adSetLearning** | [**AdFieldsAdSetLearning**](AdFieldsAdSetLearning.md) |  |  [optional] |
+|**lastSyncedAt** | **OffsetDateTime** | When the ad was last synced from the platform. |  [optional] |
+|**initialBackfillCounted** | **Boolean** | Internal sync bookkeeping, sent only by GET /v1/ads and GET /v1/ads/{adId}. Do not rely on it: it may be removed. |  [optional] |
+|**nextSyncDueAt** | **OffsetDateTime** | Internal sync bookkeeping, sent only by GET /v1/ads and GET /v1/ads/{adId}. Do not rely on it: it may be removed. |  [optional] |
+|**adsSyncFailureCount** | **Integer** | Internal sync bookkeeping, sent only by GET /v1/ads and GET /v1/ads/{adId}. Do not rely on it: it may be removed. |  [optional] |
+|**deletionCheckCount** | **Integer** | Internal sync bookkeeping, sent only by GET /v1/ads and GET /v1/ads/{adId}. Do not rely on it: it may be removed. |  [optional] |
+|**lastAdsSyncError** | **String** | Internal sync bookkeeping, sent only by GET /v1/ads and GET /v1/ads/{adId}, present only after a failed sync. Do not rely on it: it may be removed. |  [optional] |
+|**id** | **String** | The ad id. |  [optional] |
 
 
 
@@ -103,6 +127,15 @@
 | PAGE_LIKES | &quot;page_likes&quot; |
 | PAGE_VISITS | &quot;page_visits&quot; |
 | JOB_APPLICANTS | &quot;job_applicants&quot; |
+
+
+
+## Enum: BudgetLevelEnum
+
+| Name | Value |
+|---- | -----|
+| CAMPAIGN | &quot;campaign&quot; |
+| ADSET | &quot;adset&quot; |
 
 
 

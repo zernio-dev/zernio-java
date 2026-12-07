@@ -29,8 +29,10 @@
 |**monthlyCapCents** | **Integer** | Your own monthly cap on the account, in cents. Null when none. |  |
 |**spendMonthCents** | **Integer** | The account&#39;s media spend charged this calendar month (UTC), in cents. |  |
 |**resumedAt** | **OffsetDateTime** | When Zernio last switched the account&#39;s campaigns back on after a pause. |  |
+|**dailyBudgetLimit** | [**GetAdBudget200ResponseAdBudgetAccountsInnerAllOfDailyBudgetLimit**](GetAdBudget200ResponseAdBudgetAccountsInnerAllOfDailyBudgetLimit.md) |  |  [optional] |
 |**createdAt** | **OffsetDateTime** | When the account was asked for. |  |
 |**conversions** | [**ManagedConversions**](ManagedConversions.md) |  |  |
+|**transition** | [**TransitionEnum**](#TransitionEnum) | Zernio is switching the account back on (&#x60;switching_on&#x60;: paused for the balance, now above &#x60;resumesAboveCents&#x60;) or off (&#x60;switching_off&#x60;: while its pause call runs). Set until the network confirms, a minute at most; read the budget again until it is null. |  |
 
 
 
@@ -64,6 +66,15 @@
 |---- | -----|
 | METAADS | &quot;metaads&quot; |
 | GOOGLEADS | &quot;googleads&quot; |
+
+
+
+## Enum: TransitionEnum
+
+| Name | Value |
+|---- | -----|
+| SWITCHING_ON | &quot;switching_on&quot; |
+| SWITCHING_OFF | &quot;switching_off&quot; |
 
 
 

@@ -19,6 +19,11 @@
 |**proxy** | [**TrackingSiteProxy**](TrackingSiteProxy.md) |  |  [optional] |
 |**googleTagIds** | **List&lt;String&gt;** | The site&#39;s own Google tags (Tag Manager, GA4, Google Ads) its own-domain path relays to Google, so they load and measure from the site&#39;s domain. |  [optional] |
 |**consentMode** | **TrackingSiteConsentMode** |  |  [optional] |
+|**destinationsMode** | [**DestinationsModeEnum**](#DestinationsModeEnum) | &#x60;auto&#x60;: the profile&#39;s ad accounts get a forwarding rule for the site&#39;s conversions when it is set up. &#x60;manual&#x60;: only the forwarding rules you create. |  [optional] |
+|**conversionValue** | [**ConversionValueEnum**](#ConversionValueEnum) | Which amount a purchase carries as its conversion value. |  [optional] |
+|**customEvents** | [**List&lt;TrackingSiteCustomEventsInner&gt;**](TrackingSiteCustomEventsInner.md) | The site&#39;s own event names, each recorded as &#x60;as&#x60; and, when &#x60;conversion&#x60; is true, stored and forwarded as a conversion. |  [optional] |
+|**captureLeads** | **Boolean** | A submitted form with an email or phone becomes a lead, besides its Lead conversion. |  [optional] |
+|**captureWidgets** | **Boolean** | The tag turns a booking or form submission in an embedded widget (Calendly, Cal.com, HubSpot, Typeform, Jotform) into a &#x60;Schedule&#x60; or &#x60;Lead&#x60;. |  [optional] |
 |**pixels** | [**List&lt;TrackingSitePixel&gt;**](TrackingSitePixel.md) | The ad pixels the tag loads itself. In the EEA, UK and Switzerland none loads before the visitor accepts on the site&#39;s consent banner; elsewhere &#x60;consentMode&#x60; decides. |  [optional] |
 |**consentModeBridge** | **Boolean** | The tag writes the answer on the site&#39;s consent banner into Google Consent Mode v2: denied by default in the EEA, UK and Switzerland, then updated. On for sites created from November 2026. |  [optional] |
 |**checks** | [**List&lt;TrackingSiteChecksInner&gt;**](TrackingSiteChecksInner.md) | One per setup step: &#x60;script&#x60; for the install, then one per ad account the site sends to, keyed by its platform and ids. |  [optional] |
@@ -35,6 +40,24 @@
 | ACTIVE | &quot;active&quot; |
 | PAUSED | &quot;paused&quot; |
 | REMOVING | &quot;removing&quot; |
+
+
+
+## Enum: DestinationsModeEnum
+
+| Name | Value |
+|---- | -----|
+| AUTO | &quot;auto&quot; |
+| MANUAL | &quot;manual&quot; |
+
+
+
+## Enum: ConversionValueEnum
+
+| Name | Value |
+|---- | -----|
+| REVENUE | &quot;revenue&quot; |
+| PROFIT | &quot;profit&quot; |
 
 
 

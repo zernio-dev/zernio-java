@@ -37,8 +37,10 @@
 |**roasAverageFloor** | **BigDecimal** | Representative ROAS floor from the top-spending ad set. Decimal multiplier (2.0 &#x3D; 2.0x). |  [optional] |
 |**promotedObject** | [**AdTreeCampaignPromotedObject**](AdTreeCampaignPromotedObject.md) |  |  [optional] |
 |**specialAdCategories** | **List&lt;String&gt;** | Special ad categories declared when Zernio created the campaign, read from the ad that created it (its earliest ad), e.g. [\&quot;HOUSING\&quot;]. Absent when none was declared or the campaign was created outside Zernio. |  [optional] |
-|**earliestAd** | **OffsetDateTime** |  |  [optional] |
-|**latestAd** | **OffsetDateTime** |  |  [optional] |
+|**id** | **String** | Only on a campaign with no ads (&#x60;includeEmpty&#x60;): its &#x60;platformCampaignId&#x60;. |  [optional] |
+|**goal** | **String** | Only on a campaign with no ads (&#x60;includeEmpty&#x60;): the normalized goal of its Meta objective, when it maps to one. |  [optional] |
+|**earliestAd** | **OffsetDateTime** | Creation time of the oldest ad in the campaign. On a campaign with no ads (&#x60;includeEmpty&#x60;), the campaign creation time on the platform, or null when the platform reports none. |  [optional] |
+|**latestAd** | **OffsetDateTime** | Creation time of the newest ad in the campaign. On a campaign with no ads (&#x60;includeEmpty&#x60;), the campaign creation time on the platform, or null when the platform reports none. |  [optional] |
 
 
 

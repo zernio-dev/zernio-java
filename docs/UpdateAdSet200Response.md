@@ -26,6 +26,15 @@
 |**targeting** | **Object** | Present when &#x60;placements&#x60; or &#x60;targeting&#x60; was sent. The ad set&#39;s full targeting as written, in the platform&#39;s own vocabulary (Meta or Reddit snake_case). Stored as the ad set&#39;s &#x60;targeting&#x60;.  - Meta stores the same object on its ads. - Reddit stores it on its ads in the create vocabulary (&#x60;countries&#x60;, &#x60;communities&#x60;, ...), as GET /v1/ads/ad-sets/{adSetId}/targeting returns it. |  [optional] |
 |**startDate** | **String** | Reddit: the start_time written, a UTC instant. Present when &#x60;startDate&#x60; was sent. |  [optional] |
 |**endDate** | **String** | Reddit: the end_time written, a UTC instant, or null when the end date was removed. Present when &#x60;endDate&#x60; was sent. |  [optional] |
+|**name** | **String** | The new ad set name. Present when &#x60;name&#x60; was sent. |  [optional] |
+|**valueRuleSetId** | **String** | Meta only. The value rule set attached. Present when &#x60;valueRuleSetId&#x60; was sent. |  [optional] |
+|**valueRulesApplied** | **Boolean** | Meta only. Whether value rules apply to the ad set. Present when &#x60;valueRulesApplied&#x60; was sent. |  [optional] |
+|**smartTargeting** | **Map&lt;String, Object&gt;** | TikTok only. The smart targeting switches written. Present when &#x60;smartTargeting&#x60; was sent. |  [optional] |
+|**placements** | **Object** |  |  [optional] |
+|**dsaBeneficiary** | **String** | Meta only. The beneficiary written. Present when &#x60;dsaBeneficiary&#x60; was sent. |  [optional] |
+|**dsaPayor** | **String** | Meta only. The payor written. Present when &#x60;dsaPayor&#x60; was sent. |  [optional] |
+|**regionalRegulatedCategories** | **List&lt;String&gt;** | Meta only. The regional regulated categories written. Present when sent. |  [optional] |
+|**regionalRegulationIdentities** | **Map&lt;String, String&gt;** | Meta only. The regional regulation identities written. Present when sent. |  [optional] |
 
 
 

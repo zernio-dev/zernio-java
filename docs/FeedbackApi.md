@@ -81,7 +81,7 @@ public class Example {
 | **200** | Duplicate of a submission made in the last 24 hours. Returns the original id. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **429** | More than 20 submissions in the last 24 hours. |  -  |
+| **429** | More than 20 submissions in the last 24 hours.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 ## submitFeedbackWithHttpInfo
 
@@ -158,5 +158,5 @@ ApiResponse<[**FeedbackReceipt**](FeedbackReceipt.md)>
 | **200** | Duplicate of a submission made in the last 24 hours. Returns the original id. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **429** | More than 20 submissions in the last 24 hours. |  -  |
+| **429** | More than 20 submissions in the last 24 hours.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 

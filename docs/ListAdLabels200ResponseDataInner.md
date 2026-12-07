@@ -2,16 +2,16 @@
 
 # ListAdLabels200ResponseDataInner
 
-## oneOf schemas
+## anyOf schemas
 * [GoogleAdLabel](GoogleAdLabel.md)
-* [Object](Object.md)
+* [ListAdLabels200ResponseDataInnerAnyOf](ListAdLabels200ResponseDataInnerAnyOf.md)
 
 ## Example
 ```java
 // Import classes:
 import dev.zernio.model.ListAdLabels200ResponseDataInner;
 import dev.zernio.model.GoogleAdLabel;
-import dev.zernio.model.Object;
+import dev.zernio.model.ListAdLabels200ResponseDataInnerAnyOf;
 
 public class Example {
     public static void main(String[] args) {
@@ -24,12 +24,12 @@ public class Example {
         // to get back the GoogleAdLabel set earlier
         GoogleAdLabel testGoogleAdLabel = (GoogleAdLabel) exampleListAdLabels200ResponseDataInner.getActualInstance();
 
-        // create a new Object
-        Object exampleObject = new Object();
-        // set ListAdLabels200ResponseDataInner to Object
-        exampleListAdLabels200ResponseDataInner.setActualInstance(exampleObject);
-        // to get back the Object set earlier
-        Object testObject = (Object) exampleListAdLabels200ResponseDataInner.getActualInstance();
+        // create a new ListAdLabels200ResponseDataInnerAnyOf
+        ListAdLabels200ResponseDataInnerAnyOf exampleListAdLabels200ResponseDataInnerAnyOf = new ListAdLabels200ResponseDataInnerAnyOf();
+        // set ListAdLabels200ResponseDataInner to ListAdLabels200ResponseDataInnerAnyOf
+        exampleListAdLabels200ResponseDataInner.setActualInstance(exampleListAdLabels200ResponseDataInnerAnyOf);
+        // to get back the ListAdLabels200ResponseDataInnerAnyOf set earlier
+        ListAdLabels200ResponseDataInnerAnyOf testListAdLabels200ResponseDataInnerAnyOf = (ListAdLabels200ResponseDataInnerAnyOf) exampleListAdLabels200ResponseDataInner.getActualInstance();
     }
 }
 ```

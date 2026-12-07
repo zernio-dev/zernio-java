@@ -7,7 +7,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**results** | [**List&lt;SearchAdTargeting200ResponseResultsInner&gt;**](SearchAdTargeting200ResponseResultsInner.md) |  |  [optional] |
+|**results** | [**List&lt;TargetingSearchResult&gt;**](TargetingSearchResult.md) |  |  [optional] |
 
 
 

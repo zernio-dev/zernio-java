@@ -25,6 +25,8 @@
 |**hasExternalId** | **Boolean** |  |  [optional] |
 |**campaign** | [**WebhookPayloadConversionConversionCampaign**](WebhookPayloadConversionConversionCampaign.md) |  |  |
 |**campaignMatch** | **String** | &#x60;matched&#x60;, or why there is no campaign: &#x60;no_hint&#x60;, &#x60;no_campaign&#x60;, &#x60;ambiguous&#x60;, &#x60;not_counted&#x60; or &#x60;match_failed&#x60;. |  |
+|**profileId** | **String** | The profile the event belongs to, the same as the top-level &#x60;profileId&#x60;. |  [optional] |
+|**counted** | **Boolean** | Always &#x60;true&#x60; on this event. Whether the event counts in campaign results is &#x60;campaignMatch&#x60;: &#x60;not_counted&#x60; when it does not. |  [optional] |
 
 
 

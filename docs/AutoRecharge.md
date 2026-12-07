@@ -18,6 +18,7 @@
 |**nextRetryAt** | **OffsetDateTime** | When a declined auto top-up is tried again; null when none is waiting. |  |
 |**monthRechargedCents** | **Integer** | Auto top-ups this calendar month (UTC), paid or being paid, before tax. |  |
 |**awaitsFirstPayment** | **Boolean** | True while auto top-up is on but will not charge the saved card until the billing owner adds funds once (paying from the dashboard funding step, which shows the auto top-up line, also counts). Until then a balance at $0 answers 402 &#x60;insufficient_balance&#x60;. |  |
+|**untouchedDefault** | **Boolean** | True while the rule is the default every account starts with, on but never turned on or agreed to by the billing owner (&#x60;awaitsFirstPayment&#x60; is true too). It charges nothing until a funding step asks, so the dashboard shows auto top-up as off. |  |
 
 
 

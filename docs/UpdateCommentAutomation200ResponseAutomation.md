@@ -9,6 +9,10 @@
 |------------ | ------------- | ------------- | -------------|
 |**id** | **String** |  |  [optional] |
 |**name** | **String** |  |  [optional] |
+|**platform** | [**PlatformEnum**](#PlatformEnum) |  |  [optional] |
+|**trigger** | [**TriggerEnum**](#TriggerEnum) |  |  [optional] |
+|**accountId** | **String** |  |  [optional] |
+|**platformPostId** | **String** |  |  [optional] |
 |**keywords** | **List&lt;String&gt;** |  |  [optional] |
 |**matchMode** | [**MatchModeEnum**](#MatchModeEnum) | How a keyword is compared with the comment. &#39;contains&#39; (default) matches anywhere, even inside another word (keyword &#39;app&#39; fires on &#39;happy&#39;). &#39;word&#39; matches the keyword only as a standalone word. &#39;exact&#39; requires the whole comment to be exactly the keyword. |  [optional] |
 |**excludeKeywords** | **List&lt;String&gt;** | Comments containing one of these never trigger the automation, even when a trigger keyword also matches. Compared using the same matchMode. |  [optional] |
@@ -28,9 +32,35 @@
 |**actions** | [**CommentAutomationActions**](CommentAutomationActions.md) |  |  [optional] |
 |**quickReplies** | [**List&lt;CommentAutomationQuickReply&gt;**](CommentAutomationQuickReply.md) |  |  [optional] |
 |**dmMedia** | [**CommentAutomationDmMedia**](CommentAutomationDmMedia.md) |  |  [optional] |
+|**linkTracking** | **Boolean** |  |  [optional] |
+|**createdAt** | **OffsetDateTime** |  |  [optional] |
 |**isActive** | **Boolean** |  |  [optional] |
 |**stats** | [**CommentAutomationStats**](CommentAutomationStats.md) |  |  [optional] |
 |**updatedAt** | **OffsetDateTime** |  |  [optional] |
+
+
+
+## Enum: PlatformEnum
+
+| Name | Value |
+|---- | -----|
+| INSTAGRAM | &quot;instagram&quot; |
+| FACEBOOK | &quot;facebook&quot; |
+| TIKTOK | &quot;tiktok&quot; |
+| THREADS | &quot;threads&quot; |
+| LINKEDIN | &quot;linkedin&quot; |
+| YOUTUBE | &quot;youtube&quot; |
+
+
+
+## Enum: TriggerEnum
+
+| Name | Value |
+|---- | -----|
+| COMMENT | &quot;comment&quot; |
+| LIVE_COMMENT | &quot;live_comment&quot; |
+| STORY_REPLY | &quot;story_reply&quot; |
+| STORY_MENTION | &quot;story_mention&quot; |
 
 
 

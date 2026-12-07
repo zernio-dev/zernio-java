@@ -14,6 +14,7 @@
 |**authType** | [**AuthTypeEnum**](#AuthTypeEnum) |  |  [optional] |
 |**scope** | **String** | Granted OAuth scopes, space-separated. Null for API keys. |  [optional] |
 |**audience** | **String** | Resource the OAuth token was issued for (RFC 8707), for example https://mcp.zernio.com/mcp. Null for API keys and for tokens issued without one. |  [optional] |
+|**clientId** | **String** | OAuth client the token was issued to (its client_id). Null for API keys. |  [optional] |
 |**workspaceId** | **String** | The workspace the credential acts in: for an OAuth token, the one the user picked on the consent screen. Key your stored connection on userId and workspaceId. Null for a credential of an account with no workspace yet. |  [optional] |
 
 

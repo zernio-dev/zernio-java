@@ -8,7 +8,7 @@ Multi-creative shape: N ads returned sharing platformCampaignId / platformAdSetI
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**ads** | [**List&lt;Ad&gt;**](Ad.md) |  |  [optional] |
+|**ads** | [**List&lt;SingleAdWithIssues&gt;**](SingleAdWithIssues.md) |  |  |
 |**platformCampaignId** | **String** |  |  [optional] |
 |**platformAdSetId** | **String** |  |  [optional] |
 |**appliedDefaults** | [**AdAppliedDefaults**](AdAppliedDefaults.md) |  |  [optional] |

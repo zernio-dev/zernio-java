@@ -103,7 +103,7 @@ public class Example {
 | **403** | The platform rejected the request (code insufficient_permissions); reconnect the Shopify account to restore access. |  -  |
 | **404** | Account not found or not accessible (code account_not_found). |  -  |
 | **405** | Platform does not support creating blogs. |  -  |
-| **429** | Rate limited, either by Zernio or by Shopify. Retry later. |  -  |
+| **429** | Rate limited, either by Zernio or by Shopify. Retry later.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 ## createBlogWithHttpInfo
 
@@ -184,7 +184,7 @@ ApiResponse<[**CreateBlog201Response**](CreateBlog201Response.md)>
 | **403** | The platform rejected the request (code insufficient_permissions); reconnect the Shopify account to restore access. |  -  |
 | **404** | Account not found or not accessible (code account_not_found). |  -  |
 | **405** | Platform does not support creating blogs. |  -  |
-| **429** | Rate limited, either by Zernio or by Shopify. Retry later. |  -  |
+| **429** | Rate limited, either by Zernio or by Shopify. Retry later.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 
 ## createBlogArticle
@@ -269,7 +269,7 @@ public class Example {
 | **405** | Platform does not support creating articles. |  -  |
 | **409** | Same Idempotency-Key still processing; retry after a short backoff |  -  |
 | **422** | Idempotency-Key reused with a different request |  -  |
-| **429** | Rate limited by Zernio or the connected platform. Retry later. |  -  |
+| **429** | Rate limited by Zernio or the connected platform. Retry later.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 | **502** | The connected platform returned an unclassified upstream error. Article mutations are not blindly retried. |  -  |
 
 ## createBlogArticleWithHttpInfo
@@ -357,7 +357,7 @@ ApiResponse<[**CreateBlogArticle201Response**](CreateBlogArticle201Response.md)>
 | **405** | Platform does not support creating articles. |  -  |
 | **409** | Same Idempotency-Key still processing; retry after a short backoff |  -  |
 | **422** | Idempotency-Key reused with a different request |  -  |
-| **429** | Rate limited by Zernio or the connected platform. Retry later. |  -  |
+| **429** | Rate limited by Zernio or the connected platform. Retry later.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 | **502** | The connected platform returned an unclassified upstream error. Article mutations are not blindly retried. |  -  |
 
 
@@ -436,7 +436,7 @@ null (empty response body)
 | **403** | The platform rejected the request (code insufficient_permissions); reconnect the Shopify account to restore access. |  -  |
 | **404** | Account not found or not accessible (code account_not_found), or blog not found (code blog_not_found). |  -  |
 | **405** | Platform does not support deleting a blog. |  -  |
-| **429** | Rate limited, either by Zernio or by Shopify. Retry later. |  -  |
+| **429** | Rate limited, either by Zernio or by Shopify. Retry later.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 ## deleteBlogWithHttpInfo
 
@@ -516,7 +516,7 @@ ApiResponse<Void>
 | **403** | The platform rejected the request (code insufficient_permissions); reconnect the Shopify account to restore access. |  -  |
 | **404** | Account not found or not accessible (code account_not_found), or blog not found (code blog_not_found). |  -  |
 | **405** | Platform does not support deleting a blog. |  -  |
-| **429** | Rate limited, either by Zernio or by Shopify. Retry later. |  -  |
+| **429** | Rate limited, either by Zernio or by Shopify. Retry later.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 
 ## deleteBlogArticle
@@ -596,7 +596,7 @@ null (empty response body)
 | **403** | The platform rejected the request (code insufficient_permissions); reconnect the account or restore the WordPress user capabilities. |  -  |
 | **404** | Account not found or not accessible (code account_not_found), blog not found (code blog_not_found), or article not found (code blog_article_not_found). |  -  |
 | **405** | Platform does not support deleting an article. |  -  |
-| **429** | Rate limited by Zernio or the connected platform. Retry later. |  -  |
+| **429** | Rate limited by Zernio or the connected platform. Retry later.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 | **502** | The connected platform returned an unclassified upstream error. Article deletion is not blindly retried. |  -  |
 
 ## deleteBlogArticleWithHttpInfo
@@ -679,7 +679,7 @@ ApiResponse<Void>
 | **403** | The platform rejected the request (code insufficient_permissions); reconnect the account or restore the WordPress user capabilities. |  -  |
 | **404** | Account not found or not accessible (code account_not_found), blog not found (code blog_not_found), or article not found (code blog_article_not_found). |  -  |
 | **405** | Platform does not support deleting an article. |  -  |
-| **429** | Rate limited by Zernio or the connected platform. Retry later. |  -  |
+| **429** | Rate limited by Zernio or the connected platform. Retry later.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 | **502** | The connected platform returned an unclassified upstream error. Article deletion is not blindly retried. |  -  |
 
 
@@ -759,7 +759,7 @@ public class Example {
 | **403** | The platform rejected the request (code insufficient_permissions); reconnect the account or restore the WordPress user capabilities. |  -  |
 | **404** | Account not found or not accessible (code account_not_found), or blog not found (code blog_not_found). |  -  |
 | **405** | Platform does not support fetching a blog. |  -  |
-| **429** | Rate limited by Zernio or the connected platform. Retry later. |  -  |
+| **429** | Rate limited by Zernio or the connected platform. Retry later.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 | **502** | The connected platform returned an unclassified upstream error. |  -  |
 
 ## getBlogWithHttpInfo
@@ -841,7 +841,7 @@ ApiResponse<[**GetBlog200Response**](GetBlog200Response.md)>
 | **403** | The platform rejected the request (code insufficient_permissions); reconnect the account or restore the WordPress user capabilities. |  -  |
 | **404** | Account not found or not accessible (code account_not_found), or blog not found (code blog_not_found). |  -  |
 | **405** | Platform does not support fetching a blog. |  -  |
-| **429** | Rate limited by Zernio or the connected platform. Retry later. |  -  |
+| **429** | Rate limited by Zernio or the connected platform. Retry later.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 | **502** | The connected platform returned an unclassified upstream error. |  -  |
 
 
@@ -923,7 +923,7 @@ public class Example {
 | **403** | The platform rejected the request (code insufficient_permissions); reconnect the account or restore the WordPress user capabilities. |  -  |
 | **404** | Account not found or not accessible (code account_not_found), blog not found (code blog_not_found), or article not found (code blog_article_not_found). |  -  |
 | **405** | Platform does not support fetching an article. |  -  |
-| **429** | Rate limited by Zernio or the connected platform. Retry later. |  -  |
+| **429** | Rate limited by Zernio or the connected platform. Retry later.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 | **502** | The connected platform returned an unclassified upstream error. |  -  |
 
 ## getBlogArticleWithHttpInfo
@@ -1007,7 +1007,7 @@ ApiResponse<[**CreateBlogArticle201Response**](CreateBlogArticle201Response.md)>
 | **403** | The platform rejected the request (code insufficient_permissions); reconnect the account or restore the WordPress user capabilities. |  -  |
 | **404** | Account not found or not accessible (code account_not_found), blog not found (code blog_not_found), or article not found (code blog_article_not_found). |  -  |
 | **405** | Platform does not support fetching an article. |  -  |
-| **429** | Rate limited by Zernio or the connected platform. Retry later. |  -  |
+| **429** | Rate limited by Zernio or the connected platform. Retry later.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 | **502** | The connected platform returned an unclassified upstream error. |  -  |
 
 
@@ -1093,7 +1093,7 @@ public class Example {
 | **403** | The platform rejected the request (code insufficient_permissions); reconnect the account or restore the WordPress user capabilities. |  -  |
 | **404** | Account not found or not accessible (code account_not_found), or blog not found (code blog_not_found). |  -  |
 | **405** | Platform does not support listing articles. |  -  |
-| **429** | Rate limited by Zernio or the connected platform. Retry later. |  -  |
+| **429** | Rate limited by Zernio or the connected platform. Retry later.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 | **502** | The connected platform returned an unclassified upstream error. |  -  |
 
 ## listBlogArticlesWithHttpInfo
@@ -1181,7 +1181,7 @@ ApiResponse<[**ListBlogArticles200Response**](ListBlogArticles200Response.md)>
 | **403** | The platform rejected the request (code insufficient_permissions); reconnect the account or restore the WordPress user capabilities. |  -  |
 | **404** | Account not found or not accessible (code account_not_found), or blog not found (code blog_not_found). |  -  |
 | **405** | Platform does not support listing articles. |  -  |
-| **429** | Rate limited by Zernio or the connected platform. Retry later. |  -  |
+| **429** | Rate limited by Zernio or the connected platform. Retry later.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 | **502** | The connected platform returned an unclassified upstream error. |  -  |
 
 
@@ -1263,7 +1263,7 @@ public class Example {
 | **403** | The platform rejected the request (code insufficient_permissions); reconnect the account or restore the WordPress user capabilities. |  -  |
 | **404** | Account not found or not accessible (code account_not_found). |  -  |
 | **405** | Platform does not support listing blogs. |  -  |
-| **429** | Rate limited by Zernio or the connected platform. Retry later. |  -  |
+| **429** | Rate limited by Zernio or the connected platform. Retry later.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 | **502** | The connected platform returned an unclassified upstream error. |  -  |
 
 ## listBlogsWithHttpInfo
@@ -1347,7 +1347,7 @@ ApiResponse<[**ListBlogs200Response**](ListBlogs200Response.md)>
 | **403** | The platform rejected the request (code insufficient_permissions); reconnect the account or restore the WordPress user capabilities. |  -  |
 | **404** | Account not found or not accessible (code account_not_found). |  -  |
 | **405** | Platform does not support listing blogs. |  -  |
-| **429** | Rate limited by Zernio or the connected platform. Retry later. |  -  |
+| **429** | Rate limited by Zernio or the connected platform. Retry later.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 | **502** | The connected platform returned an unclassified upstream error. |  -  |
 
 
@@ -1429,7 +1429,7 @@ public class Example {
 | **403** | The platform rejected the request (code insufficient_permissions); reconnect the Shopify account to restore access. |  -  |
 | **404** | Account not found or not accessible (code account_not_found), or blog not found (code blog_not_found). |  -  |
 | **405** | Platform does not support updating a blog. |  -  |
-| **429** | Rate limited, either by Zernio or by Shopify. Retry later. |  -  |
+| **429** | Rate limited, either by Zernio or by Shopify. Retry later.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 ## updateBlogWithHttpInfo
 
@@ -1512,7 +1512,7 @@ ApiResponse<[**CreateBlog201Response**](CreateBlog201Response.md)>
 | **403** | The platform rejected the request (code insufficient_permissions); reconnect the Shopify account to restore access. |  -  |
 | **404** | Account not found or not accessible (code account_not_found), or blog not found (code blog_not_found). |  -  |
 | **405** | Platform does not support updating a blog. |  -  |
-| **429** | Rate limited, either by Zernio or by Shopify. Retry later. |  -  |
+| **429** | Rate limited, either by Zernio or by Shopify. Retry later.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 
 ## updateBlogArticle
@@ -1595,7 +1595,7 @@ public class Example {
 | **403** | The platform rejected the request (code insufficient_permissions); reconnect the account or restore the WordPress user capabilities. |  -  |
 | **404** | Account not found or not accessible (code account_not_found), blog not found (code blog_not_found), or article not found (code blog_article_not_found). |  -  |
 | **405** | Platform does not support updating an article. |  -  |
-| **429** | Rate limited by Zernio or the connected platform. Retry later. |  -  |
+| **429** | Rate limited by Zernio or the connected platform. Retry later.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 | **502** | The connected platform returned an unclassified upstream error. Article mutations are not blindly retried. |  -  |
 
 ## updateBlogArticleWithHttpInfo
@@ -1681,6 +1681,6 @@ ApiResponse<[**CreateBlogArticle201Response**](CreateBlogArticle201Response.md)>
 | **403** | The platform rejected the request (code insufficient_permissions); reconnect the account or restore the WordPress user capabilities. |  -  |
 | **404** | Account not found or not accessible (code account_not_found), blog not found (code blog_not_found), or article not found (code blog_article_not_found). |  -  |
 | **405** | Platform does not support updating an article. |  -  |
-| **429** | Rate limited by Zernio or the connected platform. Retry later. |  -  |
+| **429** | Rate limited by Zernio or the connected platform. Retry later.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 | **502** | The connected platform returned an unclassified upstream error. Article mutations are not blindly retried. |  -  |
 

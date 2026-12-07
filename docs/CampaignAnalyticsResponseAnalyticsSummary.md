@@ -44,7 +44,11 @@
 |**costPerThruplay** | **BigDecimal** | Derived &#x60;spend / videoThruplayWatchedActions&#x60;, in ad-account native currency. Rounded to 4 decimals rather than the usual 2 because a ThruPlay routinely costs well under a cent. 0 when the ad has no ThruPlays (ThruPlay is Meta-only). |  [optional] |
 |**funnel** | [**AdFunnelCounts**](AdFunnelCounts.md) |  |  [optional] |
 |**engagementBreakdown** | [**AdEngagementCounts**](AdEngagementCounts.md) |  |  [optional] |
-|**lastSyncedAt** | **OffsetDateTime** | Present on individual ads only, not on campaign aggregations |  [optional] |
+|**videoTotalWatchTime** | **BigDecimal** | GET /v1/ads/{adId}/analytics &#x60;summary&#x60; only. Total seconds watched over the range (each day&#39;s &#x60;videoAvgTimeWatchedActions&#x60; times its &#x60;videoPlayActions&#x60;). |  [optional] |
+|**qualityRanking** | **String** | Meta only, GET /v1/ads/{adId}/analytics only. Meta&#39;s &#x60;quality_ranking&#x60; (e.g. &#x60;ABOVE_AVERAGE&#x60;), verbatim. On &#x60;summary&#x60; it is the last day&#39;s value. Absent when Meta reports none. |  [optional] |
+|**engagementRateRanking** | **String** | Meta only, GET /v1/ads/{adId}/analytics only. Meta&#39;s &#x60;engagement_rate_ranking&#x60;, verbatim. On &#x60;summary&#x60; it is the last day&#39;s value. Absent when Meta reports none. |  [optional] |
+|**conversionRateRanking** | **String** | Meta only, GET /v1/ads/{adId}/analytics only. Meta&#39;s &#x60;conversion_rate_ranking&#x60;, verbatim. On &#x60;summary&#x60; it is the last day&#39;s value. Absent when Meta reports none. |  [optional] |
+|**lastSyncedAt** | **OffsetDateTime** | Present on individual ads only, not on campaign aggregations. Null when the ad has never been synced or has no stored metrics in the range. |  [optional] |
 |**searchImpressionShare** | **BigDecimal** | Google only. Date-range ratio, not a percentage. Null when unavailable; Google&#39;s threshold sentinel values are preserved. |  [optional] |
 |**searchBudgetLostImpressionShare** | **BigDecimal** | Google only. Date-range ratio, not a percentage. Null when unavailable; Google&#39;s threshold sentinel values are preserved. |  [optional] |
 |**searchRankLostImpressionShare** | **BigDecimal** | Google only. Date-range ratio, not a percentage. Null when unavailable; Google&#39;s threshold sentinel values are preserved. |  [optional] |
