@@ -42,6 +42,8 @@
 | GOHIGHLEVEL | &quot;gohighlevel&quot; |
 | POSTBACK | &quot;postback&quot; |
 | FORM_LEADS | &quot;form_leads&quot; |
+| AGENTIC_ORDER | &quot;agentic_order&quot; |
+| AGENT_CONVERSATION | &quot;agent_conversation&quot; |
 
 
 

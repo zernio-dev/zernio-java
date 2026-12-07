@@ -46,6 +46,8 @@ A forwarding rule: `/v1/events/destinations` and `/v1/events/forwarding-rules` a
 | GOHIGHLEVEL | &quot;gohighlevel&quot; |
 | POSTBACK | &quot;postback&quot; |
 | FORM_LEADS | &quot;form_leads&quot; |
+| AGENTIC_ORDER | &quot;agentic_order&quot; |
+| AGENT_CONVERSATION | &quot;agent_conversation&quot; |
 
 
 
