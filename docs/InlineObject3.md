@@ -7,7 +7,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**error** | **String** |  |  [optional] |
+|**data** | [**InlineObject3Data**](InlineObject3Data.md) |  |  [optional] |
 
 
 

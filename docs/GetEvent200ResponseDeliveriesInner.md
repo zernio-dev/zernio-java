@@ -39,6 +39,9 @@
 | OUTBRAINADS | &quot;outbrainads&quot; |
 | CRITEOADS | &quot;criteoads&quot; |
 | SPOTIFYADS | &quot;spotifyads&quot; |
+| QUORAADS | &quot;quoraads&quot; |
+| NEXTDOORADS | &quot;nextdoorads&quot; |
+| ADROLLADS | &quot;adrollads&quot; |
 | GOOGLEANALYTICS | &quot;googleanalytics&quot; |
 | KLAVIYO | &quot;klaviyo&quot; |
 | ATTENTIVE | &quot;attentive&quot; |

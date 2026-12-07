@@ -10,6 +10,8 @@ All URIs are relative to *https://zernio.com/api*
 | [**addConversionAssociationsWithHttpInfo**](ConversionsApi.md#addConversionAssociationsWithHttpInfo) | **POST** /v1/accounts/{accountId}/conversion-destinations/{destinationId}/associations | Associate campaigns |
 | [**adjustConversions**](ConversionsApi.md#adjustConversions) | **POST** /v1/ads/conversions/adjustments | Adjust uploaded conversions |
 | [**adjustConversionsWithHttpInfo**](ConversionsApi.md#adjustConversionsWithHttpInfo) | **POST** /v1/ads/conversions/adjustments | Adjust uploaded conversions |
+| [**checkTrackingSiteHostname**](ConversionsApi.md#checkTrackingSiteHostname) | **POST** /v1/tracking-sites/{siteId}/hostname-check | Check a tracking site&#39;s custom subdomain now |
+| [**checkTrackingSiteHostnameWithHttpInfo**](ConversionsApi.md#checkTrackingSiteHostnameWithHttpInfo) | **POST** /v1/tracking-sites/{siteId}/hostname-check | Check a tracking site&#39;s custom subdomain now |
 | [**checkTrackingSiteProxy**](ConversionsApi.md#checkTrackingSiteProxy) | **POST** /v1/tracking-sites/{siteId}/proxy-check | Check a tracking site&#39;s own-domain path |
 | [**checkTrackingSiteProxyWithHttpInfo**](ConversionsApi.md#checkTrackingSiteProxyWithHttpInfo) | **POST** /v1/tracking-sites/{siteId}/proxy-check | Check a tracking site&#39;s own-domain path |
 | [**checkTrackingSiteTag**](ConversionsApi.md#checkTrackingSiteTag) | **POST** /v1/tracking-sites/{siteId}/tag-check | Check the tag on a tracking site&#39;s homepage |
@@ -68,6 +70,12 @@ All URIs are relative to *https://zernio.com/api*
 | [**getSurveyAnswersWithHttpInfo**](ConversionsApi.md#getSurveyAnswersWithHttpInfo) | **GET** /v1/events/survey | Get post-purchase survey answers |
 | [**getTrackingSite**](ConversionsApi.md#getTrackingSite) | **GET** /v1/tracking-sites/{siteId} | Get a tracking site |
 | [**getTrackingSiteWithHttpInfo**](ConversionsApi.md#getTrackingSiteWithHttpInfo) | **GET** /v1/tracking-sites/{siteId} | Get a tracking site |
+| [**getTrackingSiteDnsSetup**](ConversionsApi.md#getTrackingSiteDnsSetup) | **GET** /v1/tracking-sites/{siteId}/dns-setup | Get a one-click DNS setup link for a tracking site |
+| [**getTrackingSiteDnsSetupWithHttpInfo**](ConversionsApi.md#getTrackingSiteDnsSetupWithHttpInfo) | **GET** /v1/tracking-sites/{siteId}/dns-setup | Get a one-click DNS setup link for a tracking site |
+| [**installTrackingSiteWithTagManager**](ConversionsApi.md#installTrackingSiteWithTagManager) | **POST** /v1/tracking-sites/{siteId}/tag-manager | Install a tracking site&#39;s tag through Google Tag Manager |
+| [**installTrackingSiteWithTagManagerWithHttpInfo**](ConversionsApi.md#installTrackingSiteWithTagManagerWithHttpInfo) | **POST** /v1/tracking-sites/{siteId}/tag-manager | Install a tracking site&#39;s tag through Google Tag Manager |
+| [**linkTrackingSiteAdAccount**](ConversionsApi.md#linkTrackingSiteAdAccount) | **POST** /v1/tracking-sites/ad-accounts/link | Send a profile&#39;s conversions to an ad account |
+| [**linkTrackingSiteAdAccountWithHttpInfo**](ConversionsApi.md#linkTrackingSiteAdAccountWithHttpInfo) | **POST** /v1/tracking-sites/ad-accounts/link | Send a profile&#39;s conversions to an ad account |
 | [**listAdConversionAssociations**](ConversionsApi.md#listAdConversionAssociations) | **GET** /v1/ads/conversions/destinations/{destinationId}/associations | List associated campaigns |
 | [**listAdConversionAssociationsWithHttpInfo**](ConversionsApi.md#listAdConversionAssociationsWithHttpInfo) | **GET** /v1/ads/conversions/destinations/{destinationId}/associations | List associated campaigns |
 | [**listAdConversionDestinations**](ConversionsApi.md#listAdConversionDestinations) | **GET** /v1/ads/conversions/destinations | List conversion destinations |
@@ -92,6 +100,16 @@ All URIs are relative to *https://zernio.com/api*
 | [**listEventsWithHttpInfo**](ConversionsApi.md#listEventsWithHttpInfo) | **GET** /v1/events | List stored events |
 | [**listForwardingRules**](ConversionsApi.md#listForwardingRules) | **GET** /v1/events/forwarding-rules | List forwarding rules |
 | [**listForwardingRulesWithHttpInfo**](ConversionsApi.md#listForwardingRulesWithHttpInfo) | **GET** /v1/events/forwarding-rules | List forwarding rules |
+| [**listTagManagerContainers**](ConversionsApi.md#listTagManagerContainers) | **GET** /v1/tracking-sites/tag-manager-containers | List Google Tag Manager containers |
+| [**listTagManagerContainersWithHttpInfo**](ConversionsApi.md#listTagManagerContainersWithHttpInfo) | **GET** /v1/tracking-sites/tag-manager-containers | List Google Tag Manager containers |
+| [**listTrackingSiteAdAccounts**](ConversionsApi.md#listTrackingSiteAdAccounts) | **GET** /v1/tracking-sites/ad-accounts | List a profile&#39;s ad accounts that can receive conversions |
+| [**listTrackingSiteAdAccountsWithHttpInfo**](ConversionsApi.md#listTrackingSiteAdAccountsWithHttpInfo) | **GET** /v1/tracking-sites/ad-accounts | List a profile&#39;s ad accounts that can receive conversions |
+| [**listTrackingSiteAdClicks**](ConversionsApi.md#listTrackingSiteAdClicks) | **GET** /v1/tracking-sites/{siteId}/ad-clicks | List a tracking site&#39;s ad clicks by platform |
+| [**listTrackingSiteAdClicksWithHttpInfo**](ConversionsApi.md#listTrackingSiteAdClicksWithHttpInfo) | **GET** /v1/tracking-sites/{siteId}/ad-clicks | List a tracking site&#39;s ad clicks by platform |
+| [**listTrackingSiteRecentHits**](ConversionsApi.md#listTrackingSiteRecentHits) | **GET** /v1/tracking-sites/{siteId}/recent-hits | List a tracking site&#39;s latest hits |
+| [**listTrackingSiteRecentHitsWithHttpInfo**](ConversionsApi.md#listTrackingSiteRecentHitsWithHttpInfo) | **GET** /v1/tracking-sites/{siteId}/recent-hits | List a tracking site&#39;s latest hits |
+| [**listTrackingSiteSeenEvents**](ConversionsApi.md#listTrackingSiteSeenEvents) | **GET** /v1/tracking-sites/{siteId}/seen-events | List unmapped events seen on a tracking site |
+| [**listTrackingSiteSeenEventsWithHttpInfo**](ConversionsApi.md#listTrackingSiteSeenEventsWithHttpInfo) | **GET** /v1/tracking-sites/{siteId}/seen-events | List unmapped events seen on a tracking site |
 | [**listTrackingSites**](ConversionsApi.md#listTrackingSites) | **GET** /v1/tracking-sites | List tracking sites |
 | [**listTrackingSitesWithHttpInfo**](ConversionsApi.md#listTrackingSitesWithHttpInfo) | **GET** /v1/tracking-sites | List tracking sites |
 | [**removeAdConversionAssociations**](ConversionsApi.md#removeAdConversionAssociations) | **DELETE** /v1/ads/conversions/destinations/{destinationId}/associations | Remove associated campaigns |
@@ -104,12 +122,16 @@ All URIs are relative to *https://zernio.com/api*
 | [**restateEventWithHttpInfo**](ConversionsApi.md#restateEventWithHttpInfo) | **PATCH** /v1/events/{eventId} | Change a stored event&#39;s value |
 | [**retractEvent**](ConversionsApi.md#retractEvent) | **DELETE** /v1/events/{eventId} | Retract a stored event |
 | [**retractEventWithHttpInfo**](ConversionsApi.md#retractEventWithHttpInfo) | **DELETE** /v1/events/{eventId} | Retract a stored event |
+| [**retryTrackingSiteInstall**](ConversionsApi.md#retryTrackingSiteInstall) | **POST** /v1/tracking-sites/{siteId}/retry-install | Retry a tracking site&#39;s tag install |
+| [**retryTrackingSiteInstallWithHttpInfo**](ConversionsApi.md#retryTrackingSiteInstallWithHttpInfo) | **POST** /v1/tracking-sites/{siteId}/retry-install | Retry a tracking site&#39;s tag install |
 | [**rotateTrackingSiteKey**](ConversionsApi.md#rotateTrackingSiteKey) | **POST** /v1/tracking-sites/{siteId}/rotate-key | Rotate a tracking site&#39;s key |
 | [**rotateTrackingSiteKeyWithHttpInfo**](ConversionsApi.md#rotateTrackingSiteKeyWithHttpInfo) | **POST** /v1/tracking-sites/{siteId}/rotate-key | Rotate a tracking site&#39;s key |
 | [**sendConversions**](ConversionsApi.md#sendConversions) | **POST** /v1/ads/conversions | Send conversion events to one destination (legacy) |
 | [**sendConversionsWithHttpInfo**](ConversionsApi.md#sendConversionsWithHttpInfo) | **POST** /v1/ads/conversions | Send conversion events to one destination (legacy) |
 | [**sendEvents**](ConversionsApi.md#sendEvents) | **POST** /v1/events | Send events to every destination |
 | [**sendEventsWithHttpInfo**](ConversionsApi.md#sendEventsWithHttpInfo) | **POST** /v1/events | Send events to every destination |
+| [**sendTrackingSiteInstallEmail**](ConversionsApi.md#sendTrackingSiteInstallEmail) | **POST** /v1/tracking-sites/{siteId}/install-email | Email a tracking site&#39;s install line |
+| [**sendTrackingSiteInstallEmailWithHttpInfo**](ConversionsApi.md#sendTrackingSiteInstallEmailWithHttpInfo) | **POST** /v1/tracking-sites/{siteId}/install-email | Email a tracking site&#39;s install line |
 | [**testCustomEndpoint**](ConversionsApi.md#testCustomEndpoint) | **POST** /v1/accounts/{accountId}/custom-endpoint/test | Send a test event to a custom endpoint |
 | [**testCustomEndpointWithHttpInfo**](ConversionsApi.md#testCustomEndpointWithHttpInfo) | **POST** /v1/accounts/{accountId}/custom-endpoint/test | Send a test event to a custom endpoint |
 | [**updateAdConversionDestination**](ConversionsApi.md#updateAdConversionDestination) | **PATCH** /v1/ads/conversions/destinations/{destinationId} | Update a conversion destination |
@@ -206,7 +228,7 @@ public class Example {
 | **403** | Ads access (legacy plans need the Ads add-on) or LinkedIn reconnect required.  Also returned with code &#x60;ad_account_not_selected&#x60; when the connection has selected ad accounts and the targeted ad account is not among them. &#x60;details&#x60; carries &#x60;accountId&#x60;, &#x60;adAccountId&#x60; and &#x60;selectedAdAccountIds&#x60;.  Fix: add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection) or use a connection that has it selected. |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **405** | Platform does not support associations. |  -  |
-| **429** | LinkedIn rate limit hit. Retry with backoff. |  -  |
+| **429** | LinkedIn rate limit hit. Retry with backoff.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 ## addAdConversionAssociationsWithHttpInfo
 
@@ -288,7 +310,7 @@ ApiResponse<[**AddAdConversionAssociations200Response**](AddAdConversionAssociat
 | **403** | Ads access (legacy plans need the Ads add-on) or LinkedIn reconnect required.  Also returned with code &#x60;ad_account_not_selected&#x60; when the connection has selected ad accounts and the targeted ad account is not among them. &#x60;details&#x60; carries &#x60;accountId&#x60;, &#x60;adAccountId&#x60; and &#x60;selectedAdAccountIds&#x60;.  Fix: add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection) or use a connection that has it selected. |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **405** | Platform does not support associations. |  -  |
-| **429** | LinkedIn rate limit hit. Retry with backoff. |  -  |
+| **429** | LinkedIn rate limit hit. Retry with backoff.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 
 ## addConversionAssociations
@@ -370,7 +392,7 @@ public class Example {
 | **403** | Ads access (legacy plans need the Ads add-on) or LinkedIn reconnect required.  Also returned with code &#x60;ad_account_not_selected&#x60; when the connection has selected ad accounts and the targeted ad account is not among them. &#x60;details&#x60; carries &#x60;accountId&#x60;, &#x60;adAccountId&#x60; and &#x60;selectedAdAccountIds&#x60;.  Fix: add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection) or use a connection that has it selected. |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **405** | Platform does not support associations. |  -  |
-| **429** | LinkedIn rate limit hit. Retry with backoff. |  -  |
+| **429** | LinkedIn rate limit hit. Retry with backoff.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 ## addConversionAssociationsWithHttpInfo
 
@@ -454,7 +476,7 @@ ApiResponse<[**AddAdConversionAssociations200Response**](AddAdConversionAssociat
 | **403** | Ads access (legacy plans need the Ads add-on) or LinkedIn reconnect required.  Also returned with code &#x60;ad_account_not_selected&#x60; when the connection has selected ad accounts and the targeted ad account is not among them. &#x60;details&#x60; carries &#x60;accountId&#x60;, &#x60;adAccountId&#x60; and &#x60;selectedAdAccountIds&#x60;.  Fix: add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection) or use a connection that has it selected. |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **405** | Platform does not support associations. |  -  |
-| **429** | LinkedIn rate limit hit. Retry with backoff. |  -  |
+| **429** | LinkedIn rate limit hit. Retry with backoff.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 
 ## adjustConversions
@@ -533,6 +555,7 @@ public class Example {
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **422** | Google Ads errors:  - &#x60;ads_connection_required&#x60;: no Google Ads customer account is left on this connection after its ad-account selection. Reconnect via GET /v1/connect/googleads/ads with a Google user that can reach the ad account, or select one of its ad accounts. - &#x60;invalid_resource_state&#x60;: the connection reaches only a Google Ads manager account with no client accounts yet. Create one with POST /v1/ads/accounts or under the manager in Google Ads, then retry.  |  -  |
 | **405** | Conversion adjustments are only available for Google Ads (the account&#39;s platform is not &#x60;googleads&#x60;). |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## adjustConversionsWithHttpInfo
 
@@ -613,6 +636,161 @@ ApiResponse<[**AdjustConversions200Response**](AdjustConversions200Response.md)>
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **422** | Google Ads errors:  - &#x60;ads_connection_required&#x60;: no Google Ads customer account is left on this connection after its ad-account selection. Reconnect via GET /v1/connect/googleads/ads with a Google user that can reach the ad account, or select one of its ad accounts. - &#x60;invalid_resource_state&#x60;: the connection reaches only a Google Ads manager account with no client accounts yet. Create one with POST /v1/ads/accounts or under the manager in Google Ads, then retry.  |  -  |
 | **405** | Conversion adjustments are only available for Google Ads (the account&#39;s platform is not &#x60;googleads&#x60;). |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
+
+
+## checkTrackingSiteHostname
+
+> CreateTrackingSite201Response checkTrackingSiteHostname(siteId)
+
+Check a tracking site&#39;s custom subdomain now
+
+Runs the hourly check of the site&#39;s &#x60;customHostname&#x60; at once, so a DNS record just added shows without the wait. When the hostname is pending and its record is now in place, it becomes &#x60;active&#x60;. Otherwise the site is returned as it is.
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.ConversionsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        ConversionsApi apiInstance = new ConversionsApi(defaultClient);
+        String siteId = "siteId_example"; // String | 
+        try {
+            CreateTrackingSite201Response result = apiInstance.checkTrackingSiteHostname(siteId);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ConversionsApi#checkTrackingSiteHostname");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **siteId** | **String**|  | |
+
+### Return type
+
+[**CreateTrackingSite201Response**](CreateTrackingSite201Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The site with its hostname status and checks. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is a restricted key (zrk_ prefix) and may not perform this operation. Five cases:  1. The operation&#39;s resource group (see the operation&#39;s x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one. 2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \&quot;Restricted API keys cannot manage API keys, invites, or member identity.\&quot; Fix: a full-access key or the dashboard, never a new restricted key. 3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events). 4. The key, or a connected app&#39;s grant, can only read the operation&#39;s resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \&quot;... can only read the &#39;&lt;group&gt;&#39; resource group\&quot;. Fix: a read-write key with the group enabled, or reconnect the app and grant it write access. 5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \&quot;A handed-over API key can only read and publish.\&quot; Fix: a current key from the dashboard.  |  -  |
+| **404** | No site with this id in your workspace (code &#x60;tracking_site_not_found&#x60;). |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
+
+## checkTrackingSiteHostnameWithHttpInfo
+
+> ApiResponse<CreateTrackingSite201Response> checkTrackingSiteHostname checkTrackingSiteHostnameWithHttpInfo(siteId)
+
+Check a tracking site&#39;s custom subdomain now
+
+Runs the hourly check of the site&#39;s &#x60;customHostname&#x60; at once, so a DNS record just added shows without the wait. When the hostname is pending and its record is now in place, it becomes &#x60;active&#x60;. Otherwise the site is returned as it is.
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.ConversionsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        ConversionsApi apiInstance = new ConversionsApi(defaultClient);
+        String siteId = "siteId_example"; // String | 
+        try {
+            ApiResponse<CreateTrackingSite201Response> response = apiInstance.checkTrackingSiteHostnameWithHttpInfo(siteId);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ConversionsApi#checkTrackingSiteHostname");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **siteId** | **String**|  | |
+
+### Return type
+
+ApiResponse<[**CreateTrackingSite201Response**](CreateTrackingSite201Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The site with its hostname status and checks. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is a restricted key (zrk_ prefix) and may not perform this operation. Five cases:  1. The operation&#39;s resource group (see the operation&#39;s x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one. 2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \&quot;Restricted API keys cannot manage API keys, invites, or member identity.\&quot; Fix: a full-access key or the dashboard, never a new restricted key. 3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events). 4. The key, or a connected app&#39;s grant, can only read the operation&#39;s resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \&quot;... can only read the &#39;&lt;group&gt;&#39; resource group\&quot;. Fix: a read-write key with the group enabled, or reconnect the app and grant it write access. 5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \&quot;A handed-over API key can only read and publish.\&quot; Fix: a current key from the dashboard.  |  -  |
+| **404** | No site with this id in your workspace (code &#x60;tracking_site_not_found&#x60;). |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## checkTrackingSiteProxy
@@ -686,7 +864,9 @@ public class Example {
 | **200** | The site with &#x60;proxy.status&#x60; updated. &#x60;proxy&#x60; is null when the site has no &#x60;proxyPath&#x60;. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is a restricted key (zrk_ prefix) and may not perform this operation. Five cases:  1. The operation&#39;s resource group (see the operation&#39;s x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one. 2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \&quot;Restricted API keys cannot manage API keys, invites, or member identity.\&quot; Fix: a full-access key or the dashboard, never a new restricted key. 3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events). 4. The key, or a connected app&#39;s grant, can only read the operation&#39;s resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \&quot;... can only read the &#39;&lt;group&gt;&#39; resource group\&quot;. Fix: a read-write key with the group enabled, or reconnect the app and grant it write access. 5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \&quot;A handed-over API key can only read and publish.\&quot; Fix: a current key from the dashboard.  |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## checkTrackingSiteProxyWithHttpInfo
 
@@ -762,7 +942,9 @@ ApiResponse<[**CreateTrackingSite201Response**](CreateTrackingSite201Response.md
 | **200** | The site with &#x60;proxy.status&#x60; updated. &#x60;proxy&#x60; is null when the site has no &#x60;proxyPath&#x60;. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is a restricted key (zrk_ prefix) and may not perform this operation. Five cases:  1. The operation&#39;s resource group (see the operation&#39;s x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one. 2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \&quot;Restricted API keys cannot manage API keys, invites, or member identity.\&quot; Fix: a full-access key or the dashboard, never a new restricted key. 3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events). 4. The key, or a connected app&#39;s grant, can only read the operation&#39;s resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \&quot;... can only read the &#39;&lt;group&gt;&#39; resource group\&quot;. Fix: a read-write key with the group enabled, or reconnect the app and grant it write access. 5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \&quot;A handed-over API key can only read and publish.\&quot; Fix: a current key from the dashboard.  |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## checkTrackingSiteTag
@@ -836,7 +1018,9 @@ public class Example {
 | **200** | What the homepage shows. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is a restricted key (zrk_ prefix) and may not perform this operation. Five cases:  1. The operation&#39;s resource group (see the operation&#39;s x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one. 2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \&quot;Restricted API keys cannot manage API keys, invites, or member identity.\&quot; Fix: a full-access key or the dashboard, never a new restricted key. 3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events). 4. The key, or a connected app&#39;s grant, can only read the operation&#39;s resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \&quot;... can only read the &#39;&lt;group&gt;&#39; resource group\&quot;. Fix: a read-write key with the group enabled, or reconnect the app and grant it write access. 5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \&quot;A handed-over API key can only read and publish.\&quot; Fix: a current key from the dashboard.  |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## checkTrackingSiteTagWithHttpInfo
 
@@ -912,7 +1096,9 @@ ApiResponse<[**CheckTrackingSiteTag200Response**](CheckTrackingSiteTag200Respons
 | **200** | What the homepage shows. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is a restricted key (zrk_ prefix) and may not perform this operation. Five cases:  1. The operation&#39;s resource group (see the operation&#39;s x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one. 2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \&quot;Restricted API keys cannot manage API keys, invites, or member identity.\&quot; Fix: a full-access key or the dashboard, never a new restricted key. 3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events). 4. The key, or a connected app&#39;s grant, can only read the operation&#39;s resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \&quot;... can only read the &#39;&lt;group&gt;&#39; resource group\&quot;. Fix: a read-write key with the group enabled, or reconnect the app and grant it write access. 5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \&quot;A handed-over API key can only read and publish.\&quot; Fix: a current key from the dashboard.  |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## createAdConversionDestination
@@ -991,7 +1177,7 @@ public class Example {
 | **405** | Platform does not support destination creation. |  -  |
 | **409** | Conflict. One of:  - &#x60;IDEMPOTENCY_CONFLICT&#x60; (Google Ads only): a conversion action with the given name already exists but has a different category. Use a different name or the existing destination. - ads_connection_required: the account is inactive or needs reconnection. Reconnect it and read GET /v1/accounts for its current ID before retrying.  |  -  |
 | **422** | Google Ads connection not usable.  - Code &#x60;ads_connection_required&#x60;: no Google Ads customer account is left on this connection after its ad-account selection. Reconnect via GET /v1/connect/googleads/ads with a Google user that can reach the ad account, or select one of its ad accounts. - Code &#x60;invalid_resource_state&#x60;: the connection reaches only a Google Ads manager account with no client accounts yet. Create one with POST /v1/ads/accounts or under the manager in Google Ads, then retry.  |  -  |
-| **429** | Rate limit hit. Retry with backoff. |  -  |
+| **429** | Rate limit hit. Retry with backoff.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 ## createAdConversionDestinationWithHttpInfo
 
@@ -1072,7 +1258,7 @@ ApiResponse<[**CreateAdConversionDestination201Response**](CreateAdConversionDes
 | **405** | Platform does not support destination creation. |  -  |
 | **409** | Conflict. One of:  - &#x60;IDEMPOTENCY_CONFLICT&#x60; (Google Ads only): a conversion action with the given name already exists but has a different category. Use a different name or the existing destination. - ads_connection_required: the account is inactive or needs reconnection. Reconnect it and read GET /v1/accounts for its current ID before retrying.  |  -  |
 | **422** | Google Ads connection not usable.  - Code &#x60;ads_connection_required&#x60;: no Google Ads customer account is left on this connection after its ad-account selection. Reconnect via GET /v1/connect/googleads/ads with a Google user that can reach the ad account, or select one of its ad accounts. - Code &#x60;invalid_resource_state&#x60;: the connection reaches only a Google Ads manager account with no client accounts yet. Create one with POST /v1/ads/accounts or under the manager in Google Ads, then retry.  |  -  |
-| **429** | Rate limit hit. Retry with backoff. |  -  |
+| **429** | Rate limit hit. Retry with backoff.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 
 ## createAdCustomConversion
@@ -1150,6 +1336,7 @@ public class Example {
 | **400** | Invalid input, or Meta rejected the conversion (bad rule, per-account cap reached) |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | Ads access required, or the token lacks the ads permissions.  Also returned with code &#x60;ad_account_not_selected&#x60; when the connection has selected ad accounts and the ad account this request targets is not among them. &#x60;details&#x60; carries &#x60;accountId&#x60;, &#x60;adAccountId&#x60; and &#x60;selectedAdAccountIds&#x60;.  To fix it, add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection) or use a connection that has it selected. |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## createAdCustomConversionWithHttpInfo
 
@@ -1229,6 +1416,7 @@ ApiResponse<[**CustomConversionResult**](CustomConversionResult.md)>
 | **400** | Invalid input, or Meta rejected the conversion (bad rule, per-account cap reached) |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | Ads access required, or the token lacks the ads permissions.  Also returned with code &#x60;ad_account_not_selected&#x60; when the connection has selected ad accounts and the ad account this request targets is not among them. &#x60;details&#x60; carries &#x60;accountId&#x60;, &#x60;adAccountId&#x60; and &#x60;selectedAdAccountIds&#x60;.  To fix it, add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection) or use a connection that has it selected. |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## createConversionAction
@@ -1299,6 +1487,7 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
+| **202** | Sent with &#x60;stage: true&#x60;. The change was validated and stored, and nothing was written to the ad network. |  -  |
 | **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
 | **201** | The created conversion action, with its tag snippets. |  -  |
 | **400** | Invalid request |  -  |
@@ -1306,6 +1495,7 @@ public class Example {
 | **403** | Ads access required (Ads add-on on legacy plans, included on usage-based plans).  Also returned with code &#x60;ad_account_not_selected&#x60; when the connection has selected ad accounts and the targeted ad account is not among them. &#x60;details&#x60; carries &#x60;accountId&#x60;, &#x60;adAccountId&#x60; and &#x60;selectedAdAccountIds&#x60;.  Fix: add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection) or use a connection that has it selected.  |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **422** | Google Ads.  - &#x60;ads_connection_required&#x60;: no Google Ads customer account is left on this connection after its ad-account selection. Reconnect via GET /v1/connect/googleads/ads with a Google user that can reach the ad account, or select one of its ad accounts. - &#x60;invalid_resource_state&#x60;: the connection reaches only a Google Ads manager account with no client accounts yet. Create one with POST /v1/ads/accounts or under the manager in Google Ads, then retry.  |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 | **501** | Conversion actions are only available for Google Ads (the account&#39;s platform is not &#x60;googleads&#x60;). |  -  |
 
 ## createConversionActionWithHttpInfo
@@ -1379,6 +1569,7 @@ ApiResponse<[**CreateConversionAction201Response**](CreateConversionAction201Res
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
+| **202** | Sent with &#x60;stage: true&#x60;. The change was validated and stored, and nothing was written to the ad network. |  -  |
 | **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
 | **201** | The created conversion action, with its tag snippets. |  -  |
 | **400** | Invalid request |  -  |
@@ -1386,6 +1577,7 @@ ApiResponse<[**CreateConversionAction201Response**](CreateConversionAction201Res
 | **403** | Ads access required (Ads add-on on legacy plans, included on usage-based plans).  Also returned with code &#x60;ad_account_not_selected&#x60; when the connection has selected ad accounts and the targeted ad account is not among them. &#x60;details&#x60; carries &#x60;accountId&#x60;, &#x60;adAccountId&#x60; and &#x60;selectedAdAccountIds&#x60;.  Fix: add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection) or use a connection that has it selected.  |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **422** | Google Ads.  - &#x60;ads_connection_required&#x60;: no Google Ads customer account is left on this connection after its ad-account selection. Reconnect via GET /v1/connect/googleads/ads with a Google user that can reach the ad account, or select one of its ad accounts. - &#x60;invalid_resource_state&#x60;: the connection reaches only a Google Ads manager account with no client accounts yet. Create one with POST /v1/ads/accounts or under the manager in Google Ads, then retry.  |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 | **501** | Conversion actions are only available for Google Ads (the account&#39;s platform is not &#x60;googleads&#x60;). |  -  |
 
 
@@ -1467,7 +1659,7 @@ public class Example {
 | **405** | Platform does not support destination creation. |  -  |
 | **409** | Conflict. One of:  - &#x60;IDEMPOTENCY_CONFLICT&#x60; (Google Ads only): a conversion action with the given name already exists but has a different category. Use a different name or the existing destination. - ads_connection_required: the account is inactive or needs reconnection. Reconnect it and read GET /v1/accounts for its current ID before retrying.  |  -  |
 | **422** | Google Ads connection not usable.  - Code &#x60;ads_connection_required&#x60;: no Google Ads customer account is left on this connection after its ad-account selection. Reconnect via GET /v1/connect/googleads/ads with a Google user that can reach the ad account, or select one of its ad accounts. - Code &#x60;invalid_resource_state&#x60;: the connection reaches only a Google Ads manager account with no client accounts yet. Create one with POST /v1/ads/accounts or under the manager in Google Ads, then retry.  |  -  |
-| **429** | Rate limit hit. Retry with backoff. |  -  |
+| **429** | Rate limit hit. Retry with backoff.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 ## createConversionDestinationWithHttpInfo
 
@@ -1550,7 +1742,7 @@ ApiResponse<[**CreateAdConversionDestination201Response**](CreateAdConversionDes
 | **405** | Platform does not support destination creation. |  -  |
 | **409** | Conflict. One of:  - &#x60;IDEMPOTENCY_CONFLICT&#x60; (Google Ads only): a conversion action with the given name already exists but has a different category. Use a different name or the existing destination. - ads_connection_required: the account is inactive or needs reconnection. Reconnect it and read GET /v1/accounts for its current ID before retrying.  |  -  |
 | **422** | Google Ads connection not usable.  - Code &#x60;ads_connection_required&#x60;: no Google Ads customer account is left on this connection after its ad-account selection. Reconnect via GET /v1/connect/googleads/ads with a Google user that can reach the ad account, or select one of its ad accounts. - Code &#x60;invalid_resource_state&#x60;: the connection reaches only a Google Ads manager account with no client accounts yet. Create one with POST /v1/ads/accounts or under the manager in Google Ads, then retry.  |  -  |
-| **429** | Rate limit hit. Retry with backoff. |  -  |
+| **429** | Rate limit hit. Retry with backoff.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 
 ## createCustomConversionGoal
@@ -1621,12 +1813,14 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
+| **202** | Sent with &#x60;stage: true&#x60;. The change was validated and stored, and nothing was written to the ad network. |  -  |
 | **201** | Custom goal created |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | Code &#x60;ad_account_not_selected&#x60;. The connection has selected ad accounts (its ad-account scope, set with the dashboard picker or GET /v1/connect/{platform}/ads with adAccountIds) and the targeted ad account is not among them. The connection may not act on it, even though its token can reach it.  &#x60;details&#x60; carries &#x60;accountId&#x60; (the connection), &#x60;adAccountId&#x60; (the refused ad account) and &#x60;selectedAdAccountIds&#x60;.  Fix: add the ad account to the selection (adAccountIds replaces the whole selection, so pass the ids already selected plus this one) or use a connection that has it selected. Connections without a selection keep reaching every ad account their token can manage.  |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 | **501** | Only available on Google Ads accounts |  -  |
 
 ## createCustomConversionGoalWithHttpInfo
@@ -1700,12 +1894,14 @@ ApiResponse<[**CreateSharedBudget201ResponseBudget**](CreateSharedBudget201Respo
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
+| **202** | Sent with &#x60;stage: true&#x60;. The change was validated and stored, and nothing was written to the ad network. |  -  |
 | **201** | Custom goal created |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | Code &#x60;ad_account_not_selected&#x60;. The connection has selected ad accounts (its ad-account scope, set with the dashboard picker or GET /v1/connect/{platform}/ads with adAccountIds) and the targeted ad account is not among them. The connection may not act on it, even though its token can reach it.  &#x60;details&#x60; carries &#x60;accountId&#x60; (the connection), &#x60;adAccountId&#x60; (the refused ad account) and &#x60;selectedAdAccountIds&#x60;.  Fix: add the ad account to the selection (adAccountIds replaces the whole selection, so pass the ids already selected plus this one) or use a connection that has it selected. Connections without a selection keep reaching every ad account their token can manage.  |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 | **501** | Only available on Google Ads accounts |  -  |
 
 
@@ -1780,8 +1976,10 @@ public class Example {
 | **201** | Destination saved. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required (code &#x60;ads_addon_required&#x60;). Legacy plans need the Ads add-on; included by default on usage-based plans. |  -  |
 | **404** | Resource not found |  -  |
 | **409** | The profile already sends events to this destination (code &#x60;invalid_resource_state&#x60;). |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## createEventDestinationWithHttpInfo
 
@@ -1857,8 +2055,10 @@ ApiResponse<[**CreateEventDestination201Response**](CreateEventDestination201Res
 | **201** | Destination saved. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required (code &#x60;ads_addon_required&#x60;). Legacy plans need the Ads add-on; included by default on usage-based plans. |  -  |
 | **404** | Resource not found |  -  |
 | **409** | The profile already sends events to this destination (code &#x60;invalid_resource_state&#x60;). |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## createFacebookDataset
@@ -1934,6 +2134,7 @@ public class Example {
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **404** | Facebook account not found |  -  |
 | **422** | The Page connection is missing &#x60;page_events&#x60;. Reconnect required |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 | **502** | Upstream Meta failure |  -  |
 
 ## createFacebookDatasetWithHttpInfo
@@ -2012,6 +2213,7 @@ ApiResponse<[**CreateFacebookDataset200Response**](CreateFacebookDataset200Respo
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **404** | Facebook account not found |  -  |
 | **422** | The Page connection is missing &#x60;page_events&#x60;. Reconnect required |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 | **502** | Upstream Meta failure |  -  |
 
 
@@ -2086,8 +2288,10 @@ public class Example {
 | **201** | Rule saved. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required (code &#x60;ads_addon_required&#x60;). Legacy plans need the Ads add-on; included by default on usage-based plans. |  -  |
 | **404** | Resource not found |  -  |
 | **409** | The profile already forwards events to this destination (code &#x60;invalid_resource_state&#x60;). |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## createForwardingRuleWithHttpInfo
 
@@ -2163,8 +2367,10 @@ ApiResponse<[**CreateForwardingRule201Response**](CreateForwardingRule201Respons
 | **201** | Rule saved. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required (code &#x60;ads_addon_required&#x60;). Legacy plans need the Ads add-on; included by default on usage-based plans. |  -  |
 | **404** | Resource not found |  -  |
 | **409** | The profile already forwards events to this destination (code &#x60;invalid_resource_state&#x60;). |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## createTrackingSite
@@ -2240,8 +2446,11 @@ public class Example {
 | **201** | Site created. |  -  |
 | **400** | Invalid body, an unsupported store (code &#x60;store_not_supported&#x60;) or a store with no known address (code &#x60;store_url_unknown&#x60;). |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is a restricted key (zrk_ prefix) and may not perform this operation. Five cases:  1. The operation&#39;s resource group (see the operation&#39;s x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one. 2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \&quot;Restricted API keys cannot manage API keys, invites, or member identity.\&quot; Fix: a full-access key or the dashboard, never a new restricted key. 3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events). 4. The key, or a connected app&#39;s grant, can only read the operation&#39;s resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \&quot;... can only read the &#39;&lt;group&gt;&#39; resource group\&quot;. Fix: a read-write key with the group enabled, or reconnect the app and grant it write access. 5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \&quot;A handed-over API key can only read and publish.\&quot; Fix: a current key from the dashboard.  |  -  |
 | **404** | Resource not found |  -  |
 | **409** | The store already has a site (code &#x60;store_already_tracked&#x60;, with &#x60;details.siteId&#x60;) or is disconnected (code &#x60;reconnect_required&#x60;). |  -  |
+| **422** | Idempotency-Key reused with a different request |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## createTrackingSiteWithHttpInfo
 
@@ -2319,8 +2528,11 @@ ApiResponse<[**CreateTrackingSite201Response**](CreateTrackingSite201Response.md
 | **201** | Site created. |  -  |
 | **400** | Invalid body, an unsupported store (code &#x60;store_not_supported&#x60;) or a store with no known address (code &#x60;store_url_unknown&#x60;). |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is a restricted key (zrk_ prefix) and may not perform this operation. Five cases:  1. The operation&#39;s resource group (see the operation&#39;s x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one. 2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \&quot;Restricted API keys cannot manage API keys, invites, or member identity.\&quot; Fix: a full-access key or the dashboard, never a new restricted key. 3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events). 4. The key, or a connected app&#39;s grant, can only read the operation&#39;s resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \&quot;... can only read the &#39;&lt;group&gt;&#39; resource group\&quot;. Fix: a read-write key with the group enabled, or reconnect the app and grant it write access. 5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \&quot;A handed-over API key can only read and publish.\&quot; Fix: a current key from the dashboard.  |  -  |
 | **404** | Resource not found |  -  |
 | **409** | The store already has a site (code &#x60;store_already_tracked&#x60;, with &#x60;details.siteId&#x60;) or is disconnected (code &#x60;reconnect_required&#x60;). |  -  |
+| **422** | Idempotency-Key reused with a different request |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## deleteAdConversionDestination
@@ -2401,7 +2613,7 @@ null (empty response body)
 | **403** | Ads access (legacy plans need the Ads add-on) or LinkedIn reconnect required.  Also returned with code &#x60;ad_account_not_selected&#x60; when the connection has selected ad accounts and the ad account this request targets is not among them. &#x60;details&#x60; carries &#x60;accountId&#x60;, &#x60;adAccountId&#x60; and &#x60;selectedAdAccountIds&#x60;.  To fix it, add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection) or use a connection that has it selected. |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **405** | Platform does not support deleting destinations. |  -  |
-| **429** | LinkedIn rate limit hit. Retry with backoff. |  -  |
+| **429** | LinkedIn rate limit hit. Retry with backoff.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 ## deleteAdConversionDestinationWithHttpInfo
 
@@ -2484,7 +2696,7 @@ ApiResponse<Void>
 | **403** | Ads access (legacy plans need the Ads add-on) or LinkedIn reconnect required.  Also returned with code &#x60;ad_account_not_selected&#x60; when the connection has selected ad accounts and the ad account this request targets is not among them. &#x60;details&#x60; carries &#x60;accountId&#x60;, &#x60;adAccountId&#x60; and &#x60;selectedAdAccountIds&#x60;.  To fix it, add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection) or use a connection that has it selected. |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **405** | Platform does not support deleting destinations. |  -  |
-| **429** | LinkedIn rate limit hit. Retry with backoff. |  -  |
+| **429** | LinkedIn rate limit hit. Retry with backoff.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 
 ## deleteConversionDestination
@@ -2565,7 +2777,7 @@ null (empty response body)
 | **403** | Ads access (legacy plans need the Ads add-on) or LinkedIn reconnect required.  Also returned with code &#x60;ad_account_not_selected&#x60; when the connection has selected ad accounts and the ad account this request targets is not among them. &#x60;details&#x60; carries &#x60;accountId&#x60;, &#x60;adAccountId&#x60; and &#x60;selectedAdAccountIds&#x60;.  To fix it, add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection) or use a connection that has it selected. |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **405** | Platform does not support deleting destinations. |  -  |
-| **429** | LinkedIn rate limit hit. Retry with backoff. |  -  |
+| **429** | LinkedIn rate limit hit. Retry with backoff.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 ## deleteConversionDestinationWithHttpInfo
 
@@ -2648,7 +2860,7 @@ ApiResponse<Void>
 | **403** | Ads access (legacy plans need the Ads add-on) or LinkedIn reconnect required.  Also returned with code &#x60;ad_account_not_selected&#x60; when the connection has selected ad accounts and the ad account this request targets is not among them. &#x60;details&#x60; carries &#x60;accountId&#x60;, &#x60;adAccountId&#x60; and &#x60;selectedAdAccountIds&#x60;.  To fix it, add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection) or use a connection that has it selected. |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **405** | Platform does not support deleting destinations. |  -  |
-| **429** | LinkedIn rate limit hit. Retry with backoff. |  -  |
+| **429** | LinkedIn rate limit hit. Retry with backoff.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 
 ## deleteEventDestination
@@ -2722,7 +2934,9 @@ public class Example {
 | **200** | Destination removed. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required (code &#x60;ads_addon_required&#x60;). Legacy plans need the Ads add-on; included by default on usage-based plans. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## deleteEventDestinationWithHttpInfo
 
@@ -2798,7 +3012,9 @@ ApiResponse<[**DeleteSmsSenderId200Response**](DeleteSmsSenderId200Response.md)>
 | **200** | Destination removed. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required (code &#x60;ads_addon_required&#x60;). Legacy plans need the Ads add-on; included by default on usage-based plans. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## deleteForwardingRule
@@ -2872,7 +3088,9 @@ public class Example {
 | **200** | Rule removed. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required (code &#x60;ads_addon_required&#x60;). Legacy plans need the Ads add-on; included by default on usage-based plans. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## deleteForwardingRuleWithHttpInfo
 
@@ -2948,7 +3166,9 @@ ApiResponse<[**DeleteSmsSenderId200Response**](DeleteSmsSenderId200Response.md)>
 | **200** | Rule removed. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required (code &#x60;ads_addon_required&#x60;). Legacy plans need the Ads add-on; included by default on usage-based plans. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## deleteTrackingSite
@@ -3021,7 +3241,9 @@ null (empty response body)
 | **204** | Site deleted. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is a restricted key (zrk_ prefix) and may not perform this operation. Five cases:  1. The operation&#39;s resource group (see the operation&#39;s x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one. 2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \&quot;Restricted API keys cannot manage API keys, invites, or member identity.\&quot; Fix: a full-access key or the dashboard, never a new restricted key. 3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events). 4. The key, or a connected app&#39;s grant, can only read the operation&#39;s resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \&quot;... can only read the &#39;&lt;group&gt;&#39; resource group\&quot;. Fix: a read-write key with the group enabled, or reconnect the app and grant it write access. 5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \&quot;A handed-over API key can only read and publish.\&quot; Fix: a current key from the dashboard.  |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## deleteTrackingSiteWithHttpInfo
 
@@ -3096,7 +3318,9 @@ ApiResponse<Void>
 | **204** | Site deleted. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is a restricted key (zrk_ prefix) and may not perform this operation. Five cases:  1. The operation&#39;s resource group (see the operation&#39;s x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one. 2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \&quot;Restricted API keys cannot manage API keys, invites, or member identity.\&quot; Fix: a full-access key or the dashboard, never a new restricted key. 3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events). 4. The key, or a connected app&#39;s grant, can only read the operation&#39;s resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \&quot;... can only read the &#39;&lt;group&gt;&#39; resource group\&quot;. Fix: a read-write key with the group enabled, or reconnect the app and grant it write access. 5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \&quot;A handed-over API key can only read and publish.\&quot; Fix: a current key from the dashboard.  |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## getAdConversionDestination
@@ -3178,7 +3402,7 @@ public class Example {
 | **403** | Ads access (legacy plans need the Ads add-on) or LinkedIn reconnect required. |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **405** | Platform does not support fetching a single destination. |  -  |
-| **429** | LinkedIn rate limit hit. Retry with backoff. |  -  |
+| **429** | LinkedIn rate limit hit. Retry with backoff.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 ## getAdConversionDestinationWithHttpInfo
 
@@ -3262,7 +3486,7 @@ ApiResponse<[**GetAdConversionDestination200Response**](GetAdConversionDestinati
 | **403** | Ads access (legacy plans need the Ads add-on) or LinkedIn reconnect required. |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **405** | Platform does not support fetching a single destination. |  -  |
-| **429** | LinkedIn rate limit hit. Retry with backoff. |  -  |
+| **429** | LinkedIn rate limit hit. Retry with backoff.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 
 ## getAdConversionMetrics
@@ -3350,7 +3574,7 @@ public class Example {
 | **403** | Ads access (legacy plans need the Ads add-on) or reconnect required. |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **405** | Platform does not support metrics readback. |  -  |
-| **429** | Platform analytics rate limit hit. |  -  |
+| **429** | Platform analytics rate limit hit.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 ## getAdConversionMetricsWithHttpInfo
 
@@ -3440,7 +3664,7 @@ ApiResponse<[**GetAdConversionMetrics200Response**](GetAdConversionMetrics200Res
 | **403** | Ads access (legacy plans need the Ads add-on) or reconnect required. |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **405** | Platform does not support metrics readback. |  -  |
-| **429** | Platform analytics rate limit hit. |  -  |
+| **429** | Platform analytics rate limit hit.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 
 ## getConversionDestination
@@ -3522,7 +3746,7 @@ public class Example {
 | **403** | Ads access (legacy plans need the Ads add-on) or LinkedIn reconnect required. |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **405** | Platform does not support fetching a single destination. |  -  |
-| **429** | LinkedIn rate limit hit. Retry with backoff. |  -  |
+| **429** | LinkedIn rate limit hit. Retry with backoff.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 ## getConversionDestinationWithHttpInfo
 
@@ -3606,7 +3830,7 @@ ApiResponse<[**GetAdConversionDestination200Response**](GetAdConversionDestinati
 | **403** | Ads access (legacy plans need the Ads add-on) or LinkedIn reconnect required. |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **405** | Platform does not support fetching a single destination. |  -  |
-| **429** | LinkedIn rate limit hit. Retry with backoff. |  -  |
+| **429** | LinkedIn rate limit hit. Retry with backoff.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 
 ## getConversionMetrics
@@ -3694,7 +3918,7 @@ public class Example {
 | **403** | Ads access (legacy plans need the Ads add-on) or reconnect required. |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **405** | Platform does not support metrics readback. |  -  |
-| **429** | Platform analytics rate limit hit. |  -  |
+| **429** | Platform analytics rate limit hit.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 ## getConversionMetricsWithHttpInfo
 
@@ -3784,7 +4008,7 @@ ApiResponse<[**GetAdConversionMetrics200Response**](GetAdConversionMetrics200Res
 | **403** | Ads access (legacy plans need the Ads add-on) or reconnect required. |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **405** | Platform does not support metrics readback. |  -  |
-| **429** | Platform analytics rate limit hit. |  -  |
+| **429** | Platform analytics rate limit hit.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 
 ## getConversionPaths
@@ -3864,6 +4088,9 @@ public class Example {
 | **200** | The paths, most frequent first. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required (code &#x60;ads_addon_required&#x60;). Legacy plans need the Ads add-on; included by default on usage-based plans. |  -  |
+| **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## getConversionPathsWithHttpInfo
 
@@ -3945,6 +4172,9 @@ ApiResponse<[**GetConversionPaths200Response**](GetConversionPaths200Response.md
 | **200** | The paths, most frequent first. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required (code &#x60;ads_addon_required&#x60;). Legacy plans need the Ads add-on; included by default on usage-based plans. |  -  |
+| **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## getConversionsQuality
@@ -4023,6 +4253,8 @@ public class Example {
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **405** | Platform does not expose Event Match Quality (neither Meta nor Pinterest). |  -  |
+| **403** | Ads access required (code &#x60;ads_addon_required&#x60;). Legacy plans need the Ads add-on; included by default on usage-based plans. |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## getConversionsQualityWithHttpInfo
 
@@ -4103,6 +4335,8 @@ ApiResponse<[**GetConversionsQuality200Response**](GetConversionsQuality200Respo
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **405** | Platform does not expose Event Match Quality (neither Meta nor Pinterest). |  -  |
+| **403** | Ads access required (code &#x60;ads_addon_required&#x60;). Legacy plans need the Ads add-on; included by default on usage-based plans. |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## getEvent
@@ -4111,7 +4345,7 @@ ApiResponse<[**GetConversionsQuality200Response**](GetConversionsQuality200Respo
 
 Get one stored event and its deliveries
 
-Returns one stored event of a profile (the latest copy of it) and, for each destination it was forwarded to, the newest send: &#x60;sent&#x60;, &#x60;retrying&#x60; (failed for now and queued again) or &#x60;failed&#x60; (final).  Ads access is included on usage-based plans; legacy plans need the Ads add-on. 
+Returns one stored event of a profile (the latest copy of it) and, for each destination it was forwarded to, the newest send: &#x60;sent&#x60;, &#x60;retrying&#x60; (failed for now and queued again), &#x60;failed&#x60; (final) or &#x60;dropped&#x60; (left out on purpose, &#x60;errorCode&#x60; says why).  Ads access is included on usage-based plans; legacy plans need the Ads add-on. 
 
 ### Example
 
@@ -4176,8 +4410,11 @@ public class Example {
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The event and its deliveries. |  -  |
+| **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required (code &#x60;ads_addon_required&#x60;). Legacy plans need the Ads add-on; included by default on usage-based plans. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## getEventWithHttpInfo
 
@@ -4185,7 +4422,7 @@ public class Example {
 
 Get one stored event and its deliveries
 
-Returns one stored event of a profile (the latest copy of it) and, for each destination it was forwarded to, the newest send: &#x60;sent&#x60;, &#x60;retrying&#x60; (failed for now and queued again) or &#x60;failed&#x60; (final).  Ads access is included on usage-based plans; legacy plans need the Ads add-on. 
+Returns one stored event of a profile (the latest copy of it) and, for each destination it was forwarded to, the newest send: &#x60;sent&#x60;, &#x60;retrying&#x60; (failed for now and queued again), &#x60;failed&#x60; (final) or &#x60;dropped&#x60; (left out on purpose, &#x60;errorCode&#x60; says why).  Ads access is included on usage-based plans; legacy plans need the Ads add-on. 
 
 ### Example
 
@@ -4253,8 +4490,11 @@ ApiResponse<[**GetEvent200Response**](GetEvent200Response.md)>
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The event and its deliveries. |  -  |
+| **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required (code &#x60;ads_addon_required&#x60;). Legacy plans need the Ads add-on; included by default on usage-based plans. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## getEventsAccuracy
@@ -4330,7 +4570,9 @@ public class Example {
 | **200** | One entry per forwarding rule. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | No ads access on the account (&#x60;ads_addon_required&#x60;). |  -  |
+| **403** | Ads access required (code &#x60;ads_addon_required&#x60;). Legacy plans need the Ads add-on; included by default on usage-based plans. |  -  |
+| **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## getEventsAccuracyWithHttpInfo
 
@@ -4408,7 +4650,9 @@ ApiResponse<[**GetEventsAccuracy200Response**](GetEventsAccuracy200Response.md)>
 | **200** | One entry per forwarding rule. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | No ads access on the account (&#x60;ads_addon_required&#x60;). |  -  |
+| **403** | Ads access required (code &#x60;ads_addon_required&#x60;). Legacy plans need the Ads add-on; included by default on usage-based plans. |  -  |
+| **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## getEventsOverview
@@ -4482,7 +4726,9 @@ public class Example {
 | **200** | The profile&#39;s tracking overview. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required (code &#x60;ads_addon_required&#x60;). Legacy plans need the Ads add-on; included by default on usage-based plans. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## getEventsOverviewWithHttpInfo
 
@@ -4558,7 +4804,9 @@ ApiResponse<[**GetEventsOverview200Response**](GetEventsOverview200Response.md)>
 | **200** | The profile&#39;s tracking overview. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required (code &#x60;ads_addon_required&#x60;). Legacy plans need the Ads add-on; included by default on usage-based plans. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## getEventsOverviewDaily
@@ -4640,7 +4888,9 @@ public class Example {
 | **200** | The period&#39;s daily figures. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required (code &#x60;ads_addon_required&#x60;). Legacy plans need the Ads add-on; included by default on usage-based plans. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## getEventsOverviewDailyWithHttpInfo
 
@@ -4724,7 +4974,9 @@ ApiResponse<[**GetEventsOverviewDaily200Response**](GetEventsOverviewDaily200Res
 | **200** | The period&#39;s daily figures. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required (code &#x60;ads_addon_required&#x60;). Legacy plans need the Ads add-on; included by default on usage-based plans. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## getLtvCohorts
@@ -4802,6 +5054,9 @@ public class Example {
 | **200** | The cohorts, newest first. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required (code &#x60;ads_addon_required&#x60;). Legacy plans need the Ads add-on; included by default on usage-based plans. |  -  |
+| **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## getLtvCohortsWithHttpInfo
 
@@ -4881,6 +5136,9 @@ ApiResponse<[**GetLtvCohorts200Response**](GetLtvCohorts200Response.md)>
 | **200** | The cohorts, newest first. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required (code &#x60;ads_addon_required&#x60;). Legacy plans need the Ads add-on; included by default on usage-based plans. |  -  |
+| **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## getSurveyAnswers
@@ -4960,6 +5218,9 @@ public class Example {
 | **200** | The answers, most given first. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required (code &#x60;ads_addon_required&#x60;). Legacy plans need the Ads add-on; included by default on usage-based plans. |  -  |
+| **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## getSurveyAnswersWithHttpInfo
 
@@ -5041,6 +5302,9 @@ ApiResponse<[**GetSurveyAnswers200Response**](GetSurveyAnswers200Response.md)>
 | **200** | The answers, most given first. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required (code &#x60;ads_addon_required&#x60;). Legacy plans need the Ads add-on; included by default on usage-based plans. |  -  |
+| **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## getTrackingSite
@@ -5114,7 +5378,9 @@ public class Example {
 | **200** | The site. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is a restricted key (zrk_ prefix) and may not perform this operation. Five cases:  1. The operation&#39;s resource group (see the operation&#39;s x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one. 2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \&quot;Restricted API keys cannot manage API keys, invites, or member identity.\&quot; Fix: a full-access key or the dashboard, never a new restricted key. 3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events). 4. The key, or a connected app&#39;s grant, can only read the operation&#39;s resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \&quot;... can only read the &#39;&lt;group&gt;&#39; resource group\&quot;. Fix: a read-write key with the group enabled, or reconnect the app and grant it write access. 5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \&quot;A handed-over API key can only read and publish.\&quot; Fix: a current key from the dashboard.  |  -  |
 | **404** | No site with this id in your workspace (code &#x60;tracking_site_not_found&#x60;). |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## getTrackingSiteWithHttpInfo
 
@@ -5190,7 +5456,481 @@ ApiResponse<[**CreateTrackingSite201Response**](CreateTrackingSite201Response.md
 | **200** | The site. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is a restricted key (zrk_ prefix) and may not perform this operation. Five cases:  1. The operation&#39;s resource group (see the operation&#39;s x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one. 2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \&quot;Restricted API keys cannot manage API keys, invites, or member identity.\&quot; Fix: a full-access key or the dashboard, never a new restricted key. 3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events). 4. The key, or a connected app&#39;s grant, can only read the operation&#39;s resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \&quot;... can only read the &#39;&lt;group&gt;&#39; resource group\&quot;. Fix: a read-write key with the group enabled, or reconnect the app and grant it write access. 5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \&quot;A handed-over API key can only read and publish.\&quot; Fix: a current key from the dashboard.  |  -  |
 | **404** | No site with this id in your workspace (code &#x60;tracking_site_not_found&#x60;). |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
+
+
+## getTrackingSiteDnsSetup
+
+> GetTrackingSiteDnsSetup200Response getTrackingSiteDnsSetup(siteId)
+
+Get a one-click DNS setup link for a tracking site
+
+Where the site&#39;s owner approves the &#x60;customHostname&#x60; DNS record at their DNS provider in one click (Domain Connect), instead of adding it by hand.  &#x60;supported&#x60; is false when the site has no &#x60;customHostname&#x60;, the hostname is already &#x60;active&#x60;, or the DNS provider does not offer Domain Connect for Zernio&#39;s record. Then add the record shown on the site by hand. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.ConversionsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        ConversionsApi apiInstance = new ConversionsApi(defaultClient);
+        String siteId = "siteId_example"; // String | 
+        try {
+            GetTrackingSiteDnsSetup200Response result = apiInstance.getTrackingSiteDnsSetup(siteId);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ConversionsApi#getTrackingSiteDnsSetup");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **siteId** | **String**|  | |
+
+### Return type
+
+[**GetTrackingSiteDnsSetup200Response**](GetTrackingSiteDnsSetup200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The link, or &#x60;supported&#x60; false. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is a restricted key (zrk_ prefix) and may not perform this operation. Five cases:  1. The operation&#39;s resource group (see the operation&#39;s x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one. 2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \&quot;Restricted API keys cannot manage API keys, invites, or member identity.\&quot; Fix: a full-access key or the dashboard, never a new restricted key. 3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events). 4. The key, or a connected app&#39;s grant, can only read the operation&#39;s resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \&quot;... can only read the &#39;&lt;group&gt;&#39; resource group\&quot;. Fix: a read-write key with the group enabled, or reconnect the app and grant it write access. 5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \&quot;A handed-over API key can only read and publish.\&quot; Fix: a current key from the dashboard.  |  -  |
+| **404** | No site with this id in your workspace (code &#x60;tracking_site_not_found&#x60;). |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
+
+## getTrackingSiteDnsSetupWithHttpInfo
+
+> ApiResponse<GetTrackingSiteDnsSetup200Response> getTrackingSiteDnsSetup getTrackingSiteDnsSetupWithHttpInfo(siteId)
+
+Get a one-click DNS setup link for a tracking site
+
+Where the site&#39;s owner approves the &#x60;customHostname&#x60; DNS record at their DNS provider in one click (Domain Connect), instead of adding it by hand.  &#x60;supported&#x60; is false when the site has no &#x60;customHostname&#x60;, the hostname is already &#x60;active&#x60;, or the DNS provider does not offer Domain Connect for Zernio&#39;s record. Then add the record shown on the site by hand. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.ConversionsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        ConversionsApi apiInstance = new ConversionsApi(defaultClient);
+        String siteId = "siteId_example"; // String | 
+        try {
+            ApiResponse<GetTrackingSiteDnsSetup200Response> response = apiInstance.getTrackingSiteDnsSetupWithHttpInfo(siteId);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ConversionsApi#getTrackingSiteDnsSetup");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **siteId** | **String**|  | |
+
+### Return type
+
+ApiResponse<[**GetTrackingSiteDnsSetup200Response**](GetTrackingSiteDnsSetup200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The link, or &#x60;supported&#x60; false. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is a restricted key (zrk_ prefix) and may not perform this operation. Five cases:  1. The operation&#39;s resource group (see the operation&#39;s x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one. 2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \&quot;Restricted API keys cannot manage API keys, invites, or member identity.\&quot; Fix: a full-access key or the dashboard, never a new restricted key. 3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events). 4. The key, or a connected app&#39;s grant, can only read the operation&#39;s resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \&quot;... can only read the &#39;&lt;group&gt;&#39; resource group\&quot;. Fix: a read-write key with the group enabled, or reconnect the app and grant it write access. 5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \&quot;A handed-over API key can only read and publish.\&quot; Fix: a current key from the dashboard.  |  -  |
+| **404** | No site with this id in your workspace (code &#x60;tracking_site_not_found&#x60;). |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
+
+
+## installTrackingSiteWithTagManager
+
+> CreateTrackingSite201Response installTrackingSiteWithTagManager(siteId, installTrackingSiteWithTagManagerRequest)
+
+Install a tracking site&#39;s tag through Google Tag Manager
+
+Moves a site whose line is pasted by hand onto a Google Tag Manager container, which then publishes the site&#39;s tag. The site keeps its &#x60;siteKey&#x60;, its forwarding rules and its settings.  &#x60;storeAccountId&#x60; is a Google Tag Manager connection on the site&#39;s profile. List the containers it can edit with &#x60;GET /v1/tracking-sites/tag-manager-containers&#x60;. The install runs in the background: read the site&#39;s &#x60;checks&#x60; for its result, and call &#x60;POST /v1/tracking-sites/{siteId}/retry-install&#x60; if it failed. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.ConversionsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        ConversionsApi apiInstance = new ConversionsApi(defaultClient);
+        String siteId = "siteId_example"; // String | 
+        InstallTrackingSiteWithTagManagerRequest installTrackingSiteWithTagManagerRequest = new InstallTrackingSiteWithTagManagerRequest(); // InstallTrackingSiteWithTagManagerRequest | 
+        try {
+            CreateTrackingSite201Response result = apiInstance.installTrackingSiteWithTagManager(siteId, installTrackingSiteWithTagManagerRequest);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ConversionsApi#installTrackingSiteWithTagManager");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **siteId** | **String**|  | |
+| **installTrackingSiteWithTagManagerRequest** | [**InstallTrackingSiteWithTagManagerRequest**](InstallTrackingSiteWithTagManagerRequest.md)|  | |
+
+### Return type
+
+[**CreateTrackingSite201Response**](CreateTrackingSite201Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The site, now installed through the container. |  -  |
+| **400** | Invalid body, or &#x60;storeAccountId&#x60; is not a Google Tag Manager connection. |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is a restricted key (zrk_ prefix) and may not perform this operation. Five cases:  1. The operation&#39;s resource group (see the operation&#39;s x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one. 2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \&quot;Restricted API keys cannot manage API keys, invites, or member identity.\&quot; Fix: a full-access key or the dashboard, never a new restricted key. 3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events). 4. The key, or a connected app&#39;s grant, can only read the operation&#39;s resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \&quot;... can only read the &#39;&lt;group&gt;&#39; resource group\&quot;. Fix: a read-write key with the group enabled, or reconnect the app and grant it write access. 5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \&quot;A handed-over API key can only read and publish.\&quot; Fix: a current key from the dashboard.  |  -  |
+| **404** | No site with this id in your workspace (code &#x60;tracking_site_not_found&#x60;), or no such connection on the site&#39;s profile (code &#x60;account_not_found&#x60;). |  -  |
+| **409** | The site is not pasted by hand (a store or Tag Manager site is installed by its app), the container already holds another Zernio site (&#x60;details.siteId&#x60; when it is yours), the connection already has a site (code &#x60;store_already_tracked&#x60;), or it needs reconnecting (code &#x60;reconnect_required&#x60;). |  -  |
+| **422** | The connection cannot edit that container. List the ones it can with &#x60;GET /v1/tracking-sites/tag-manager-containers&#x60;. |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
+
+## installTrackingSiteWithTagManagerWithHttpInfo
+
+> ApiResponse<CreateTrackingSite201Response> installTrackingSiteWithTagManager installTrackingSiteWithTagManagerWithHttpInfo(siteId, installTrackingSiteWithTagManagerRequest)
+
+Install a tracking site&#39;s tag through Google Tag Manager
+
+Moves a site whose line is pasted by hand onto a Google Tag Manager container, which then publishes the site&#39;s tag. The site keeps its &#x60;siteKey&#x60;, its forwarding rules and its settings.  &#x60;storeAccountId&#x60; is a Google Tag Manager connection on the site&#39;s profile. List the containers it can edit with &#x60;GET /v1/tracking-sites/tag-manager-containers&#x60;. The install runs in the background: read the site&#39;s &#x60;checks&#x60; for its result, and call &#x60;POST /v1/tracking-sites/{siteId}/retry-install&#x60; if it failed. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.ConversionsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        ConversionsApi apiInstance = new ConversionsApi(defaultClient);
+        String siteId = "siteId_example"; // String | 
+        InstallTrackingSiteWithTagManagerRequest installTrackingSiteWithTagManagerRequest = new InstallTrackingSiteWithTagManagerRequest(); // InstallTrackingSiteWithTagManagerRequest | 
+        try {
+            ApiResponse<CreateTrackingSite201Response> response = apiInstance.installTrackingSiteWithTagManagerWithHttpInfo(siteId, installTrackingSiteWithTagManagerRequest);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ConversionsApi#installTrackingSiteWithTagManager");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **siteId** | **String**|  | |
+| **installTrackingSiteWithTagManagerRequest** | [**InstallTrackingSiteWithTagManagerRequest**](InstallTrackingSiteWithTagManagerRequest.md)|  | |
+
+### Return type
+
+ApiResponse<[**CreateTrackingSite201Response**](CreateTrackingSite201Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The site, now installed through the container. |  -  |
+| **400** | Invalid body, or &#x60;storeAccountId&#x60; is not a Google Tag Manager connection. |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is a restricted key (zrk_ prefix) and may not perform this operation. Five cases:  1. The operation&#39;s resource group (see the operation&#39;s x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one. 2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \&quot;Restricted API keys cannot manage API keys, invites, or member identity.\&quot; Fix: a full-access key or the dashboard, never a new restricted key. 3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events). 4. The key, or a connected app&#39;s grant, can only read the operation&#39;s resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \&quot;... can only read the &#39;&lt;group&gt;&#39; resource group\&quot;. Fix: a read-write key with the group enabled, or reconnect the app and grant it write access. 5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \&quot;A handed-over API key can only read and publish.\&quot; Fix: a current key from the dashboard.  |  -  |
+| **404** | No site with this id in your workspace (code &#x60;tracking_site_not_found&#x60;), or no such connection on the site&#39;s profile (code &#x60;account_not_found&#x60;). |  -  |
+| **409** | The site is not pasted by hand (a store or Tag Manager site is installed by its app), the container already holds another Zernio site (&#x60;details.siteId&#x60; when it is yours), the connection already has a site (code &#x60;store_already_tracked&#x60;), or it needs reconnecting (code &#x60;reconnect_required&#x60;). |  -  |
+| **422** | The connection cannot edit that container. List the ones it can with &#x60;GET /v1/tracking-sites/tag-manager-containers&#x60;. |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
+
+
+## linkTrackingSiteAdAccount
+
+> LinkTrackingSiteAdAccount201Response linkTrackingSiteAdAccount(linkTrackingSiteAdAccountRequest)
+
+Send a profile&#39;s conversions to an ad account
+
+Creates a forwarding rule that sends the profile&#39;s conversions to one ad account: to &#x60;destinationId&#x60; when given, else its purchase destination, else a purchase destination Zernio creates for it (always created with &#x60;newDestination: true&#x60;).  Linking a destination already linked returns its rule with its filters set to the ones given. With &#x60;replaceRuleId&#x60; the new rule is written before that one is removed, so an account moving to another destination never stops receiving.  A new Meta rule that forwards the website also forwards its &#x60;PageView&#x60;s unless &#x60;webEventNames&#x60; says otherwise. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.ConversionsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        ConversionsApi apiInstance = new ConversionsApi(defaultClient);
+        LinkTrackingSiteAdAccountRequest linkTrackingSiteAdAccountRequest = new LinkTrackingSiteAdAccountRequest(); // LinkTrackingSiteAdAccountRequest | 
+        try {
+            LinkTrackingSiteAdAccount201Response result = apiInstance.linkTrackingSiteAdAccount(linkTrackingSiteAdAccountRequest);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ConversionsApi#linkTrackingSiteAdAccount");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **linkTrackingSiteAdAccountRequest** | [**LinkTrackingSiteAdAccountRequest**](LinkTrackingSiteAdAccountRequest.md)|  | |
+
+### Return type
+
+[**LinkTrackingSiteAdAccount201Response**](LinkTrackingSiteAdAccount201Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | The rule. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is a restricted key (zrk_ prefix) and may not perform this operation. Five cases:  1. The operation&#39;s resource group (see the operation&#39;s x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one. 2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \&quot;Restricted API keys cannot manage API keys, invites, or member identity.\&quot; Fix: a full-access key or the dashboard, never a new restricted key. 3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events). 4. The key, or a connected app&#39;s grant, can only read the operation&#39;s resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \&quot;... can only read the &#39;&lt;group&gt;&#39; resource group\&quot;. Fix: a read-write key with the group enabled, or reconnect the app and grant it write access. 5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \&quot;A handed-over API key can only read and publish.\&quot; Fix: a current key from the dashboard.  |  -  |
+| **404** | No such profile (code &#x60;profile_not_found&#x60;), ad account on the connection (code &#x60;account_not_found&#x60;), destination on the ad account, or a site in &#x60;siteIds&#x60; not on the profile. |  -  |
+| **409** | Zernio could not read the ad account (code &#x60;reconnect_required&#x60;), or the ad account has no destination and Zernio cannot create one on its platform (code &#x60;invalid_resource_state&#x60;). |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
+
+## linkTrackingSiteAdAccountWithHttpInfo
+
+> ApiResponse<LinkTrackingSiteAdAccount201Response> linkTrackingSiteAdAccount linkTrackingSiteAdAccountWithHttpInfo(linkTrackingSiteAdAccountRequest)
+
+Send a profile&#39;s conversions to an ad account
+
+Creates a forwarding rule that sends the profile&#39;s conversions to one ad account: to &#x60;destinationId&#x60; when given, else its purchase destination, else a purchase destination Zernio creates for it (always created with &#x60;newDestination: true&#x60;).  Linking a destination already linked returns its rule with its filters set to the ones given. With &#x60;replaceRuleId&#x60; the new rule is written before that one is removed, so an account moving to another destination never stops receiving.  A new Meta rule that forwards the website also forwards its &#x60;PageView&#x60;s unless &#x60;webEventNames&#x60; says otherwise. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.ConversionsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        ConversionsApi apiInstance = new ConversionsApi(defaultClient);
+        LinkTrackingSiteAdAccountRequest linkTrackingSiteAdAccountRequest = new LinkTrackingSiteAdAccountRequest(); // LinkTrackingSiteAdAccountRequest | 
+        try {
+            ApiResponse<LinkTrackingSiteAdAccount201Response> response = apiInstance.linkTrackingSiteAdAccountWithHttpInfo(linkTrackingSiteAdAccountRequest);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ConversionsApi#linkTrackingSiteAdAccount");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **linkTrackingSiteAdAccountRequest** | [**LinkTrackingSiteAdAccountRequest**](LinkTrackingSiteAdAccountRequest.md)|  | |
+
+### Return type
+
+ApiResponse<[**LinkTrackingSiteAdAccount201Response**](LinkTrackingSiteAdAccount201Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | The rule. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is a restricted key (zrk_ prefix) and may not perform this operation. Five cases:  1. The operation&#39;s resource group (see the operation&#39;s x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one. 2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \&quot;Restricted API keys cannot manage API keys, invites, or member identity.\&quot; Fix: a full-access key or the dashboard, never a new restricted key. 3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events). 4. The key, or a connected app&#39;s grant, can only read the operation&#39;s resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \&quot;... can only read the &#39;&lt;group&gt;&#39; resource group\&quot;. Fix: a read-write key with the group enabled, or reconnect the app and grant it write access. 5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \&quot;A handed-over API key can only read and publish.\&quot; Fix: a current key from the dashboard.  |  -  |
+| **404** | No such profile (code &#x60;profile_not_found&#x60;), ad account on the connection (code &#x60;account_not_found&#x60;), destination on the ad account, or a site in &#x60;siteIds&#x60; not on the profile. |  -  |
+| **409** | Zernio could not read the ad account (code &#x60;reconnect_required&#x60;), or the ad account has no destination and Zernio cannot create one on its platform (code &#x60;invalid_resource_state&#x60;). |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## listAdConversionAssociations
@@ -5272,7 +6012,7 @@ public class Example {
 | **403** | Ads access (legacy plans need the Ads add-on) or LinkedIn reconnect required. |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **405** | Platform does not support associations. |  -  |
-| **429** | LinkedIn rate limit hit. Retry with backoff. |  -  |
+| **429** | LinkedIn rate limit hit. Retry with backoff.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 ## listAdConversionAssociationsWithHttpInfo
 
@@ -5356,7 +6096,7 @@ ApiResponse<[**ListAdConversionAssociations200Response**](ListAdConversionAssoci
 | **403** | Ads access (legacy plans need the Ads add-on) or LinkedIn reconnect required. |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **405** | Platform does not support associations. |  -  |
-| **429** | LinkedIn rate limit hit. Retry with backoff. |  -  |
+| **429** | LinkedIn rate limit hit. Retry with backoff.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 
 ## listAdConversionDestinations
@@ -5365,7 +6105,7 @@ ApiResponse<[**ListAdConversionAssociations200Response**](ListAdConversionAssoci
 
 List conversion destinations
 
-Lists where an ad account can receive conversion events (pixels, conversion actions or rules), so you know where to send them.  Returns the list of pixels (Meta), conversion actions (Google), conversion rules (LinkedIn), pixels (OpenAI Ads, Reddit) or ad accounts (Pinterest) accessible to the connected ads account. Save the returned &#x60;id&#x60; as a destination with &#x60;POST /v1/events/destinations&#x60; (or pass it in &#x60;destinations&#x60; on &#x60;POST /v1/events&#x60;).  For Google and LinkedIn, each destination&#39;s &#x60;type&#x60; reflects the conversion type (PURCHASE, LEAD, SIGN_UP, etc.), and the event type is locked to the destination. For Meta, OpenAI Ads and Reddit, &#x60;type&#x60; is absent: pixels accept any event name per request.  For Reddit, the pixels of every ad account the connection reaches (only the scoped ones when the connection has an ad-account scope), each with the &#x60;adAccountId&#x60; that owns it. Reddit pixels are created in Reddit Ads Manager, not through Zernio.  For LinkedIn, destinations are returned across every sponsored ad account the connected token can access; the &#x60;adAccountId&#x60; field on each destination identifies the parent ad account and is required for subsequent CRUD calls (update, delete, associations, metrics). 
+Lists where an ad account can receive conversion events (pixels, conversion actions or rules), so you know where to send them.  Returns the list of pixels (Meta), conversion actions (Google), conversion rules (LinkedIn), pixels (OpenAI Ads, Reddit) or ad accounts (Pinterest) accessible to the connected ads account. Save the returned &#x60;id&#x60; as a destination with &#x60;POST /v1/events/forwarding-rules&#x60; (or pass it in &#x60;destinations&#x60; on &#x60;POST /v1/events&#x60;).  For Google and LinkedIn, each destination&#39;s &#x60;type&#x60; reflects the conversion type (PURCHASE, LEAD, SIGN_UP, etc.), and the event type is locked to the destination. For Meta, OpenAI Ads and Reddit, &#x60;type&#x60; is absent: pixels accept any event name per request.  For Reddit, the pixels of every ad account the connection reaches (only the scoped ones when the connection has an ad-account scope), each with the &#x60;adAccountId&#x60; that owns it. Reddit pixels are created in Reddit Ads Manager, not through Zernio.  For LinkedIn, destinations are returned across every sponsored ad account the connected token can access; the &#x60;adAccountId&#x60; field on each destination identifies the parent ad account and is required for subsequent CRUD calls (update, delete, associations, metrics). 
 
 ### Example
 
@@ -5433,7 +6173,7 @@ public class Example {
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | Ads access required (Ads add-on on legacy plans, included on usage-based plans), OR (for LinkedIn) the connected account lacks the &#x60;rw_conversions&#x60; scope and must be reconnected.  |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
-| **429** | LinkedIn rate limit hit. Retry with backoff. |  -  |
+| **429** | LinkedIn rate limit hit. Retry with backoff.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 ## listAdConversionDestinationsWithHttpInfo
 
@@ -5441,7 +6181,7 @@ public class Example {
 
 List conversion destinations
 
-Lists where an ad account can receive conversion events (pixels, conversion actions or rules), so you know where to send them.  Returns the list of pixels (Meta), conversion actions (Google), conversion rules (LinkedIn), pixels (OpenAI Ads, Reddit) or ad accounts (Pinterest) accessible to the connected ads account. Save the returned &#x60;id&#x60; as a destination with &#x60;POST /v1/events/destinations&#x60; (or pass it in &#x60;destinations&#x60; on &#x60;POST /v1/events&#x60;).  For Google and LinkedIn, each destination&#39;s &#x60;type&#x60; reflects the conversion type (PURCHASE, LEAD, SIGN_UP, etc.), and the event type is locked to the destination. For Meta, OpenAI Ads and Reddit, &#x60;type&#x60; is absent: pixels accept any event name per request.  For Reddit, the pixels of every ad account the connection reaches (only the scoped ones when the connection has an ad-account scope), each with the &#x60;adAccountId&#x60; that owns it. Reddit pixels are created in Reddit Ads Manager, not through Zernio.  For LinkedIn, destinations are returned across every sponsored ad account the connected token can access; the &#x60;adAccountId&#x60; field on each destination identifies the parent ad account and is required for subsequent CRUD calls (update, delete, associations, metrics). 
+Lists where an ad account can receive conversion events (pixels, conversion actions or rules), so you know where to send them.  Returns the list of pixels (Meta), conversion actions (Google), conversion rules (LinkedIn), pixels (OpenAI Ads, Reddit) or ad accounts (Pinterest) accessible to the connected ads account. Save the returned &#x60;id&#x60; as a destination with &#x60;POST /v1/events/forwarding-rules&#x60; (or pass it in &#x60;destinations&#x60; on &#x60;POST /v1/events&#x60;).  For Google and LinkedIn, each destination&#39;s &#x60;type&#x60; reflects the conversion type (PURCHASE, LEAD, SIGN_UP, etc.), and the event type is locked to the destination. For Meta, OpenAI Ads and Reddit, &#x60;type&#x60; is absent: pixels accept any event name per request.  For Reddit, the pixels of every ad account the connection reaches (only the scoped ones when the connection has an ad-account scope), each with the &#x60;adAccountId&#x60; that owns it. Reddit pixels are created in Reddit Ads Manager, not through Zernio.  For LinkedIn, destinations are returned across every sponsored ad account the connected token can access; the &#x60;adAccountId&#x60; field on each destination identifies the parent ad account and is required for subsequent CRUD calls (update, delete, associations, metrics). 
 
 ### Example
 
@@ -5512,7 +6252,7 @@ ApiResponse<[**ListAdConversionDestinations200Response**](ListAdConversionDestin
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | Ads access required (Ads add-on on legacy plans, included on usage-based plans), OR (for LinkedIn) the connected account lacks the &#x60;rw_conversions&#x60; scope and must be reconnected.  |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
-| **429** | LinkedIn rate limit hit. Retry with backoff. |  -  |
+| **429** | LinkedIn rate limit hit. Retry with backoff.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 
 ## listAdConversionGoals
@@ -5593,6 +6333,7 @@ public class Example {
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 | **501** | Only available on Google Ads accounts |  -  |
 
 ## listAdConversionGoalsWithHttpInfo
@@ -5676,6 +6417,7 @@ ApiResponse<[**ListAdConversionGoals200Response**](ListAdConversionGoals200Respo
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 | **501** | Only available on Google Ads accounts |  -  |
 
 
@@ -5755,6 +6497,7 @@ public class Example {
 | **400** | Invalid input, or Meta rejected the query |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | Ads access required, or the token lacks the ads permissions.  Also returned with code &#x60;ad_account_not_selected&#x60; when the connection has selected ad accounts and the targeted ad account is not among them. &#x60;details&#x60; carries &#x60;accountId&#x60;, &#x60;adAccountId&#x60; and &#x60;selectedAdAccountIds&#x60;.  Fix: add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection), or use a connection that has it selected. |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## listAdCustomConversionsWithHttpInfo
 
@@ -5835,6 +6578,7 @@ ApiResponse<[**ListAdCustomConversions200Response**](ListAdCustomConversions200R
 | **400** | Invalid input, or Meta rejected the query |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | Ads access required, or the token lacks the ads permissions.  Also returned with code &#x60;ad_account_not_selected&#x60; when the connection has selected ad accounts and the targeted ad account is not among them. &#x60;details&#x60; carries &#x60;accountId&#x60;, &#x60;adAccountId&#x60; and &#x60;selectedAdAccountIds&#x60;.  Fix: add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection), or use a connection that has it selected. |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## listConversionActions
@@ -5918,6 +6662,7 @@ public class Example {
 | **403** | Ads access required (Ads add-on on legacy plans, included on usage-based plans).  Also returned with code &#x60;ad_account_not_selected&#x60; when the connection has selected ad accounts and the targeted Google Ads customer is not among them. &#x60;details&#x60; carries &#x60;accountId&#x60;, &#x60;adAccountId&#x60; and &#x60;selectedAdAccountIds&#x60;.  Fix: add it to the selection (GET /v1/connect/googleads/ads with adAccountIds, which replaces the selection) or use a connection that has it selected.  |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **422** | Google Ads only. Two cases:  - &#x60;ads_connection_required&#x60;: no Google Ads customer account is left on this connection after its ad-account selection. Reconnect via GET /v1/connect/googleads/ads with a Google user that can reach the ad account, or select one of its ad accounts. - &#x60;invalid_resource_state&#x60;: the connection reaches only a Google Ads manager account with no client accounts yet. Create one with POST /v1/ads/accounts or under the manager in Google Ads, then retry.  |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 | **501** | Conversion actions are only available for Google Ads (the account&#39;s platform is not &#x60;googleads&#x60;). |  -  |
 
 ## listConversionActionsWithHttpInfo
@@ -6004,6 +6749,7 @@ ApiResponse<[**ListConversionActions200Response**](ListConversionActions200Respo
 | **403** | Ads access required (Ads add-on on legacy plans, included on usage-based plans).  Also returned with code &#x60;ad_account_not_selected&#x60; when the connection has selected ad accounts and the targeted Google Ads customer is not among them. &#x60;details&#x60; carries &#x60;accountId&#x60;, &#x60;adAccountId&#x60; and &#x60;selectedAdAccountIds&#x60;.  Fix: add it to the selection (GET /v1/connect/googleads/ads with adAccountIds, which replaces the selection) or use a connection that has it selected.  |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **422** | Google Ads only. Two cases:  - &#x60;ads_connection_required&#x60;: no Google Ads customer account is left on this connection after its ad-account selection. Reconnect via GET /v1/connect/googleads/ads with a Google user that can reach the ad account, or select one of its ad accounts. - &#x60;invalid_resource_state&#x60;: the connection reaches only a Google Ads manager account with no client accounts yet. Create one with POST /v1/ads/accounts or under the manager in Google Ads, then retry.  |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 | **501** | Conversion actions are only available for Google Ads (the account&#39;s platform is not &#x60;googleads&#x60;). |  -  |
 
 
@@ -6086,7 +6832,7 @@ public class Example {
 | **403** | Ads access (legacy plans need the Ads add-on) or LinkedIn reconnect required. |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **405** | Platform does not support associations. |  -  |
-| **429** | LinkedIn rate limit hit. Retry with backoff. |  -  |
+| **429** | LinkedIn rate limit hit. Retry with backoff.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 ## listConversionAssociationsWithHttpInfo
 
@@ -6170,7 +6916,7 @@ ApiResponse<[**ListAdConversionAssociations200Response**](ListAdConversionAssoci
 | **403** | Ads access (legacy plans need the Ads add-on) or LinkedIn reconnect required. |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **405** | Platform does not support associations. |  -  |
-| **429** | LinkedIn rate limit hit. Retry with backoff. |  -  |
+| **429** | LinkedIn rate limit hit. Retry with backoff.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 
 ## listConversionDestinations
@@ -6247,7 +6993,7 @@ public class Example {
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | Ads access required (Ads add-on on legacy plans, included on usage-based plans), OR (for LinkedIn) the connected account lacks the &#x60;rw_conversions&#x60; scope and must be reconnected.  |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
-| **429** | LinkedIn rate limit hit. Retry with backoff. |  -  |
+| **429** | LinkedIn rate limit hit. Retry with backoff.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 ## listConversionDestinationsWithHttpInfo
 
@@ -6326,7 +7072,7 @@ ApiResponse<[**ListAdConversionDestinations200Response**](ListAdConversionDestin
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | Ads access required (Ads add-on on legacy plans, included on usage-based plans), OR (for LinkedIn) the connected account lacks the &#x60;rw_conversions&#x60; scope and must be reconnected.  |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
-| **429** | LinkedIn rate limit hit. Retry with backoff. |  -  |
+| **429** | LinkedIn rate limit hit. Retry with backoff.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 
 ## listCustomConversionGoals
@@ -6407,6 +7153,7 @@ public class Example {
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 | **501** | Only available on Google Ads accounts |  -  |
 
 ## listCustomConversionGoalsWithHttpInfo
@@ -6490,6 +7237,7 @@ ApiResponse<[**ListCustomConversionGoals200Response**](ListCustomConversionGoals
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 | **501** | Only available on Google Ads accounts |  -  |
 
 
@@ -6564,7 +7312,9 @@ public class Example {
 | **200** | Event destinations. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required (code &#x60;ads_addon_required&#x60;). Legacy plans need the Ads add-on; included by default on usage-based plans. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## listEventDestinationsWithHttpInfo
 
@@ -6640,7 +7390,9 @@ ApiResponse<[**ListEventDestinations200Response**](ListEventDestinations200Respo
 | **200** | Event destinations. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required (code &#x60;ads_addon_required&#x60;). Legacy plans need the Ads add-on; included by default on usage-based plans. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## listEventNames
@@ -6714,7 +7466,9 @@ public class Example {
 | **200** | The event names, up to 200. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required (code &#x60;ads_addon_required&#x60;). Legacy plans need the Ads add-on; included by default on usage-based plans. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## listEventNamesWithHttpInfo
 
@@ -6790,7 +7544,9 @@ ApiResponse<[**ListEventNames200Response**](ListEventNames200Response.md)>
 | **200** | The event names, up to 200. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required (code &#x60;ads_addon_required&#x60;). Legacy plans need the Ads add-on; included by default on usage-based plans. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## listEvents
@@ -6884,7 +7640,9 @@ public class Example {
 | **200** | A page of stored events. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required (code &#x60;ads_addon_required&#x60;). Legacy plans need the Ads add-on; included by default on usage-based plans. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## listEventsWithHttpInfo
 
@@ -6980,7 +7738,9 @@ ApiResponse<[**ListEvents200Response**](ListEvents200Response.md)>
 | **200** | A page of stored events. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required (code &#x60;ads_addon_required&#x60;). Legacy plans need the Ads add-on; included by default on usage-based plans. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## listForwardingRules
@@ -7054,7 +7814,9 @@ public class Example {
 | **200** | Forwarding rules. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required (code &#x60;ads_addon_required&#x60;). Legacy plans need the Ads add-on; included by default on usage-based plans. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## listForwardingRulesWithHttpInfo
 
@@ -7130,7 +7892,783 @@ ApiResponse<[**ListForwardingRules200Response**](ListForwardingRules200Response.
 | **200** | Forwarding rules. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required (code &#x60;ads_addon_required&#x60;). Legacy plans need the Ads add-on; included by default on usage-based plans. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
+
+
+## listTagManagerContainers
+
+> ListTagManagerContainers200Response listTagManagerContainers(profileId, accountId)
+
+List Google Tag Manager containers
+
+The web containers a Google Tag Manager connection on the profile can edit, to choose where a site&#39;s tag goes (&#x60;tagManagerContainer&#x60; on &#x60;POST /v1/tracking-sites&#x60; or &#x60;POST /v1/tracking-sites/{siteId}/tag-manager&#x60;).
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.ConversionsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        ConversionsApi apiInstance = new ConversionsApi(defaultClient);
+        String profileId = "profileId_example"; // String | 
+        String accountId = "accountId_example"; // String | A Google Tag Manager account connected to the profile.
+        try {
+            ListTagManagerContainers200Response result = apiInstance.listTagManagerContainers(profileId, accountId);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ConversionsApi#listTagManagerContainers");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **profileId** | **String**|  | |
+| **accountId** | **String**| A Google Tag Manager account connected to the profile. | |
+
+### Return type
+
+[**ListTagManagerContainers200Response**](ListTagManagerContainers200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The containers. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is a restricted key (zrk_ prefix) and may not perform this operation. Five cases:  1. The operation&#39;s resource group (see the operation&#39;s x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one. 2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \&quot;Restricted API keys cannot manage API keys, invites, or member identity.\&quot; Fix: a full-access key or the dashboard, never a new restricted key. 3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events). 4. The key, or a connected app&#39;s grant, can only read the operation&#39;s resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \&quot;... can only read the &#39;&lt;group&gt;&#39; resource group\&quot;. Fix: a read-write key with the group enabled, or reconnect the app and grant it write access. 5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \&quot;A handed-over API key can only read and publish.\&quot; Fix: a current key from the dashboard.  |  -  |
+| **404** | No such profile in your workspace (code &#x60;profile_not_found&#x60;), or no Google Tag Manager connection with this id on it (code &#x60;account_not_found&#x60;). |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
+
+## listTagManagerContainersWithHttpInfo
+
+> ApiResponse<ListTagManagerContainers200Response> listTagManagerContainers listTagManagerContainersWithHttpInfo(profileId, accountId)
+
+List Google Tag Manager containers
+
+The web containers a Google Tag Manager connection on the profile can edit, to choose where a site&#39;s tag goes (&#x60;tagManagerContainer&#x60; on &#x60;POST /v1/tracking-sites&#x60; or &#x60;POST /v1/tracking-sites/{siteId}/tag-manager&#x60;).
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.ConversionsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        ConversionsApi apiInstance = new ConversionsApi(defaultClient);
+        String profileId = "profileId_example"; // String | 
+        String accountId = "accountId_example"; // String | A Google Tag Manager account connected to the profile.
+        try {
+            ApiResponse<ListTagManagerContainers200Response> response = apiInstance.listTagManagerContainersWithHttpInfo(profileId, accountId);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ConversionsApi#listTagManagerContainers");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **profileId** | **String**|  | |
+| **accountId** | **String**| A Google Tag Manager account connected to the profile. | |
+
+### Return type
+
+ApiResponse<[**ListTagManagerContainers200Response**](ListTagManagerContainers200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The containers. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is a restricted key (zrk_ prefix) and may not perform this operation. Five cases:  1. The operation&#39;s resource group (see the operation&#39;s x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one. 2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \&quot;Restricted API keys cannot manage API keys, invites, or member identity.\&quot; Fix: a full-access key or the dashboard, never a new restricted key. 3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events). 4. The key, or a connected app&#39;s grant, can only read the operation&#39;s resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \&quot;... can only read the &#39;&lt;group&gt;&#39; resource group\&quot;. Fix: a read-write key with the group enabled, or reconnect the app and grant it write access. 5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \&quot;A handed-over API key can only read and publish.\&quot; Fix: a current key from the dashboard.  |  -  |
+| **404** | No such profile in your workspace (code &#x60;profile_not_found&#x60;), or no Google Tag Manager connection with this id on it (code &#x60;account_not_found&#x60;). |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
+
+
+## listTrackingSiteAdAccounts
+
+> ListTrackingSiteAdAccounts200Response listTrackingSiteAdAccounts(profileId)
+
+List a profile&#39;s ad accounts that can receive conversions
+
+Every ad account on the profile&#39;s connected ad platforms that can receive conversions, with the destinations (pixels, conversion actions, event sets) it can send to and the forwarding rules that already link it.  Link one with &#x60;POST /v1/tracking-sites/ad-accounts/link&#x60;. An account whose destinations could not be read carries &#x60;error&#x60;. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.ConversionsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        ConversionsApi apiInstance = new ConversionsApi(defaultClient);
+        String profileId = "profileId_example"; // String | 
+        try {
+            ListTrackingSiteAdAccounts200Response result = apiInstance.listTrackingSiteAdAccounts(profileId);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ConversionsApi#listTrackingSiteAdAccounts");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **profileId** | **String**|  | |
+
+### Return type
+
+[**ListTrackingSiteAdAccounts200Response**](ListTrackingSiteAdAccounts200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The ad accounts. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is a restricted key (zrk_ prefix) and may not perform this operation. Five cases:  1. The operation&#39;s resource group (see the operation&#39;s x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one. 2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \&quot;Restricted API keys cannot manage API keys, invites, or member identity.\&quot; Fix: a full-access key or the dashboard, never a new restricted key. 3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events). 4. The key, or a connected app&#39;s grant, can only read the operation&#39;s resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \&quot;... can only read the &#39;&lt;group&gt;&#39; resource group\&quot;. Fix: a read-write key with the group enabled, or reconnect the app and grant it write access. 5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \&quot;A handed-over API key can only read and publish.\&quot; Fix: a current key from the dashboard.  |  -  |
+| **404** | No profile with this id in your workspace (code &#x60;profile_not_found&#x60;). |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
+
+## listTrackingSiteAdAccountsWithHttpInfo
+
+> ApiResponse<ListTrackingSiteAdAccounts200Response> listTrackingSiteAdAccounts listTrackingSiteAdAccountsWithHttpInfo(profileId)
+
+List a profile&#39;s ad accounts that can receive conversions
+
+Every ad account on the profile&#39;s connected ad platforms that can receive conversions, with the destinations (pixels, conversion actions, event sets) it can send to and the forwarding rules that already link it.  Link one with &#x60;POST /v1/tracking-sites/ad-accounts/link&#x60;. An account whose destinations could not be read carries &#x60;error&#x60;. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.ConversionsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        ConversionsApi apiInstance = new ConversionsApi(defaultClient);
+        String profileId = "profileId_example"; // String | 
+        try {
+            ApiResponse<ListTrackingSiteAdAccounts200Response> response = apiInstance.listTrackingSiteAdAccountsWithHttpInfo(profileId);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ConversionsApi#listTrackingSiteAdAccounts");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **profileId** | **String**|  | |
+
+### Return type
+
+ApiResponse<[**ListTrackingSiteAdAccounts200Response**](ListTrackingSiteAdAccounts200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The ad accounts. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is a restricted key (zrk_ prefix) and may not perform this operation. Five cases:  1. The operation&#39;s resource group (see the operation&#39;s x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one. 2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \&quot;Restricted API keys cannot manage API keys, invites, or member identity.\&quot; Fix: a full-access key or the dashboard, never a new restricted key. 3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events). 4. The key, or a connected app&#39;s grant, can only read the operation&#39;s resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \&quot;... can only read the &#39;&lt;group&gt;&#39; resource group\&quot;. Fix: a read-write key with the group enabled, or reconnect the app and grant it write access. 5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \&quot;A handed-over API key can only read and publish.\&quot; Fix: a current key from the dashboard.  |  -  |
+| **404** | No profile with this id in your workspace (code &#x60;profile_not_found&#x60;). |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
+
+
+## listTrackingSiteAdClicks
+
+> ListTrackingSiteAdClicks200Response listTrackingSiteAdClicks(siteId)
+
+List a tracking site&#39;s ad clicks by platform
+
+Landings on the site from ad clicks in the last 7 days, by the platform the click id names (an ad platform such as &#x60;google&#x60; or &#x60;meta&#x60;, or an affiliate network such as &#x60;impact&#x60;), most first.  A landing whose URL carries click ids of two platforms counts for both. The call scans the week&#39;s page views: read it when you show a site, not in a poll. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.ConversionsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        ConversionsApi apiInstance = new ConversionsApi(defaultClient);
+        String siteId = "siteId_example"; // String | 
+        try {
+            ListTrackingSiteAdClicks200Response result = apiInstance.listTrackingSiteAdClicks(siteId);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ConversionsApi#listTrackingSiteAdClicks");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **siteId** | **String**|  | |
+
+### Return type
+
+[**ListTrackingSiteAdClicks200Response**](ListTrackingSiteAdClicks200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Landings by platform. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is a restricted key (zrk_ prefix) and may not perform this operation. Five cases:  1. The operation&#39;s resource group (see the operation&#39;s x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one. 2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \&quot;Restricted API keys cannot manage API keys, invites, or member identity.\&quot; Fix: a full-access key or the dashboard, never a new restricted key. 3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events). 4. The key, or a connected app&#39;s grant, can only read the operation&#39;s resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \&quot;... can only read the &#39;&lt;group&gt;&#39; resource group\&quot;. Fix: a read-write key with the group enabled, or reconnect the app and grant it write access. 5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \&quot;A handed-over API key can only read and publish.\&quot; Fix: a current key from the dashboard.  |  -  |
+| **404** | No site with this id in your workspace (code &#x60;tracking_site_not_found&#x60;). |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
+
+## listTrackingSiteAdClicksWithHttpInfo
+
+> ApiResponse<ListTrackingSiteAdClicks200Response> listTrackingSiteAdClicks listTrackingSiteAdClicksWithHttpInfo(siteId)
+
+List a tracking site&#39;s ad clicks by platform
+
+Landings on the site from ad clicks in the last 7 days, by the platform the click id names (an ad platform such as &#x60;google&#x60; or &#x60;meta&#x60;, or an affiliate network such as &#x60;impact&#x60;), most first.  A landing whose URL carries click ids of two platforms counts for both. The call scans the week&#39;s page views: read it when you show a site, not in a poll. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.ConversionsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        ConversionsApi apiInstance = new ConversionsApi(defaultClient);
+        String siteId = "siteId_example"; // String | 
+        try {
+            ApiResponse<ListTrackingSiteAdClicks200Response> response = apiInstance.listTrackingSiteAdClicksWithHttpInfo(siteId);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ConversionsApi#listTrackingSiteAdClicks");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **siteId** | **String**|  | |
+
+### Return type
+
+ApiResponse<[**ListTrackingSiteAdClicks200Response**](ListTrackingSiteAdClicks200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Landings by platform. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is a restricted key (zrk_ prefix) and may not perform this operation. Five cases:  1. The operation&#39;s resource group (see the operation&#39;s x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one. 2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \&quot;Restricted API keys cannot manage API keys, invites, or member identity.\&quot; Fix: a full-access key or the dashboard, never a new restricted key. 3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events). 4. The key, or a connected app&#39;s grant, can only read the operation&#39;s resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \&quot;... can only read the &#39;&lt;group&gt;&#39; resource group\&quot;. Fix: a read-write key with the group enabled, or reconnect the app and grant it write access. 5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \&quot;A handed-over API key can only read and publish.\&quot; Fix: a current key from the dashboard.  |  -  |
+| **404** | No site with this id in your workspace (code &#x60;tracking_site_not_found&#x60;). |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
+
+
+## listTrackingSiteRecentHits
+
+> ListTrackingSiteRecentHits200Response listTrackingSiteRecentHits(siteId)
+
+List a tracking site&#39;s latest hits
+
+The latest 50 hits the site sent in the last 30 minutes, newest first: a live view to confirm the tag works and which events and pixels fire.  It never returns the visitor, the URL&#39;s query, the IP address or the user agent. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.ConversionsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        ConversionsApi apiInstance = new ConversionsApi(defaultClient);
+        String siteId = "siteId_example"; // String | 
+        try {
+            ListTrackingSiteRecentHits200Response result = apiInstance.listTrackingSiteRecentHits(siteId);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ConversionsApi#listTrackingSiteRecentHits");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **siteId** | **String**|  | |
+
+### Return type
+
+[**ListTrackingSiteRecentHits200Response**](ListTrackingSiteRecentHits200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The hits. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is a restricted key (zrk_ prefix) and may not perform this operation. Five cases:  1. The operation&#39;s resource group (see the operation&#39;s x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one. 2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \&quot;Restricted API keys cannot manage API keys, invites, or member identity.\&quot; Fix: a full-access key or the dashboard, never a new restricted key. 3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events). 4. The key, or a connected app&#39;s grant, can only read the operation&#39;s resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \&quot;... can only read the &#39;&lt;group&gt;&#39; resource group\&quot;. Fix: a read-write key with the group enabled, or reconnect the app and grant it write access. 5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \&quot;A handed-over API key can only read and publish.\&quot; Fix: a current key from the dashboard.  |  -  |
+| **404** | No site with this id in your workspace (code &#x60;tracking_site_not_found&#x60;). |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
+
+## listTrackingSiteRecentHitsWithHttpInfo
+
+> ApiResponse<ListTrackingSiteRecentHits200Response> listTrackingSiteRecentHits listTrackingSiteRecentHitsWithHttpInfo(siteId)
+
+List a tracking site&#39;s latest hits
+
+The latest 50 hits the site sent in the last 30 minutes, newest first: a live view to confirm the tag works and which events and pixels fire.  It never returns the visitor, the URL&#39;s query, the IP address or the user agent. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.ConversionsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        ConversionsApi apiInstance = new ConversionsApi(defaultClient);
+        String siteId = "siteId_example"; // String | 
+        try {
+            ApiResponse<ListTrackingSiteRecentHits200Response> response = apiInstance.listTrackingSiteRecentHitsWithHttpInfo(siteId);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ConversionsApi#listTrackingSiteRecentHits");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **siteId** | **String**|  | |
+
+### Return type
+
+ApiResponse<[**ListTrackingSiteRecentHits200Response**](ListTrackingSiteRecentHits200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The hits. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is a restricted key (zrk_ prefix) and may not perform this operation. Five cases:  1. The operation&#39;s resource group (see the operation&#39;s x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one. 2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \&quot;Restricted API keys cannot manage API keys, invites, or member identity.\&quot; Fix: a full-access key or the dashboard, never a new restricted key. 3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events). 4. The key, or a connected app&#39;s grant, can only read the operation&#39;s resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \&quot;... can only read the &#39;&lt;group&gt;&#39; resource group\&quot;. Fix: a read-write key with the group enabled, or reconnect the app and grant it write access. 5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \&quot;A handed-over API key can only read and publish.\&quot; Fix: a current key from the dashboard.  |  -  |
+| **404** | No site with this id in your workspace (code &#x60;tracking_site_not_found&#x60;). |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
+
+
+## listTrackingSiteSeenEvents
+
+> ListTrackingSiteSeenEvents200Response listTrackingSiteSeenEvents(siteId)
+
+List unmapped events seen on a tracking site
+
+Event names the site sent in the last 7 days that are not mapped to a conversion, such as dataLayer events a Tag Manager setup pushes: up to 100, most hits first, bots left out. Names already in the site&#39;s &#x60;customEvents&#x60; are left out.  Add one to &#x60;customEvents&#x60; with &#x60;PATCH /v1/tracking-sites/{siteId}&#x60; to record it, and with &#x60;conversion: true&#x60; to forward it. Only hits after that change count. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.ConversionsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        ConversionsApi apiInstance = new ConversionsApi(defaultClient);
+        String siteId = "siteId_example"; // String | 
+        try {
+            ListTrackingSiteSeenEvents200Response result = apiInstance.listTrackingSiteSeenEvents(siteId);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ConversionsApi#listTrackingSiteSeenEvents");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **siteId** | **String**|  | |
+
+### Return type
+
+[**ListTrackingSiteSeenEvents200Response**](ListTrackingSiteSeenEvents200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The event names. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is a restricted key (zrk_ prefix) and may not perform this operation. Five cases:  1. The operation&#39;s resource group (see the operation&#39;s x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one. 2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \&quot;Restricted API keys cannot manage API keys, invites, or member identity.\&quot; Fix: a full-access key or the dashboard, never a new restricted key. 3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events). 4. The key, or a connected app&#39;s grant, can only read the operation&#39;s resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \&quot;... can only read the &#39;&lt;group&gt;&#39; resource group\&quot;. Fix: a read-write key with the group enabled, or reconnect the app and grant it write access. 5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \&quot;A handed-over API key can only read and publish.\&quot; Fix: a current key from the dashboard.  |  -  |
+| **404** | No site with this id in your workspace (code &#x60;tracking_site_not_found&#x60;). |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
+
+## listTrackingSiteSeenEventsWithHttpInfo
+
+> ApiResponse<ListTrackingSiteSeenEvents200Response> listTrackingSiteSeenEvents listTrackingSiteSeenEventsWithHttpInfo(siteId)
+
+List unmapped events seen on a tracking site
+
+Event names the site sent in the last 7 days that are not mapped to a conversion, such as dataLayer events a Tag Manager setup pushes: up to 100, most hits first, bots left out. Names already in the site&#39;s &#x60;customEvents&#x60; are left out.  Add one to &#x60;customEvents&#x60; with &#x60;PATCH /v1/tracking-sites/{siteId}&#x60; to record it, and with &#x60;conversion: true&#x60; to forward it. Only hits after that change count. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.ConversionsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        ConversionsApi apiInstance = new ConversionsApi(defaultClient);
+        String siteId = "siteId_example"; // String | 
+        try {
+            ApiResponse<ListTrackingSiteSeenEvents200Response> response = apiInstance.listTrackingSiteSeenEventsWithHttpInfo(siteId);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ConversionsApi#listTrackingSiteSeenEvents");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **siteId** | **String**|  | |
+
+### Return type
+
+ApiResponse<[**ListTrackingSiteSeenEvents200Response**](ListTrackingSiteSeenEvents200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The event names. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is a restricted key (zrk_ prefix) and may not perform this operation. Five cases:  1. The operation&#39;s resource group (see the operation&#39;s x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one. 2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \&quot;Restricted API keys cannot manage API keys, invites, or member identity.\&quot; Fix: a full-access key or the dashboard, never a new restricted key. 3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events). 4. The key, or a connected app&#39;s grant, can only read the operation&#39;s resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \&quot;... can only read the &#39;&lt;group&gt;&#39; resource group\&quot;. Fix: a read-write key with the group enabled, or reconnect the app and grant it write access. 5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \&quot;A handed-over API key can only read and publish.\&quot; Fix: a current key from the dashboard.  |  -  |
+| **404** | No site with this id in your workspace (code &#x60;tracking_site_not_found&#x60;). |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## listTrackingSites
@@ -7208,6 +8746,8 @@ public class Example {
 | **200** | One page of sites. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is a restricted key (zrk_ prefix) and may not perform this operation. Five cases:  1. The operation&#39;s resource group (see the operation&#39;s x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one. 2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \&quot;Restricted API keys cannot manage API keys, invites, or member identity.\&quot; Fix: a full-access key or the dashboard, never a new restricted key. 3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events). 4. The key, or a connected app&#39;s grant, can only read the operation&#39;s resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \&quot;... can only read the &#39;&lt;group&gt;&#39; resource group\&quot;. Fix: a read-write key with the group enabled, or reconnect the app and grant it write access. 5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \&quot;A handed-over API key can only read and publish.\&quot; Fix: a current key from the dashboard.  |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## listTrackingSitesWithHttpInfo
 
@@ -7287,6 +8827,8 @@ ApiResponse<[**ListTrackingSites200Response**](ListTrackingSites200Response.md)>
 | **200** | One page of sites. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is a restricted key (zrk_ prefix) and may not perform this operation. Five cases:  1. The operation&#39;s resource group (see the operation&#39;s x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one. 2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \&quot;Restricted API keys cannot manage API keys, invites, or member identity.\&quot; Fix: a full-access key or the dashboard, never a new restricted key. 3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events). 4. The key, or a connected app&#39;s grant, can only read the operation&#39;s resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \&quot;... can only read the &#39;&lt;group&gt;&#39; resource group\&quot;. Fix: a read-write key with the group enabled, or reconnect the app and grant it write access. 5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \&quot;A handed-over API key can only read and publish.\&quot; Fix: a current key from the dashboard.  |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## removeAdConversionAssociations
@@ -7370,7 +8912,7 @@ public class Example {
 | **403** | Forbidden. One of:  - Ads access (legacy plans need the Ads add-on) or LinkedIn reconnect required. - Code &#x60;ad_account_not_selected&#x60;: the connection has selected ad accounts and the ad account this request targets is not among them. &#x60;details&#x60; carries &#x60;accountId&#x60;, &#x60;adAccountId&#x60; and &#x60;selectedAdAccountIds&#x60;.  To fix &#x60;ad_account_not_selected&#x60;, add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection) or use a connection that has it selected. |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **405** | Platform does not support associations. |  -  |
-| **429** | LinkedIn rate limit hit. Retry with backoff. |  -  |
+| **429** | LinkedIn rate limit hit. Retry with backoff.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 ## removeAdConversionAssociationsWithHttpInfo
 
@@ -7456,7 +8998,7 @@ ApiResponse<[**RemoveAdConversionAssociations200Response**](RemoveAdConversionAs
 | **403** | Forbidden. One of:  - Ads access (legacy plans need the Ads add-on) or LinkedIn reconnect required. - Code &#x60;ad_account_not_selected&#x60;: the connection has selected ad accounts and the ad account this request targets is not among them. &#x60;details&#x60; carries &#x60;accountId&#x60;, &#x60;adAccountId&#x60; and &#x60;selectedAdAccountIds&#x60;.  To fix &#x60;ad_account_not_selected&#x60;, add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection) or use a connection that has it selected. |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **405** | Platform does not support associations. |  -  |
-| **429** | LinkedIn rate limit hit. Retry with backoff. |  -  |
+| **429** | LinkedIn rate limit hit. Retry with backoff.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 
 ## removeConversionAssociations
@@ -7540,7 +9082,7 @@ public class Example {
 | **403** | Forbidden. One of:  - Ads access (legacy plans need the Ads add-on) or LinkedIn reconnect required. - Code &#x60;ad_account_not_selected&#x60;: the connection has selected ad accounts and the ad account this request targets is not among them. &#x60;details&#x60; carries &#x60;accountId&#x60;, &#x60;adAccountId&#x60; and &#x60;selectedAdAccountIds&#x60;.  To fix &#x60;ad_account_not_selected&#x60;, add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection) or use a connection that has it selected. |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **405** | Platform does not support associations. |  -  |
-| **429** | LinkedIn rate limit hit. Retry with backoff. |  -  |
+| **429** | LinkedIn rate limit hit. Retry with backoff.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 ## removeConversionAssociationsWithHttpInfo
 
@@ -7626,7 +9168,7 @@ ApiResponse<[**RemoveAdConversionAssociations200Response**](RemoveAdConversionAs
 | **403** | Forbidden. One of:  - Ads access (legacy plans need the Ads add-on) or LinkedIn reconnect required. - Code &#x60;ad_account_not_selected&#x60;: the connection has selected ad accounts and the ad account this request targets is not among them. &#x60;details&#x60; carries &#x60;accountId&#x60;, &#x60;adAccountId&#x60; and &#x60;selectedAdAccountIds&#x60;.  To fix &#x60;ad_account_not_selected&#x60;, add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection) or use a connection that has it selected. |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **405** | Platform does not support associations. |  -  |
-| **429** | LinkedIn rate limit hit. Retry with backoff. |  -  |
+| **429** | LinkedIn rate limit hit. Retry with backoff.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 
 ## removeCustomConversionGoal
@@ -7705,12 +9247,14 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
+| **202** | Sent with &#x60;stage: true&#x60;. The change was validated and stored, and nothing was written to the ad network. |  -  |
 | **200** | Custom goal removed |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | Code &#x60;ad_account_not_selected&#x60;. The connection has selected ad accounts (its ad-account scope, set with the dashboard picker or GET /v1/connect/{platform}/ads with adAccountIds) and the targeted ad account is not among them. The connection may not act on it, even though its token can reach it.  &#x60;details&#x60; carries &#x60;accountId&#x60; (the connection), &#x60;adAccountId&#x60; (the refused ad account) and &#x60;selectedAdAccountIds&#x60;.  Fix: add the ad account to the selection (adAccountIds replaces the whole selection, so pass the ids already selected plus this one) or use a connection that has it selected. Connections without a selection keep reaching every ad account their token can manage.  |  -  |
 | **404** | Goal not found on this customer, or account unavailable |  -  |
 | **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 | **501** | Only available on Google Ads accounts |  -  |
 
 ## removeCustomConversionGoalWithHttpInfo
@@ -7792,12 +9336,14 @@ ApiResponse<[**RemoveCustomConversionGoal200Response**](RemoveCustomConversionGo
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
+| **202** | Sent with &#x60;stage: true&#x60;. The change was validated and stored, and nothing was written to the ad network. |  -  |
 | **200** | Custom goal removed |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | Code &#x60;ad_account_not_selected&#x60;. The connection has selected ad accounts (its ad-account scope, set with the dashboard picker or GET /v1/connect/{platform}/ads with adAccountIds) and the targeted ad account is not among them. The connection may not act on it, even though its token can reach it.  &#x60;details&#x60; carries &#x60;accountId&#x60; (the connection), &#x60;adAccountId&#x60; (the refused ad account) and &#x60;selectedAdAccountIds&#x60;.  Fix: add the ad account to the selection (adAccountIds replaces the whole selection, so pass the ids already selected plus this one) or use a connection that has it selected. Connections without a selection keep reaching every ad account their token can manage.  |  -  |
 | **404** | Goal not found on this customer, or account unavailable |  -  |
 | **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 | **501** | Only available on Google Ads accounts |  -  |
 
 
@@ -7874,7 +9420,9 @@ public class Example {
 | **200** | The event was restated. Check each destination. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required (code &#x60;ads_addon_required&#x60;). Legacy plans need the Ads add-on; included by default on usage-based plans. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## restateEventWithHttpInfo
 
@@ -7952,7 +9500,9 @@ ApiResponse<[**RestateEvent200Response**](RestateEvent200Response.md)>
 | **200** | The event was restated. Check each destination. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required (code &#x60;ads_addon_required&#x60;). Legacy plans need the Ads add-on; included by default on usage-based plans. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## retractEvent
@@ -8028,7 +9578,9 @@ public class Example {
 | **200** | The event was retracted. Check each destination. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required (code &#x60;ads_addon_required&#x60;). Legacy plans need the Ads add-on; included by default on usage-based plans. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## retractEventWithHttpInfo
 
@@ -8106,7 +9658,165 @@ ApiResponse<[**RetractEvent200Response**](RetractEvent200Response.md)>
 | **200** | The event was retracted. Check each destination. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required (code &#x60;ads_addon_required&#x60;). Legacy plans need the Ads add-on; included by default on usage-based plans. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
+
+
+## retryTrackingSiteInstall
+
+> CreateTrackingSite201Response retryTrackingSiteInstall(siteId)
+
+Retry a tracking site&#39;s tag install
+
+Runs again the install of a store&#39;s or a Google Tag Manager container&#39;s tag when it failed, or when it has been pending for over 10 minutes without a result. A site whose install is fine or still running is returned as it is, so a repeated call is safe.  Sites whose line is pasted by hand have no install to retry (409). 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.ConversionsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        ConversionsApi apiInstance = new ConversionsApi(defaultClient);
+        String siteId = "siteId_example"; // String | 
+        try {
+            CreateTrackingSite201Response result = apiInstance.retryTrackingSiteInstall(siteId);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ConversionsApi#retryTrackingSiteInstall");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **siteId** | **String**|  | |
+
+### Return type
+
+[**CreateTrackingSite201Response**](CreateTrackingSite201Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The site with its checks. The install runs in the background; read the site again for its result. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is a restricted key (zrk_ prefix) and may not perform this operation. Five cases:  1. The operation&#39;s resource group (see the operation&#39;s x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one. 2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \&quot;Restricted API keys cannot manage API keys, invites, or member identity.\&quot; Fix: a full-access key or the dashboard, never a new restricted key. 3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events). 4. The key, or a connected app&#39;s grant, can only read the operation&#39;s resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \&quot;... can only read the &#39;&lt;group&gt;&#39; resource group\&quot;. Fix: a read-write key with the group enabled, or reconnect the app and grant it write access. 5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \&quot;A handed-over API key can only read and publish.\&quot; Fix: a current key from the dashboard.  |  -  |
+| **404** | No site with this id in your workspace (code &#x60;tracking_site_not_found&#x60;), or its store connection is gone (code &#x60;account_not_found&#x60;). |  -  |
+| **409** | The site&#39;s line is pasted by hand (code &#x60;invalid_resource_state&#x60;), or its store needs reconnecting (code &#x60;reconnect_required&#x60;). |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
+
+## retryTrackingSiteInstallWithHttpInfo
+
+> ApiResponse<CreateTrackingSite201Response> retryTrackingSiteInstall retryTrackingSiteInstallWithHttpInfo(siteId)
+
+Retry a tracking site&#39;s tag install
+
+Runs again the install of a store&#39;s or a Google Tag Manager container&#39;s tag when it failed, or when it has been pending for over 10 minutes without a result. A site whose install is fine or still running is returned as it is, so a repeated call is safe.  Sites whose line is pasted by hand have no install to retry (409). 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.ConversionsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        ConversionsApi apiInstance = new ConversionsApi(defaultClient);
+        String siteId = "siteId_example"; // String | 
+        try {
+            ApiResponse<CreateTrackingSite201Response> response = apiInstance.retryTrackingSiteInstallWithHttpInfo(siteId);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ConversionsApi#retryTrackingSiteInstall");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **siteId** | **String**|  | |
+
+### Return type
+
+ApiResponse<[**CreateTrackingSite201Response**](CreateTrackingSite201Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The site with its checks. The install runs in the background; read the site again for its result. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is a restricted key (zrk_ prefix) and may not perform this operation. Five cases:  1. The operation&#39;s resource group (see the operation&#39;s x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one. 2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \&quot;Restricted API keys cannot manage API keys, invites, or member identity.\&quot; Fix: a full-access key or the dashboard, never a new restricted key. 3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events). 4. The key, or a connected app&#39;s grant, can only read the operation&#39;s resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \&quot;... can only read the &#39;&lt;group&gt;&#39; resource group\&quot;. Fix: a read-write key with the group enabled, or reconnect the app and grant it write access. 5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \&quot;A handed-over API key can only read and publish.\&quot; Fix: a current key from the dashboard.  |  -  |
+| **404** | No site with this id in your workspace (code &#x60;tracking_site_not_found&#x60;), or its store connection is gone (code &#x60;account_not_found&#x60;). |  -  |
+| **409** | The site&#39;s line is pasted by hand (code &#x60;invalid_resource_state&#x60;), or its store needs reconnecting (code &#x60;reconnect_required&#x60;). |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## rotateTrackingSiteKey
@@ -8182,7 +9892,10 @@ public class Example {
 | **200** | The site with its new key and snippet. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is a restricted key (zrk_ prefix) and may not perform this operation. Five cases:  1. The operation&#39;s resource group (see the operation&#39;s x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one. 2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \&quot;Restricted API keys cannot manage API keys, invites, or member identity.\&quot; Fix: a full-access key or the dashboard, never a new restricted key. 3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events). 4. The key, or a connected app&#39;s grant, can only read the operation&#39;s resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \&quot;... can only read the &#39;&lt;group&gt;&#39; resource group\&quot;. Fix: a read-write key with the group enabled, or reconnect the app and grant it write access. 5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \&quot;A handed-over API key can only read and publish.\&quot; Fix: a current key from the dashboard.  |  -  |
 | **404** | Resource not found |  -  |
+| **422** | Idempotency-Key reused with a different request |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## rotateTrackingSiteKeyWithHttpInfo
 
@@ -8260,7 +9973,10 @@ ApiResponse<[**CreateTrackingSite201Response**](CreateTrackingSite201Response.md
 | **200** | The site with its new key and snippet. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is a restricted key (zrk_ prefix) and may not perform this operation. Five cases:  1. The operation&#39;s resource group (see the operation&#39;s x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one. 2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \&quot;Restricted API keys cannot manage API keys, invites, or member identity.\&quot; Fix: a full-access key or the dashboard, never a new restricted key. 3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events). 4. The key, or a connected app&#39;s grant, can only read the operation&#39;s resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \&quot;... can only read the &#39;&lt;group&gt;&#39; resource group\&quot;. Fix: a read-write key with the group enabled, or reconnect the app and grant it write access. 5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \&quot;A handed-over API key can only read and publish.\&quot; Fix: a current key from the dashboard.  |  -  |
 | **404** | Resource not found |  -  |
+| **422** | Idempotency-Key reused with a different request |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## sendConversions
@@ -8269,7 +9985,7 @@ ApiResponse<[**CreateTrackingSite201Response**](CreateTrackingSite201Response.md
 
 Send conversion events to one destination (legacy)
 
-Legacy: use [&#x60;POST /v1/events&#x60;](/conversions/send-events) instead. It sends each event once to every saved destination, retries failures, stores the event and reports what each platform answered. This endpoint keeps working and is not being removed.  Sends conversion events, such as purchases or leads, from your server to one ad platform destination so it can attribute and optimize ads.  Relays one or more events to the target ad platform&#39;s native Conversions API. The platform is inferred from the provided &#x60;accountId&#x60;.  Ads access is included on usage-based plans; legacy plans need the Ads add-on.  ### Supported platforms  - Meta (&#x60;metaads&#x60;) via Graph API - Google Ads (&#x60;googleads&#x60;) via Data Manager API &#x60;ingestEvents&#x60; - LinkedIn (&#x60;linkedinads&#x60;) via &#x60;/rest/conversionEvents&#x60; - TikTok (&#x60;tiktokads&#x60;) via the Offline Events API &#x60;/offline/batch/&#x60; (OFFLINE conversions only) - OpenAI Ads (&#x60;openaiads&#x60;) via its Conversions API (a separate host, &#x60;bzr.openai.com&#x60;) - Pinterest (&#x60;pinterestads&#x60;) via &#x60;POST /v5/ad_accounts/{id}/events&#x60; - Reddit (&#x60;redditads&#x60;) via the Reddit Conversions API (&#x60;POST /api/v3/pixels/{pixelId}/conversion_events&#x60;) - Microsoft Advertising (&#x60;microsoftads&#x60;) via offline conversion uploads (&#x60;ApplyOfflineConversions&#x60;) or the UET Conversions API (&#x60;POST https://capi.uet.microsoft.com/v1/{tagId}/events&#x60;) - X Ads (&#x60;xads&#x60;) via the X Conversion API (&#x60;POST /12/measurement/conversions/{pixelId}&#x60;) - Snapchat (&#x60;snapchatads&#x60;) via the Snapchat Conversions API (&#x60;POST https://tr.snapchat.com/v3/{pixelId}/events&#x60;) - Taboola (&#x60;taboolaads&#x60;) via its S2S postback (&#x60;GET https://trc.taboola.com/actions-handler/log/3/s2s-action&#x60;), one request per event - Outbrain (&#x60;outbrainads&#x60;) via its S2S pixel (&#x60;GET https://tr.outbrain.com/unifiedPixel&#x60;), one request per event - Criteo (&#x60;criteoads&#x60;) via its S2S website events endpoint (&#x60;POST https://widget.criteo.com/m/event&#x60;), one request per event - Spotify Ads (&#x60;spotifyads&#x60;) via the Spotify Conversions API (&#x60;POST https://capi.spotify.com/capi-direct/events/&#x60;), one request per event - Klaviyo (&#x60;klaviyo&#x60;) via the Events API (&#x60;POST https://a.klaviyo.com/api/events&#x60;) - Attentive (&#x60;attentive&#x60;) via the eCommerce and Custom Events APIs - Impact (&#x60;impact&#x60;) via the Conversions API (&#x60;POST /Advertisers/{AccountSID}/Conversions&#x60;) - Awin (&#x60;awin&#x60;) via the Conversion API (&#x60;POST /s2s/advertiser/{advertiserId}/orders&#x60;) - Campaign Manager 360 (&#x60;campaignmanager360&#x60;) via the Data Manager API &#x60;ingestEvents&#x60;, to a Floodlight activity - The Trade Desk (&#x60;tradedeskads&#x60;) via the Real-Time Conversions API (&#x60;POST https://insight.adsrvr.org/track/realtimeconversion&#x60;) - Amazon Ads (&#x60;amazonads&#x60;) via the Amazon Ads Conversions API (&#x60;POST /adsApi/v1/create/events&#x60;) - HubSpot (&#x60;hubspot&#x60;): the contact is found by email (created when new) and the conversion is logged as a note on it - Salesforce (&#x60;salesforce&#x60;): the Lead or Contact is found by email (a Lead is created when new) and the conversion is logged as a completed Task on it - Mailchimp (&#x60;mailchimp&#x60;): the email is added to the audience as a transactional contact (an existing member keeps its status), tagged with the event name, and the conversion is recorded as a contact event - Custom endpoint (&#x60;customendpoint&#x60;): your own https URL gets a signed JSON batch (Standard Webhooks signature) with identifiers SHA-256 hashed, connected with &#x60;POST /v1/connect/custom-endpoint/credentials&#x60;  ### &#x60;destinationId&#x60; per platform  - Meta: pixel (dataset) ID, e.g. &#x60;123456789012345&#x60; - Google: conversion action resource name, e.g. &#x60;customers/1234567890/conversionActions/987654321&#x60; - LinkedIn: conversion rule ID or URN, e.g. &#x60;104012&#x60; or &#x60;urn:lla:llaPartnerConversion:104012&#x60; - TikTok: Offline Event Set ID, e.g. &#x60;7057103914977558530&#x60;. An Offline Event Set has no test mode, so an event with &#x60;testCode&#x60; is not sent (code &#x60;TEST_MODE_UNSUPPORTED&#x60;). - OpenAI Ads: pixel wire id (numeric &#x60;pixel_id&#x60;, distinct from the internal pixel id), as returned by &#x60;GET /v1/ads/conversions/destinations&#x60; - Pinterest: numeric ad account id, e.g. &#x60;549755885175&#x60; (Pinterest attributes to the ad account, not to a tag) - Reddit: pixel id, e.g. &#x60;a2_abc123&#x60;, as returned by &#x60;GET /v1/ads/conversions/destinations&#x60; (any other shape returns 400) - Microsoft Advertising offline conversion goal, e.g. &#x60;accounts/123456789/conversionGoals/987654&#x60;. Each event needs &#x60;clickIds.msclkid&#x60;, an &#x60;email&#x60; or a &#x60;phone&#x60;; the goal decides the event type. - Microsoft Advertising UET tag, e.g. &#x60;accounts/123456789/uetTags/26012345&#x60;. Each event needs &#x60;clickIds.msclkid&#x60;, an &#x60;email&#x60; or a &#x60;phone&#x60;. &#x60;eventName&#x60; is the event action its goals match (a &#x60;PageView&#x60; with &#x60;sourceUrl&#x60; is a page load) and &#x60;eventId&#x60; dedups with the browser tag. - Microsoft has no test mode: with &#x60;testCode&#x60;, UET events are sent with ad storage denied, which Microsoft excludes from conversion attribution and retargeting. - X Ads: X Pixel event id, e.g. &#x60;tw-rbhhj-rcfms&#x60;. Each event needs &#x60;clickIds.twclid&#x60;, an &#x60;email&#x60;, a &#x60;phone&#x60;, or &#x60;ipAddress&#x60; plus &#x60;userAgent&#x60;; the event decides the type and &#x60;eventId&#x60; is sent as &#x60;conversion_id&#x60;. - Snapchat: the connection&#39;s Snap Pixel ID, e.g. &#x60;1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d&#x60;. Each event needs an &#x60;email&#x60;, a &#x60;phone&#x60;, or &#x60;ipAddress&#x60; plus &#x60;userAgent&#x60;; website events also need &#x60;sourceUrl&#x60;. With &#x60;testCode&#x60;, events go to Snap&#39;s validate endpoint and are not recorded. - Taboola: the connection&#39;s numeric Taboola Account ID, e.g. &#x60;1234567&#x60;. Each event needs &#x60;clickIds.tblci&#x60;. &#x60;eventName&#x60; is sent as is and must equal the Event Name of a conversion rule in Realize (case-sensitive). Taboola has no test mode, so an event with &#x60;testCode&#x60; is not sent (code &#x60;TEST_MODE_UNSUPPORTED&#x60;). - Outbrain: the connection&#39;s Outbrain marketer id, e.g. &#x60;00f4b02153ee75f3c9dc4fc128ab0419ab&#x60;. Each event needs &#x60;clickIds.ob_click_id&#x60;. &#x60;eventName&#x60; is sent as is and must equal the name of an Event-Based Conversion in Amplify (case-sensitive). Outbrain has no test mode, so an event with &#x60;testCode&#x60; is not sent (code &#x60;TEST_MODE_UNSUPPORTED&#x60;). - Criteo: the connection&#39;s numeric Criteo partner ID, e.g. &#x60;12345&#x60;. Each event needs an &#x60;email&#x60; (sent SHA-256 hashed), &#x60;ipAddress&#x60; and &#x60;sourceUrl&#x60;. Criteo has no test mode, so an event with &#x60;testCode&#x60; is not sent (code &#x60;TEST_MODE_UNSUPPORTED&#x60;). - Criteo events: &#x60;Purchase&#x60; is &#x60;trackTransaction&#x60;, &#x60;AddToCart&#x60; &#x60;addToCart&#x60;, &#x60;InitiateCheckout&#x60; &#x60;beginCheckout&#x60;, &#x60;AddPaymentInfo&#x60; &#x60;addPaymentInfo&#x60;, &#x60;ViewContent&#x60; &#x60;viewItem&#x60;, &#x60;PageView&#x60; &#x60;viewPage&#x60;; any other name is refused. &#x60;Purchase&#x60;, &#x60;AddToCart&#x60; and &#x60;InitiateCheckout&#x60; need &#x60;items&#x60; with &#x60;id&#x60; and &#x60;price&#x60;. - Spotify Ads: the connection&#39;s Spotify connection ID, a UUID. Each event needs &#x60;ipAddress&#x60;, an &#x60;email&#x60; or a &#x60;phone&#x60; (sent SHA-256 hashed). Events older than 30 days are refused. - Spotify Ads dedup and tests: &#x60;eventId&#x60; is Spotify&#39;s &#x60;event_id&#x60;, so a server event and the same Spotify Pixel event count once. Spotify has no test mode, so an event with &#x60;testCode&#x60; is not sent (code &#x60;TEST_MODE_UNSUPPORTED&#x60;). - Spotify Ads events: &#x60;PageView&#x60; is &#x60;VIEW&#x60;, &#x60;ViewContent&#x60; &#x60;PRODUCT&#x60;, &#x60;AddToCart&#x60; &#x60;ADD_TO_CART&#x60;, &#x60;InitiateCheckout&#x60; &#x60;CHECK_OUT&#x60;, &#x60;Purchase&#x60; &#x60;PURCHASE&#x60;, &#x60;Lead&#x60; &#x60;LEAD&#x60;, &#x60;CompleteRegistration&#x60; &#x60;SIGN_UP&#x60;; Spotify&#39;s own names (&#x60;CUSTOM_EVENT_1&#x60; to &#x60;CUSTOM_EVENT_5&#x60;) pass through; any other name is refused. &#x60;Purchase&#x60; needs &#x60;value&#x60; other than 0 and &#x60;currency&#x60;. - Klaviyo: the connection&#39;s Klaviyo account id. Each event needs an unhashed &#x60;email&#x60;, a &#x60;phone&#x60; with its country code, or an &#x60;externalId&#x60;; &#x60;eventId&#x60; is the &#x60;unique_id&#x60;. Klaviyo has no test mode, so an event with &#x60;testCode&#x60; is not sent (code &#x60;TEST_MODE_UNSUPPORTED&#x60;). - Klaviyo metrics: &#x60;Purchase&#x60; is &#x60;Placed Order&#x60;, &#x60;InitiateCheckout&#x60; &#x60;Started Checkout&#x60;, &#x60;ViewContent&#x60; &#x60;Viewed Product&#x60;, &#x60;AddToCart&#x60; &#x60;Added to Cart&#x60;; any other name is a metric of that name. - Attentive: the connection&#39;s Attentive company id. &#x60;Purchase&#x60;, &#x60;AddToCart&#x60; and &#x60;ViewContent&#x60; with priced &#x60;items&#x60; go to the eCommerce endpoints; every other event goes out as a custom event named &#x60;eventName&#x60;. Each event needs an unhashed &#x60;email&#x60;, a &#x60;phone&#x60; with its country code, or an &#x60;externalId&#x60;. A &#x60;testCode&#x60; is refused. - Impact: &#x60;&lt;program id&gt;:&lt;event type id&gt;&#x60;, e.g. &#x60;12345:67890&#x60;. Each event needs &#x60;clickIds.irclickid&#x60;, an &#x60;externalId&#x60; (sent as &#x60;CustomerId&#x60;) or &#x60;platformData.promo_code&#x60;; the email is sent SHA-256 hashed. Priced &#x60;items&#x60; are sent as item lines, otherwise &#x60;value&#x60; as the order subtotal. A &#x60;testCode&#x60; is refused: credit a test partner instead. - Awin: the connection&#39;s advertiser id. Each event needs &#x60;clickIds.awc&#x60; (or &#x60;platformData.voucher&#x60;), &#x60;value&#x60; and &#x60;currency&#x60;; &#x60;value&#x60; is the order amount on the &#x60;DEFAULT&#x60; commission group (&#x60;platformData.commission_group&#x60; overrides it). With &#x60;testCode&#x60;, orders are sent with &#x60;isTest&#x60; and not tracked. - Attentive and Impact have no test mode, so an event with &#x60;testCode&#x60; is not sent (code &#x60;TEST_MODE_UNSUPPORTED&#x60;). - Impact and Awin refuse browsing and funnel steps (&#x60;ViewContent&#x60;, &#x60;AddToCart&#x60;, &#x60;InitiateCheckout&#x60; and the like): they pay a partner for every conversion they get. - Campaign Manager 360: &#x60;&lt;floodlightConfigurationId&gt;:&lt;floodlightActivityId&gt;&#x60;, e.g. &#x60;1234567:7654321&#x60;. Each event needs &#x60;clickIds.gclid&#x60; or &#x60;clickIds.dclid&#x60; (a hashed email or phone only enhances it); &#x60;eventId&#x60; is the transaction id Google dedups on. With &#x60;testCode&#x60;, events are only validated (&#x60;validateOnly&#x60;) and not recorded. - The Trade Desk: the connection&#39;s tracking tag id, e.g. &#x60;abc1234&#x60;. Each event needs &#x60;clickIds.tdid&#x60;, &#x60;clickIds.uid2&#x60; or &#x60;clickIds.uid2Token&#x60;; &#x60;eventId&#x60; is sent as &#x60;order_id&#x60;. TTD has no test mode, so an event with &#x60;testCode&#x60; is not sent (code &#x60;TEST_MODE_UNSUPPORTED&#x60;). - Amazon Ads: &#x60;&lt;region&gt;:&lt;profileId&gt;:&lt;accountId&gt;:&lt;country&gt;&#x60;, e.g. &#x60;EU:42:ENTITY1ABC:DE&#x60;. Each event needs an &#x60;email&#x60; or a &#x60;phone&#x60; (sent hashed); &#x60;eventId&#x60; is Amazon&#39;s dedup key; standard event names keep their name and custom ones are sent as &#x60;Custom&#x60; (Amazon caps conversion definitions at 100). No test mode: an event with &#x60;testCode&#x60; is not sent. - HubSpot: the connection&#39;s portal id (hub id). Each event needs an unhashed &#x60;email&#x60;; a new contact also takes &#x60;firstName&#x60;, &#x60;lastName&#x60; and &#x60;phone&#x60;, an existing one is left as it is. - Salesforce: the connection&#39;s org id. Each event needs an unhashed &#x60;email&#x60;, searched among Contacts and unconverted Leads; a new person is created the way the connection creates people (a Lead by default). - HubSpot and Salesforce never get back events whose source they are, and have no test mode: an event with &#x60;testCode&#x60; is not sent. - Mailchimp: an audience id (&#x60;GET /v1/ads/conversions/destinations&#x60; lists the key&#39;s audiences). Each event needs an unhashed &#x60;email&#x60;. No test mode: an event with &#x60;testCode&#x60; is not sent. - Custom endpoint: the connection&#39;s endpoint id (&#x60;ep_...&#x60;). Any event is sent, with or without identifiers. With &#x60;testCode&#x60;, the batch is sent with &#x60;test: true&#x60; and &#x60;testCode&#x60; in its envelope. - Mailchimp event names keep letters, digits, &#x60;-&#x60; and &#x60;_&#x60; (anything else becomes &#x60;_&#x60;), cut to 30 characters, with &#x60;value&#x60;, &#x60;currency&#x60;, &#x60;source&#x60; and &#x60;event_id&#x60; as properties.  Callers can list valid destinations via &#x60;GET /v1/ads/conversions/destinations&#x60;.  ### Pinterest notes  - Each event needs an &#x60;email&#x60;, or &#x60;ipAddress&#x60; plus &#x60;userAgent&#x60;. Others are listed in &#x60;failures&#x60; with code &#x60;INVALID_EVENT&#x60; and the rest are still sent. - &#x60;clickIds.epik&#x60; (the &#x60;_epik&#x60; cookie) is sent as &#x60;click_id&#x60;. - &#x60;actionSource&#x60; &#x60;web&#x60; stays &#x60;web&#x60;, offline sources become &#x60;offline&#x60;, and app events need &#x60;platformData.action_source&#x60; &#x60;app_android&#x60; or &#x60;app_ios&#x60;. - Pinterest answers per event, so one bad event does not fail its chunk (failures carry code &#x60;PINTEREST_EVENT_FAILED&#x60;). - &#x60;consent.adUserData: DENIED&#x60; sets &#x60;opt_out&#x60;. - The connected user needs a Business Access role on the ad account (403 otherwise).  ### Reddit notes  - Each event needs a match key: &#x60;clickIds.rdt_cid&#x60;, &#x60;clickIds.rdt_uuid&#x60;, &#x60;email&#x60;, &#x60;phone&#x60;, &#x60;externalId&#x60;, or &#x60;ipAddress&#x60; plus &#x60;userAgent&#x60;. - Reddit accepts events up to 7 days old. &#x60;eventTime&#x60; is unix SECONDS (a value more than an hour in the future is refused as milliseconds). - Events failing these checks are listed in &#x60;failures&#x60; with code &#x60;INVALID_EVENT&#x60; and the rest are still sent. - Email (lowercased, dots and &#x60;+tags&#x60; stripped from the local part), phone (E.164 with the leading &#x60;+&#x60;) and &#x60;externalId&#x60; are SHA-256 hashed. IP and user agent go plaintext. - &#x60;consent.adUserData: DENIED&#x60; sends no user fields. - &#x60;actionSource&#x60; maps to WEBSITE (&#x60;web&#x60;), APP (&#x60;app&#x60;) or OTHER, overridable with &#x60;platformData.action_source&#x60;. &#x60;platformData.order_id&#x60; is forwarded. - &#x60;testCode&#x60; is sent as Reddit&#39;s &#x60;test_id&#x60;.  Reddit errors:  - 403 &#x60;reconnect_required&#x60;: the connection was authorized without the &#x60;adsconversions&#x60; permission (reconnect via GET /v1/connect/redditads/ads). - 403 &#x60;insufficient_permissions&#x60;: the Reddit user has no role on the ad account that owns the pixel. - &#x60;REDDIT_REJECTED&#x60;: Reddit throttling and other rejections, reported per chunk in &#x60;failures&#x60;.  ### TikTok notes  Two kinds of destination. A TikTok pixel (&#x60;destinationId&#x60; &#x60;pixel:&lt;pixelCode&gt;&#x60;, as listed by the destinations endpoint) takes website events through the Events API and honours &#x60;testCode&#x60;. An offline event set (its numeric id) takes in-store, CRM and call-center conversions; each of those events must carry an email or phone.  The connected TikTok ads account must have granted the Offline Events permission; older grants must reconnect.  ### OpenAI Ads notes  Requires a tracking tag (pixel) to already exist on the account. Returns 422 with code &#x60;TRACKING_TAG_REQUIRED&#x60; if &#x60;POST /v1/accounts/{accountId}/tracking-tags&#x60; hasn&#39;t been called yet.  ### Hashing  All PII (email, phone, names, external IDs) is hashed with SHA-256 server-side per each platform&#39;s normalization spec, including Google&#39;s Gmail-specific dot/plus-suffix stripping. Send plaintext.  LinkedIn &#x60;externalIds&#x60; are passed through as plaintext per LinkedIn&#39;s spec; only emails and phones are hashed.  For LinkedIn, the connected account must have been authorized after the Conversions API rollout (the OAuth grant must include &#x60;rw_conversions&#x60;). Older accounts must reconnect.  ### Batching  Batching is handled automatically. Per-platform caps:  - Meta: 1000 events per request; rejects the entire batch if any event is malformed. - Google: 2000. - LinkedIn: 5000, all-or-nothing per chunk. - OpenAI Ads: 1000 per request. Larger submissions are split into 1000-event chunks, each all-or-nothing (a malformed event fails every event in that chunk, not the whole request). - Reddit: works the same way as OpenAI Ads, in chunks of 1000. - TikTok: 1000. Microsoft: its offline conversion cap per request. X: 500. Other destinations are sent in their platform&#39;s own batch size or one event at a time. - An event a platform would refuse (too old, no usable identifier) is listed in &#x60;failures&#x60; and the rest of its chunk is still sent, except on Google Ads and OpenAI Ads.  ### Limits  - The request body is limited to 4 MB (413 &#x60;payload_too_large&#x60;), one event to 32 KB of JSON, 16 levels of nesting and 8,192 characters in any text field; &#x60;eventName&#x60; and &#x60;eventId&#x60; to 256 characters (400 with the event&#39;s index in &#x60;param&#x60;). - A 503 means Zernio could not take the events right now: send the same request again after &#x60;Retry-After&#x60;. Destinations skip an event id they already took, so a retry does not double count.  ### Dedup  Pass a stable &#x60;eventId&#x60; on every event:  - Meta and LinkedIn use it to dedupe against browser-side pixel/Insight Tag events. - Google maps it to &#x60;transactionId&#x60;. - Reddit receives it as &#x60;conversion_id&#x60;, its dedup key against Reddit Pixel events.  ### &#x60;eventName&#x60; per platform  - Meta: free-form. Standard names (Purchase, Lead, ...) match Meta&#39;s built-in events; custom strings are accepted. - Google: ignored. The conversion action&#39;s category determines the event type. Send the standard name closest to your action for documentation, but the platform will not branch on it. - LinkedIn: ignored. The conversion rule&#39;s &#x60;type&#x60; (LEAD, PURCHASE, etc.) is locked to the destination at rule-creation time. Send the standard name for documentation; LinkedIn does not branch on it. - OpenAI Ads: a fixed subset of standard names maps 1:1 onto OpenAI&#39;s own event-type enum: Purchase, Lead, AddToCart, ViewContent, InitiateCheckout, CompleteRegistration, Subscribe, StartTrial, Schedule. Any other standard name or custom string is sent as &#x60;type: custom&#x60; with the name preserved. - Pinterest: standard names map onto Pinterest&#39;s (see below). Any other string is sent as is, so it matches an advertiser defined event of that name.  Pinterest name mapping:  - Purchase &#x3D; &#x60;checkout&#x60; - AddToCart &#x3D; &#x60;add_to_cart&#x60; - InitiateCheckout &#x3D; &#x60;initiate_checkout&#x60; - AddPaymentInfo &#x3D; &#x60;add_payment_info&#x60; - Lead &#x3D; &#x60;lead&#x60; - CompleteRegistration &#x3D; &#x60;signup&#x60; - Subscribe &#x3D; &#x60;subscribe&#x60; - ViewContent &#x3D; &#x60;view_content&#x60; - Search &#x3D; &#x60;search&#x60; - PageView &#x3D; &#x60;page_visit&#x60; 
+Legacy: use [&#x60;POST /v1/events&#x60;](/conversions/send-events) instead. It sends each event once to every saved destination, retries failures, stores the event and reports what each platform answered. This endpoint keeps working and is not being removed.  Sends conversion events, such as purchases or leads, from your server to one ad platform destination so it can attribute and optimize ads.  Relays one or more events to the target ad platform&#39;s native Conversions API. The platform is inferred from the provided &#x60;accountId&#x60;.  Ads access is included on usage-based plans; legacy plans need the Ads add-on.  ### Supported platforms  - Meta (&#x60;metaads&#x60;) via Graph API - Google Ads (&#x60;googleads&#x60;) via Data Manager API &#x60;ingestEvents&#x60; - LinkedIn (&#x60;linkedinads&#x60;) via &#x60;/rest/conversionEvents&#x60; - TikTok (&#x60;tiktokads&#x60;) via the Offline Events API &#x60;/offline/batch/&#x60; (OFFLINE conversions only) - OpenAI Ads (&#x60;openaiads&#x60;) via its Conversions API (a separate host, &#x60;bzr.openai.com&#x60;) - Pinterest (&#x60;pinterestads&#x60;) via &#x60;POST /v5/ad_accounts/{id}/events&#x60; - Reddit (&#x60;redditads&#x60;) via the Reddit Conversions API (&#x60;POST /api/v3/pixels/{pixelId}/conversion_events&#x60;) - Microsoft Advertising (&#x60;microsoftads&#x60;) via offline conversion uploads (&#x60;ApplyOfflineConversions&#x60;) or the UET Conversions API (&#x60;POST https://capi.uet.microsoft.com/v1/{tagId}/events&#x60;) - X Ads (&#x60;xads&#x60;) via the X Conversion API (&#x60;POST /12/measurement/conversions/{pixelId}&#x60;) - Snapchat (&#x60;snapchatads&#x60;) via the Snapchat Conversions API (&#x60;POST https://tr.snapchat.com/v3/{pixelId}/events&#x60;) - Taboola (&#x60;taboolaads&#x60;) via its S2S postback (&#x60;GET https://trc.taboola.com/actions-handler/log/3/s2s-action&#x60;), one request per event - Outbrain (&#x60;outbrainads&#x60;) via its S2S pixel (&#x60;GET https://tr.outbrain.com/unifiedPixel&#x60;), one request per event - Criteo (&#x60;criteoads&#x60;) via its S2S website events endpoint (&#x60;POST https://widget.criteo.com/m/event&#x60;), one request per event - Spotify Ads (&#x60;spotifyads&#x60;) via the Spotify Conversions API (&#x60;POST https://capi.spotify.com/capi-direct/events/&#x60;), one request per event - Quora Ads (&#x60;quoraads&#x60;) via the Quora Conversion API (&#x60;POST https://api.quora.com/ads/v0/conversion&#x60;), one request per event - Nextdoor Ads (&#x60;nextdoorads&#x60;) via the Nextdoor Conversions API (&#x60;POST https://ads.nextdoor.com/v2/api/conversions/track&#x60;), one request per event - AdRoll (&#x60;adrollads&#x60;) via the AdRoll Conversions and Events API (&#x60;POST https://srv.adroll.com/api&#x60;), one request per event - Klaviyo (&#x60;klaviyo&#x60;) via the Events API (&#x60;POST https://a.klaviyo.com/api/events&#x60;) - Attentive (&#x60;attentive&#x60;) via the eCommerce and Custom Events APIs - Impact (&#x60;impact&#x60;) via the Conversions API (&#x60;POST /Advertisers/{AccountSID}/Conversions&#x60;) - Awin (&#x60;awin&#x60;) via the Conversion API (&#x60;POST /s2s/advertiser/{advertiserId}/orders&#x60;) - Campaign Manager 360 (&#x60;campaignmanager360&#x60;) via the Data Manager API &#x60;ingestEvents&#x60;, to a Floodlight activity - The Trade Desk (&#x60;tradedeskads&#x60;) via the Real-Time Conversions API (&#x60;POST https://insight.adsrvr.org/track/realtimeconversion&#x60;) - Amazon Ads (&#x60;amazonads&#x60;) via the Amazon Ads Conversions API (&#x60;POST /adsApi/v1/create/events&#x60;) - HubSpot (&#x60;hubspot&#x60;): the contact is found by email (created when new) and the conversion is logged as a note on it - Salesforce (&#x60;salesforce&#x60;): the Lead or Contact is found by email (a Lead is created when new) and the conversion is logged as a completed Task on it - Mailchimp (&#x60;mailchimp&#x60;): the email is added to the audience as a transactional contact (an existing member keeps its status), tagged with the event name, and the conversion is recorded as a contact event - Custom endpoint (&#x60;customendpoint&#x60;): your own https URL gets a signed JSON batch (Standard Webhooks signature) with identifiers SHA-256 hashed, connected with &#x60;POST /v1/connect/custom-endpoint/credentials&#x60;  ### &#x60;destinationId&#x60; per platform  - Meta: pixel (dataset) ID, e.g. &#x60;123456789012345&#x60; - Google: conversion action resource name, e.g. &#x60;customers/1234567890/conversionActions/987654321&#x60; - LinkedIn: conversion rule ID or URN, e.g. &#x60;104012&#x60; or &#x60;urn:lla:llaPartnerConversion:104012&#x60; - TikTok: Offline Event Set ID, e.g. &#x60;7057103914977558530&#x60;. An Offline Event Set has no test mode, so an event with &#x60;testCode&#x60; is not sent (code &#x60;TEST_MODE_UNSUPPORTED&#x60;). - OpenAI Ads: pixel wire id (numeric &#x60;pixel_id&#x60;, distinct from the internal pixel id), as returned by &#x60;GET /v1/ads/conversions/destinations&#x60; - Pinterest: numeric ad account id, e.g. &#x60;549755885175&#x60; (Pinterest attributes to the ad account, not to a tag) - Reddit: pixel id, e.g. &#x60;a2_abc123&#x60;, as returned by &#x60;GET /v1/ads/conversions/destinations&#x60; (any other shape returns 400) - Microsoft Advertising offline conversion goal, e.g. &#x60;accounts/123456789/conversionGoals/987654&#x60;. Each event needs &#x60;clickIds.msclkid&#x60;, an &#x60;email&#x60; or a &#x60;phone&#x60;; the goal decides the event type. - Microsoft Advertising UET tag, e.g. &#x60;accounts/123456789/uetTags/26012345&#x60;. Each event needs &#x60;clickIds.msclkid&#x60;, an &#x60;email&#x60; or a &#x60;phone&#x60;. &#x60;eventName&#x60; is the event action its goals match (a &#x60;PageView&#x60; with &#x60;sourceUrl&#x60; is a page load) and &#x60;eventId&#x60; dedups with the browser tag. - Microsoft has no test mode: with &#x60;testCode&#x60;, UET events are sent with ad storage denied, which Microsoft excludes from conversion attribution and retargeting. - X Ads: X Pixel event id, e.g. &#x60;tw-rbhhj-rcfms&#x60;. Each event needs &#x60;clickIds.twclid&#x60;, an &#x60;email&#x60;, a &#x60;phone&#x60;, or &#x60;ipAddress&#x60; plus &#x60;userAgent&#x60;; the event decides the type and &#x60;eventId&#x60; is sent as &#x60;conversion_id&#x60;. - Snapchat: the connection&#39;s Snap Pixel ID, e.g. &#x60;1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d&#x60;. Each event needs an &#x60;email&#x60;, a &#x60;phone&#x60;, or &#x60;ipAddress&#x60; plus &#x60;userAgent&#x60;; website events also need &#x60;sourceUrl&#x60;. With &#x60;testCode&#x60;, events go to Snap&#39;s validate endpoint and are not recorded. - Taboola: the connection&#39;s numeric Taboola Account ID, e.g. &#x60;1234567&#x60;. Each event needs &#x60;clickIds.tblci&#x60;. &#x60;eventName&#x60; is sent as is and must equal the Event Name of a conversion rule in Realize (case-sensitive). Taboola has no test mode, so an event with &#x60;testCode&#x60; is not sent (code &#x60;TEST_MODE_UNSUPPORTED&#x60;). - Outbrain: the connection&#39;s Outbrain marketer id, e.g. &#x60;00f4b02153ee75f3c9dc4fc128ab0419ab&#x60;. Each event needs &#x60;clickIds.ob_click_id&#x60;. &#x60;eventName&#x60; is sent as is and must equal the name of an Event-Based Conversion in Amplify (case-sensitive). Outbrain has no test mode, so an event with &#x60;testCode&#x60; is not sent (code &#x60;TEST_MODE_UNSUPPORTED&#x60;). - Criteo: the connection&#39;s numeric Criteo partner ID, e.g. &#x60;12345&#x60;. Each event needs an &#x60;email&#x60; (sent SHA-256 hashed), &#x60;ipAddress&#x60; and &#x60;sourceUrl&#x60;. Criteo has no test mode, so an event with &#x60;testCode&#x60; is not sent (code &#x60;TEST_MODE_UNSUPPORTED&#x60;). - Criteo events: &#x60;Purchase&#x60; is &#x60;trackTransaction&#x60;, &#x60;AddToCart&#x60; &#x60;addToCart&#x60;, &#x60;InitiateCheckout&#x60; &#x60;beginCheckout&#x60;, &#x60;AddPaymentInfo&#x60; &#x60;addPaymentInfo&#x60;, &#x60;ViewContent&#x60; &#x60;viewItem&#x60;, &#x60;PageView&#x60; &#x60;viewPage&#x60;; any other name is refused. &#x60;Purchase&#x60;, &#x60;AddToCart&#x60; and &#x60;InitiateCheckout&#x60; need &#x60;items&#x60; with &#x60;id&#x60; and &#x60;price&#x60;. - Spotify Ads: the connection&#39;s Spotify connection ID, a UUID. Each event needs &#x60;ipAddress&#x60;, an &#x60;email&#x60; or a &#x60;phone&#x60; (sent SHA-256 hashed). Events older than 30 days are refused. - Spotify Ads dedup and tests: &#x60;eventId&#x60; is Spotify&#39;s &#x60;event_id&#x60;, so a server event and the same Spotify Pixel event count once. Spotify has no test mode, so an event with &#x60;testCode&#x60; is not sent (code &#x60;TEST_MODE_UNSUPPORTED&#x60;). - Spotify Ads events: &#x60;PageView&#x60; is &#x60;VIEW&#x60;, &#x60;ViewContent&#x60; &#x60;PRODUCT&#x60;, &#x60;AddToCart&#x60; &#x60;ADD_TO_CART&#x60;, &#x60;InitiateCheckout&#x60; &#x60;CHECK_OUT&#x60;, &#x60;Purchase&#x60; &#x60;PURCHASE&#x60;, &#x60;Lead&#x60; &#x60;LEAD&#x60;, &#x60;CompleteRegistration&#x60; &#x60;SIGN_UP&#x60;; Spotify&#39;s own names (&#x60;CUSTOM_EVENT_1&#x60; to &#x60;CUSTOM_EVENT_5&#x60;) pass through; any other name is refused. &#x60;Purchase&#x60; needs &#x60;value&#x60; other than 0 and &#x60;currency&#x60;. - Quora Ads: the connection&#39;s numeric Quora Ads Account ID, e.g. &#x60;1234567890&#x60;. Each event needs &#x60;clickIds.qclid&#x60;, the Quora click id. The email, phone and IP address are sent unhashed, as Quora takes them; &#x60;value&#x60; goes in the account&#39;s currency, with no currency. - Quora Ads dedup and tests: &#x60;eventId&#x60; is Quora&#39;s &#x60;event_id&#x60;, so a server event and the same Quora pixel event count once. Quora has no test mode, so an event with &#x60;testCode&#x60; is not sent (code &#x60;TEST_MODE_UNSUPPORTED&#x60;). - Quora Ads events: &#x60;Lead&#x60; is &#x60;GenerateLead&#x60;; &#x60;Purchase&#x60;, &#x60;CompleteRegistration&#x60;, &#x60;ViewContent&#x60;, &#x60;Search&#x60;, &#x60;AddToCart&#x60;, &#x60;AddToWishlist&#x60;, &#x60;InitiateCheckout&#x60; and &#x60;AddPaymentInfo&#x60; keep their names; Quora&#39;s own &#x60;Generic&#x60; and &#x60;AppInstall&#x60; pass through; any other name is refused. - Nextdoor Ads: the connection&#39;s Nextdoor pixel ID. Each event needs &#x60;clickIds.ndclid&#x60; (the Nextdoor click id), an &#x60;email&#x60; or a US &#x60;phone&#x60;. - Nextdoor Ads matching: the email, phone, name, birth date and address are sent SHA-256 hashed; the click id, IP address and user agent as they are. A website event without &#x60;sourceUrl&#x60; and &#x60;userAgent&#x60; goes as &#x60;other&#x60;. - Nextdoor Ads dedup and tests: &#x60;eventId&#x60; is Nextdoor&#39;s &#x60;event_id&#x60; and the pixel ID its &#x60;data_source_id&#x60;, so a server event and the same Nextdoor pixel event count once. An event with &#x60;testCode&#x60; is sent as a Nextdoor test event (&#x60;test_event&#x60;). - Nextdoor Ads events: &#x60;Purchase&#x60; is &#x60;purchase&#x60;, &#x60;Lead&#x60; &#x60;lead&#x60;, &#x60;CompleteRegistration&#x60; &#x60;sign_up&#x60;, &#x60;AddToCart&#x60; &#x60;add_to_cart&#x60;, &#x60;InitiateCheckout&#x60; &#x60;initiate_checkout&#x60;, &#x60;PageView&#x60; &#x60;page_view&#x60;, &#x60;Search&#x60; &#x60;search&#x60;, &#x60;ViewContent&#x60; &#x60;view_content&#x60;, &#x60;AddToWishlist&#x60; &#x60;add_to_wishlist&#x60;, &#x60;Subscribe&#x60; &#x60;subscribe&#x60;; Nextdoor&#39;s own names (&#x60;custom_conversion_1&#x60; to &#x60;custom_conversion_10&#x60;) pass through; any other name is refused. &#x60;Purchase&#x60; needs &#x60;value&#x60; and &#x60;currency&#x60;. - AdRoll: the connection&#39;s Advertisable EID, e.g. &#x60;JNMPRDBQL5CVBAIXDLO6JA&#x60;. Each event needs &#x60;clickIds.adct&#x60; (the AdRoll click id) or &#x60;clickIds.adroll_fpc&#x60; (the &#x60;__adroll_fpc&#x60; cookie), &#x60;ipAddress&#x60; and &#x60;sourceUrl&#x60;; the email is sent SHA-256 hashed. AdRoll has no dedup: send each event once, from the server or the AdRoll Pixel. - AdRoll events: &#x60;PageView&#x60; is &#x60;pageView&#x60;, &#x60;Search&#x60; &#x60;productSearch&#x60;, &#x60;AddToCart&#x60; &#x60;addToCart&#x60; (needs &#x60;items&#x60; with &#x60;id&#x60;), &#x60;Purchase&#x60; &#x60;purchase&#x60;; AdRoll&#39;s own names (&#x60;homeView&#x60;, &#x60;formFill&#x60;, &#x60;signupTrial&#x60; and the rest) pass through; any other name is refused. With &#x60;testCode&#x60;, events are sent as a dry run, validated and not recorded. - Klaviyo: the connection&#39;s Klaviyo account id. Each event needs an unhashed &#x60;email&#x60;, a &#x60;phone&#x60; with its country code, or an &#x60;externalId&#x60;; &#x60;eventId&#x60; is the &#x60;unique_id&#x60;. Klaviyo has no test mode, so an event with &#x60;testCode&#x60; is not sent (code &#x60;TEST_MODE_UNSUPPORTED&#x60;). - Klaviyo metrics: &#x60;Purchase&#x60; is &#x60;Placed Order&#x60;, &#x60;InitiateCheckout&#x60; &#x60;Started Checkout&#x60;, &#x60;ViewContent&#x60; &#x60;Viewed Product&#x60;, &#x60;AddToCart&#x60; &#x60;Added to Cart&#x60;; any other name is a metric of that name. - Attentive: the connection&#39;s Attentive company id. &#x60;Purchase&#x60;, &#x60;AddToCart&#x60; and &#x60;ViewContent&#x60; with priced &#x60;items&#x60; go to the eCommerce endpoints; every other event goes out as a custom event named &#x60;eventName&#x60;. Each event needs an unhashed &#x60;email&#x60;, a &#x60;phone&#x60; with its country code, or an &#x60;externalId&#x60;. A &#x60;testCode&#x60; is refused. - Impact: &#x60;&lt;program id&gt;:&lt;event type id&gt;&#x60;, e.g. &#x60;12345:67890&#x60;. Each event needs &#x60;clickIds.irclickid&#x60;, an &#x60;externalId&#x60; (sent as &#x60;CustomerId&#x60;) or &#x60;platformData.promo_code&#x60;; the email is sent SHA-256 hashed. Priced &#x60;items&#x60; are sent as item lines, otherwise &#x60;value&#x60; as the order subtotal. A &#x60;testCode&#x60; is refused: credit a test partner instead. - Awin: the connection&#39;s advertiser id. Each event needs &#x60;clickIds.awc&#x60; (or &#x60;platformData.voucher&#x60;), &#x60;value&#x60; and &#x60;currency&#x60;; &#x60;value&#x60; is the order amount on the &#x60;DEFAULT&#x60; commission group (&#x60;platformData.commission_group&#x60; overrides it). With &#x60;testCode&#x60;, orders are sent with &#x60;isTest&#x60; and not tracked. - Attentive and Impact have no test mode, so an event with &#x60;testCode&#x60; is not sent (code &#x60;TEST_MODE_UNSUPPORTED&#x60;). - Impact and Awin refuse browsing and funnel steps (&#x60;ViewContent&#x60;, &#x60;AddToCart&#x60;, &#x60;InitiateCheckout&#x60; and the like): they pay a partner for every conversion they get. - Campaign Manager 360: &#x60;&lt;floodlightConfigurationId&gt;:&lt;floodlightActivityId&gt;&#x60;, e.g. &#x60;1234567:7654321&#x60;. Each event needs &#x60;clickIds.gclid&#x60; or &#x60;clickIds.dclid&#x60; (a hashed email or phone only enhances it); &#x60;eventId&#x60; is the transaction id Google dedups on. With &#x60;testCode&#x60;, events are only validated (&#x60;validateOnly&#x60;) and not recorded. - The Trade Desk: the connection&#39;s tracking tag id, e.g. &#x60;abc1234&#x60;. Each event needs &#x60;clickIds.tdid&#x60;, &#x60;clickIds.uid2&#x60; or &#x60;clickIds.uid2Token&#x60;; &#x60;eventId&#x60; is sent as &#x60;order_id&#x60;. TTD has no test mode, so an event with &#x60;testCode&#x60; is not sent (code &#x60;TEST_MODE_UNSUPPORTED&#x60;). - Amazon Ads: &#x60;&lt;region&gt;:&lt;profileId&gt;:&lt;accountId&gt;:&lt;country&gt;&#x60;, e.g. &#x60;EU:42:ENTITY1ABC:DE&#x60;. Each event needs an &#x60;email&#x60; or a &#x60;phone&#x60; (sent hashed); &#x60;eventId&#x60; is Amazon&#39;s dedup key; standard event names keep their name and custom ones are sent as &#x60;Custom&#x60; (Amazon caps conversion definitions at 100). No test mode: an event with &#x60;testCode&#x60; is not sent. - HubSpot: the connection&#39;s portal id (hub id). Each event needs an unhashed &#x60;email&#x60;; a new contact also takes &#x60;firstName&#x60;, &#x60;lastName&#x60; and &#x60;phone&#x60;, an existing one is left as it is. - Salesforce: the connection&#39;s org id. Each event needs an unhashed &#x60;email&#x60;, searched among Contacts and unconverted Leads; a new person is created the way the connection creates people (a Lead by default). - HubSpot and Salesforce never get back events whose source they are, and have no test mode: an event with &#x60;testCode&#x60; is not sent. - Mailchimp: an audience id (&#x60;GET /v1/ads/conversions/destinations&#x60; lists the key&#39;s audiences). Each event needs an unhashed &#x60;email&#x60;. No test mode: an event with &#x60;testCode&#x60; is not sent. - Custom endpoint: the connection&#39;s endpoint id (&#x60;ep_...&#x60;). Any event is sent, with or without identifiers. With &#x60;testCode&#x60;, the batch is sent with &#x60;test: true&#x60; and &#x60;testCode&#x60; in its envelope. - Mailchimp event names keep letters, digits, &#x60;-&#x60; and &#x60;_&#x60; (anything else becomes &#x60;_&#x60;), cut to 30 characters, with &#x60;value&#x60;, &#x60;currency&#x60;, &#x60;source&#x60; and &#x60;event_id&#x60; as properties.  Callers can list valid destinations via &#x60;GET /v1/ads/conversions/destinations&#x60;.  ### Pinterest notes  - Each event needs an &#x60;email&#x60;, or &#x60;ipAddress&#x60; plus &#x60;userAgent&#x60;. Others are listed in &#x60;failures&#x60; with code &#x60;INVALID_EVENT&#x60; and the rest are still sent. - &#x60;clickIds.epik&#x60; (the &#x60;_epik&#x60; cookie) is sent as &#x60;click_id&#x60;. - &#x60;actionSource&#x60; &#x60;web&#x60; stays &#x60;web&#x60;, offline sources become &#x60;offline&#x60;, and app events need &#x60;platformData.action_source&#x60; &#x60;app_android&#x60; or &#x60;app_ios&#x60;. - Pinterest answers per event, so one bad event does not fail its chunk (failures carry code &#x60;PINTEREST_EVENT_FAILED&#x60;). - &#x60;consent.adUserData: DENIED&#x60; sets &#x60;opt_out&#x60;. - The connected user needs a Business Access role on the ad account (403 otherwise).  ### Reddit notes  - Each event needs a match key: &#x60;clickIds.rdt_cid&#x60;, &#x60;clickIds.rdt_uuid&#x60;, &#x60;email&#x60;, &#x60;phone&#x60;, &#x60;externalId&#x60;, or &#x60;ipAddress&#x60; plus &#x60;userAgent&#x60;. - Reddit accepts events up to 7 days old. &#x60;eventTime&#x60; is unix SECONDS (a value more than an hour in the future is refused as milliseconds). - Events failing these checks are listed in &#x60;failures&#x60; with code &#x60;INVALID_EVENT&#x60; and the rest are still sent. - Email (lowercased, dots and &#x60;+tags&#x60; stripped from the local part), phone (E.164 with the leading &#x60;+&#x60;) and &#x60;externalId&#x60; are SHA-256 hashed. IP and user agent go plaintext. - &#x60;consent.adUserData: DENIED&#x60; sends no user fields. - &#x60;actionSource&#x60; maps to WEBSITE (&#x60;web&#x60;), APP (&#x60;app&#x60;) or OTHER, overridable with &#x60;platformData.action_source&#x60;. &#x60;platformData.order_id&#x60; is forwarded. - &#x60;testCode&#x60; is sent as Reddit&#39;s &#x60;test_id&#x60;.  Reddit errors:  - 403 &#x60;reconnect_required&#x60;: the connection was authorized without the &#x60;adsconversions&#x60; permission (reconnect via GET /v1/connect/redditads/ads). - 403 &#x60;insufficient_permissions&#x60;: the Reddit user has no role on the ad account that owns the pixel. - &#x60;REDDIT_REJECTED&#x60;: Reddit throttling and other rejections, reported per chunk in &#x60;failures&#x60;.  ### TikTok notes  Two kinds of destination. A TikTok pixel (&#x60;destinationId&#x60; &#x60;pixel:&lt;pixelCode&gt;&#x60;, as listed by the destinations endpoint) takes website events through the Events API and honours &#x60;testCode&#x60;. An offline event set (its numeric id) takes in-store, CRM and call-center conversions; each of those events must carry an email or phone.  The connected TikTok ads account must have granted the Offline Events permission; older grants must reconnect.  ### OpenAI Ads notes  Requires a tracking tag (pixel) to already exist on the account. Returns 422 with code &#x60;TRACKING_TAG_REQUIRED&#x60; if &#x60;POST /v1/accounts/{accountId}/tracking-tags&#x60; hasn&#39;t been called yet.  ### Hashing  All PII (email, phone, names, external IDs) is hashed with SHA-256 server-side per each platform&#39;s normalization spec, including Google&#39;s Gmail-specific dot/plus-suffix stripping. Send plaintext.  LinkedIn &#x60;externalIds&#x60; are passed through as plaintext per LinkedIn&#39;s spec; only emails and phones are hashed.  For LinkedIn, the connected account must have been authorized after the Conversions API rollout (the OAuth grant must include &#x60;rw_conversions&#x60;). Older accounts must reconnect.  ### Batching  Batching is handled automatically. Per-platform caps:  - Meta: 1000 events per request; rejects the entire batch if any event is malformed. - Google: 2000. - LinkedIn: 5000, all-or-nothing per chunk. - OpenAI Ads: 1000 per request. Larger submissions are split into 1000-event chunks, each all-or-nothing (a malformed event fails every event in that chunk, not the whole request). - Reddit: works the same way as OpenAI Ads, in chunks of 1000. - TikTok: 1000. Microsoft: its offline conversion cap per request. X: 500. Other destinations are sent in their platform&#39;s own batch size or one event at a time. - An event a platform would refuse (too old, no usable identifier) is listed in &#x60;failures&#x60; and the rest of its chunk is still sent, except on Google Ads and OpenAI Ads.  ### Limits  - The request body is limited to 4 MB (413 &#x60;payload_too_large&#x60;), one event to 32 KB of JSON, 16 levels of nesting and 8,192 characters in any text field; &#x60;eventName&#x60; and &#x60;eventId&#x60; to 256 characters (400 with the event&#39;s index in &#x60;param&#x60;). - A 503 means Zernio could not take the events right now: send the same request again after &#x60;Retry-After&#x60;. Destinations skip an event id they already took, so a retry does not double count.  ### Dedup  Pass a stable &#x60;eventId&#x60; on every event:  - Meta and LinkedIn use it to dedupe against browser-side pixel/Insight Tag events. - Google maps it to &#x60;transactionId&#x60;. - Reddit receives it as &#x60;conversion_id&#x60;, its dedup key against Reddit Pixel events.  ### &#x60;eventName&#x60; per platform  - Meta: free-form. Standard names (Purchase, Lead, ...) match Meta&#39;s built-in events; custom strings are accepted. - Google: ignored. The conversion action&#39;s category determines the event type. Send the standard name closest to your action for documentation, but the platform will not branch on it. - LinkedIn: ignored. The conversion rule&#39;s &#x60;type&#x60; (LEAD, PURCHASE, etc.) is locked to the destination at rule-creation time. Send the standard name for documentation; LinkedIn does not branch on it. - OpenAI Ads: a fixed subset of standard names maps 1:1 onto OpenAI&#39;s own event-type enum: Purchase, Lead, AddToCart, ViewContent, InitiateCheckout, CompleteRegistration, Subscribe, StartTrial, Schedule. Any other standard name or custom string is sent as &#x60;type: custom&#x60; with the name preserved. - Pinterest: standard names map onto Pinterest&#39;s (see below). Any other string is sent as is, so it matches an advertiser defined event of that name.  Pinterest name mapping:  - Purchase &#x3D; &#x60;checkout&#x60; - AddToCart &#x3D; &#x60;add_to_cart&#x60; - InitiateCheckout &#x3D; &#x60;initiate_checkout&#x60; - AddPaymentInfo &#x3D; &#x60;add_payment_info&#x60; - Lead &#x3D; &#x60;lead&#x60; - CompleteRegistration &#x3D; &#x60;signup&#x60; - Subscribe &#x3D; &#x60;subscribe&#x60; - ViewContent &#x3D; &#x60;view_content&#x60; - Search &#x3D; &#x60;search&#x60; - PageView &#x3D; &#x60;page_visit&#x60; 
 
 ### Example
 
@@ -8340,6 +10056,7 @@ public class Example {
 | **422** | The account is not ready to receive conversions.  - OpenAI Ads, code &#x60;TRACKING_TAG_REQUIRED&#x60;: no tracking tag (pixel) exists yet for this account. Create one via &#x60;POST /v1/accounts/{accountId}/tracking-tags&#x60; first. - Google Ads, code &#x60;ads_connection_required&#x60;: no Google Ads customer account is left on this connection after its ad-account selection. Reconnect via GET /v1/connect/googleads/ads with a Google user that can reach the ad account, or select one of its ad accounts. - Google Ads, code &#x60;invalid_resource_state&#x60;: the connection reaches only a Google Ads manager account with no client accounts yet. Create one with POST /v1/ads/accounts or under the manager in Google Ads, then retry.  |  -  |
 | **413** | The request body is over 4 MB. Nothing was taken: split the events into smaller requests. |  -  |
 | **503** | Zernio or the destination platform could not take the events right now, for example LinkedIn&#39;s token-level rate limit (600 requests a minute, 300k a day per token) with nothing left to queue. Send the same request again after &#x60;Retry-After&#x60;; the platform dedupes on &#x60;eventId&#x60;.  |  * Retry-After - Minimum delay in seconds before retrying. <br>  |
+| **429** | The connected account&#39;s upstream platform quota is exhausted. Behavior per platform:  - **Reddit:** rate-limits per connected Reddit user (1000 requests per 10-minute window), shared by every operation on that account. Retry after the window resets; repeated calls while exhausted do not succeed and keep the budget spent. - **Google Ads:** writes and reports run on one developer token shared by every Google Ads account on Zernio. It holds Standard access (no daily operations cap), so this only happens when Google throttles the token or your ad account. - **Google Ads envelope:** &#x60;code: rate_limited&#x60;, &#x60;platform: google&#x60;, &#x60;details.quotaScope: DEVELOPER&#x60; (&#x60;ACCOUNT&#x60; when it is your own ad account&#39;s quota), &#x60;details.resetsAt&#x60; (ISO instant when Google accepts requests again) and &#x60;Retry-After&#x60; counting down to it. Retrying earlier cannot succeed. - **YouTube Analytics:** reads (channel-insights, demographics, daily-views, video-retention) use the \&quot;Queries per day\&quot; quota of the Google Cloud project the account is connected through, shared with other Zernio customers, so a 429 is not your own volume. Resets at midnight Pacific Time. - **YouTube Analytics envelope:** &#x60;code: rate_limited&#x60;, &#x60;platform: google&#x60;, &#x60;details.quotaExhausted: true&#x60;, &#x60;details.quotaScope: DEVELOPER&#x60;, &#x60;details.resetsAt&#x60; and &#x60;Retry-After&#x60; counting down to it. Retrying earlier cannot succeed. - **Meta ads:** every Meta throttle (codes 4, 17, 32, 613 and business-use-case codes 80000-80014) returns 429 &#x60;rate_limited&#x60;, even when Meta answers HTTP 400. &#x60;Retry-After&#x60; comes from Meta&#39;s &#x60;x-business-use-case-usage&#x60; estimate when sent, else Meta&#39;s 60-second minimum (30 seconds for the one-write-per-30-seconds limit on one object). - **Pinterest ads:** limits per user and app, per category (ads_read, ads_write, ads_analytics). &#x60;Retry-After&#x60; comes from Pinterest&#39;s &#x60;x-ratelimit-reset&#x60; when sent, otherwise 60 seconds. - **TikTok ads:** limits per app and per endpoint (per second, minute and day), answering overage with code 40100 or code 40002 &#x60;OVER_QPS_LIMIT&#x60;. Both return 429 &#x60;rate_limited&#x60; with &#x60;platform: tiktok&#x60; and &#x60;Retry-After: 10&#x60;. Space out bulk reads (e.g. one ad at a time per advertiser) instead of retrying at once.  **TikTok Smart+ review read** (&#x60;GET /v1/ads/{adId}/tiktok-smart-plus-review&#x60;) has its own stricter TikTok quota. After an overage, Zernio answers 429 for that advertiser and connection without calling TikTok for about 60 seconds, then 120, up to 240 while TikTok keeps refusing, each with up to 10% random jitter.  A successful call holds nothing back; the next overage pauses about 60 seconds again. &#x60;Retry-After&#x60; is the time left. The advertiser-wide read (&#x60;GET /v1/ads/tiktok-smart-plus-reviews&#x60;) answers 200 with &#x60;retryAfterSeconds&#x60; and &#x60;refreshState&#x60; instead. Keep one request in flight per advertiser there.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers.  |  * Retry-After - Seconds to wait before sending the request again. <br>  |
 
 ## sendConversionsWithHttpInfo
 
@@ -8347,7 +10064,7 @@ public class Example {
 
 Send conversion events to one destination (legacy)
 
-Legacy: use [&#x60;POST /v1/events&#x60;](/conversions/send-events) instead. It sends each event once to every saved destination, retries failures, stores the event and reports what each platform answered. This endpoint keeps working and is not being removed.  Sends conversion events, such as purchases or leads, from your server to one ad platform destination so it can attribute and optimize ads.  Relays one or more events to the target ad platform&#39;s native Conversions API. The platform is inferred from the provided &#x60;accountId&#x60;.  Ads access is included on usage-based plans; legacy plans need the Ads add-on.  ### Supported platforms  - Meta (&#x60;metaads&#x60;) via Graph API - Google Ads (&#x60;googleads&#x60;) via Data Manager API &#x60;ingestEvents&#x60; - LinkedIn (&#x60;linkedinads&#x60;) via &#x60;/rest/conversionEvents&#x60; - TikTok (&#x60;tiktokads&#x60;) via the Offline Events API &#x60;/offline/batch/&#x60; (OFFLINE conversions only) - OpenAI Ads (&#x60;openaiads&#x60;) via its Conversions API (a separate host, &#x60;bzr.openai.com&#x60;) - Pinterest (&#x60;pinterestads&#x60;) via &#x60;POST /v5/ad_accounts/{id}/events&#x60; - Reddit (&#x60;redditads&#x60;) via the Reddit Conversions API (&#x60;POST /api/v3/pixels/{pixelId}/conversion_events&#x60;) - Microsoft Advertising (&#x60;microsoftads&#x60;) via offline conversion uploads (&#x60;ApplyOfflineConversions&#x60;) or the UET Conversions API (&#x60;POST https://capi.uet.microsoft.com/v1/{tagId}/events&#x60;) - X Ads (&#x60;xads&#x60;) via the X Conversion API (&#x60;POST /12/measurement/conversions/{pixelId}&#x60;) - Snapchat (&#x60;snapchatads&#x60;) via the Snapchat Conversions API (&#x60;POST https://tr.snapchat.com/v3/{pixelId}/events&#x60;) - Taboola (&#x60;taboolaads&#x60;) via its S2S postback (&#x60;GET https://trc.taboola.com/actions-handler/log/3/s2s-action&#x60;), one request per event - Outbrain (&#x60;outbrainads&#x60;) via its S2S pixel (&#x60;GET https://tr.outbrain.com/unifiedPixel&#x60;), one request per event - Criteo (&#x60;criteoads&#x60;) via its S2S website events endpoint (&#x60;POST https://widget.criteo.com/m/event&#x60;), one request per event - Spotify Ads (&#x60;spotifyads&#x60;) via the Spotify Conversions API (&#x60;POST https://capi.spotify.com/capi-direct/events/&#x60;), one request per event - Klaviyo (&#x60;klaviyo&#x60;) via the Events API (&#x60;POST https://a.klaviyo.com/api/events&#x60;) - Attentive (&#x60;attentive&#x60;) via the eCommerce and Custom Events APIs - Impact (&#x60;impact&#x60;) via the Conversions API (&#x60;POST /Advertisers/{AccountSID}/Conversions&#x60;) - Awin (&#x60;awin&#x60;) via the Conversion API (&#x60;POST /s2s/advertiser/{advertiserId}/orders&#x60;) - Campaign Manager 360 (&#x60;campaignmanager360&#x60;) via the Data Manager API &#x60;ingestEvents&#x60;, to a Floodlight activity - The Trade Desk (&#x60;tradedeskads&#x60;) via the Real-Time Conversions API (&#x60;POST https://insight.adsrvr.org/track/realtimeconversion&#x60;) - Amazon Ads (&#x60;amazonads&#x60;) via the Amazon Ads Conversions API (&#x60;POST /adsApi/v1/create/events&#x60;) - HubSpot (&#x60;hubspot&#x60;): the contact is found by email (created when new) and the conversion is logged as a note on it - Salesforce (&#x60;salesforce&#x60;): the Lead or Contact is found by email (a Lead is created when new) and the conversion is logged as a completed Task on it - Mailchimp (&#x60;mailchimp&#x60;): the email is added to the audience as a transactional contact (an existing member keeps its status), tagged with the event name, and the conversion is recorded as a contact event - Custom endpoint (&#x60;customendpoint&#x60;): your own https URL gets a signed JSON batch (Standard Webhooks signature) with identifiers SHA-256 hashed, connected with &#x60;POST /v1/connect/custom-endpoint/credentials&#x60;  ### &#x60;destinationId&#x60; per platform  - Meta: pixel (dataset) ID, e.g. &#x60;123456789012345&#x60; - Google: conversion action resource name, e.g. &#x60;customers/1234567890/conversionActions/987654321&#x60; - LinkedIn: conversion rule ID or URN, e.g. &#x60;104012&#x60; or &#x60;urn:lla:llaPartnerConversion:104012&#x60; - TikTok: Offline Event Set ID, e.g. &#x60;7057103914977558530&#x60;. An Offline Event Set has no test mode, so an event with &#x60;testCode&#x60; is not sent (code &#x60;TEST_MODE_UNSUPPORTED&#x60;). - OpenAI Ads: pixel wire id (numeric &#x60;pixel_id&#x60;, distinct from the internal pixel id), as returned by &#x60;GET /v1/ads/conversions/destinations&#x60; - Pinterest: numeric ad account id, e.g. &#x60;549755885175&#x60; (Pinterest attributes to the ad account, not to a tag) - Reddit: pixel id, e.g. &#x60;a2_abc123&#x60;, as returned by &#x60;GET /v1/ads/conversions/destinations&#x60; (any other shape returns 400) - Microsoft Advertising offline conversion goal, e.g. &#x60;accounts/123456789/conversionGoals/987654&#x60;. Each event needs &#x60;clickIds.msclkid&#x60;, an &#x60;email&#x60; or a &#x60;phone&#x60;; the goal decides the event type. - Microsoft Advertising UET tag, e.g. &#x60;accounts/123456789/uetTags/26012345&#x60;. Each event needs &#x60;clickIds.msclkid&#x60;, an &#x60;email&#x60; or a &#x60;phone&#x60;. &#x60;eventName&#x60; is the event action its goals match (a &#x60;PageView&#x60; with &#x60;sourceUrl&#x60; is a page load) and &#x60;eventId&#x60; dedups with the browser tag. - Microsoft has no test mode: with &#x60;testCode&#x60;, UET events are sent with ad storage denied, which Microsoft excludes from conversion attribution and retargeting. - X Ads: X Pixel event id, e.g. &#x60;tw-rbhhj-rcfms&#x60;. Each event needs &#x60;clickIds.twclid&#x60;, an &#x60;email&#x60;, a &#x60;phone&#x60;, or &#x60;ipAddress&#x60; plus &#x60;userAgent&#x60;; the event decides the type and &#x60;eventId&#x60; is sent as &#x60;conversion_id&#x60;. - Snapchat: the connection&#39;s Snap Pixel ID, e.g. &#x60;1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d&#x60;. Each event needs an &#x60;email&#x60;, a &#x60;phone&#x60;, or &#x60;ipAddress&#x60; plus &#x60;userAgent&#x60;; website events also need &#x60;sourceUrl&#x60;. With &#x60;testCode&#x60;, events go to Snap&#39;s validate endpoint and are not recorded. - Taboola: the connection&#39;s numeric Taboola Account ID, e.g. &#x60;1234567&#x60;. Each event needs &#x60;clickIds.tblci&#x60;. &#x60;eventName&#x60; is sent as is and must equal the Event Name of a conversion rule in Realize (case-sensitive). Taboola has no test mode, so an event with &#x60;testCode&#x60; is not sent (code &#x60;TEST_MODE_UNSUPPORTED&#x60;). - Outbrain: the connection&#39;s Outbrain marketer id, e.g. &#x60;00f4b02153ee75f3c9dc4fc128ab0419ab&#x60;. Each event needs &#x60;clickIds.ob_click_id&#x60;. &#x60;eventName&#x60; is sent as is and must equal the name of an Event-Based Conversion in Amplify (case-sensitive). Outbrain has no test mode, so an event with &#x60;testCode&#x60; is not sent (code &#x60;TEST_MODE_UNSUPPORTED&#x60;). - Criteo: the connection&#39;s numeric Criteo partner ID, e.g. &#x60;12345&#x60;. Each event needs an &#x60;email&#x60; (sent SHA-256 hashed), &#x60;ipAddress&#x60; and &#x60;sourceUrl&#x60;. Criteo has no test mode, so an event with &#x60;testCode&#x60; is not sent (code &#x60;TEST_MODE_UNSUPPORTED&#x60;). - Criteo events: &#x60;Purchase&#x60; is &#x60;trackTransaction&#x60;, &#x60;AddToCart&#x60; &#x60;addToCart&#x60;, &#x60;InitiateCheckout&#x60; &#x60;beginCheckout&#x60;, &#x60;AddPaymentInfo&#x60; &#x60;addPaymentInfo&#x60;, &#x60;ViewContent&#x60; &#x60;viewItem&#x60;, &#x60;PageView&#x60; &#x60;viewPage&#x60;; any other name is refused. &#x60;Purchase&#x60;, &#x60;AddToCart&#x60; and &#x60;InitiateCheckout&#x60; need &#x60;items&#x60; with &#x60;id&#x60; and &#x60;price&#x60;. - Spotify Ads: the connection&#39;s Spotify connection ID, a UUID. Each event needs &#x60;ipAddress&#x60;, an &#x60;email&#x60; or a &#x60;phone&#x60; (sent SHA-256 hashed). Events older than 30 days are refused. - Spotify Ads dedup and tests: &#x60;eventId&#x60; is Spotify&#39;s &#x60;event_id&#x60;, so a server event and the same Spotify Pixel event count once. Spotify has no test mode, so an event with &#x60;testCode&#x60; is not sent (code &#x60;TEST_MODE_UNSUPPORTED&#x60;). - Spotify Ads events: &#x60;PageView&#x60; is &#x60;VIEW&#x60;, &#x60;ViewContent&#x60; &#x60;PRODUCT&#x60;, &#x60;AddToCart&#x60; &#x60;ADD_TO_CART&#x60;, &#x60;InitiateCheckout&#x60; &#x60;CHECK_OUT&#x60;, &#x60;Purchase&#x60; &#x60;PURCHASE&#x60;, &#x60;Lead&#x60; &#x60;LEAD&#x60;, &#x60;CompleteRegistration&#x60; &#x60;SIGN_UP&#x60;; Spotify&#39;s own names (&#x60;CUSTOM_EVENT_1&#x60; to &#x60;CUSTOM_EVENT_5&#x60;) pass through; any other name is refused. &#x60;Purchase&#x60; needs &#x60;value&#x60; other than 0 and &#x60;currency&#x60;. - Klaviyo: the connection&#39;s Klaviyo account id. Each event needs an unhashed &#x60;email&#x60;, a &#x60;phone&#x60; with its country code, or an &#x60;externalId&#x60;; &#x60;eventId&#x60; is the &#x60;unique_id&#x60;. Klaviyo has no test mode, so an event with &#x60;testCode&#x60; is not sent (code &#x60;TEST_MODE_UNSUPPORTED&#x60;). - Klaviyo metrics: &#x60;Purchase&#x60; is &#x60;Placed Order&#x60;, &#x60;InitiateCheckout&#x60; &#x60;Started Checkout&#x60;, &#x60;ViewContent&#x60; &#x60;Viewed Product&#x60;, &#x60;AddToCart&#x60; &#x60;Added to Cart&#x60;; any other name is a metric of that name. - Attentive: the connection&#39;s Attentive company id. &#x60;Purchase&#x60;, &#x60;AddToCart&#x60; and &#x60;ViewContent&#x60; with priced &#x60;items&#x60; go to the eCommerce endpoints; every other event goes out as a custom event named &#x60;eventName&#x60;. Each event needs an unhashed &#x60;email&#x60;, a &#x60;phone&#x60; with its country code, or an &#x60;externalId&#x60;. A &#x60;testCode&#x60; is refused. - Impact: &#x60;&lt;program id&gt;:&lt;event type id&gt;&#x60;, e.g. &#x60;12345:67890&#x60;. Each event needs &#x60;clickIds.irclickid&#x60;, an &#x60;externalId&#x60; (sent as &#x60;CustomerId&#x60;) or &#x60;platformData.promo_code&#x60;; the email is sent SHA-256 hashed. Priced &#x60;items&#x60; are sent as item lines, otherwise &#x60;value&#x60; as the order subtotal. A &#x60;testCode&#x60; is refused: credit a test partner instead. - Awin: the connection&#39;s advertiser id. Each event needs &#x60;clickIds.awc&#x60; (or &#x60;platformData.voucher&#x60;), &#x60;value&#x60; and &#x60;currency&#x60;; &#x60;value&#x60; is the order amount on the &#x60;DEFAULT&#x60; commission group (&#x60;platformData.commission_group&#x60; overrides it). With &#x60;testCode&#x60;, orders are sent with &#x60;isTest&#x60; and not tracked. - Attentive and Impact have no test mode, so an event with &#x60;testCode&#x60; is not sent (code &#x60;TEST_MODE_UNSUPPORTED&#x60;). - Impact and Awin refuse browsing and funnel steps (&#x60;ViewContent&#x60;, &#x60;AddToCart&#x60;, &#x60;InitiateCheckout&#x60; and the like): they pay a partner for every conversion they get. - Campaign Manager 360: &#x60;&lt;floodlightConfigurationId&gt;:&lt;floodlightActivityId&gt;&#x60;, e.g. &#x60;1234567:7654321&#x60;. Each event needs &#x60;clickIds.gclid&#x60; or &#x60;clickIds.dclid&#x60; (a hashed email or phone only enhances it); &#x60;eventId&#x60; is the transaction id Google dedups on. With &#x60;testCode&#x60;, events are only validated (&#x60;validateOnly&#x60;) and not recorded. - The Trade Desk: the connection&#39;s tracking tag id, e.g. &#x60;abc1234&#x60;. Each event needs &#x60;clickIds.tdid&#x60;, &#x60;clickIds.uid2&#x60; or &#x60;clickIds.uid2Token&#x60;; &#x60;eventId&#x60; is sent as &#x60;order_id&#x60;. TTD has no test mode, so an event with &#x60;testCode&#x60; is not sent (code &#x60;TEST_MODE_UNSUPPORTED&#x60;). - Amazon Ads: &#x60;&lt;region&gt;:&lt;profileId&gt;:&lt;accountId&gt;:&lt;country&gt;&#x60;, e.g. &#x60;EU:42:ENTITY1ABC:DE&#x60;. Each event needs an &#x60;email&#x60; or a &#x60;phone&#x60; (sent hashed); &#x60;eventId&#x60; is Amazon&#39;s dedup key; standard event names keep their name and custom ones are sent as &#x60;Custom&#x60; (Amazon caps conversion definitions at 100). No test mode: an event with &#x60;testCode&#x60; is not sent. - HubSpot: the connection&#39;s portal id (hub id). Each event needs an unhashed &#x60;email&#x60;; a new contact also takes &#x60;firstName&#x60;, &#x60;lastName&#x60; and &#x60;phone&#x60;, an existing one is left as it is. - Salesforce: the connection&#39;s org id. Each event needs an unhashed &#x60;email&#x60;, searched among Contacts and unconverted Leads; a new person is created the way the connection creates people (a Lead by default). - HubSpot and Salesforce never get back events whose source they are, and have no test mode: an event with &#x60;testCode&#x60; is not sent. - Mailchimp: an audience id (&#x60;GET /v1/ads/conversions/destinations&#x60; lists the key&#39;s audiences). Each event needs an unhashed &#x60;email&#x60;. No test mode: an event with &#x60;testCode&#x60; is not sent. - Custom endpoint: the connection&#39;s endpoint id (&#x60;ep_...&#x60;). Any event is sent, with or without identifiers. With &#x60;testCode&#x60;, the batch is sent with &#x60;test: true&#x60; and &#x60;testCode&#x60; in its envelope. - Mailchimp event names keep letters, digits, &#x60;-&#x60; and &#x60;_&#x60; (anything else becomes &#x60;_&#x60;), cut to 30 characters, with &#x60;value&#x60;, &#x60;currency&#x60;, &#x60;source&#x60; and &#x60;event_id&#x60; as properties.  Callers can list valid destinations via &#x60;GET /v1/ads/conversions/destinations&#x60;.  ### Pinterest notes  - Each event needs an &#x60;email&#x60;, or &#x60;ipAddress&#x60; plus &#x60;userAgent&#x60;. Others are listed in &#x60;failures&#x60; with code &#x60;INVALID_EVENT&#x60; and the rest are still sent. - &#x60;clickIds.epik&#x60; (the &#x60;_epik&#x60; cookie) is sent as &#x60;click_id&#x60;. - &#x60;actionSource&#x60; &#x60;web&#x60; stays &#x60;web&#x60;, offline sources become &#x60;offline&#x60;, and app events need &#x60;platformData.action_source&#x60; &#x60;app_android&#x60; or &#x60;app_ios&#x60;. - Pinterest answers per event, so one bad event does not fail its chunk (failures carry code &#x60;PINTEREST_EVENT_FAILED&#x60;). - &#x60;consent.adUserData: DENIED&#x60; sets &#x60;opt_out&#x60;. - The connected user needs a Business Access role on the ad account (403 otherwise).  ### Reddit notes  - Each event needs a match key: &#x60;clickIds.rdt_cid&#x60;, &#x60;clickIds.rdt_uuid&#x60;, &#x60;email&#x60;, &#x60;phone&#x60;, &#x60;externalId&#x60;, or &#x60;ipAddress&#x60; plus &#x60;userAgent&#x60;. - Reddit accepts events up to 7 days old. &#x60;eventTime&#x60; is unix SECONDS (a value more than an hour in the future is refused as milliseconds). - Events failing these checks are listed in &#x60;failures&#x60; with code &#x60;INVALID_EVENT&#x60; and the rest are still sent. - Email (lowercased, dots and &#x60;+tags&#x60; stripped from the local part), phone (E.164 with the leading &#x60;+&#x60;) and &#x60;externalId&#x60; are SHA-256 hashed. IP and user agent go plaintext. - &#x60;consent.adUserData: DENIED&#x60; sends no user fields. - &#x60;actionSource&#x60; maps to WEBSITE (&#x60;web&#x60;), APP (&#x60;app&#x60;) or OTHER, overridable with &#x60;platformData.action_source&#x60;. &#x60;platformData.order_id&#x60; is forwarded. - &#x60;testCode&#x60; is sent as Reddit&#39;s &#x60;test_id&#x60;.  Reddit errors:  - 403 &#x60;reconnect_required&#x60;: the connection was authorized without the &#x60;adsconversions&#x60; permission (reconnect via GET /v1/connect/redditads/ads). - 403 &#x60;insufficient_permissions&#x60;: the Reddit user has no role on the ad account that owns the pixel. - &#x60;REDDIT_REJECTED&#x60;: Reddit throttling and other rejections, reported per chunk in &#x60;failures&#x60;.  ### TikTok notes  Two kinds of destination. A TikTok pixel (&#x60;destinationId&#x60; &#x60;pixel:&lt;pixelCode&gt;&#x60;, as listed by the destinations endpoint) takes website events through the Events API and honours &#x60;testCode&#x60;. An offline event set (its numeric id) takes in-store, CRM and call-center conversions; each of those events must carry an email or phone.  The connected TikTok ads account must have granted the Offline Events permission; older grants must reconnect.  ### OpenAI Ads notes  Requires a tracking tag (pixel) to already exist on the account. Returns 422 with code &#x60;TRACKING_TAG_REQUIRED&#x60; if &#x60;POST /v1/accounts/{accountId}/tracking-tags&#x60; hasn&#39;t been called yet.  ### Hashing  All PII (email, phone, names, external IDs) is hashed with SHA-256 server-side per each platform&#39;s normalization spec, including Google&#39;s Gmail-specific dot/plus-suffix stripping. Send plaintext.  LinkedIn &#x60;externalIds&#x60; are passed through as plaintext per LinkedIn&#39;s spec; only emails and phones are hashed.  For LinkedIn, the connected account must have been authorized after the Conversions API rollout (the OAuth grant must include &#x60;rw_conversions&#x60;). Older accounts must reconnect.  ### Batching  Batching is handled automatically. Per-platform caps:  - Meta: 1000 events per request; rejects the entire batch if any event is malformed. - Google: 2000. - LinkedIn: 5000, all-or-nothing per chunk. - OpenAI Ads: 1000 per request. Larger submissions are split into 1000-event chunks, each all-or-nothing (a malformed event fails every event in that chunk, not the whole request). - Reddit: works the same way as OpenAI Ads, in chunks of 1000. - TikTok: 1000. Microsoft: its offline conversion cap per request. X: 500. Other destinations are sent in their platform&#39;s own batch size or one event at a time. - An event a platform would refuse (too old, no usable identifier) is listed in &#x60;failures&#x60; and the rest of its chunk is still sent, except on Google Ads and OpenAI Ads.  ### Limits  - The request body is limited to 4 MB (413 &#x60;payload_too_large&#x60;), one event to 32 KB of JSON, 16 levels of nesting and 8,192 characters in any text field; &#x60;eventName&#x60; and &#x60;eventId&#x60; to 256 characters (400 with the event&#39;s index in &#x60;param&#x60;). - A 503 means Zernio could not take the events right now: send the same request again after &#x60;Retry-After&#x60;. Destinations skip an event id they already took, so a retry does not double count.  ### Dedup  Pass a stable &#x60;eventId&#x60; on every event:  - Meta and LinkedIn use it to dedupe against browser-side pixel/Insight Tag events. - Google maps it to &#x60;transactionId&#x60;. - Reddit receives it as &#x60;conversion_id&#x60;, its dedup key against Reddit Pixel events.  ### &#x60;eventName&#x60; per platform  - Meta: free-form. Standard names (Purchase, Lead, ...) match Meta&#39;s built-in events; custom strings are accepted. - Google: ignored. The conversion action&#39;s category determines the event type. Send the standard name closest to your action for documentation, but the platform will not branch on it. - LinkedIn: ignored. The conversion rule&#39;s &#x60;type&#x60; (LEAD, PURCHASE, etc.) is locked to the destination at rule-creation time. Send the standard name for documentation; LinkedIn does not branch on it. - OpenAI Ads: a fixed subset of standard names maps 1:1 onto OpenAI&#39;s own event-type enum: Purchase, Lead, AddToCart, ViewContent, InitiateCheckout, CompleteRegistration, Subscribe, StartTrial, Schedule. Any other standard name or custom string is sent as &#x60;type: custom&#x60; with the name preserved. - Pinterest: standard names map onto Pinterest&#39;s (see below). Any other string is sent as is, so it matches an advertiser defined event of that name.  Pinterest name mapping:  - Purchase &#x3D; &#x60;checkout&#x60; - AddToCart &#x3D; &#x60;add_to_cart&#x60; - InitiateCheckout &#x3D; &#x60;initiate_checkout&#x60; - AddPaymentInfo &#x3D; &#x60;add_payment_info&#x60; - Lead &#x3D; &#x60;lead&#x60; - CompleteRegistration &#x3D; &#x60;signup&#x60; - Subscribe &#x3D; &#x60;subscribe&#x60; - ViewContent &#x3D; &#x60;view_content&#x60; - Search &#x3D; &#x60;search&#x60; - PageView &#x3D; &#x60;page_visit&#x60; 
+Legacy: use [&#x60;POST /v1/events&#x60;](/conversions/send-events) instead. It sends each event once to every saved destination, retries failures, stores the event and reports what each platform answered. This endpoint keeps working and is not being removed.  Sends conversion events, such as purchases or leads, from your server to one ad platform destination so it can attribute and optimize ads.  Relays one or more events to the target ad platform&#39;s native Conversions API. The platform is inferred from the provided &#x60;accountId&#x60;.  Ads access is included on usage-based plans; legacy plans need the Ads add-on.  ### Supported platforms  - Meta (&#x60;metaads&#x60;) via Graph API - Google Ads (&#x60;googleads&#x60;) via Data Manager API &#x60;ingestEvents&#x60; - LinkedIn (&#x60;linkedinads&#x60;) via &#x60;/rest/conversionEvents&#x60; - TikTok (&#x60;tiktokads&#x60;) via the Offline Events API &#x60;/offline/batch/&#x60; (OFFLINE conversions only) - OpenAI Ads (&#x60;openaiads&#x60;) via its Conversions API (a separate host, &#x60;bzr.openai.com&#x60;) - Pinterest (&#x60;pinterestads&#x60;) via &#x60;POST /v5/ad_accounts/{id}/events&#x60; - Reddit (&#x60;redditads&#x60;) via the Reddit Conversions API (&#x60;POST /api/v3/pixels/{pixelId}/conversion_events&#x60;) - Microsoft Advertising (&#x60;microsoftads&#x60;) via offline conversion uploads (&#x60;ApplyOfflineConversions&#x60;) or the UET Conversions API (&#x60;POST https://capi.uet.microsoft.com/v1/{tagId}/events&#x60;) - X Ads (&#x60;xads&#x60;) via the X Conversion API (&#x60;POST /12/measurement/conversions/{pixelId}&#x60;) - Snapchat (&#x60;snapchatads&#x60;) via the Snapchat Conversions API (&#x60;POST https://tr.snapchat.com/v3/{pixelId}/events&#x60;) - Taboola (&#x60;taboolaads&#x60;) via its S2S postback (&#x60;GET https://trc.taboola.com/actions-handler/log/3/s2s-action&#x60;), one request per event - Outbrain (&#x60;outbrainads&#x60;) via its S2S pixel (&#x60;GET https://tr.outbrain.com/unifiedPixel&#x60;), one request per event - Criteo (&#x60;criteoads&#x60;) via its S2S website events endpoint (&#x60;POST https://widget.criteo.com/m/event&#x60;), one request per event - Spotify Ads (&#x60;spotifyads&#x60;) via the Spotify Conversions API (&#x60;POST https://capi.spotify.com/capi-direct/events/&#x60;), one request per event - Quora Ads (&#x60;quoraads&#x60;) via the Quora Conversion API (&#x60;POST https://api.quora.com/ads/v0/conversion&#x60;), one request per event - Nextdoor Ads (&#x60;nextdoorads&#x60;) via the Nextdoor Conversions API (&#x60;POST https://ads.nextdoor.com/v2/api/conversions/track&#x60;), one request per event - AdRoll (&#x60;adrollads&#x60;) via the AdRoll Conversions and Events API (&#x60;POST https://srv.adroll.com/api&#x60;), one request per event - Klaviyo (&#x60;klaviyo&#x60;) via the Events API (&#x60;POST https://a.klaviyo.com/api/events&#x60;) - Attentive (&#x60;attentive&#x60;) via the eCommerce and Custom Events APIs - Impact (&#x60;impact&#x60;) via the Conversions API (&#x60;POST /Advertisers/{AccountSID}/Conversions&#x60;) - Awin (&#x60;awin&#x60;) via the Conversion API (&#x60;POST /s2s/advertiser/{advertiserId}/orders&#x60;) - Campaign Manager 360 (&#x60;campaignmanager360&#x60;) via the Data Manager API &#x60;ingestEvents&#x60;, to a Floodlight activity - The Trade Desk (&#x60;tradedeskads&#x60;) via the Real-Time Conversions API (&#x60;POST https://insight.adsrvr.org/track/realtimeconversion&#x60;) - Amazon Ads (&#x60;amazonads&#x60;) via the Amazon Ads Conversions API (&#x60;POST /adsApi/v1/create/events&#x60;) - HubSpot (&#x60;hubspot&#x60;): the contact is found by email (created when new) and the conversion is logged as a note on it - Salesforce (&#x60;salesforce&#x60;): the Lead or Contact is found by email (a Lead is created when new) and the conversion is logged as a completed Task on it - Mailchimp (&#x60;mailchimp&#x60;): the email is added to the audience as a transactional contact (an existing member keeps its status), tagged with the event name, and the conversion is recorded as a contact event - Custom endpoint (&#x60;customendpoint&#x60;): your own https URL gets a signed JSON batch (Standard Webhooks signature) with identifiers SHA-256 hashed, connected with &#x60;POST /v1/connect/custom-endpoint/credentials&#x60;  ### &#x60;destinationId&#x60; per platform  - Meta: pixel (dataset) ID, e.g. &#x60;123456789012345&#x60; - Google: conversion action resource name, e.g. &#x60;customers/1234567890/conversionActions/987654321&#x60; - LinkedIn: conversion rule ID or URN, e.g. &#x60;104012&#x60; or &#x60;urn:lla:llaPartnerConversion:104012&#x60; - TikTok: Offline Event Set ID, e.g. &#x60;7057103914977558530&#x60;. An Offline Event Set has no test mode, so an event with &#x60;testCode&#x60; is not sent (code &#x60;TEST_MODE_UNSUPPORTED&#x60;). - OpenAI Ads: pixel wire id (numeric &#x60;pixel_id&#x60;, distinct from the internal pixel id), as returned by &#x60;GET /v1/ads/conversions/destinations&#x60; - Pinterest: numeric ad account id, e.g. &#x60;549755885175&#x60; (Pinterest attributes to the ad account, not to a tag) - Reddit: pixel id, e.g. &#x60;a2_abc123&#x60;, as returned by &#x60;GET /v1/ads/conversions/destinations&#x60; (any other shape returns 400) - Microsoft Advertising offline conversion goal, e.g. &#x60;accounts/123456789/conversionGoals/987654&#x60;. Each event needs &#x60;clickIds.msclkid&#x60;, an &#x60;email&#x60; or a &#x60;phone&#x60;; the goal decides the event type. - Microsoft Advertising UET tag, e.g. &#x60;accounts/123456789/uetTags/26012345&#x60;. Each event needs &#x60;clickIds.msclkid&#x60;, an &#x60;email&#x60; or a &#x60;phone&#x60;. &#x60;eventName&#x60; is the event action its goals match (a &#x60;PageView&#x60; with &#x60;sourceUrl&#x60; is a page load) and &#x60;eventId&#x60; dedups with the browser tag. - Microsoft has no test mode: with &#x60;testCode&#x60;, UET events are sent with ad storage denied, which Microsoft excludes from conversion attribution and retargeting. - X Ads: X Pixel event id, e.g. &#x60;tw-rbhhj-rcfms&#x60;. Each event needs &#x60;clickIds.twclid&#x60;, an &#x60;email&#x60;, a &#x60;phone&#x60;, or &#x60;ipAddress&#x60; plus &#x60;userAgent&#x60;; the event decides the type and &#x60;eventId&#x60; is sent as &#x60;conversion_id&#x60;. - Snapchat: the connection&#39;s Snap Pixel ID, e.g. &#x60;1a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d&#x60;. Each event needs an &#x60;email&#x60;, a &#x60;phone&#x60;, or &#x60;ipAddress&#x60; plus &#x60;userAgent&#x60;; website events also need &#x60;sourceUrl&#x60;. With &#x60;testCode&#x60;, events go to Snap&#39;s validate endpoint and are not recorded. - Taboola: the connection&#39;s numeric Taboola Account ID, e.g. &#x60;1234567&#x60;. Each event needs &#x60;clickIds.tblci&#x60;. &#x60;eventName&#x60; is sent as is and must equal the Event Name of a conversion rule in Realize (case-sensitive). Taboola has no test mode, so an event with &#x60;testCode&#x60; is not sent (code &#x60;TEST_MODE_UNSUPPORTED&#x60;). - Outbrain: the connection&#39;s Outbrain marketer id, e.g. &#x60;00f4b02153ee75f3c9dc4fc128ab0419ab&#x60;. Each event needs &#x60;clickIds.ob_click_id&#x60;. &#x60;eventName&#x60; is sent as is and must equal the name of an Event-Based Conversion in Amplify (case-sensitive). Outbrain has no test mode, so an event with &#x60;testCode&#x60; is not sent (code &#x60;TEST_MODE_UNSUPPORTED&#x60;). - Criteo: the connection&#39;s numeric Criteo partner ID, e.g. &#x60;12345&#x60;. Each event needs an &#x60;email&#x60; (sent SHA-256 hashed), &#x60;ipAddress&#x60; and &#x60;sourceUrl&#x60;. Criteo has no test mode, so an event with &#x60;testCode&#x60; is not sent (code &#x60;TEST_MODE_UNSUPPORTED&#x60;). - Criteo events: &#x60;Purchase&#x60; is &#x60;trackTransaction&#x60;, &#x60;AddToCart&#x60; &#x60;addToCart&#x60;, &#x60;InitiateCheckout&#x60; &#x60;beginCheckout&#x60;, &#x60;AddPaymentInfo&#x60; &#x60;addPaymentInfo&#x60;, &#x60;ViewContent&#x60; &#x60;viewItem&#x60;, &#x60;PageView&#x60; &#x60;viewPage&#x60;; any other name is refused. &#x60;Purchase&#x60;, &#x60;AddToCart&#x60; and &#x60;InitiateCheckout&#x60; need &#x60;items&#x60; with &#x60;id&#x60; and &#x60;price&#x60;. - Spotify Ads: the connection&#39;s Spotify connection ID, a UUID. Each event needs &#x60;ipAddress&#x60;, an &#x60;email&#x60; or a &#x60;phone&#x60; (sent SHA-256 hashed). Events older than 30 days are refused. - Spotify Ads dedup and tests: &#x60;eventId&#x60; is Spotify&#39;s &#x60;event_id&#x60;, so a server event and the same Spotify Pixel event count once. Spotify has no test mode, so an event with &#x60;testCode&#x60; is not sent (code &#x60;TEST_MODE_UNSUPPORTED&#x60;). - Spotify Ads events: &#x60;PageView&#x60; is &#x60;VIEW&#x60;, &#x60;ViewContent&#x60; &#x60;PRODUCT&#x60;, &#x60;AddToCart&#x60; &#x60;ADD_TO_CART&#x60;, &#x60;InitiateCheckout&#x60; &#x60;CHECK_OUT&#x60;, &#x60;Purchase&#x60; &#x60;PURCHASE&#x60;, &#x60;Lead&#x60; &#x60;LEAD&#x60;, &#x60;CompleteRegistration&#x60; &#x60;SIGN_UP&#x60;; Spotify&#39;s own names (&#x60;CUSTOM_EVENT_1&#x60; to &#x60;CUSTOM_EVENT_5&#x60;) pass through; any other name is refused. &#x60;Purchase&#x60; needs &#x60;value&#x60; other than 0 and &#x60;currency&#x60;. - Quora Ads: the connection&#39;s numeric Quora Ads Account ID, e.g. &#x60;1234567890&#x60;. Each event needs &#x60;clickIds.qclid&#x60;, the Quora click id. The email, phone and IP address are sent unhashed, as Quora takes them; &#x60;value&#x60; goes in the account&#39;s currency, with no currency. - Quora Ads dedup and tests: &#x60;eventId&#x60; is Quora&#39;s &#x60;event_id&#x60;, so a server event and the same Quora pixel event count once. Quora has no test mode, so an event with &#x60;testCode&#x60; is not sent (code &#x60;TEST_MODE_UNSUPPORTED&#x60;). - Quora Ads events: &#x60;Lead&#x60; is &#x60;GenerateLead&#x60;; &#x60;Purchase&#x60;, &#x60;CompleteRegistration&#x60;, &#x60;ViewContent&#x60;, &#x60;Search&#x60;, &#x60;AddToCart&#x60;, &#x60;AddToWishlist&#x60;, &#x60;InitiateCheckout&#x60; and &#x60;AddPaymentInfo&#x60; keep their names; Quora&#39;s own &#x60;Generic&#x60; and &#x60;AppInstall&#x60; pass through; any other name is refused. - Nextdoor Ads: the connection&#39;s Nextdoor pixel ID. Each event needs &#x60;clickIds.ndclid&#x60; (the Nextdoor click id), an &#x60;email&#x60; or a US &#x60;phone&#x60;. - Nextdoor Ads matching: the email, phone, name, birth date and address are sent SHA-256 hashed; the click id, IP address and user agent as they are. A website event without &#x60;sourceUrl&#x60; and &#x60;userAgent&#x60; goes as &#x60;other&#x60;. - Nextdoor Ads dedup and tests: &#x60;eventId&#x60; is Nextdoor&#39;s &#x60;event_id&#x60; and the pixel ID its &#x60;data_source_id&#x60;, so a server event and the same Nextdoor pixel event count once. An event with &#x60;testCode&#x60; is sent as a Nextdoor test event (&#x60;test_event&#x60;). - Nextdoor Ads events: &#x60;Purchase&#x60; is &#x60;purchase&#x60;, &#x60;Lead&#x60; &#x60;lead&#x60;, &#x60;CompleteRegistration&#x60; &#x60;sign_up&#x60;, &#x60;AddToCart&#x60; &#x60;add_to_cart&#x60;, &#x60;InitiateCheckout&#x60; &#x60;initiate_checkout&#x60;, &#x60;PageView&#x60; &#x60;page_view&#x60;, &#x60;Search&#x60; &#x60;search&#x60;, &#x60;ViewContent&#x60; &#x60;view_content&#x60;, &#x60;AddToWishlist&#x60; &#x60;add_to_wishlist&#x60;, &#x60;Subscribe&#x60; &#x60;subscribe&#x60;; Nextdoor&#39;s own names (&#x60;custom_conversion_1&#x60; to &#x60;custom_conversion_10&#x60;) pass through; any other name is refused. &#x60;Purchase&#x60; needs &#x60;value&#x60; and &#x60;currency&#x60;. - AdRoll: the connection&#39;s Advertisable EID, e.g. &#x60;JNMPRDBQL5CVBAIXDLO6JA&#x60;. Each event needs &#x60;clickIds.adct&#x60; (the AdRoll click id) or &#x60;clickIds.adroll_fpc&#x60; (the &#x60;__adroll_fpc&#x60; cookie), &#x60;ipAddress&#x60; and &#x60;sourceUrl&#x60;; the email is sent SHA-256 hashed. AdRoll has no dedup: send each event once, from the server or the AdRoll Pixel. - AdRoll events: &#x60;PageView&#x60; is &#x60;pageView&#x60;, &#x60;Search&#x60; &#x60;productSearch&#x60;, &#x60;AddToCart&#x60; &#x60;addToCart&#x60; (needs &#x60;items&#x60; with &#x60;id&#x60;), &#x60;Purchase&#x60; &#x60;purchase&#x60;; AdRoll&#39;s own names (&#x60;homeView&#x60;, &#x60;formFill&#x60;, &#x60;signupTrial&#x60; and the rest) pass through; any other name is refused. With &#x60;testCode&#x60;, events are sent as a dry run, validated and not recorded. - Klaviyo: the connection&#39;s Klaviyo account id. Each event needs an unhashed &#x60;email&#x60;, a &#x60;phone&#x60; with its country code, or an &#x60;externalId&#x60;; &#x60;eventId&#x60; is the &#x60;unique_id&#x60;. Klaviyo has no test mode, so an event with &#x60;testCode&#x60; is not sent (code &#x60;TEST_MODE_UNSUPPORTED&#x60;). - Klaviyo metrics: &#x60;Purchase&#x60; is &#x60;Placed Order&#x60;, &#x60;InitiateCheckout&#x60; &#x60;Started Checkout&#x60;, &#x60;ViewContent&#x60; &#x60;Viewed Product&#x60;, &#x60;AddToCart&#x60; &#x60;Added to Cart&#x60;; any other name is a metric of that name. - Attentive: the connection&#39;s Attentive company id. &#x60;Purchase&#x60;, &#x60;AddToCart&#x60; and &#x60;ViewContent&#x60; with priced &#x60;items&#x60; go to the eCommerce endpoints; every other event goes out as a custom event named &#x60;eventName&#x60;. Each event needs an unhashed &#x60;email&#x60;, a &#x60;phone&#x60; with its country code, or an &#x60;externalId&#x60;. A &#x60;testCode&#x60; is refused. - Impact: &#x60;&lt;program id&gt;:&lt;event type id&gt;&#x60;, e.g. &#x60;12345:67890&#x60;. Each event needs &#x60;clickIds.irclickid&#x60;, an &#x60;externalId&#x60; (sent as &#x60;CustomerId&#x60;) or &#x60;platformData.promo_code&#x60;; the email is sent SHA-256 hashed. Priced &#x60;items&#x60; are sent as item lines, otherwise &#x60;value&#x60; as the order subtotal. A &#x60;testCode&#x60; is refused: credit a test partner instead. - Awin: the connection&#39;s advertiser id. Each event needs &#x60;clickIds.awc&#x60; (or &#x60;platformData.voucher&#x60;), &#x60;value&#x60; and &#x60;currency&#x60;; &#x60;value&#x60; is the order amount on the &#x60;DEFAULT&#x60; commission group (&#x60;platformData.commission_group&#x60; overrides it). With &#x60;testCode&#x60;, orders are sent with &#x60;isTest&#x60; and not tracked. - Attentive and Impact have no test mode, so an event with &#x60;testCode&#x60; is not sent (code &#x60;TEST_MODE_UNSUPPORTED&#x60;). - Impact and Awin refuse browsing and funnel steps (&#x60;ViewContent&#x60;, &#x60;AddToCart&#x60;, &#x60;InitiateCheckout&#x60; and the like): they pay a partner for every conversion they get. - Campaign Manager 360: &#x60;&lt;floodlightConfigurationId&gt;:&lt;floodlightActivityId&gt;&#x60;, e.g. &#x60;1234567:7654321&#x60;. Each event needs &#x60;clickIds.gclid&#x60; or &#x60;clickIds.dclid&#x60; (a hashed email or phone only enhances it); &#x60;eventId&#x60; is the transaction id Google dedups on. With &#x60;testCode&#x60;, events are only validated (&#x60;validateOnly&#x60;) and not recorded. - The Trade Desk: the connection&#39;s tracking tag id, e.g. &#x60;abc1234&#x60;. Each event needs &#x60;clickIds.tdid&#x60;, &#x60;clickIds.uid2&#x60; or &#x60;clickIds.uid2Token&#x60;; &#x60;eventId&#x60; is sent as &#x60;order_id&#x60;. TTD has no test mode, so an event with &#x60;testCode&#x60; is not sent (code &#x60;TEST_MODE_UNSUPPORTED&#x60;). - Amazon Ads: &#x60;&lt;region&gt;:&lt;profileId&gt;:&lt;accountId&gt;:&lt;country&gt;&#x60;, e.g. &#x60;EU:42:ENTITY1ABC:DE&#x60;. Each event needs an &#x60;email&#x60; or a &#x60;phone&#x60; (sent hashed); &#x60;eventId&#x60; is Amazon&#39;s dedup key; standard event names keep their name and custom ones are sent as &#x60;Custom&#x60; (Amazon caps conversion definitions at 100). No test mode: an event with &#x60;testCode&#x60; is not sent. - HubSpot: the connection&#39;s portal id (hub id). Each event needs an unhashed &#x60;email&#x60;; a new contact also takes &#x60;firstName&#x60;, &#x60;lastName&#x60; and &#x60;phone&#x60;, an existing one is left as it is. - Salesforce: the connection&#39;s org id. Each event needs an unhashed &#x60;email&#x60;, searched among Contacts and unconverted Leads; a new person is created the way the connection creates people (a Lead by default). - HubSpot and Salesforce never get back events whose source they are, and have no test mode: an event with &#x60;testCode&#x60; is not sent. - Mailchimp: an audience id (&#x60;GET /v1/ads/conversions/destinations&#x60; lists the key&#39;s audiences). Each event needs an unhashed &#x60;email&#x60;. No test mode: an event with &#x60;testCode&#x60; is not sent. - Custom endpoint: the connection&#39;s endpoint id (&#x60;ep_...&#x60;). Any event is sent, with or without identifiers. With &#x60;testCode&#x60;, the batch is sent with &#x60;test: true&#x60; and &#x60;testCode&#x60; in its envelope. - Mailchimp event names keep letters, digits, &#x60;-&#x60; and &#x60;_&#x60; (anything else becomes &#x60;_&#x60;), cut to 30 characters, with &#x60;value&#x60;, &#x60;currency&#x60;, &#x60;source&#x60; and &#x60;event_id&#x60; as properties.  Callers can list valid destinations via &#x60;GET /v1/ads/conversions/destinations&#x60;.  ### Pinterest notes  - Each event needs an &#x60;email&#x60;, or &#x60;ipAddress&#x60; plus &#x60;userAgent&#x60;. Others are listed in &#x60;failures&#x60; with code &#x60;INVALID_EVENT&#x60; and the rest are still sent. - &#x60;clickIds.epik&#x60; (the &#x60;_epik&#x60; cookie) is sent as &#x60;click_id&#x60;. - &#x60;actionSource&#x60; &#x60;web&#x60; stays &#x60;web&#x60;, offline sources become &#x60;offline&#x60;, and app events need &#x60;platformData.action_source&#x60; &#x60;app_android&#x60; or &#x60;app_ios&#x60;. - Pinterest answers per event, so one bad event does not fail its chunk (failures carry code &#x60;PINTEREST_EVENT_FAILED&#x60;). - &#x60;consent.adUserData: DENIED&#x60; sets &#x60;opt_out&#x60;. - The connected user needs a Business Access role on the ad account (403 otherwise).  ### Reddit notes  - Each event needs a match key: &#x60;clickIds.rdt_cid&#x60;, &#x60;clickIds.rdt_uuid&#x60;, &#x60;email&#x60;, &#x60;phone&#x60;, &#x60;externalId&#x60;, or &#x60;ipAddress&#x60; plus &#x60;userAgent&#x60;. - Reddit accepts events up to 7 days old. &#x60;eventTime&#x60; is unix SECONDS (a value more than an hour in the future is refused as milliseconds). - Events failing these checks are listed in &#x60;failures&#x60; with code &#x60;INVALID_EVENT&#x60; and the rest are still sent. - Email (lowercased, dots and &#x60;+tags&#x60; stripped from the local part), phone (E.164 with the leading &#x60;+&#x60;) and &#x60;externalId&#x60; are SHA-256 hashed. IP and user agent go plaintext. - &#x60;consent.adUserData: DENIED&#x60; sends no user fields. - &#x60;actionSource&#x60; maps to WEBSITE (&#x60;web&#x60;), APP (&#x60;app&#x60;) or OTHER, overridable with &#x60;platformData.action_source&#x60;. &#x60;platformData.order_id&#x60; is forwarded. - &#x60;testCode&#x60; is sent as Reddit&#39;s &#x60;test_id&#x60;.  Reddit errors:  - 403 &#x60;reconnect_required&#x60;: the connection was authorized without the &#x60;adsconversions&#x60; permission (reconnect via GET /v1/connect/redditads/ads). - 403 &#x60;insufficient_permissions&#x60;: the Reddit user has no role on the ad account that owns the pixel. - &#x60;REDDIT_REJECTED&#x60;: Reddit throttling and other rejections, reported per chunk in &#x60;failures&#x60;.  ### TikTok notes  Two kinds of destination. A TikTok pixel (&#x60;destinationId&#x60; &#x60;pixel:&lt;pixelCode&gt;&#x60;, as listed by the destinations endpoint) takes website events through the Events API and honours &#x60;testCode&#x60;. An offline event set (its numeric id) takes in-store, CRM and call-center conversions; each of those events must carry an email or phone.  The connected TikTok ads account must have granted the Offline Events permission; older grants must reconnect.  ### OpenAI Ads notes  Requires a tracking tag (pixel) to already exist on the account. Returns 422 with code &#x60;TRACKING_TAG_REQUIRED&#x60; if &#x60;POST /v1/accounts/{accountId}/tracking-tags&#x60; hasn&#39;t been called yet.  ### Hashing  All PII (email, phone, names, external IDs) is hashed with SHA-256 server-side per each platform&#39;s normalization spec, including Google&#39;s Gmail-specific dot/plus-suffix stripping. Send plaintext.  LinkedIn &#x60;externalIds&#x60; are passed through as plaintext per LinkedIn&#39;s spec; only emails and phones are hashed.  For LinkedIn, the connected account must have been authorized after the Conversions API rollout (the OAuth grant must include &#x60;rw_conversions&#x60;). Older accounts must reconnect.  ### Batching  Batching is handled automatically. Per-platform caps:  - Meta: 1000 events per request; rejects the entire batch if any event is malformed. - Google: 2000. - LinkedIn: 5000, all-or-nothing per chunk. - OpenAI Ads: 1000 per request. Larger submissions are split into 1000-event chunks, each all-or-nothing (a malformed event fails every event in that chunk, not the whole request). - Reddit: works the same way as OpenAI Ads, in chunks of 1000. - TikTok: 1000. Microsoft: its offline conversion cap per request. X: 500. Other destinations are sent in their platform&#39;s own batch size or one event at a time. - An event a platform would refuse (too old, no usable identifier) is listed in &#x60;failures&#x60; and the rest of its chunk is still sent, except on Google Ads and OpenAI Ads.  ### Limits  - The request body is limited to 4 MB (413 &#x60;payload_too_large&#x60;), one event to 32 KB of JSON, 16 levels of nesting and 8,192 characters in any text field; &#x60;eventName&#x60; and &#x60;eventId&#x60; to 256 characters (400 with the event&#39;s index in &#x60;param&#x60;). - A 503 means Zernio could not take the events right now: send the same request again after &#x60;Retry-After&#x60;. Destinations skip an event id they already took, so a retry does not double count.  ### Dedup  Pass a stable &#x60;eventId&#x60; on every event:  - Meta and LinkedIn use it to dedupe against browser-side pixel/Insight Tag events. - Google maps it to &#x60;transactionId&#x60;. - Reddit receives it as &#x60;conversion_id&#x60;, its dedup key against Reddit Pixel events.  ### &#x60;eventName&#x60; per platform  - Meta: free-form. Standard names (Purchase, Lead, ...) match Meta&#39;s built-in events; custom strings are accepted. - Google: ignored. The conversion action&#39;s category determines the event type. Send the standard name closest to your action for documentation, but the platform will not branch on it. - LinkedIn: ignored. The conversion rule&#39;s &#x60;type&#x60; (LEAD, PURCHASE, etc.) is locked to the destination at rule-creation time. Send the standard name for documentation; LinkedIn does not branch on it. - OpenAI Ads: a fixed subset of standard names maps 1:1 onto OpenAI&#39;s own event-type enum: Purchase, Lead, AddToCart, ViewContent, InitiateCheckout, CompleteRegistration, Subscribe, StartTrial, Schedule. Any other standard name or custom string is sent as &#x60;type: custom&#x60; with the name preserved. - Pinterest: standard names map onto Pinterest&#39;s (see below). Any other string is sent as is, so it matches an advertiser defined event of that name.  Pinterest name mapping:  - Purchase &#x3D; &#x60;checkout&#x60; - AddToCart &#x3D; &#x60;add_to_cart&#x60; - InitiateCheckout &#x3D; &#x60;initiate_checkout&#x60; - AddPaymentInfo &#x3D; &#x60;add_payment_info&#x60; - Lead &#x3D; &#x60;lead&#x60; - CompleteRegistration &#x3D; &#x60;signup&#x60; - Subscribe &#x3D; &#x60;subscribe&#x60; - ViewContent &#x3D; &#x60;view_content&#x60; - Search &#x3D; &#x60;search&#x60; - PageView &#x3D; &#x60;page_visit&#x60; 
 
 ### Example
 
@@ -8421,6 +10138,7 @@ ApiResponse<[**SendConversions200Response**](SendConversions200Response.md)>
 | **422** | The account is not ready to receive conversions.  - OpenAI Ads, code &#x60;TRACKING_TAG_REQUIRED&#x60;: no tracking tag (pixel) exists yet for this account. Create one via &#x60;POST /v1/accounts/{accountId}/tracking-tags&#x60; first. - Google Ads, code &#x60;ads_connection_required&#x60;: no Google Ads customer account is left on this connection after its ad-account selection. Reconnect via GET /v1/connect/googleads/ads with a Google user that can reach the ad account, or select one of its ad accounts. - Google Ads, code &#x60;invalid_resource_state&#x60;: the connection reaches only a Google Ads manager account with no client accounts yet. Create one with POST /v1/ads/accounts or under the manager in Google Ads, then retry.  |  -  |
 | **413** | The request body is over 4 MB. Nothing was taken: split the events into smaller requests. |  -  |
 | **503** | Zernio or the destination platform could not take the events right now, for example LinkedIn&#39;s token-level rate limit (600 requests a minute, 300k a day per token) with nothing left to queue. Send the same request again after &#x60;Retry-After&#x60;; the platform dedupes on &#x60;eventId&#x60;.  |  * Retry-After - Minimum delay in seconds before retrying. <br>  |
+| **429** | The connected account&#39;s upstream platform quota is exhausted. Behavior per platform:  - **Reddit:** rate-limits per connected Reddit user (1000 requests per 10-minute window), shared by every operation on that account. Retry after the window resets; repeated calls while exhausted do not succeed and keep the budget spent. - **Google Ads:** writes and reports run on one developer token shared by every Google Ads account on Zernio. It holds Standard access (no daily operations cap), so this only happens when Google throttles the token or your ad account. - **Google Ads envelope:** &#x60;code: rate_limited&#x60;, &#x60;platform: google&#x60;, &#x60;details.quotaScope: DEVELOPER&#x60; (&#x60;ACCOUNT&#x60; when it is your own ad account&#39;s quota), &#x60;details.resetsAt&#x60; (ISO instant when Google accepts requests again) and &#x60;Retry-After&#x60; counting down to it. Retrying earlier cannot succeed. - **YouTube Analytics:** reads (channel-insights, demographics, daily-views, video-retention) use the \&quot;Queries per day\&quot; quota of the Google Cloud project the account is connected through, shared with other Zernio customers, so a 429 is not your own volume. Resets at midnight Pacific Time. - **YouTube Analytics envelope:** &#x60;code: rate_limited&#x60;, &#x60;platform: google&#x60;, &#x60;details.quotaExhausted: true&#x60;, &#x60;details.quotaScope: DEVELOPER&#x60;, &#x60;details.resetsAt&#x60; and &#x60;Retry-After&#x60; counting down to it. Retrying earlier cannot succeed. - **Meta ads:** every Meta throttle (codes 4, 17, 32, 613 and business-use-case codes 80000-80014) returns 429 &#x60;rate_limited&#x60;, even when Meta answers HTTP 400. &#x60;Retry-After&#x60; comes from Meta&#39;s &#x60;x-business-use-case-usage&#x60; estimate when sent, else Meta&#39;s 60-second minimum (30 seconds for the one-write-per-30-seconds limit on one object). - **Pinterest ads:** limits per user and app, per category (ads_read, ads_write, ads_analytics). &#x60;Retry-After&#x60; comes from Pinterest&#39;s &#x60;x-ratelimit-reset&#x60; when sent, otherwise 60 seconds. - **TikTok ads:** limits per app and per endpoint (per second, minute and day), answering overage with code 40100 or code 40002 &#x60;OVER_QPS_LIMIT&#x60;. Both return 429 &#x60;rate_limited&#x60; with &#x60;platform: tiktok&#x60; and &#x60;Retry-After: 10&#x60;. Space out bulk reads (e.g. one ad at a time per advertiser) instead of retrying at once.  **TikTok Smart+ review read** (&#x60;GET /v1/ads/{adId}/tiktok-smart-plus-review&#x60;) has its own stricter TikTok quota. After an overage, Zernio answers 429 for that advertiser and connection without calling TikTok for about 60 seconds, then 120, up to 240 while TikTok keeps refusing, each with up to 10% random jitter.  A successful call holds nothing back; the next overage pauses about 60 seconds again. &#x60;Retry-After&#x60; is the time left. The advertiser-wide read (&#x60;GET /v1/ads/tiktok-smart-plus-reviews&#x60;) answers 200 with &#x60;retryAfterSeconds&#x60; and &#x60;refreshState&#x60; instead. Keep one request in flight per advertiser there.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers.  |  * Retry-After - Seconds to wait before sending the request again. <br>  |
 
 
 ## sendEvents
@@ -8429,7 +10147,7 @@ ApiResponse<[**SendConversions200Response**](SendConversions200Response.md)>
 
 Send events to every destination
 
-The recommended way to send conversions. Sends conversion events once and forwards them to every ad platform destination saved for the profile (see &#x60;POST /v1/events/destinations&#x60;), or to the &#x60;destinations&#x60; given in the request.  Ads access is included on usage-based plans; legacy plans need the Ads add-on.  ### Forwarding  - Each destination receives the events exactly as &#x60;POST /v1/ads/conversions&#x60; would send them, so the per-platform notes there (hashing, batching, &#x60;eventName&#x60; semantics, dedup on &#x60;eventId&#x60;) apply here too. - A destination saved with &#x60;eventNames&#x60; only receives events with those names. - One destination failing never blocks the others: each one reports its own result.  ### Consent  Send each visitor&#39;s consent on the event (&#x60;events[].consent&#x60;) or for the whole request (&#x60;consent&#x60;), as Google Consent Mode&#39;s four signals. Zernio applies it per destination for visitors in the EEA, the UK and Switzerland, read from &#x60;user.country&#x60; (website events use the visitor&#39;s country):  - A signal left out counts as &#x60;DENIED&#x60;. Zernio has no setting to change this. - Meta, LinkedIn, TikTok, Pinterest, Reddit, X, Snapchat, Microsoft, OpenAI and AppLovin get the event only with &#x60;adUserData: GRANTED&#x60; and neither &#x60;adStorage&#x60; nor &#x60;adPersonalization&#x60; &#x60;DENIED&#x60;. - Google Ads gets every event with &#x60;adUserData&#x60; and &#x60;adPersonalization&#x60; set, a missing one as &#x60;DENIED&#x60;. Google decides what it can use. - Google Analytics gets the event only with &#x60;analyticsStorage: GRANTED&#x60;, with the same ad signals. - An event left out is reported on its destination as &#x60;drops&#x60; (with &#x60;consent_denied&#x60; or &#x60;consent_missing&#x60;), as &#x60;dropped&#x60; on &#x60;GET /v1/events/{eventId}&#x60;, and counted in &#x60;GET /v1/events/overview&#x60;. It is still stored and counted in your results. - Visitors elsewhere, or with no &#x60;user.country&#x60;, are sent as before with the consent they carry.  Zernio applies the consent you send; it does not collect it or give legal advice. Profiles created before this rule started (Nov 2026) keep sending as before until they are switched over.  ### Storage  Zernio also stores each event for the profile&#39;s reporting.  - Email, phone and &#x60;externalId&#x60; are stored only as SHA-256 hashes. - &#x60;sourceUrl&#x60; keeps only its origin, path and attribution parameters (&#x60;utm_*&#x60;, &#x60;zrn&#x60;, &#x60;zcid&#x60;, &#x60;gclid&#x60;, &#x60;gbraid&#x60;, &#x60;wbraid&#x60;, &#x60;fbclid&#x60;, &#x60;ttclid&#x60;, &#x60;twclid&#x60;, &#x60;msclkid&#x60;, &#x60;li_fat_id&#x60;, &#x60;epik&#x60;, &#x60;rdt_cid&#x60;, &#x60;oppref&#x60;, &#x60;aleid&#x60;, &#x60;alart&#x60;), each also under a &#x60;z&#x60;-prefixed copy such as &#x60;zgclid&#x60;. - Events sent with &#x60;testCode&#x60; are forwarded but not stored. - Sending an event again with the same &#x60;eventId&#x60; replaces the stored one. - Keep &#x60;eventId&#x60; the same on every retry of an event, never a new random value per attempt: Zernio and the platforms dedupe on it, while &#x60;Idempotency-Key&#x60; only covers resending the same request. The source record&#39;s id (order, lead or payment id) is the simplest choice. - A stored &#x60;Purchase&#x60;, &#x60;Lead&#x60; or &#x60;QualifiedLead&#x60; tied to one of your campaigns (see &#x60;campaign&#x60; on each event) counts in &#x60;GET /v1/ads/campaign-results&#x60; and in ad rules as &#x60;sales&#x60; and &#x60;revenue&#x60;, &#x60;leads&#x60; or &#x60;qualified_leads&#x60;.  ### Limits  - The request body is limited to 4 MB (413 &#x60;payload_too_large&#x60;), one event to 32 KB of JSON, 16 levels of nesting and 8,192 characters in any text field; &#x60;eventName&#x60; and &#x60;eventId&#x60; to 256 characters (400 with the event&#39;s index in &#x60;param&#x60;). - A 503 means Zernio could not take the events right now: send the same request again after &#x60;Retry-After&#x60;. Destinations skip an event id they already took, so a retry does not double count. 
+The recommended way to send conversions. Sends conversion events once and forwards them to every destination saved for the profile, ad platforms, CRMs and email, affiliate or custom endpoints alike (see &#x60;POST /v1/events/forwarding-rules&#x60;), or to the &#x60;destinations&#x60; given in the request.  Ads access is included on usage-based plans; legacy plans need the Ads add-on.  ### Forwarding  - Each destination receives the events exactly as &#x60;POST /v1/ads/conversions&#x60; would send them, so the per-platform notes there (hashing, batching, &#x60;eventName&#x60; semantics, dedup on &#x60;eventId&#x60;) apply here too. - A destination saved with &#x60;eventNames&#x60; only receives events with those names. - One destination failing never blocks the others: each one reports its own result.  ### Consent  Send each visitor&#39;s consent on the event (&#x60;events[].consent&#x60;) or for the whole request (&#x60;consent&#x60;), as Google Consent Mode&#39;s four signals. Zernio applies it per destination for visitors in the EEA, the UK and Switzerland, read from &#x60;user.country&#x60; (website events use the visitor&#39;s country):  - A signal left out counts as &#x60;DENIED&#x60;. Zernio has no setting to change this. - Every destination other than Google Ads and Google Analytics (Meta, LinkedIn, TikTok, Pinterest, Reddit, X, Snapchat, Microsoft, OpenAI, AppLovin, and the CRM, email, affiliate and custom-endpoint destinations such as HubSpot, Salesforce, Klaviyo and Mailchimp) gets the event only with &#x60;adUserData: GRANTED&#x60; and neither &#x60;adStorage&#x60; nor &#x60;adPersonalization&#x60; &#x60;DENIED&#x60;. - Google Ads gets every event with &#x60;adUserData&#x60; and &#x60;adPersonalization&#x60; set, a missing one as &#x60;DENIED&#x60;. Google decides what it can use. - Google Analytics gets the event only with &#x60;analyticsStorage: GRANTED&#x60;, with the same ad signals. - An event left out is reported on its destination as &#x60;drops&#x60; (with &#x60;consent_denied&#x60; or &#x60;consent_missing&#x60;), as &#x60;dropped&#x60; on &#x60;GET /v1/events/{eventId}&#x60;, and counted in &#x60;GET /v1/events/overview&#x60;. It is still stored and counted in your results. - Visitors elsewhere, or with no &#x60;user.country&#x60;, are sent as before with the consent they carry.  Zernio applies the consent you send; it does not collect it or give legal advice. Profiles created before this rule started (Nov 2026) keep sending as before until they are switched over.  ### Storage  Zernio also stores each event for the profile&#39;s reporting.  - Email, phone and &#x60;externalId&#x60; are stored only as SHA-256 hashes. - &#x60;sourceUrl&#x60; keeps only its origin, path and attribution parameters (&#x60;utm_*&#x60;, &#x60;zrn&#x60;, &#x60;zcid&#x60;, &#x60;gclid&#x60;, &#x60;gbraid&#x60;, &#x60;wbraid&#x60;, &#x60;fbclid&#x60;, &#x60;ttclid&#x60;, &#x60;twclid&#x60;, &#x60;msclkid&#x60;, &#x60;li_fat_id&#x60;, &#x60;epik&#x60;, &#x60;rdt_cid&#x60;, &#x60;oppref&#x60;, &#x60;aleid&#x60;, &#x60;alart&#x60;), each also under a &#x60;z&#x60;-prefixed copy such as &#x60;zgclid&#x60;. - Events sent with &#x60;testCode&#x60; are forwarded but not stored. - Sending an event again with the same &#x60;eventId&#x60; replaces the stored one. - Keep &#x60;eventId&#x60; the same on every retry of an event, never a new random value per attempt: Zernio and the platforms dedupe on it, while &#x60;Idempotency-Key&#x60; only covers resending the same request. The source record&#39;s id (order, lead or payment id) is the simplest choice. - A stored &#x60;Purchase&#x60;, &#x60;Lead&#x60; or &#x60;QualifiedLead&#x60; tied to one of your campaigns (see &#x60;campaign&#x60; on each event) counts in &#x60;GET /v1/ads/campaign-results&#x60; and in ad rules as &#x60;sales&#x60; and &#x60;revenue&#x60;, &#x60;leads&#x60; or &#x60;qualified_leads&#x60;.  ### Limits  - The request body is limited to 4 MB (413 &#x60;payload_too_large&#x60;), one event to 32 KB of JSON, 16 levels of nesting and 8,192 characters in any text field; &#x60;eventName&#x60; and &#x60;eventId&#x60; to 256 characters (400 with the event&#39;s index in &#x60;param&#x60;). - A 503 means Zernio could not take the events right now: send the same request again after &#x60;Retry-After&#x60;. Destinations skip an event id they already took, so a retry does not double count. 
 
 ### Example
 
@@ -8497,10 +10215,12 @@ public class Example {
 | **202** | Stored and queued (&#x60;mode: async&#x60;). &#x60;destinations&#x60; is empty; follow each event on GET /v1/events/{eventId}. |  -  |
 | **400** | Invalid body, including a &#x60;test_event_code&#x60; that is not a non-empty string, or &#x60;testCode&#x60; and &#x60;test_event_code&#x60; with different values (&#x60;param: test_event_code&#x60;). |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required (code &#x60;ads_addon_required&#x60;). Legacy plans need the Ads add-on; included by default on usage-based plans. |  -  |
 | **404** | Resource not found |  -  |
 | **409** | Same Idempotency-Key still processing; retry after a short backoff |  -  |
 | **413** | The request body is over 4 MB. Nothing was taken: split the events into smaller requests. |  -  |
 | **422** | Idempotency-Key reused with a different request |  -  |
+| **429** | The request&#39;s events would go over the account&#39;s events-per-minute quota, shared by every API key of the billing account. Nothing was taken: send the same request again after &#x60;Retry-After&#x60;.  The error carries &#x60;code: rate_limited&#x60; and &#x60;details&#x60; with &#x60;scope: events_per_minute&#x60;, &#x60;limit&#x60;, &#x60;requested&#x60; and &#x60;retryAfterSeconds&#x60;.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * RateLimit-Policy - The quota, in events per 60 seconds (&#x60;\&quot;events\&quot;;q&#x3D;&lt;limit&gt;;w&#x3D;60&#x60;). <br>  * RateLimit - Events left and seconds to reset (&#x60;\&quot;events\&quot;;r&#x3D;&lt;remaining&gt;;t&#x3D;&lt;seconds&gt;&#x60;). <br>  |
 | **503** | An upstream service or database is temporarily unavailable. Retry after the indicated delay. A timed-out write may have completed upstream; check its outcome before resubmitting. |  * Retry-After - Minimum delay in seconds before retrying. <br>  |
 
 ## sendEventsWithHttpInfo
@@ -8509,7 +10229,7 @@ public class Example {
 
 Send events to every destination
 
-The recommended way to send conversions. Sends conversion events once and forwards them to every ad platform destination saved for the profile (see &#x60;POST /v1/events/destinations&#x60;), or to the &#x60;destinations&#x60; given in the request.  Ads access is included on usage-based plans; legacy plans need the Ads add-on.  ### Forwarding  - Each destination receives the events exactly as &#x60;POST /v1/ads/conversions&#x60; would send them, so the per-platform notes there (hashing, batching, &#x60;eventName&#x60; semantics, dedup on &#x60;eventId&#x60;) apply here too. - A destination saved with &#x60;eventNames&#x60; only receives events with those names. - One destination failing never blocks the others: each one reports its own result.  ### Consent  Send each visitor&#39;s consent on the event (&#x60;events[].consent&#x60;) or for the whole request (&#x60;consent&#x60;), as Google Consent Mode&#39;s four signals. Zernio applies it per destination for visitors in the EEA, the UK and Switzerland, read from &#x60;user.country&#x60; (website events use the visitor&#39;s country):  - A signal left out counts as &#x60;DENIED&#x60;. Zernio has no setting to change this. - Meta, LinkedIn, TikTok, Pinterest, Reddit, X, Snapchat, Microsoft, OpenAI and AppLovin get the event only with &#x60;adUserData: GRANTED&#x60; and neither &#x60;adStorage&#x60; nor &#x60;adPersonalization&#x60; &#x60;DENIED&#x60;. - Google Ads gets every event with &#x60;adUserData&#x60; and &#x60;adPersonalization&#x60; set, a missing one as &#x60;DENIED&#x60;. Google decides what it can use. - Google Analytics gets the event only with &#x60;analyticsStorage: GRANTED&#x60;, with the same ad signals. - An event left out is reported on its destination as &#x60;drops&#x60; (with &#x60;consent_denied&#x60; or &#x60;consent_missing&#x60;), as &#x60;dropped&#x60; on &#x60;GET /v1/events/{eventId}&#x60;, and counted in &#x60;GET /v1/events/overview&#x60;. It is still stored and counted in your results. - Visitors elsewhere, or with no &#x60;user.country&#x60;, are sent as before with the consent they carry.  Zernio applies the consent you send; it does not collect it or give legal advice. Profiles created before this rule started (Nov 2026) keep sending as before until they are switched over.  ### Storage  Zernio also stores each event for the profile&#39;s reporting.  - Email, phone and &#x60;externalId&#x60; are stored only as SHA-256 hashes. - &#x60;sourceUrl&#x60; keeps only its origin, path and attribution parameters (&#x60;utm_*&#x60;, &#x60;zrn&#x60;, &#x60;zcid&#x60;, &#x60;gclid&#x60;, &#x60;gbraid&#x60;, &#x60;wbraid&#x60;, &#x60;fbclid&#x60;, &#x60;ttclid&#x60;, &#x60;twclid&#x60;, &#x60;msclkid&#x60;, &#x60;li_fat_id&#x60;, &#x60;epik&#x60;, &#x60;rdt_cid&#x60;, &#x60;oppref&#x60;, &#x60;aleid&#x60;, &#x60;alart&#x60;), each also under a &#x60;z&#x60;-prefixed copy such as &#x60;zgclid&#x60;. - Events sent with &#x60;testCode&#x60; are forwarded but not stored. - Sending an event again with the same &#x60;eventId&#x60; replaces the stored one. - Keep &#x60;eventId&#x60; the same on every retry of an event, never a new random value per attempt: Zernio and the platforms dedupe on it, while &#x60;Idempotency-Key&#x60; only covers resending the same request. The source record&#39;s id (order, lead or payment id) is the simplest choice. - A stored &#x60;Purchase&#x60;, &#x60;Lead&#x60; or &#x60;QualifiedLead&#x60; tied to one of your campaigns (see &#x60;campaign&#x60; on each event) counts in &#x60;GET /v1/ads/campaign-results&#x60; and in ad rules as &#x60;sales&#x60; and &#x60;revenue&#x60;, &#x60;leads&#x60; or &#x60;qualified_leads&#x60;.  ### Limits  - The request body is limited to 4 MB (413 &#x60;payload_too_large&#x60;), one event to 32 KB of JSON, 16 levels of nesting and 8,192 characters in any text field; &#x60;eventName&#x60; and &#x60;eventId&#x60; to 256 characters (400 with the event&#39;s index in &#x60;param&#x60;). - A 503 means Zernio could not take the events right now: send the same request again after &#x60;Retry-After&#x60;. Destinations skip an event id they already took, so a retry does not double count. 
+The recommended way to send conversions. Sends conversion events once and forwards them to every destination saved for the profile, ad platforms, CRMs and email, affiliate or custom endpoints alike (see &#x60;POST /v1/events/forwarding-rules&#x60;), or to the &#x60;destinations&#x60; given in the request.  Ads access is included on usage-based plans; legacy plans need the Ads add-on.  ### Forwarding  - Each destination receives the events exactly as &#x60;POST /v1/ads/conversions&#x60; would send them, so the per-platform notes there (hashing, batching, &#x60;eventName&#x60; semantics, dedup on &#x60;eventId&#x60;) apply here too. - A destination saved with &#x60;eventNames&#x60; only receives events with those names. - One destination failing never blocks the others: each one reports its own result.  ### Consent  Send each visitor&#39;s consent on the event (&#x60;events[].consent&#x60;) or for the whole request (&#x60;consent&#x60;), as Google Consent Mode&#39;s four signals. Zernio applies it per destination for visitors in the EEA, the UK and Switzerland, read from &#x60;user.country&#x60; (website events use the visitor&#39;s country):  - A signal left out counts as &#x60;DENIED&#x60;. Zernio has no setting to change this. - Every destination other than Google Ads and Google Analytics (Meta, LinkedIn, TikTok, Pinterest, Reddit, X, Snapchat, Microsoft, OpenAI, AppLovin, and the CRM, email, affiliate and custom-endpoint destinations such as HubSpot, Salesforce, Klaviyo and Mailchimp) gets the event only with &#x60;adUserData: GRANTED&#x60; and neither &#x60;adStorage&#x60; nor &#x60;adPersonalization&#x60; &#x60;DENIED&#x60;. - Google Ads gets every event with &#x60;adUserData&#x60; and &#x60;adPersonalization&#x60; set, a missing one as &#x60;DENIED&#x60;. Google decides what it can use. - Google Analytics gets the event only with &#x60;analyticsStorage: GRANTED&#x60;, with the same ad signals. - An event left out is reported on its destination as &#x60;drops&#x60; (with &#x60;consent_denied&#x60; or &#x60;consent_missing&#x60;), as &#x60;dropped&#x60; on &#x60;GET /v1/events/{eventId}&#x60;, and counted in &#x60;GET /v1/events/overview&#x60;. It is still stored and counted in your results. - Visitors elsewhere, or with no &#x60;user.country&#x60;, are sent as before with the consent they carry.  Zernio applies the consent you send; it does not collect it or give legal advice. Profiles created before this rule started (Nov 2026) keep sending as before until they are switched over.  ### Storage  Zernio also stores each event for the profile&#39;s reporting.  - Email, phone and &#x60;externalId&#x60; are stored only as SHA-256 hashes. - &#x60;sourceUrl&#x60; keeps only its origin, path and attribution parameters (&#x60;utm_*&#x60;, &#x60;zrn&#x60;, &#x60;zcid&#x60;, &#x60;gclid&#x60;, &#x60;gbraid&#x60;, &#x60;wbraid&#x60;, &#x60;fbclid&#x60;, &#x60;ttclid&#x60;, &#x60;twclid&#x60;, &#x60;msclkid&#x60;, &#x60;li_fat_id&#x60;, &#x60;epik&#x60;, &#x60;rdt_cid&#x60;, &#x60;oppref&#x60;, &#x60;aleid&#x60;, &#x60;alart&#x60;), each also under a &#x60;z&#x60;-prefixed copy such as &#x60;zgclid&#x60;. - Events sent with &#x60;testCode&#x60; are forwarded but not stored. - Sending an event again with the same &#x60;eventId&#x60; replaces the stored one. - Keep &#x60;eventId&#x60; the same on every retry of an event, never a new random value per attempt: Zernio and the platforms dedupe on it, while &#x60;Idempotency-Key&#x60; only covers resending the same request. The source record&#39;s id (order, lead or payment id) is the simplest choice. - A stored &#x60;Purchase&#x60;, &#x60;Lead&#x60; or &#x60;QualifiedLead&#x60; tied to one of your campaigns (see &#x60;campaign&#x60; on each event) counts in &#x60;GET /v1/ads/campaign-results&#x60; and in ad rules as &#x60;sales&#x60; and &#x60;revenue&#x60;, &#x60;leads&#x60; or &#x60;qualified_leads&#x60;.  ### Limits  - The request body is limited to 4 MB (413 &#x60;payload_too_large&#x60;), one event to 32 KB of JSON, 16 levels of nesting and 8,192 characters in any text field; &#x60;eventName&#x60; and &#x60;eventId&#x60; to 256 characters (400 with the event&#39;s index in &#x60;param&#x60;). - A 503 means Zernio could not take the events right now: send the same request again after &#x60;Retry-After&#x60;. Destinations skip an event id they already took, so a retry does not double count. 
 
 ### Example
 
@@ -8580,11 +10300,171 @@ ApiResponse<[**SendEvents200Response**](SendEvents200Response.md)>
 | **202** | Stored and queued (&#x60;mode: async&#x60;). &#x60;destinations&#x60; is empty; follow each event on GET /v1/events/{eventId}. |  -  |
 | **400** | Invalid body, including a &#x60;test_event_code&#x60; that is not a non-empty string, or &#x60;testCode&#x60; and &#x60;test_event_code&#x60; with different values (&#x60;param: test_event_code&#x60;). |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required (code &#x60;ads_addon_required&#x60;). Legacy plans need the Ads add-on; included by default on usage-based plans. |  -  |
 | **404** | Resource not found |  -  |
 | **409** | Same Idempotency-Key still processing; retry after a short backoff |  -  |
 | **413** | The request body is over 4 MB. Nothing was taken: split the events into smaller requests. |  -  |
 | **422** | Idempotency-Key reused with a different request |  -  |
+| **429** | The request&#39;s events would go over the account&#39;s events-per-minute quota, shared by every API key of the billing account. Nothing was taken: send the same request again after &#x60;Retry-After&#x60;.  The error carries &#x60;code: rate_limited&#x60; and &#x60;details&#x60; with &#x60;scope: events_per_minute&#x60;, &#x60;limit&#x60;, &#x60;requested&#x60; and &#x60;retryAfterSeconds&#x60;.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * RateLimit-Policy - The quota, in events per 60 seconds (&#x60;\&quot;events\&quot;;q&#x3D;&lt;limit&gt;;w&#x3D;60&#x60;). <br>  * RateLimit - Events left and seconds to reset (&#x60;\&quot;events\&quot;;r&#x3D;&lt;remaining&gt;;t&#x3D;&lt;seconds&gt;&#x60;). <br>  |
 | **503** | An upstream service or database is temporarily unavailable. Retry after the indicated delay. A timed-out write may have completed upstream; check its outcome before resubmitting. |  * Retry-After - Minimum delay in seconds before retrying. <br>  |
+
+
+## sendTrackingSiteInstallEmail
+
+> SendTrackingSiteInstallEmail200Response sendTrackingSiteInstallEmail(siteId, sendTrackingSiteInstallEmailRequest)
+
+Email a tracking site&#39;s install line
+
+Emails the site&#39;s snippet, the domain it goes on and a link to the install guide to whoever edits the website, such as a developer or agency.  At most 5 emails per site per hour and 20 per team per day. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.ConversionsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        ConversionsApi apiInstance = new ConversionsApi(defaultClient);
+        String siteId = "siteId_example"; // String | 
+        SendTrackingSiteInstallEmailRequest sendTrackingSiteInstallEmailRequest = new SendTrackingSiteInstallEmailRequest(); // SendTrackingSiteInstallEmailRequest | 
+        try {
+            SendTrackingSiteInstallEmail200Response result = apiInstance.sendTrackingSiteInstallEmail(siteId, sendTrackingSiteInstallEmailRequest);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ConversionsApi#sendTrackingSiteInstallEmail");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **siteId** | **String**|  | |
+| **sendTrackingSiteInstallEmailRequest** | [**SendTrackingSiteInstallEmailRequest**](SendTrackingSiteInstallEmailRequest.md)|  | |
+
+### Return type
+
+[**SendTrackingSiteInstallEmail200Response**](SendTrackingSiteInstallEmail200Response.md)
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Email sent. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is a restricted key (zrk_ prefix) and may not perform this operation. Five cases:  1. The operation&#39;s resource group (see the operation&#39;s x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one. 2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \&quot;Restricted API keys cannot manage API keys, invites, or member identity.\&quot; Fix: a full-access key or the dashboard, never a new restricted key. 3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events). 4. The key, or a connected app&#39;s grant, can only read the operation&#39;s resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \&quot;... can only read the &#39;&lt;group&gt;&#39; resource group\&quot;. Fix: a read-write key with the group enabled, or reconnect the app and grant it write access. 5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \&quot;A handed-over API key can only read and publish.\&quot; Fix: a current key from the dashboard.  |  -  |
+| **404** | No site with this id in your workspace (code &#x60;tracking_site_not_found&#x60;). |  -  |
+| **429** | Too many install emails for this site or team (code &#x60;rate_limited&#x60;), or this API key&#39;s request limit is spent. |  -  |
+
+## sendTrackingSiteInstallEmailWithHttpInfo
+
+> ApiResponse<SendTrackingSiteInstallEmail200Response> sendTrackingSiteInstallEmail sendTrackingSiteInstallEmailWithHttpInfo(siteId, sendTrackingSiteInstallEmailRequest)
+
+Email a tracking site&#39;s install line
+
+Emails the site&#39;s snippet, the domain it goes on and a link to the install guide to whoever edits the website, such as a developer or agency.  At most 5 emails per site per hour and 20 per team per day. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.ConversionsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        ConversionsApi apiInstance = new ConversionsApi(defaultClient);
+        String siteId = "siteId_example"; // String | 
+        SendTrackingSiteInstallEmailRequest sendTrackingSiteInstallEmailRequest = new SendTrackingSiteInstallEmailRequest(); // SendTrackingSiteInstallEmailRequest | 
+        try {
+            ApiResponse<SendTrackingSiteInstallEmail200Response> response = apiInstance.sendTrackingSiteInstallEmailWithHttpInfo(siteId, sendTrackingSiteInstallEmailRequest);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ConversionsApi#sendTrackingSiteInstallEmail");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **siteId** | **String**|  | |
+| **sendTrackingSiteInstallEmailRequest** | [**SendTrackingSiteInstallEmailRequest**](SendTrackingSiteInstallEmailRequest.md)|  | |
+
+### Return type
+
+ApiResponse<[**SendTrackingSiteInstallEmail200Response**](SendTrackingSiteInstallEmail200Response.md)>
+
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Email sent. |  -  |
+| **400** | Invalid request |  -  |
+| **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is a restricted key (zrk_ prefix) and may not perform this operation. Five cases:  1. The operation&#39;s resource group (see the operation&#39;s x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one. 2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \&quot;Restricted API keys cannot manage API keys, invites, or member identity.\&quot; Fix: a full-access key or the dashboard, never a new restricted key. 3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events). 4. The key, or a connected app&#39;s grant, can only read the operation&#39;s resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \&quot;... can only read the &#39;&lt;group&gt;&#39; resource group\&quot;. Fix: a read-write key with the group enabled, or reconnect the app and grant it write access. 5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \&quot;A handed-over API key can only read and publish.\&quot; Fix: a current key from the dashboard.  |  -  |
+| **404** | No site with this id in your workspace (code &#x60;tracking_site_not_found&#x60;). |  -  |
+| **429** | Too many install emails for this site or team (code &#x60;rate_limited&#x60;), or this API key&#39;s request limit is spent. |  -  |
 
 
 ## testCustomEndpoint
@@ -8660,6 +10540,7 @@ public class Example {
 | **401** | Unauthorized, or the connection has no URL or signing secret (code reconnect_required). |  -  |
 | **403** | Ads access required (included on usage-based plans; legacy plans need the Ads add-on). |  -  |
 | **404** | Account not found. |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## testCustomEndpointWithHttpInfo
 
@@ -8737,6 +10618,7 @@ ApiResponse<[**TestCustomEndpoint200Response**](TestCustomEndpoint200Response.md
 | **401** | Unauthorized, or the connection has no URL or signing secret (code reconnect_required). |  -  |
 | **403** | Ads access required (included on usage-based plans; legacy plans need the Ads add-on). |  -  |
 | **404** | Account not found. |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## updateAdConversionDestination
@@ -8816,7 +10698,7 @@ public class Example {
 | **403** | Ads access (legacy plans need the Ads add-on) or LinkedIn reconnect required.  Also returned with code &#x60;ad_account_not_selected&#x60; when the connection has selected ad accounts and the targeted ad account is not among them. &#x60;details&#x60; carries &#x60;accountId&#x60;, &#x60;adAccountId&#x60; and &#x60;selectedAdAccountIds&#x60;.  Fix: add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection), or use a connection that has it selected. |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **405** | Platform does not support updating destinations. |  -  |
-| **429** | LinkedIn rate limit hit. Retry with backoff. |  -  |
+| **429** | LinkedIn rate limit hit. Retry with backoff.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 ## updateAdConversionDestinationWithHttpInfo
 
@@ -8898,7 +10780,7 @@ ApiResponse<[**GetAdConversionDestination200Response**](GetAdConversionDestinati
 | **403** | Ads access (legacy plans need the Ads add-on) or LinkedIn reconnect required.  Also returned with code &#x60;ad_account_not_selected&#x60; when the connection has selected ad accounts and the targeted ad account is not among them. &#x60;details&#x60; carries &#x60;accountId&#x60;, &#x60;adAccountId&#x60; and &#x60;selectedAdAccountIds&#x60;.  Fix: add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection), or use a connection that has it selected. |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **405** | Platform does not support updating destinations. |  -  |
-| **429** | LinkedIn rate limit hit. Retry with backoff. |  -  |
+| **429** | LinkedIn rate limit hit. Retry with backoff.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 
 ## updateAdConversionGoals
@@ -8969,12 +10851,14 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
+| **202** | Sent with &#x60;stage: true&#x60;. The change was validated and stored, and nothing was written to the ad network. |  -  |
 | **200** | Goals updated |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | Code &#x60;ad_account_not_selected&#x60;. The connection has selected ad accounts (its ad-account scope, set with the dashboard picker or GET /v1/connect/{platform}/ads with adAccountIds) and the targeted ad account is not among them. The connection may not act on it, even though its token can reach it.  &#x60;details&#x60; carries &#x60;accountId&#x60; (the connection), &#x60;adAccountId&#x60; (the refused ad account) and &#x60;selectedAdAccountIds&#x60;.  Fix: add the ad account to the selection (adAccountIds replaces the whole selection, so pass the ids already selected plus this one) or use a connection that has it selected. Connections without a selection keep reaching every ad account their token can manage.  |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 | **501** | Only available on Google Ads accounts |  -  |
 
 ## updateAdConversionGoalsWithHttpInfo
@@ -9048,12 +10932,14 @@ ApiResponse<[**UpdateAdConversionGoals200Response**](UpdateAdConversionGoals200R
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
+| **202** | Sent with &#x60;stage: true&#x60;. The change was validated and stored, and nothing was written to the ad network. |  -  |
 | **200** | Goals updated |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | Code &#x60;ad_account_not_selected&#x60;. The connection has selected ad accounts (its ad-account scope, set with the dashboard picker or GET /v1/connect/{platform}/ads with adAccountIds) and the targeted ad account is not among them. The connection may not act on it, even though its token can reach it.  &#x60;details&#x60; carries &#x60;accountId&#x60; (the connection), &#x60;adAccountId&#x60; (the refused ad account) and &#x60;selectedAdAccountIds&#x60;.  Fix: add the ad account to the selection (adAccountIds replaces the whole selection, so pass the ids already selected plus this one) or use a connection that has it selected. Connections without a selection keep reaching every ad account their token can manage.  |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 | **501** | Only available on Google Ads accounts |  -  |
 
 
@@ -9127,12 +11013,14 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
+| **202** | Sent with &#x60;stage: true&#x60;. The change was validated and stored, and nothing was written to the ad network. |  -  |
 | **200** | Action updated |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | Code &#x60;ad_account_not_selected&#x60;. The connection has selected ad accounts (its ad-account scope, set with the dashboard picker or GET /v1/connect/{platform}/ads with adAccountIds) and the targeted ad account is not among them. The connection may not act on it, even though its token can reach it.  &#x60;details&#x60; carries &#x60;accountId&#x60; (the connection), &#x60;adAccountId&#x60; (the refused ad account) and &#x60;selectedAdAccountIds&#x60;.  Fix: add the ad account to the selection (adAccountIds replaces the whole selection, so pass the ids already selected plus this one) or use a connection that has it selected. Connections without a selection keep reaching every ad account their token can manage.  |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 | **501** | Only available on Google Ads accounts |  -  |
 
 ## updateConversionActionWithHttpInfo
@@ -9208,12 +11096,14 @@ ApiResponse<[**UpdateConversionAction200Response**](UpdateConversionAction200Res
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
+| **202** | Sent with &#x60;stage: true&#x60;. The change was validated and stored, and nothing was written to the ad network. |  -  |
 | **200** | Action updated |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | Code &#x60;ad_account_not_selected&#x60;. The connection has selected ad accounts (its ad-account scope, set with the dashboard picker or GET /v1/connect/{platform}/ads with adAccountIds) and the targeted ad account is not among them. The connection may not act on it, even though its token can reach it.  &#x60;details&#x60; carries &#x60;accountId&#x60; (the connection), &#x60;adAccountId&#x60; (the refused ad account) and &#x60;selectedAdAccountIds&#x60;.  Fix: add the ad account to the selection (adAccountIds replaces the whole selection, so pass the ids already selected plus this one) or use a connection that has it selected. Connections without a selection keep reaching every ad account their token can manage.  |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 | **501** | Only available on Google Ads accounts |  -  |
 
 
@@ -9296,7 +11186,7 @@ public class Example {
 | **403** | Ads access (legacy plans need the Ads add-on) or LinkedIn reconnect required.  Also returned with code &#x60;ad_account_not_selected&#x60; when the connection has selected ad accounts and the targeted ad account is not among them. &#x60;details&#x60; carries &#x60;accountId&#x60;, &#x60;adAccountId&#x60; and &#x60;selectedAdAccountIds&#x60;.  Fix: add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection), or use a connection that has it selected. |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **405** | Platform does not support updating destinations. |  -  |
-| **429** | LinkedIn rate limit hit. Retry with backoff. |  -  |
+| **429** | LinkedIn rate limit hit. Retry with backoff.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 ## updateConversionDestinationWithHttpInfo
 
@@ -9380,7 +11270,7 @@ ApiResponse<[**GetAdConversionDestination200Response**](GetAdConversionDestinati
 | **403** | Ads access (legacy plans need the Ads add-on) or LinkedIn reconnect required.  Also returned with code &#x60;ad_account_not_selected&#x60; when the connection has selected ad accounts and the targeted ad account is not among them. &#x60;details&#x60; carries &#x60;accountId&#x60;, &#x60;adAccountId&#x60; and &#x60;selectedAdAccountIds&#x60;.  Fix: add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection), or use a connection that has it selected. |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **405** | Platform does not support updating destinations. |  -  |
-| **429** | LinkedIn rate limit hit. Retry with backoff. |  -  |
+| **429** | LinkedIn rate limit hit. Retry with backoff.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 
 ## updateCustomConversionGoal
@@ -9453,12 +11343,14 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
+| **202** | Sent with &#x60;stage: true&#x60;. The change was validated and stored, and nothing was written to the ad network. |  -  |
 | **200** | Custom goal updated |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | Code &#x60;ad_account_not_selected&#x60;. The connection has selected ad accounts (its ad-account scope, set with the dashboard picker or GET /v1/connect/{platform}/ads with adAccountIds) and the targeted ad account is not among them. The connection may not act on it, even though its token can reach it.  &#x60;details&#x60; carries &#x60;accountId&#x60; (the connection), &#x60;adAccountId&#x60; (the refused ad account) and &#x60;selectedAdAccountIds&#x60;.  Fix: add the ad account to the selection (adAccountIds replaces the whole selection, so pass the ids already selected plus this one) or use a connection that has it selected. Connections without a selection keep reaching every ad account their token can manage.  |  -  |
 | **404** | Goal not found on this customer, or account unavailable |  -  |
 | **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 | **501** | Only available on Google Ads accounts |  -  |
 
 ## updateCustomConversionGoalWithHttpInfo
@@ -9534,12 +11426,14 @@ ApiResponse<[**UpdateCustomConversionGoal200Response**](UpdateCustomConversionGo
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
+| **202** | Sent with &#x60;stage: true&#x60;. The change was validated and stored, and nothing was written to the ad network. |  -  |
 | **200** | Custom goal updated |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | Code &#x60;ad_account_not_selected&#x60;. The connection has selected ad accounts (its ad-account scope, set with the dashboard picker or GET /v1/connect/{platform}/ads with adAccountIds) and the targeted ad account is not among them. The connection may not act on it, even though its token can reach it.  &#x60;details&#x60; carries &#x60;accountId&#x60; (the connection), &#x60;adAccountId&#x60; (the refused ad account) and &#x60;selectedAdAccountIds&#x60;.  Fix: add the ad account to the selection (adAccountIds replaces the whole selection, so pass the ids already selected plus this one) or use a connection that has it selected. Connections without a selection keep reaching every ad account their token can manage.  |  -  |
 | **404** | Goal not found on this customer, or account unavailable |  -  |
 | **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 | **501** | Only available on Google Ads accounts |  -  |
 
 
@@ -9616,7 +11510,9 @@ public class Example {
 | **200** | Rule saved. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required (code &#x60;ads_addon_required&#x60;). Legacy plans need the Ads add-on; included by default on usage-based plans. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## updateForwardingRuleWithHttpInfo
 
@@ -9694,7 +11590,9 @@ ApiResponse<[**CreateForwardingRule201Response**](CreateForwardingRule201Respons
 | **200** | Rule saved. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | Ads access required (code &#x60;ads_addon_required&#x60;). Legacy plans need the Ads add-on; included by default on usage-based plans. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## updateTrackingSite
@@ -9770,8 +11668,10 @@ public class Example {
 | **200** | The updated site. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is a restricted key (zrk_ prefix) and may not perform this operation. Five cases:  1. The operation&#39;s resource group (see the operation&#39;s x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one. 2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \&quot;Restricted API keys cannot manage API keys, invites, or member identity.\&quot; Fix: a full-access key or the dashboard, never a new restricted key. 3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events). 4. The key, or a connected app&#39;s grant, can only read the operation&#39;s resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \&quot;... can only read the &#39;&lt;group&gt;&#39; resource group\&quot;. Fix: a read-write key with the group enabled, or reconnect the app and grant it write access. 5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \&quot;A handed-over API key can only read and publish.\&quot; Fix: a current key from the dashboard.  |  -  |
 | **404** | Resource not found |  -  |
 | **409** | Another site already uses this subdomain (code &#x60;custom_hostname_taken&#x60;). |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 | **502** | The subdomain could not be registered for now (code &#x60;provider_unavailable&#x60;). Try again. |  -  |
 
 ## updateTrackingSiteWithHttpInfo
@@ -9850,7 +11750,9 @@ ApiResponse<[**CreateTrackingSite201Response**](CreateTrackingSite201Response.md
 | **200** | The updated site. |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
+| **403** | The API key is a restricted key (zrk_ prefix) and may not perform this operation. Five cases:  1. The operation&#39;s resource group (see the operation&#39;s x-resource-group) is disabled on the key. Fix: create a key with the group enabled in the dashboard API keys tab and revoke the old one. 2. The operation is admin-plane (x-resource-group admin-plane: API keys, invites, connected apps, member identity), never grantable to restricted keys. The error reads \&quot;Restricted API keys cannot manage API keys, invites, or member identity.\&quot; Fix: a full-access key or the dashboard, never a new restricted key. 3. On webhook subscription writes, delivery-log reads and replays, a named event maps to a resource group the key does not hold. A restricted key can never create or edit a subscription broader than itself (a no-messages key cannot subscribe to, test-fire, redeliver or read logs for message.* events). 4. The key, or a connected app&#39;s grant, can only read the operation&#39;s resource group and the operation writes (POST, PATCH, PUT or DELETE). The error reads \&quot;... can only read the &#39;&lt;group&gt;&#39; resource group\&quot;. Fix: a read-write key with the group enabled, or reconnect the app and grant it write access. 5. The key was handed over (shared with an integration): it reads, publishes and sends, and every other write is refused. The error reads \&quot;A handed-over API key can only read and publish.\&quot; Fix: a current key from the dashboard.  |  -  |
 | **404** | Resource not found |  -  |
 | **409** | Another site already uses this subdomain (code &#x60;custom_hostname_taken&#x60;). |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 | **502** | The subdomain could not be registered for now (code &#x60;provider_unavailable&#x60;). Try again. |  -  |
 

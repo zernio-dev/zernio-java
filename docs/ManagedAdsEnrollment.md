@@ -12,6 +12,7 @@ The workspace's application for ad accounts by Zernio (Zernio-managed ad account
 |**status** | [**StatusEnum**](#StatusEnum) | &#x60;awaiting_email_verification&#x60; until the code emailed to &#x60;contactEmail&#x60; is confirmed (&#x60;POST /v1/ads/managed/enrollment/verify-email&#x60;). Then &#x60;approved&#x60; when the checks passed, or &#x60;pending&#x60; while Zernio reviews it. &#x60;rejected&#x60; gives &#x60;decisionReason&#x60;. |  |
 |**review** | [**ReviewEnum**](#ReviewEnum) | While pending: &#x60;automatic&#x60; (the automatic check, usually a few minutes) or &#x60;person&#x60; (a person at Zernio, usually within a business day: for example a contact email at a public provider). Null once decided. |  [optional] |
 |**entityType** | [**EntityTypeEnum**](#EntityTypeEnum) | Who applied: a business, or a person (a sole trader, for example). |  |
+|**verifiesWithGoogle** | **Boolean** | True when the applicant verifies their own identity at Google through a client link Zernio shares: an individual, or a sole trader who applied as a business. False otherwise: Zernio sets up the payments profile. |  [optional] |
 |**legalName** | **String** |  |  |
 |**website** | **String** |  |  |
 |**industry** | **String** | One of the industry ids &#x60;POST /v1/ads/managed/enrollment&#x60; accepts. |  |
@@ -27,6 +28,10 @@ The workspace's application for ad accounts by Zernio (Zernio-managed ad account
 |**registeredAddress** | **String** | The registered address. Null when none was sent; the workspace&#39;s billing address stands in. |  |
 |**registrationDocumentUploaded** | **Boolean** | Whether the company registration document is on file. |  |
 |**representativeIdUploaded** | **Boolean** | Whether the photo ID of the business&#39;s authorized representative is on file. |  |
+|**brandName** | **String** | The brand or trading name the ads show, when it differs from the legal name. Null when not given. |  [optional] |
+|**applyingFor** | [**ApplyingForEnum**](#ApplyingForEnum) | &#x60;own&#x60;: the applicant&#39;s own business; &#x60;client&#x60;: an agency or freelancer applying for a client&#39;s business. Null on applications made before it was asked. |  [optional] |
+|**clientNote** | **String** | With &#x60;applyingFor: client&#x60;: how the applicant works with that client. |  [optional] |
+|**infoRequest** | [**ManagedAdsEnrollmentInfoRequest**](ManagedAdsEnrollmentInfoRequest.md) |  |  [optional] |
 |**feeBps** | **Integer** | The Zernio fee on media spend the applicant accepted, in basis points (500 &#x3D; 5%). |  |
 |**feeAcceptedAt** | **OffsetDateTime** |  |  |
 |**decisionReason** | **String** | Why the application was rejected. Null otherwise. |  |
@@ -61,6 +66,15 @@ The workspace's application for ad accounts by Zernio (Zernio-managed ad account
 |---- | -----|
 | BUSINESS | &quot;business&quot; |
 | INDIVIDUAL | &quot;individual&quot; |
+
+
+
+## Enum: ApplyingForEnum
+
+| Name | Value |
+|---- | -----|
+| OWN | &quot;own&quot; |
+| CLIENT | &quot;client&quot; |
 
 
 

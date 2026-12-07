@@ -7,7 +7,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**data** | [**InlineObject2Data**](InlineObject2Data.md) |  |  [optional] |
+|**success** | **Boolean** |  |  |
 
 
 

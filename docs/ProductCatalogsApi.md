@@ -118,8 +118,9 @@ public class Example {
 | **202** | Accepted by Meta |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review and is not requested on connect yet, so reconnecting does not add it. Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it. |  -  |
+| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio&#39;s Meta app, so neither reconnecting nor passing catalogAccountId adds it for your connections. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## batchAdCatalogProductsWithHttpInfo
 
@@ -197,8 +198,9 @@ ApiResponse<[**BatchAdCatalogProducts202Response**](BatchAdCatalogProducts202Res
 | **202** | Accepted by Meta |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review and is not requested on connect yet, so reconnecting does not add it. Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it. |  -  |
+| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio&#39;s Meta app, so neither reconnecting nor passing catalogAccountId adds it for your connections. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## createAdCatalog
@@ -272,9 +274,10 @@ public class Example {
 | **201** | Catalog created |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review and is not requested on connect yet, so reconnecting does not add it. Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it. |  -  |
+| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio&#39;s Meta app, so neither reconnecting nor passing catalogAccountId adds it for your connections. |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## createAdCatalogWithHttpInfo
 
@@ -350,9 +353,10 @@ ApiResponse<[**CreateAdCatalog201Response**](CreateAdCatalog201Response.md)>
 | **201** | Catalog created |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review and is not requested on connect yet, so reconnecting does not add it. Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it. |  -  |
+| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio&#39;s Meta app, so neither reconnecting nor passing catalogAccountId adds it for your connections. |  -  |
 | **404** | The account or requested resource was not found or is not accessible. An account ID may have been disconnected and removed. Read GET /v1/accounts for current account IDs. |  -  |
 | **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## createAdCatalogFeed
@@ -428,8 +432,9 @@ public class Example {
 | **201** | Feed created |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review and is not requested on connect yet, so reconnecting does not add it. Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it. |  -  |
+| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio&#39;s Meta app, so neither reconnecting nor passing catalogAccountId adds it for your connections. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## createAdCatalogFeedWithHttpInfo
 
@@ -507,8 +512,9 @@ ApiResponse<[**CreateAdCatalogFeed201Response**](CreateAdCatalogFeed201Response.
 | **201** | Feed created |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review and is not requested on connect yet, so reconnecting does not add it. Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it. |  -  |
+| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio&#39;s Meta app, so neither reconnecting nor passing catalogAccountId adds it for your connections. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## createAdCatalogFeedUpload
@@ -586,8 +592,9 @@ public class Example {
 | **202** | Fetch started |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review and is not requested on connect yet, so reconnecting does not add it. Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it. |  -  |
+| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio&#39;s Meta app, so neither reconnecting nor passing catalogAccountId adds it for your connections. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## createAdCatalogFeedUploadWithHttpInfo
 
@@ -667,8 +674,9 @@ ApiResponse<[**CreateAdCatalogFeedUpload202Response**](CreateAdCatalogFeedUpload
 | **202** | Fetch started |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review and is not requested on connect yet, so reconnecting does not add it. Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it. |  -  |
+| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio&#39;s Meta app, so neither reconnecting nor passing catalogAccountId adds it for your connections. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## createAdCatalogProduct
@@ -744,8 +752,9 @@ public class Example {
 | **201** | Product created |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review and is not requested on connect yet, so reconnecting does not add it. Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it. |  -  |
+| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio&#39;s Meta app, so neither reconnecting nor passing catalogAccountId adds it for your connections. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## createAdCatalogProductWithHttpInfo
 
@@ -823,8 +832,9 @@ ApiResponse<[**CreateAdCatalogProduct201Response**](CreateAdCatalogProduct201Res
 | **201** | Product created |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review and is not requested on connect yet, so reconnecting does not add it. Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it. |  -  |
+| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio&#39;s Meta app, so neither reconnecting nor passing catalogAccountId adds it for your connections. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## createAdCatalogProductSet
@@ -900,8 +910,9 @@ public class Example {
 | **201** | Product set created |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review and is not requested on connect yet, so reconnecting does not add it. Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it. |  -  |
+| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio&#39;s Meta app, so neither reconnecting nor passing catalogAccountId adds it for your connections. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## createAdCatalogProductSetWithHttpInfo
 
@@ -979,8 +990,9 @@ ApiResponse<[**CreateAdCatalogProductSet201Response**](CreateAdCatalogProductSet
 | **201** | Product set created |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review and is not requested on connect yet, so reconnecting does not add it. Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it. |  -  |
+| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio&#39;s Meta app, so neither reconnecting nor passing catalogAccountId adds it for your connections. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## deleteAdCatalog
@@ -1014,7 +1026,7 @@ public class Example {
         ProductCatalogsApi apiInstance = new ProductCatalogsApi(defaultClient);
         String catalogId = "catalogId_example"; // String | Meta product catalog ID (from GET /v1/ads/catalogs)
         String accountId = "accountId_example"; // String | A facebook, instagram, metaads or whatsapp account ID
-        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
         try {
             DeleteAdCatalog200Response result = apiInstance.deleteAdCatalog(catalogId, accountId, catalogAccountId);
             System.out.println(result);
@@ -1036,7 +1048,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **catalogId** | **String**| Meta product catalog ID (from GET /v1/ads/catalogs) | |
 | **accountId** | **String**| A facebook, instagram, metaads or whatsapp account ID | |
-| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own | [optional] |
+| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own. catalog_management is pending Meta App Review, so your connections do not hold it yet | [optional] |
 
 ### Return type
 
@@ -1058,8 +1070,9 @@ public class Example {
 | **200** | Deleted |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review and is not requested on connect yet, so reconnecting does not add it. Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it. |  -  |
+| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio&#39;s Meta app, so neither reconnecting nor passing catalogAccountId adds it for your connections. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## deleteAdCatalogWithHttpInfo
 
@@ -1093,7 +1106,7 @@ public class Example {
         ProductCatalogsApi apiInstance = new ProductCatalogsApi(defaultClient);
         String catalogId = "catalogId_example"; // String | Meta product catalog ID (from GET /v1/ads/catalogs)
         String accountId = "accountId_example"; // String | A facebook, instagram, metaads or whatsapp account ID
-        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
         try {
             ApiResponse<DeleteAdCatalog200Response> response = apiInstance.deleteAdCatalogWithHttpInfo(catalogId, accountId, catalogAccountId);
             System.out.println("Status code: " + response.getStatusCode());
@@ -1117,7 +1130,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **catalogId** | **String**| Meta product catalog ID (from GET /v1/ads/catalogs) | |
 | **accountId** | **String**| A facebook, instagram, metaads or whatsapp account ID | |
-| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own | [optional] |
+| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own. catalog_management is pending Meta App Review, so your connections do not hold it yet | [optional] |
 
 ### Return type
 
@@ -1139,8 +1152,9 @@ ApiResponse<[**DeleteAdCatalog200Response**](DeleteAdCatalog200Response.md)>
 | **200** | Deleted |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review and is not requested on connect yet, so reconnecting does not add it. Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it. |  -  |
+| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio&#39;s Meta app, so neither reconnecting nor passing catalogAccountId adds it for your connections. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## deleteAdCatalogProduct
@@ -1175,7 +1189,7 @@ public class Example {
         String catalogId = "catalogId_example"; // String | Meta product catalog ID (from GET /v1/ads/catalogs)
         String productId = "productId_example"; // String | Meta product item ID (from the products list; not the retailer id)
         String accountId = "accountId_example"; // String | A facebook, instagram, metaads or whatsapp account ID
-        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
         try {
             DeleteAdCatalogProduct200Response result = apiInstance.deleteAdCatalogProduct(catalogId, productId, accountId, catalogAccountId);
             System.out.println(result);
@@ -1198,7 +1212,7 @@ public class Example {
 | **catalogId** | **String**| Meta product catalog ID (from GET /v1/ads/catalogs) | |
 | **productId** | **String**| Meta product item ID (from the products list; not the retailer id) | |
 | **accountId** | **String**| A facebook, instagram, metaads or whatsapp account ID | |
-| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own | [optional] |
+| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own. catalog_management is pending Meta App Review, so your connections do not hold it yet | [optional] |
 
 ### Return type
 
@@ -1220,8 +1234,9 @@ public class Example {
 | **200** | Deleted |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review and is not requested on connect yet, so reconnecting does not add it. Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it. |  -  |
+| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio&#39;s Meta app, so neither reconnecting nor passing catalogAccountId adds it for your connections. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## deleteAdCatalogProductWithHttpInfo
 
@@ -1256,7 +1271,7 @@ public class Example {
         String catalogId = "catalogId_example"; // String | Meta product catalog ID (from GET /v1/ads/catalogs)
         String productId = "productId_example"; // String | Meta product item ID (from the products list; not the retailer id)
         String accountId = "accountId_example"; // String | A facebook, instagram, metaads or whatsapp account ID
-        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
         try {
             ApiResponse<DeleteAdCatalogProduct200Response> response = apiInstance.deleteAdCatalogProductWithHttpInfo(catalogId, productId, accountId, catalogAccountId);
             System.out.println("Status code: " + response.getStatusCode());
@@ -1281,7 +1296,7 @@ public class Example {
 | **catalogId** | **String**| Meta product catalog ID (from GET /v1/ads/catalogs) | |
 | **productId** | **String**| Meta product item ID (from the products list; not the retailer id) | |
 | **accountId** | **String**| A facebook, instagram, metaads or whatsapp account ID | |
-| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own | [optional] |
+| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own. catalog_management is pending Meta App Review, so your connections do not hold it yet | [optional] |
 
 ### Return type
 
@@ -1303,8 +1318,9 @@ ApiResponse<[**DeleteAdCatalogProduct200Response**](DeleteAdCatalogProduct200Res
 | **200** | Deleted |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review and is not requested on connect yet, so reconnecting does not add it. Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it. |  -  |
+| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio&#39;s Meta app, so neither reconnecting nor passing catalogAccountId adds it for your connections. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## deleteAdCatalogProductSet
@@ -1339,7 +1355,7 @@ public class Example {
         String catalogId = "catalogId_example"; // String | Meta product catalog ID (from GET /v1/ads/catalogs)
         String productSetId = "productSetId_example"; // String | 
         String accountId = "accountId_example"; // String | A facebook, instagram, metaads or whatsapp account ID
-        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
         try {
             DeleteAdCatalogProductSet200Response result = apiInstance.deleteAdCatalogProductSet(catalogId, productSetId, accountId, catalogAccountId);
             System.out.println(result);
@@ -1362,7 +1378,7 @@ public class Example {
 | **catalogId** | **String**| Meta product catalog ID (from GET /v1/ads/catalogs) | |
 | **productSetId** | **String**|  | |
 | **accountId** | **String**| A facebook, instagram, metaads or whatsapp account ID | |
-| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own | [optional] |
+| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own. catalog_management is pending Meta App Review, so your connections do not hold it yet | [optional] |
 
 ### Return type
 
@@ -1384,8 +1400,9 @@ public class Example {
 | **200** | Deleted |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review and is not requested on connect yet, so reconnecting does not add it. Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it. |  -  |
+| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio&#39;s Meta app, so neither reconnecting nor passing catalogAccountId adds it for your connections. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## deleteAdCatalogProductSetWithHttpInfo
 
@@ -1420,7 +1437,7 @@ public class Example {
         String catalogId = "catalogId_example"; // String | Meta product catalog ID (from GET /v1/ads/catalogs)
         String productSetId = "productSetId_example"; // String | 
         String accountId = "accountId_example"; // String | A facebook, instagram, metaads or whatsapp account ID
-        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
         try {
             ApiResponse<DeleteAdCatalogProductSet200Response> response = apiInstance.deleteAdCatalogProductSetWithHttpInfo(catalogId, productSetId, accountId, catalogAccountId);
             System.out.println("Status code: " + response.getStatusCode());
@@ -1445,7 +1462,7 @@ public class Example {
 | **catalogId** | **String**| Meta product catalog ID (from GET /v1/ads/catalogs) | |
 | **productSetId** | **String**|  | |
 | **accountId** | **String**| A facebook, instagram, metaads or whatsapp account ID | |
-| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own | [optional] |
+| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own. catalog_management is pending Meta App Review, so your connections do not hold it yet | [optional] |
 
 ### Return type
 
@@ -1467,8 +1484,9 @@ ApiResponse<[**DeleteAdCatalogProductSet200Response**](DeleteAdCatalogProductSet
 | **200** | Deleted |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review and is not requested on connect yet, so reconnecting does not add it. Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it. |  -  |
+| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio&#39;s Meta app, so neither reconnecting nor passing catalogAccountId adds it for your connections. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## getAdCatalog
@@ -1502,7 +1520,7 @@ public class Example {
         ProductCatalogsApi apiInstance = new ProductCatalogsApi(defaultClient);
         String catalogId = "catalogId_example"; // String | Meta product catalog ID (from GET /v1/ads/catalogs)
         String accountId = "accountId_example"; // String | A facebook, instagram, metaads or whatsapp account ID
-        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
         try {
             CreateAdCatalog201Response result = apiInstance.getAdCatalog(catalogId, accountId, catalogAccountId);
             System.out.println(result);
@@ -1524,7 +1542,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **catalogId** | **String**| Meta product catalog ID (from GET /v1/ads/catalogs) | |
 | **accountId** | **String**| A facebook, instagram, metaads or whatsapp account ID | |
-| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own | [optional] |
+| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own. catalog_management is pending Meta App Review, so your connections do not hold it yet | [optional] |
 
 ### Return type
 
@@ -1546,8 +1564,9 @@ public class Example {
 | **200** | Catalog |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review and is not requested on connect yet, so reconnecting does not add it. Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it. |  -  |
+| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio&#39;s Meta app, so neither reconnecting nor passing catalogAccountId adds it for your connections. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## getAdCatalogWithHttpInfo
 
@@ -1581,7 +1600,7 @@ public class Example {
         ProductCatalogsApi apiInstance = new ProductCatalogsApi(defaultClient);
         String catalogId = "catalogId_example"; // String | Meta product catalog ID (from GET /v1/ads/catalogs)
         String accountId = "accountId_example"; // String | A facebook, instagram, metaads or whatsapp account ID
-        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
         try {
             ApiResponse<CreateAdCatalog201Response> response = apiInstance.getAdCatalogWithHttpInfo(catalogId, accountId, catalogAccountId);
             System.out.println("Status code: " + response.getStatusCode());
@@ -1605,7 +1624,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **catalogId** | **String**| Meta product catalog ID (from GET /v1/ads/catalogs) | |
 | **accountId** | **String**| A facebook, instagram, metaads or whatsapp account ID | |
-| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own | [optional] |
+| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own. catalog_management is pending Meta App Review, so your connections do not hold it yet | [optional] |
 
 ### Return type
 
@@ -1627,8 +1646,9 @@ ApiResponse<[**CreateAdCatalog201Response**](CreateAdCatalog201Response.md)>
 | **200** | Catalog |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review and is not requested on connect yet, so reconnecting does not add it. Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it. |  -  |
+| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio&#39;s Meta app, so neither reconnecting nor passing catalogAccountId adds it for your connections. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## getAdCatalogBatch
@@ -1663,7 +1683,7 @@ public class Example {
         String catalogId = "catalogId_example"; // String | Meta product catalog ID (from GET /v1/ads/catalogs)
         String handle = "handle_example"; // String | Handle returned by the batch call
         String accountId = "accountId_example"; // String | A facebook, instagram, metaads or whatsapp account ID
-        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
         try {
             GetAdCatalogBatch200Response result = apiInstance.getAdCatalogBatch(catalogId, handle, accountId, catalogAccountId);
             System.out.println(result);
@@ -1686,7 +1706,7 @@ public class Example {
 | **catalogId** | **String**| Meta product catalog ID (from GET /v1/ads/catalogs) | |
 | **handle** | **String**| Handle returned by the batch call | |
 | **accountId** | **String**| A facebook, instagram, metaads or whatsapp account ID | |
-| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own | [optional] |
+| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own. catalog_management is pending Meta App Review, so your connections do not hold it yet | [optional] |
 
 ### Return type
 
@@ -1708,8 +1728,9 @@ public class Example {
 | **200** | Batch status |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review and is not requested on connect yet, so reconnecting does not add it. Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it. |  -  |
+| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio&#39;s Meta app, so neither reconnecting nor passing catalogAccountId adds it for your connections. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## getAdCatalogBatchWithHttpInfo
 
@@ -1744,7 +1765,7 @@ public class Example {
         String catalogId = "catalogId_example"; // String | Meta product catalog ID (from GET /v1/ads/catalogs)
         String handle = "handle_example"; // String | Handle returned by the batch call
         String accountId = "accountId_example"; // String | A facebook, instagram, metaads or whatsapp account ID
-        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
         try {
             ApiResponse<GetAdCatalogBatch200Response> response = apiInstance.getAdCatalogBatchWithHttpInfo(catalogId, handle, accountId, catalogAccountId);
             System.out.println("Status code: " + response.getStatusCode());
@@ -1769,7 +1790,7 @@ public class Example {
 | **catalogId** | **String**| Meta product catalog ID (from GET /v1/ads/catalogs) | |
 | **handle** | **String**| Handle returned by the batch call | |
 | **accountId** | **String**| A facebook, instagram, metaads or whatsapp account ID | |
-| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own | [optional] |
+| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own. catalog_management is pending Meta App Review, so your connections do not hold it yet | [optional] |
 
 ### Return type
 
@@ -1791,8 +1812,9 @@ ApiResponse<[**GetAdCatalogBatch200Response**](GetAdCatalogBatch200Response.md)>
 | **200** | Batch status |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review and is not requested on connect yet, so reconnecting does not add it. Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it. |  -  |
+| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio&#39;s Meta app, so neither reconnecting nor passing catalogAccountId adds it for your connections. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## getAdCatalogProduct
@@ -1827,7 +1849,7 @@ public class Example {
         String catalogId = "catalogId_example"; // String | Meta product catalog ID (from GET /v1/ads/catalogs)
         String productId = "productId_example"; // String | Meta product item ID (from the products list; not the retailer id)
         String accountId = "accountId_example"; // String | A facebook, instagram, metaads or whatsapp account ID
-        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
         try {
             CreateAdCatalogProduct201Response result = apiInstance.getAdCatalogProduct(catalogId, productId, accountId, catalogAccountId);
             System.out.println(result);
@@ -1850,7 +1872,7 @@ public class Example {
 | **catalogId** | **String**| Meta product catalog ID (from GET /v1/ads/catalogs) | |
 | **productId** | **String**| Meta product item ID (from the products list; not the retailer id) | |
 | **accountId** | **String**| A facebook, instagram, metaads or whatsapp account ID | |
-| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own | [optional] |
+| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own. catalog_management is pending Meta App Review, so your connections do not hold it yet | [optional] |
 
 ### Return type
 
@@ -1872,8 +1894,9 @@ public class Example {
 | **200** | Product |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review and is not requested on connect yet, so reconnecting does not add it. Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it. |  -  |
+| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio&#39;s Meta app, so neither reconnecting nor passing catalogAccountId adds it for your connections. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## getAdCatalogProductWithHttpInfo
 
@@ -1908,7 +1931,7 @@ public class Example {
         String catalogId = "catalogId_example"; // String | Meta product catalog ID (from GET /v1/ads/catalogs)
         String productId = "productId_example"; // String | Meta product item ID (from the products list; not the retailer id)
         String accountId = "accountId_example"; // String | A facebook, instagram, metaads or whatsapp account ID
-        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
         try {
             ApiResponse<CreateAdCatalogProduct201Response> response = apiInstance.getAdCatalogProductWithHttpInfo(catalogId, productId, accountId, catalogAccountId);
             System.out.println("Status code: " + response.getStatusCode());
@@ -1933,7 +1956,7 @@ public class Example {
 | **catalogId** | **String**| Meta product catalog ID (from GET /v1/ads/catalogs) | |
 | **productId** | **String**| Meta product item ID (from the products list; not the retailer id) | |
 | **accountId** | **String**| A facebook, instagram, metaads or whatsapp account ID | |
-| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own | [optional] |
+| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own. catalog_management is pending Meta App Review, so your connections do not hold it yet | [optional] |
 
 ### Return type
 
@@ -1955,8 +1978,9 @@ ApiResponse<[**CreateAdCatalogProduct201Response**](CreateAdCatalogProduct201Res
 | **200** | Product |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review and is not requested on connect yet, so reconnecting does not add it. Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it. |  -  |
+| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio&#39;s Meta app, so neither reconnecting nor passing catalogAccountId adds it for your connections. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## listAdCatalogFeedUploads
@@ -1991,7 +2015,7 @@ public class Example {
         String catalogId = "catalogId_example"; // String | Meta product catalog ID (from GET /v1/ads/catalogs)
         String feedId = "feedId_example"; // String | 
         String accountId = "accountId_example"; // String | A facebook, instagram, metaads or whatsapp account ID
-        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
         try {
             ListAdCatalogFeedUploads200Response result = apiInstance.listAdCatalogFeedUploads(catalogId, feedId, accountId, catalogAccountId);
             System.out.println(result);
@@ -2014,7 +2038,7 @@ public class Example {
 | **catalogId** | **String**| Meta product catalog ID (from GET /v1/ads/catalogs) | |
 | **feedId** | **String**|  | |
 | **accountId** | **String**| A facebook, instagram, metaads or whatsapp account ID | |
-| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own | [optional] |
+| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own. catalog_management is pending Meta App Review, so your connections do not hold it yet | [optional] |
 
 ### Return type
 
@@ -2036,8 +2060,9 @@ public class Example {
 | **200** | Uploads, newest first |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review and is not requested on connect yet, so reconnecting does not add it. Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it. |  -  |
+| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio&#39;s Meta app, so neither reconnecting nor passing catalogAccountId adds it for your connections. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## listAdCatalogFeedUploadsWithHttpInfo
 
@@ -2072,7 +2097,7 @@ public class Example {
         String catalogId = "catalogId_example"; // String | Meta product catalog ID (from GET /v1/ads/catalogs)
         String feedId = "feedId_example"; // String | 
         String accountId = "accountId_example"; // String | A facebook, instagram, metaads or whatsapp account ID
-        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
         try {
             ApiResponse<ListAdCatalogFeedUploads200Response> response = apiInstance.listAdCatalogFeedUploadsWithHttpInfo(catalogId, feedId, accountId, catalogAccountId);
             System.out.println("Status code: " + response.getStatusCode());
@@ -2097,7 +2122,7 @@ public class Example {
 | **catalogId** | **String**| Meta product catalog ID (from GET /v1/ads/catalogs) | |
 | **feedId** | **String**|  | |
 | **accountId** | **String**| A facebook, instagram, metaads or whatsapp account ID | |
-| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own | [optional] |
+| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own. catalog_management is pending Meta App Review, so your connections do not hold it yet | [optional] |
 
 ### Return type
 
@@ -2119,8 +2144,9 @@ ApiResponse<[**ListAdCatalogFeedUploads200Response**](ListAdCatalogFeedUploads20
 | **200** | Uploads, newest first |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review and is not requested on connect yet, so reconnecting does not add it. Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it. |  -  |
+| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio&#39;s Meta app, so neither reconnecting nor passing catalogAccountId adds it for your connections. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## listAdCatalogFeeds
@@ -2154,7 +2180,7 @@ public class Example {
         ProductCatalogsApi apiInstance = new ProductCatalogsApi(defaultClient);
         String catalogId = "catalogId_example"; // String | Meta product catalog ID (from GET /v1/ads/catalogs)
         String accountId = "accountId_example"; // String | A facebook, instagram, metaads or whatsapp account ID
-        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
         try {
             ListAdCatalogFeeds200Response result = apiInstance.listAdCatalogFeeds(catalogId, accountId, catalogAccountId);
             System.out.println(result);
@@ -2176,7 +2202,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **catalogId** | **String**| Meta product catalog ID (from GET /v1/ads/catalogs) | |
 | **accountId** | **String**| A facebook, instagram, metaads or whatsapp account ID | |
-| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own | [optional] |
+| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own. catalog_management is pending Meta App Review, so your connections do not hold it yet | [optional] |
 
 ### Return type
 
@@ -2198,8 +2224,9 @@ public class Example {
 | **200** | Feeds |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review and is not requested on connect yet, so reconnecting does not add it. Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it. |  -  |
+| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio&#39;s Meta app, so neither reconnecting nor passing catalogAccountId adds it for your connections. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## listAdCatalogFeedsWithHttpInfo
 
@@ -2233,7 +2260,7 @@ public class Example {
         ProductCatalogsApi apiInstance = new ProductCatalogsApi(defaultClient);
         String catalogId = "catalogId_example"; // String | Meta product catalog ID (from GET /v1/ads/catalogs)
         String accountId = "accountId_example"; // String | A facebook, instagram, metaads or whatsapp account ID
-        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
         try {
             ApiResponse<ListAdCatalogFeeds200Response> response = apiInstance.listAdCatalogFeedsWithHttpInfo(catalogId, accountId, catalogAccountId);
             System.out.println("Status code: " + response.getStatusCode());
@@ -2257,7 +2284,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **catalogId** | **String**| Meta product catalog ID (from GET /v1/ads/catalogs) | |
 | **accountId** | **String**| A facebook, instagram, metaads or whatsapp account ID | |
-| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own | [optional] |
+| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own. catalog_management is pending Meta App Review, so your connections do not hold it yet | [optional] |
 
 ### Return type
 
@@ -2279,8 +2306,9 @@ ApiResponse<[**ListAdCatalogFeeds200Response**](ListAdCatalogFeeds200Response.md
 | **200** | Feeds |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review and is not requested on connect yet, so reconnecting does not add it. Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it. |  -  |
+| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio&#39;s Meta app, so neither reconnecting nor passing catalogAccountId adds it for your connections. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## listAdCatalogProductSets
@@ -2314,7 +2342,7 @@ public class Example {
         ProductCatalogsApi apiInstance = new ProductCatalogsApi(defaultClient);
         String catalogId = "catalogId_example"; // String | Meta product catalog ID (from GET /v1/ads/catalogs)
         String accountId = "accountId_example"; // String | A facebook, instagram, metaads or whatsapp account ID
-        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
         try {
             ListAdCatalogProductSets200Response result = apiInstance.listAdCatalogProductSets(catalogId, accountId, catalogAccountId);
             System.out.println(result);
@@ -2336,7 +2364,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **catalogId** | **String**| Meta product catalog ID (from GET /v1/ads/catalogs) | |
 | **accountId** | **String**| A facebook, instagram, metaads or whatsapp account ID | |
-| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own | [optional] |
+| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own. catalog_management is pending Meta App Review, so your connections do not hold it yet | [optional] |
 
 ### Return type
 
@@ -2358,8 +2386,10 @@ public class Example {
 | **200** | Product sets |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review and is not requested on connect yet, so reconnecting does not add it. Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it. |  -  |
+| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio&#39;s Meta app, so neither reconnecting nor passing catalogAccountId adds it for your connections. |  -  |
 | **404** | Resource not found |  -  |
+| **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## listAdCatalogProductSetsWithHttpInfo
 
@@ -2393,7 +2423,7 @@ public class Example {
         ProductCatalogsApi apiInstance = new ProductCatalogsApi(defaultClient);
         String catalogId = "catalogId_example"; // String | Meta product catalog ID (from GET /v1/ads/catalogs)
         String accountId = "accountId_example"; // String | A facebook, instagram, metaads or whatsapp account ID
-        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
         try {
             ApiResponse<ListAdCatalogProductSets200Response> response = apiInstance.listAdCatalogProductSetsWithHttpInfo(catalogId, accountId, catalogAccountId);
             System.out.println("Status code: " + response.getStatusCode());
@@ -2417,7 +2447,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **catalogId** | **String**| Meta product catalog ID (from GET /v1/ads/catalogs) | |
 | **accountId** | **String**| A facebook, instagram, metaads or whatsapp account ID | |
-| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own | [optional] |
+| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own. catalog_management is pending Meta App Review, so your connections do not hold it yet | [optional] |
 
 ### Return type
 
@@ -2439,8 +2469,10 @@ ApiResponse<[**ListAdCatalogProductSets200Response**](ListAdCatalogProductSets20
 | **200** | Product sets |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review and is not requested on connect yet, so reconnecting does not add it. Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it. |  -  |
+| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio&#39;s Meta app, so neither reconnecting nor passing catalogAccountId adds it for your connections. |  -  |
 | **404** | Resource not found |  -  |
+| **409** | The account exists but is inactive or needs reconnection. Reconnect it, then read GET /v1/accounts for its current account ID before retrying. Code: ads_connection_required. |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## listAdCatalogProducts
@@ -2474,7 +2506,7 @@ public class Example {
         ProductCatalogsApi apiInstance = new ProductCatalogsApi(defaultClient);
         String catalogId = "catalogId_example"; // String | Meta product catalog ID (from GET /v1/ads/catalogs)
         String accountId = "accountId_example"; // String | A facebook, instagram, metaads or whatsapp account ID
-        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
         Integer limit = 25; // Integer | 
         String after = "after_example"; // String | Cursor from the previous page's `nextCursor`
         String retailerId = "retailerId_example"; // String | Only the product with this retailer id (your SKU)
@@ -2499,7 +2531,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **catalogId** | **String**| Meta product catalog ID (from GET /v1/ads/catalogs) | |
 | **accountId** | **String**| A facebook, instagram, metaads or whatsapp account ID | |
-| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own | [optional] |
+| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own. catalog_management is pending Meta App Review, so your connections do not hold it yet | [optional] |
 | **limit** | **Integer**|  | [optional] [default to 25] |
 | **after** | **String**| Cursor from the previous page&#39;s &#x60;nextCursor&#x60; | [optional] |
 | **retailerId** | **String**| Only the product with this retailer id (your SKU) | [optional] |
@@ -2524,8 +2556,9 @@ public class Example {
 | **200** | Products |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review and is not requested on connect yet, so reconnecting does not add it. Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it. |  -  |
+| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio&#39;s Meta app, so neither reconnecting nor passing catalogAccountId adds it for your connections. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## listAdCatalogProductsWithHttpInfo
 
@@ -2559,7 +2592,7 @@ public class Example {
         ProductCatalogsApi apiInstance = new ProductCatalogsApi(defaultClient);
         String catalogId = "catalogId_example"; // String | Meta product catalog ID (from GET /v1/ads/catalogs)
         String accountId = "accountId_example"; // String | A facebook, instagram, metaads or whatsapp account ID
-        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
         Integer limit = 25; // Integer | 
         String after = "after_example"; // String | Cursor from the previous page's `nextCursor`
         String retailerId = "retailerId_example"; // String | Only the product with this retailer id (your SKU)
@@ -2586,7 +2619,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **catalogId** | **String**| Meta product catalog ID (from GET /v1/ads/catalogs) | |
 | **accountId** | **String**| A facebook, instagram, metaads or whatsapp account ID | |
-| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own | [optional] |
+| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own. catalog_management is pending Meta App Review, so your connections do not hold it yet | [optional] |
 | **limit** | **Integer**|  | [optional] [default to 25] |
 | **after** | **String**| Cursor from the previous page&#39;s &#x60;nextCursor&#x60; | [optional] |
 | **retailerId** | **String**| Only the product with this retailer id (your SKU) | [optional] |
@@ -2611,8 +2644,9 @@ ApiResponse<[**ListAdCatalogProducts200Response**](ListAdCatalogProducts200Respo
 | **200** | Products |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review and is not requested on connect yet, so reconnecting does not add it. Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it. |  -  |
+| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio&#39;s Meta app, so neither reconnecting nor passing catalogAccountId adds it for your connections. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## listAdCatalogs
@@ -2621,7 +2655,7 @@ ApiResponse<[**ListAdCatalogProducts200Response**](ListAdCatalogProducts200Respo
 
 List Meta product catalogs
 
-Lists the Meta product catalogs a business portfolio owns or has been shared, for catalog and shopping ads.  ### Which business  The business comes from the first that applies:  1. &#x60;businessId&#x60; 2. the ad account&#39;s owner (&#x60;adAccountId&#x60;) 3. the WhatsApp Business Account&#39;s owner, when &#x60;accountId&#x60; is a WhatsApp connection 4. the only business the Meta login can see  ### Permission  Listing catalogs needs catalog_management on the Meta login. The permission is pending Meta App Review and is not requested on connect yet.  So most logins get the 403 below (Meta&#39;s code 100 \&quot;This application has not been approved to use this api\&quot;). Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it.  Creating a catalog_sales ad from a known product set ID does not need it (see promotedObject.productSetId on POST /v1/ads/create). 
+Lists the Meta product catalogs a business portfolio owns or has been shared, for catalog and shopping ads.  ### Which business  The business comes from the first that applies:  1. &#x60;businessId&#x60; 2. the ad account&#39;s owner (&#x60;adAccountId&#x60;) 3. the WhatsApp Business Account&#39;s owner, when &#x60;accountId&#x60; is a WhatsApp connection 4. the only business the Meta login can see  ### Permission  Listing catalogs needs catalog_management on the Meta login. The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio&#39;s Meta app.  So your connections get the 403 below (Meta&#39;s code 100 \&quot;This application has not been approved to use this api\&quot;), and neither reconnecting nor passing catalogAccountId changes that.  Creating a catalog_sales ad from a known product set ID does not need it (see promotedObject.productSetId on POST /v1/ads/create). 
 
 ### Example
 
@@ -2645,7 +2679,7 @@ public class Example {
 
         ProductCatalogsApi apiInstance = new ProductCatalogsApi(defaultClient);
         String accountId = "accountId_example"; // String | A facebook, instagram, metaads or whatsapp account ID
-        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token is used instead of the account's own (needed for WhatsApp connections, whose token cannot manage catalogs).
+        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose token is used instead of the account's own (needed for WhatsApp connections, whose token cannot manage catalogs). It works only when its Meta login carries catalog_management, and catalog_management is pending Meta App Review, so your connections do not hold it yet.
         String adAccountId = "adAccountId_example"; // String | Meta ad account ID (act_...) whose owner business to list
         String businessId = "businessId_example"; // String | Meta business portfolio ID to list. When it is omitted and the Meta login can see several portfolios, the 400 carries `details.businesses` (id + name) so a client can offer the choice.
         try {
@@ -2668,7 +2702,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **accountId** | **String**| A facebook, instagram, metaads or whatsapp account ID | |
-| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token is used instead of the account&#39;s own (needed for WhatsApp connections, whose token cannot manage catalogs). | [optional] |
+| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose token is used instead of the account&#39;s own (needed for WhatsApp connections, whose token cannot manage catalogs). It works only when its Meta login carries catalog_management, and catalog_management is pending Meta App Review, so your connections do not hold it yet. | [optional] |
 | **adAccountId** | **String**| Meta ad account ID (act_...) whose owner business to list | [optional] |
 | **businessId** | **String**| Meta business portfolio ID to list. When it is omitted and the Meta login can see several portfolios, the 400 carries &#x60;details.businesses&#x60; (id + name) so a client can offer the choice. | [optional] |
 
@@ -2694,7 +2728,8 @@ public class Example {
 | **200** | Catalogs |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review and is not requested on connect yet, so reconnecting does not add it. Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it. |  -  |
+| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio&#39;s Meta app, so neither reconnecting nor passing catalogAccountId adds it for your connections. |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## listAdCatalogsWithHttpInfo
 
@@ -2702,7 +2737,7 @@ public class Example {
 
 List Meta product catalogs
 
-Lists the Meta product catalogs a business portfolio owns or has been shared, for catalog and shopping ads.  ### Which business  The business comes from the first that applies:  1. &#x60;businessId&#x60; 2. the ad account&#39;s owner (&#x60;adAccountId&#x60;) 3. the WhatsApp Business Account&#39;s owner, when &#x60;accountId&#x60; is a WhatsApp connection 4. the only business the Meta login can see  ### Permission  Listing catalogs needs catalog_management on the Meta login. The permission is pending Meta App Review and is not requested on connect yet.  So most logins get the 403 below (Meta&#39;s code 100 \&quot;This application has not been approved to use this api\&quot;). Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it.  Creating a catalog_sales ad from a known product set ID does not need it (see promotedObject.productSetId on POST /v1/ads/create). 
+Lists the Meta product catalogs a business portfolio owns or has been shared, for catalog and shopping ads.  ### Which business  The business comes from the first that applies:  1. &#x60;businessId&#x60; 2. the ad account&#39;s owner (&#x60;adAccountId&#x60;) 3. the WhatsApp Business Account&#39;s owner, when &#x60;accountId&#x60; is a WhatsApp connection 4. the only business the Meta login can see  ### Permission  Listing catalogs needs catalog_management on the Meta login. The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio&#39;s Meta app.  So your connections get the 403 below (Meta&#39;s code 100 \&quot;This application has not been approved to use this api\&quot;), and neither reconnecting nor passing catalogAccountId changes that.  Creating a catalog_sales ad from a known product set ID does not need it (see promotedObject.productSetId on POST /v1/ads/create). 
 
 ### Example
 
@@ -2727,7 +2762,7 @@ public class Example {
 
         ProductCatalogsApi apiInstance = new ProductCatalogsApi(defaultClient);
         String accountId = "accountId_example"; // String | A facebook, instagram, metaads or whatsapp account ID
-        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token is used instead of the account's own (needed for WhatsApp connections, whose token cannot manage catalogs).
+        String catalogAccountId = "catalogAccountId_example"; // String | A facebook, instagram or metaads account whose token is used instead of the account's own (needed for WhatsApp connections, whose token cannot manage catalogs). It works only when its Meta login carries catalog_management, and catalog_management is pending Meta App Review, so your connections do not hold it yet.
         String adAccountId = "adAccountId_example"; // String | Meta ad account ID (act_...) whose owner business to list
         String businessId = "businessId_example"; // String | Meta business portfolio ID to list. When it is omitted and the Meta login can see several portfolios, the 400 carries `details.businesses` (id + name) so a client can offer the choice.
         try {
@@ -2752,7 +2787,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **accountId** | **String**| A facebook, instagram, metaads or whatsapp account ID | |
-| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose Meta login carries catalog_management; its token is used instead of the account&#39;s own (needed for WhatsApp connections, whose token cannot manage catalogs). | [optional] |
+| **catalogAccountId** | **String**| A facebook, instagram or metaads account whose token is used instead of the account&#39;s own (needed for WhatsApp connections, whose token cannot manage catalogs). It works only when its Meta login carries catalog_management, and catalog_management is pending Meta App Review, so your connections do not hold it yet. | [optional] |
 | **adAccountId** | **String**| Meta ad account ID (act_...) whose owner business to list | [optional] |
 | **businessId** | **String**| Meta business portfolio ID to list. When it is omitted and the Meta login can see several portfolios, the 400 carries &#x60;details.businesses&#x60; (id + name) so a client can offer the choice. | [optional] |
 
@@ -2778,7 +2813,8 @@ ApiResponse<[**ListAdCatalogs200Response**](ListAdCatalogs200Response.md)>
 | **200** | Catalogs |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review and is not requested on connect yet, so reconnecting does not add it. Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it. |  -  |
+| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio&#39;s Meta app, so neither reconnecting nor passing catalogAccountId adds it for your connections. |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## updateAdCatalogProduct
@@ -2856,8 +2892,9 @@ public class Example {
 | **200** | Product updated |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review and is not requested on connect yet, so reconnecting does not add it. Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it. |  -  |
+| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio&#39;s Meta app, so neither reconnecting nor passing catalogAccountId adds it for your connections. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## updateAdCatalogProductWithHttpInfo
 
@@ -2937,8 +2974,9 @@ ApiResponse<[**CreateAdCatalogProduct201Response**](CreateAdCatalogProduct201Res
 | **200** | Product updated |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review and is not requested on connect yet, so reconnecting does not add it. Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it. |  -  |
+| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio&#39;s Meta app, so neither reconnecting nor passing catalogAccountId adds it for your connections. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 
 ## updateAdCatalogProductSet
@@ -3016,8 +3054,9 @@ public class Example {
 | **200** | Product set updated |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review and is not requested on connect yet, so reconnecting does not add it. Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it. |  -  |
+| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio&#39;s Meta app, so neither reconnecting nor passing catalogAccountId adds it for your connections. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 
 ## updateAdCatalogProductSetWithHttpInfo
 
@@ -3097,6 +3136,7 @@ ApiResponse<[**CreateAdCatalogProductSet201Response**](CreateAdCatalogProductSet
 | **200** | Product set updated |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
-| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review and is not requested on connect yet, so reconnecting does not add it. Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it. |  -  |
+| **403** | The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio&#39;s Meta app, so neither reconnecting nor passing catalogAccountId adds it for your connections. |  -  |
 | **404** | Resource not found |  -  |
+| **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
 

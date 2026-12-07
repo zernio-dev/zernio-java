@@ -53,6 +53,7 @@
 |**pendingParticipantCount** | **Integer** | Creators who asked to join through the open link and wait for a decision. Not counted in &#x60;participantCount&#x60;. |  |
 |**draftCounts** | [**CampaignDraftCounts**](CampaignDraftCounts.md) |  |  |
 |**sampleCounts** | [**CampaignSampleCounts**](CampaignSampleCounts.md) |  |  |
+|**payTerms** | [**CreatorCampaignPayTerms**](CreatorCampaignPayTerms.md) |  |  [optional] |
 
 
 

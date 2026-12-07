@@ -14,6 +14,7 @@
 |**active** | **Integer** | LinkedIn only. LinkedIn&#39;s &#x60;audienceCounts.active&#x60;, verbatim: the active subset of the same audience &#x60;lower&#x60;/&#x60;upper&#x60; carry as its &#x60;total&#x60;. Absent when LinkedIn does not report it; &#x60;0&#x60; is a real answer, not a missing one. |  [optional] |
 |**currency** | **String** | Currency of any monetary fields in the estimate, when applicable. |  [optional] |
 |**estimateReady** | **Boolean** | Meta only. False when Meta is still computing the estimate (the audience is too new); retry shortly. |  [optional] |
+|**estimable** | **Boolean** | Meta only. False when Meta returned a row but will never estimate this targeting, for example a geo_locations that lists a country together with a city or region inside it: stop polling and fix the targeting. Absent or true when the targeting can be estimated. |  [optional] |
 
 
 

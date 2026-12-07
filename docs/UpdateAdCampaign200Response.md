@@ -9,6 +9,7 @@ Echoes back only the fields you sent, plus `updated`.
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**updated** | **Integer** | Local Ad documents mirrored. 0 on the empty-campaign path. |  [optional] |
+|**name** | **String** | The new campaign name, when the request renamed it. |  [optional] |
 |**budget** | [**AdCampaignBudget**](AdCampaignBudget.md) |  |  [optional] |
 |**budgetLevel** | [**BudgetLevelEnum**](#BudgetLevelEnum) |  |  [optional] |
 |**bidStrategy** | **BidStrategy** |  |  [optional] |

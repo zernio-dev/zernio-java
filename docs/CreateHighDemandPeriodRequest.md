@@ -16,7 +16,7 @@
 |**timeStart** | **Integer** | Unix seconds, on a 15-minute boundary (:00, :15, :30, :45). |  |
 |**timeEnd** | **Integer** | Unix seconds, on a 15-minute boundary and after timeStart. |  |
 |**recurrenceType** | [**RecurrenceTypeEnum**](#RecurrenceTypeEnum) |  |  [optional] |
-|**currency** | **String** | Ad account currency, for the ABSOLUTE minor-unit conversion. Ignored for MULTIPLIER. |  [optional] |
+|**currency** | **String** | Optional. The ABSOLUTE amount is always read in the ad account&#39;s currency, taken from Meta; a currency that would convert it differently (one zero-decimal, the other not) is a 400. Ignored for MULTIPLIER. |  [optional] |
 
 
 

@@ -18,6 +18,7 @@
 |**managedAdAccountId** | **String** |  |  |
 |**createdAt** | **OffsetDateTime** |  |  |
 |**decidedAt** | **OffsetDateTime** |  |  |
+|**requestedStatus** | [**RequestedStatusEnum**](#RequestedStatusEnum) | What the create asked for: &#x60;active&#x60; switches the ad on when the Zernio check passes; &#x60;paused&#x60; (\&quot;Create as paused\&quot;) leaves it off. Null on older reviews. |  [optional] |
 |**pendingChange** | [**ListManagedAdReviews200ResponseReviewsInnerAllOfPendingChange**](ListManagedAdReviews200ResponseReviewsInnerAllOfPendingChange.md) |  |  |
 
 
@@ -51,6 +52,15 @@
 |---- | -----|
 | METAADS | &quot;metaads&quot; |
 | GOOGLEADS | &quot;googleads&quot; |
+
+
+
+## Enum: RequestedStatusEnum
+
+| Name | Value |
+|---- | -----|
+| ACTIVE | &quot;active&quot; |
+| PAUSED | &quot;paused&quot; |
 
 
 

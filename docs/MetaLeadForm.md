@@ -8,7 +8,7 @@ A Meta Lead Gen form as Graph returns it, in Meta's own snake_case. Read through
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**id** | **String** |  |  [optional] |
+|**id** | **String** |  |  |
 |**name** | **String** |  |  [optional] |
 |**status** | **String** | One of ACTIVE, ARCHIVED, DELETED or DRAFT. |  [optional] |
 |**locale** | **String** |  |  [optional] |
