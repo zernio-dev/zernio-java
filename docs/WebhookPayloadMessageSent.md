@@ -2,7 +2,7 @@
 
 # WebhookPayloadMessageSent
 
-Webhook payload for message sent events (fired when a message is sent via the API, or from the WhatsApp Business app on Coexistence numbers)
+Webhook payload for message sent events (fired when a message is sent via the API, or from the WhatsApp Business app on Coexistence numbers)  On a WhatsApp send confirmed by Meta's status, `conversation.businessScopedUserId` (and `conversation.parentBusinessScopedUserId`) carry the recipient's BSUID, as on `message.delivered`. 
 
 ## Properties
 
