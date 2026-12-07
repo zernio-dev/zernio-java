@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   ListAdCatalogProductSets200ResponseProductSetsInner.JSON_PROPERTY_NAME,
   ListAdCatalogProductSets200ResponseProductSetsInner.JSON_PROPERTY_PRODUCT_COUNT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T18:54:12.389568354Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T19:02:33.579732032Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListAdCatalogProductSets200ResponseProductSetsInner {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable

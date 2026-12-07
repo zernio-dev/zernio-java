@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   CreatedGoogleAdAccount.JSON_PROPERTY_NEXT_STEPS,
   CreatedGoogleAdAccount.JSON_PROPERTY_VALIDATE_ONLY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T18:54:12.389568354Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T19:02:33.579732032Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreatedGoogleAdAccount {
   /**
    * Gets or Sets platform

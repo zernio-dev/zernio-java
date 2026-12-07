@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   UpdateManagedAdsEnrollmentRequest.JSON_PROPERTY_REGISTRATION_DOCUMENT_KEY,
   UpdateManagedAdsEnrollmentRequest.JSON_PROPERTY_REPRESENTATIVE_ID_DOCUMENT_KEY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T18:54:12.389568354Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T19:02:33.579732032Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateManagedAdsEnrollmentRequest {
   public static final String JSON_PROPERTY_ENROLLMENT_ID = "enrollmentId";
   @javax.annotation.Nullable
