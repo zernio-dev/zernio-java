@@ -314,6 +314,12 @@ listAdAccountExtensionAssets	GET	/ad-accounts/{adAccountId}/extension-assets	fal
 createAdAccountExtensionAssets	POST	/ad-accounts/{adAccountId}/extension-assets	true	NONE
 updateAdAccountExtensionAssets	PATCH	/ad-accounts/{adAccountId}/extension-assets	false	NONE
 deleteAdAccountExtensionAsset	DELETE	/ad-accounts/{adAccountId}/extension-assets/{assetId}	false	NONE
+listAdAccountLabels	GET	/ad-accounts/{adAccountId}/labels	false	QUERY
+createAdAccountLabel	POST	/ad-accounts/{adAccountId}/labels	true	NONE
+updateAdAccountLabel	PATCH	/ad-accounts/{adAccountId}/labels/{labelId}	false	NONE
+deleteAdAccountLabel	DELETE	/ad-accounts/{adAccountId}/labels/{labelId}	false	NONE
+createAdAccountLabelAssignments	POST	/ad-accounts/{adAccountId}/labels/{labelId}/assignments	false	NONE
+deleteAdAccountLabelAssignments	DELETE	/ad-accounts/{adAccountId}/labels/{labelId}/assignments	false	NONE
 validateAdAccountAd	POST	/ad-accounts/{adAccountId}/ads/validations	false	NONE
 createAdAccountBoost	POST	/ad-accounts/{adAccountId}/boosts	true	NONE
 validateAdAccountBoost	POST	/ad-accounts/{adAccountId}/boosts/validations	false	NONE
