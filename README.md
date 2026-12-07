@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261207.195417
+- API version: 1.20261207.212647
 
-- Build date: 2026-12-07T20:16:29.576351911Z[Etc/UTC]
+- Build date: 2026-12-07T21:34:42.987437848Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -62,7 +62,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.20261207.195417</version>
+  <version>1.20261207.212647</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -72,7 +72,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.20261207.195417"
+compile "dev.zernio:zernio-sdk:1.20261207.212647"
 ```
 
 ### Others
@@ -85,7 +85,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.20261207.195417.jar`
+- `target/zernio-sdk-1.20261207.212647.jar`
 - `target/lib/*.jar`
 
 ## v2
@@ -4786,6 +4786,7 @@ Class | Method | HTTP request | Description
  - [ErrorResponseProviderError](docs/ErrorResponseProviderError.md)
  - [EstimateAdReach200Response](docs/EstimateAdReach200Response.md)
  - [EstimateAdReachRequest](docs/EstimateAdReachRequest.md)
+ - [EventAgent](docs/EventAgent.md)
  - [EventAutomationCheck](docs/EventAutomationCheck.md)
  - [EventAutomationCheckSubject](docs/EventAutomationCheckSubject.md)
  - [EventAutomationDefinition](docs/EventAutomationDefinition.md)
@@ -5101,6 +5102,8 @@ Class | Method | HTTP request | Description
  - [GetEventsOverview200ResponseWebsiteStepsInner](docs/GetEventsOverview200ResponseWebsiteStepsInner.md)
  - [GetEventsOverviewDaily200Response](docs/GetEventsOverviewDaily200Response.md)
  - [GetEventsOverviewDaily200ResponseBreakdown](docs/GetEventsOverviewDaily200ResponseBreakdown.md)
+ - [GetEventsOverviewDaily200ResponseBreakdownAssistantsInner](docs/GetEventsOverviewDaily200ResponseBreakdownAssistantsInner.md)
+ - [GetEventsOverviewDaily200ResponseBreakdownAssistantsInnerCreditValue](docs/GetEventsOverviewDaily200ResponseBreakdownAssistantsInnerCreditValue.md)
  - [GetEventsOverviewDaily200ResponseBreakdownCampaignsInner](docs/GetEventsOverviewDaily200ResponseBreakdownCampaignsInner.md)
  - [GetEventsOverviewDaily200ResponseBreakdownEventsInner](docs/GetEventsOverviewDaily200ResponseBreakdownEventsInner.md)
  - [GetEventsOverviewDaily200ResponseBreakdownSourcesInner](docs/GetEventsOverviewDaily200ResponseBreakdownSourcesInner.md)

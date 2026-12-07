@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261207.195417
+  version: 1.20261207.212647
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -175708,11 +175708,92 @@ components:
             match keys) is never touched. Use first-class fields (e.g.
             `user.leadId`) for anything that must reach `user_data`.
           type: object
+        agent:
+          allOf:
+          - $ref: "#/components/schemas/EventAgent"
+          description: The AI agent behind the event. Stored with the event; see EventAgent
+            for what each destination receives.
       required:
       - eventId
       - eventName
       - eventTime
       - user
+    EventAgent:
+      additionalProperties: false
+      description: |
+        The AI agent behind a conversion: one that converted itself (`involvement: executed`, such as an agentic checkout or an agent browsing for its user) or an assistant that sent the buyer (`referred`, a human conversion with an assistant touch).
+
+        What each destination receives, for an executed agent only:
+
+        - Meta: `custom_data.agent_name`, `agent_protocol` and `agent_verified`. With no `actionSource`, `action_source` is `chat` for the acp, ucp, shopify_agentic, copilot_checkout and perplexity_buy protocols and `website` for browser.
+        - Custom endpoint: an `agent` object with `agent_name`, `agent_protocol` and `agent_verified`. Klaviyo, Attentive and Mailchimp: the same three event properties. HubSpot and Salesforce: an `Agent` line on the logged activity.
+        - Google, Microsoft, LinkedIn, TikTok, OpenAI Ads and the other ad platforms: nothing, since their APIs have no agent field.
+      properties:
+        name:
+          description: "The assistant or agent product. `other` for anything else,\
+            \ named in `vendor`."
+          enum:
+          - chatgpt
+          - claude
+          - perplexity
+          - gemini
+          - copilot
+          - meta_ai
+          - grok
+          - deepseek
+          - other
+          type: string
+        vendor:
+          description: "The company or product as you know it, e.g. openai, anthropic,\
+            \ Comet."
+          maxLength: 100
+          minLength: 1
+          type: string
+        protocol:
+          description: "How the agent reached you: Agentic Commerce Protocol (acp),\
+            \ Universal Commerce Protocol (ucp), a Shopify AI channel order (shopify_agentic),\
+            \ Copilot Checkout, Perplexity buying, an MCP tool call, a business messaging\
+            \ agent, or an agent driving a browser on your site."
+          enum:
+          - acp
+          - ucp
+          - shopify_agentic
+          - copilot_checkout
+          - perplexity_buy
+          - mcp
+          - business_agent
+          - browser
+          type: string
+        involvement:
+          description: "Defaults to executed when `protocol` is given, else referred."
+          enum:
+          - executed
+          - referred
+          type: string
+        verified:
+          description: "Set only by Zernio, after checking a Web Bot Auth or Visa\
+            \ Trusted Agent Protocol signature. A value sent through the API is stored\
+            \ as false."
+          type: boolean
+        verificationMethod:
+          enum:
+          - web_bot_auth
+          - visa_tap
+          - user_agent
+          - declared
+          type: string
+        sessionId:
+          description: "The agent's session, checkout or conversation id."
+          maxLength: 256
+          minLength: 1
+          type: string
+        runId:
+          description: "The agent's run id, when it has one apart from the session."
+          maxLength: 256
+          minLength: 1
+          type: string
+      required:
+      - name
     ConversionDestination:
       description: |
         A discoverable conversion destination on an ad platform: a Meta pixel,
@@ -264551,17 +264632,17 @@ components:
         conversions: 0
         revenue: 1.4658129805029452
         steps:
-        - ad_click:facebook
+        - ai_assistant:chatgpt
         - organic_search
         - lead_form:facebook
         avgDays: 5.962133916683182
         sales: 6
       properties:
         steps:
-          description: "Each touch as its kind, or `kind:platform` when it named a\
-            \ campaign."
+          description: "Each touch as its kind, `kind:platform` when it named a campaign,\
+            \ or `ai_assistant:<assistant>` for a visit an AI assistant sent (`ai_assistant:chatgpt`)."
           example:
-          - ad_click:facebook
+          - ai_assistant:chatgpt
           - organic_search
           - lead_form:facebook
           items:
@@ -264585,7 +264666,7 @@ components:
         - conversions: 0
           revenue: 1.4658129805029452
           steps:
-          - ad_click:facebook
+          - ai_assistant:chatgpt
           - organic_search
           - lead_form:facebook
           avgDays: 5.962133916683182
@@ -264593,7 +264674,7 @@ components:
         - conversions: 0
           revenue: 1.4658129805029452
           steps:
-          - ad_click:facebook
+          - ai_assistant:chatgpt
           - organic_search
           - lead_form:facebook
           avgDays: 5.962133916683182
@@ -265812,9 +265893,68 @@ components:
         value:
           description: The value of those conversions in the currency of `totals`.
           type: number
+    getEventsOverviewDaily_200_response_breakdown_assistants_inner_credit_value:
+      properties:
+        conversions:
+          type: number
+        value:
+          type: number
+    getEventsOverviewDaily_200_response_breakdown_assistants_inner:
+      example:
+        conversions: 1
+        assistant: assistant
+        credit:
+          linear:
+            conversions: 3.5
+            value: 410.2
+          first_touch:
+            conversions: 2
+            value: 250
+      properties:
+        assistant:
+          description: "chatgpt, claude, perplexity, gemini, copilot, meta_ai, grok,\
+            \ deepseek, mistral, you, phind or poe; `unknown` for an assistant touch\
+            \ that named none."
+          type: string
+        conversions:
+          description: The conversions it touched.
+          type: integer
+        credit:
+          additionalProperties:
+            $ref: "#/components/schemas/getEventsOverviewDaily_200_response_breakdown_assistants_inner_credit_value"
+          description: "Per credit model (first_touch, last_non_direct, linear, position_based,\
+            \ time_decay, w_shaped), its share of the conversions (summed, so fractional)\
+            \ and of their value in the currency of `totals`. A model where it got\
+            \ no share is absent."
+          example:
+            linear:
+              conversions: 3.5
+              value: 410.2
+            first_touch:
+              conversions: 2
+              value: 250
     getEventsOverviewDaily_200_response_breakdown:
       description: Where the period's conversions came from.
       example:
+        assistants:
+        - conversions: 1
+          assistant: assistant
+          credit:
+            linear:
+              conversions: 3.5
+              value: 410.2
+            first_touch:
+              conversions: 2
+              value: 250
+        - conversions: 1
+          assistant: assistant
+          credit:
+            linear:
+              conversions: 3.5
+              value: 410.2
+            first_touch:
+              conversions: 2
+              value: 250
         sources:
         - conversions: 6
           source: source
@@ -265857,6 +265997,15 @@ components:
           items:
             $ref: "#/components/schemas/getEventsOverviewDaily_200_response_breakdown_campaigns_inner"
           type: array
+        assistants:
+          description: "The conversions an AI assistant sent people to (a visit tagged\
+            \ `utm_source=chatgpt.com` or coming from perplexity.ai, claude.ai...),\
+            \ per assistant, most first, with the credit it gets under each credit\
+            \ model. A conversion with an assistant touch counts here even when the\
+            \ assistant was its only touch."
+          items:
+            $ref: "#/components/schemas/getEventsOverviewDaily_200_response_breakdown_assistants_inner"
+          type: array
     getEventsOverviewDaily_200_response_previous:
       description: "The same figures for the period of the same length just before\
         \ it, to show each figure's change."
@@ -265887,8 +266036,8 @@ components:
       description: "Copies of the period's events that would have counted twice, narrowed\
         \ by the same filters. Null when they could not be read."
       example:
-        pixelCopiesMerged: 2
-        repeatsNotSent: 1
+        pixelCopiesMerged: 6
+        repeatsNotSent: 2
       properties:
         repeatsNotSent:
           description: "Repeats of an event a destination had already accepted, which\
@@ -265911,6 +266060,25 @@ components:
           - "{}"
           - "{}"
         breakdown:
+          assistants:
+          - conversions: 1
+            assistant: assistant
+            credit:
+              linear:
+                conversions: 3.5
+                value: 410.2
+              first_touch:
+                conversions: 2
+                value: 250
+          - conversions: 1
+            assistant: assistant
+            credit:
+              linear:
+                conversions: 3.5
+                value: 410.2
+              first_touch:
+                conversions: 2
+                value: 250
           sources:
           - conversions: 6
             source: source
@@ -266011,8 +266179,8 @@ components:
           sent: 7
           platform: platform
         duplicatesRemoved:
-          pixelCopiesMerged: 2
-          repeatsNotSent: 1
+          pixelCopiesMerged: 6
+          repeatsNotSent: 2
       properties:
         period:
           enum:
@@ -285183,9 +285351,10 @@ components:
       - $ref: "#/components/schemas/OwnedPhoneNumber_profileId_oneOf"
       - type: string
     OwnedPhoneNumber_smsInboundWhileOff:
-      description: Present when texts reached this number while SMS was off. Those
-        texts are not stored and cannot be recovered; turn on SMS to receive them.
-        Holds no message content.
+      description: "Present when texts reached this number while SMS was off. They\
+        \ are kept for 30 days and delivered to the Inbox (and the message.received\
+        \ webhook) once SMS is turned on, with their original time; the record clears\
+        \ then. Holds no message content."
       example:
         lastAt: 2000-01-23T04:56:07.000+00:00
         count: 6
