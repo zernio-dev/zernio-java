@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261207.215048
+  version: 1.20261207.220412
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -96598,6 +96598,7 @@ paths:
         - `valueOverride` changes the value it gets (a fixed amount or a percent of the event's value).
         - `valueCondition` forwards only events above, below or equal to a value.
         - `eventValues` sets the value of each event name (a `Lead` worth 20 EUR, a `QualifiedLead` worth 150 EUR) and wins over `valueOverride` for the names it lists.
+        - `agentPolicy` decides what happens to conversions an AI agent made itself: sent as usual, renamed, sent alone, or left out.
 
         Each applies to this rule only: the event is stored, and sent to other rules, as received.
       operationId: createForwardingRule
@@ -174947,12 +174948,14 @@ components:
         - api
         valueCondition: ""
         destinationId: destinationId
+        agentPolicy: send
         valueOverride:
           mode: percent
           amount: 30
         eventValues: ""
         accountId: accountId
         trackingTagProblem: trackingTagProblem
+        agentEventName: agentEventName
         createdAt: 2000-01-23T04:56:07.000+00:00
         eventNameMap:
           key: eventNameMap
@@ -175035,9 +175038,30 @@ components:
           allOf:
           - $ref: "#/components/schemas/ForwardingRuleEventValues"
           nullable: true
+        agentPolicy:
+          $ref: "#/components/schemas/ForwardingRuleAgentPolicy"
+        agentEventName:
+          description: "The name a `rename` policy sends agent conversions under,\
+            \ `{event}` standing for the event name; null means `{event}_agent`."
+          nullable: true
+          type: string
         createdAt:
           format: date-time
           type: string
+    ForwardingRuleAgentPolicy:
+      description: |-
+        What the rule does with conversions an AI agent made itself (`agent.involvement` executed, such as an agentic checkout). Conversions an assistant only referred always go as normal.
+
+        - `send` (the default): as any other conversion.
+        - `rename`: under `agentEventName`. Refused for Google Ads, Campaign Manager 360, Microsoft Ads, LinkedIn and X, whose conversion action is the event: add a second rule with `only` that points at a secondary conversion action instead.
+        - `only`: only agent conversions, for a destination that counts them apart.
+        - `exclude`: never, so they stay out of the platform's bidding. Left out events are not failures.
+      enum:
+      - send
+      - rename
+      - only
+      - exclude
+      type: string
     ForwardingRuleEventValues:
       additionalProperties:
         $ref: "#/components/schemas/ForwardingRuleEventValue"
@@ -175536,12 +175560,14 @@ components:
         - api
         valueCondition: ""
         destinationId: destinationId
+        agentPolicy: send
         valueOverride:
           mode: percent
           amount: 30
         eventValues: ""
         accountId: accountId
         trackingTagProblem: trackingTagProblem
+        agentEventName: agentEventName
         createdAt: 2000-01-23T04:56:07.000+00:00
         eventNameMap:
           key: eventNameMap
@@ -266664,12 +266690,14 @@ components:
           - api
           valueCondition: ""
           destinationId: destinationId
+          agentPolicy: send
           valueOverride:
             mode: percent
             amount: 30
           eventValues: ""
           accountId: accountId
           trackingTagProblem: trackingTagProblem
+          agentEventName: agentEventName
           createdAt: 2000-01-23T04:56:07.000+00:00
           eventNameMap:
             key: eventNameMap
@@ -266684,12 +266712,14 @@ components:
           - api
           valueCondition: ""
           destinationId: destinationId
+          agentPolicy: send
           valueOverride:
             mode: percent
             amount: 30
           eventValues: ""
           accountId: accountId
           trackingTagProblem: trackingTagProblem
+          agentEventName: agentEventName
           createdAt: 2000-01-23T04:56:07.000+00:00
           eventNameMap:
             key: eventNameMap
@@ -266732,12 +266762,14 @@ components:
           - api
           valueCondition: ""
           destinationId: destinationId
+          agentPolicy: send
           valueOverride:
             mode: percent
             amount: 30
           eventValues: ""
           accountId: accountId
           trackingTagProblem: trackingTagProblem
+          agentEventName: agentEventName
           createdAt: 2000-01-23T04:56:07.000+00:00
           eventNameMap:
             key: eventNameMap
@@ -266758,12 +266790,14 @@ components:
           - api
           valueCondition: ""
           destinationId: destinationId
+          agentPolicy: send
           valueOverride:
             mode: percent
             amount: 30
           eventValues: ""
           accountId: accountId
           trackingTagProblem: trackingTagProblem
+          agentEventName: agentEventName
           createdAt: 2000-01-23T04:56:07.000+00:00
           eventNameMap:
             key: eventNameMap
@@ -266778,12 +266812,14 @@ components:
           - api
           valueCondition: ""
           destinationId: destinationId
+          agentPolicy: send
           valueOverride:
             mode: percent
             amount: 30
           eventValues: ""
           accountId: accountId
           trackingTagProblem: trackingTagProblem
+          agentEventName: agentEventName
           createdAt: 2000-01-23T04:56:07.000+00:00
           eventNameMap:
             key: eventNameMap
@@ -266870,6 +266906,16 @@ components:
           allOf:
           - $ref: "#/components/schemas/ForwardingRuleEventValues"
           nullable: true
+        agentPolicy:
+          allOf:
+          - $ref: "#/components/schemas/ForwardingRuleAgentPolicy"
+          nullable: true
+        agentEventName:
+          description: "The name a `rename` policy sends agent conversions under,\
+            \ `{event}` standing for the event name. Defaults to `{event}_agent`."
+          maxLength: 100
+          minLength: 1
+          type: string
         apiSecret:
           description: "Google Analytics streams only: the stream's Measurement Protocol\
             \ API secret (GA4 Admin › Data streams). Optional when the connection\
@@ -266891,12 +266937,14 @@ components:
           - api
           valueCondition: ""
           destinationId: destinationId
+          agentPolicy: send
           valueOverride:
             mode: percent
             amount: 30
           eventValues: ""
           accountId: accountId
           trackingTagProblem: trackingTagProblem
+          agentEventName: agentEventName
           createdAt: 2000-01-23T04:56:07.000+00:00
           eventNameMap:
             key: eventNameMap
@@ -266931,6 +266979,15 @@ components:
           allOf:
           - $ref: "#/components/schemas/ForwardingRuleEventValues"
           nullable: true
+        agentPolicy:
+          allOf:
+          - $ref: "#/components/schemas/ForwardingRuleAgentPolicy"
+          nullable: true
+        agentEventName:
+          maxLength: 100
+          minLength: 1
+          nullable: true
+          type: string
     listTrackingSites_200_response_pagination:
       example:
         nextCursor: nextCursor

@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261207.215048
+- API version: 1.20261207.220412
 
-- Build date: 2026-12-07T22:03:54.582720747Z[Etc/UTC]
+- Build date: 2026-12-07T22:18:36.910025572Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -62,7 +62,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.20261207.215048</version>
+  <version>1.20261207.220412</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -72,7 +72,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.20261207.215048"
+compile "dev.zernio:zernio-sdk:1.20261207.220412"
 ```
 
 ### Others
@@ -85,7 +85,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.20261207.215048.jar`
+- `target/zernio-sdk-1.20261207.220412.jar`
 - `target/lib/*.jar`
 
 ## v2
@@ -4844,6 +4844,7 @@ Class | Method | HTTP request | Description
  - [FoodMenuSection](docs/FoodMenuSection.md)
  - [ForwardEmailRequest](docs/ForwardEmailRequest.md)
  - [ForwardingRule](docs/ForwardingRule.md)
+ - [ForwardingRuleAgentPolicy](docs/ForwardingRuleAgentPolicy.md)
  - [ForwardingRuleEventValue](docs/ForwardingRuleEventValue.md)
  - [ForwardingRuleValueCondition](docs/ForwardingRuleValueCondition.md)
  - [ForwardingRuleValueOverride](docs/ForwardingRuleValueOverride.md)

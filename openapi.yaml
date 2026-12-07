@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261207.215048"
+  version: "1.20261207.220412"
   description: |
     API reference for Zernio. Authenticate with a Bearer API key, or with an
     OAuth 2.1 access token when your app acts on another Zernio user's workspace
@@ -28524,7 +28524,21 @@ components:
             - $ref: '#/components/schemas/ForwardingRuleEventValues'
             - type: "null"
           description: 'The value each listed event is sent with; null sends every event with the value `valueOverride` gives it.'
+        agentPolicy: { $ref: '#/components/schemas/ForwardingRuleAgentPolicy' }
+        agentEventName:
+          type: [string, "null"]
+          description: 'The name a `rename` policy sends agent conversions under, `{event}` standing for the event name; null means `{event}_agent`.'
         createdAt: { type: string, format: date-time }
+    ForwardingRuleAgentPolicy:
+      type: string
+      enum: [send, rename, only, exclude]
+      description: |-
+        What the rule does with conversions an AI agent made itself (`agent.involvement` executed, such as an agentic checkout). Conversions an assistant only referred always go as normal.
+
+        - `send` (the default): as any other conversion.
+        - `rename`: under `agentEventName`. Refused for Google Ads, Campaign Manager 360, Microsoft Ads, LinkedIn and X, whose conversion action is the event: add a second rule with `only` that points at a secondary conversion action instead.
+        - `only`: only agent conversions, for a destination that counts them apart.
+        - `exclude`: never, so they stay out of the platform's bidding. Left out events are not failures.
     ForwardingRuleEventValues:
       type: object
       maxProperties: 50
@@ -127663,6 +127677,7 @@ paths:
         - `valueOverride` changes the value it gets (a fixed amount or a percent of the event's value).
         - `valueCondition` forwards only events above, below or equal to a value.
         - `eventValues` sets the value of each event name (a `Lead` worth 20 EUR, a `QualifiedLead` worth 150 EUR) and wins over `valueOverride` for the names it lists.
+        - `agentPolicy` decides what happens to conversions an AI agent made itself: sent as usual, renamed, sent alone, or left out.
 
         Each applies to this rule only: the event is stored, and sent to other rules, as received.
       security:
@@ -127693,6 +127708,8 @@ paths:
                 valueOverride: { $ref: '#/components/schemas/ForwardingRuleValueOverride' }
                 valueCondition: { $ref: '#/components/schemas/ForwardingRuleValueCondition' }
                 eventValues: { $ref: '#/components/schemas/ForwardingRuleEventValues' }
+                agentPolicy: { $ref: '#/components/schemas/ForwardingRuleAgentPolicy' }
+                agentEventName: { type: string, minLength: 1, maxLength: 100, description: 'The name a `rename` policy sends agent conversions under, `{event}` standing for the event name. Defaults to `{event}_agent`.' }
                 apiSecret: { type: string, writeOnly: true, maxLength: 200, description: 'Google Analytics streams only: the stream''s Measurement Protocol API secret (GA4 Admin › Data streams). Optional when the connection has edit access, since Zernio then creates it. Checked against Google''s validation server, stored encrypted, never returned. Change it with `PATCH /v1/events/forwarding-rules/{ruleId}`.' }
       responses:
         '201':
@@ -127757,6 +127774,12 @@ paths:
                   oneOf:
                     - $ref: '#/components/schemas/ForwardingRuleEventValues'
                     - type: "null"
+                agentPolicy:
+                  oneOf:
+                    - $ref: '#/components/schemas/ForwardingRuleAgentPolicy'
+                    - type: "null"
+                  description: 'null sets it back to `send`.'
+                agentEventName: { type: [string, "null"], minLength: 1, maxLength: 100 }
             example: { eventValues: { Lead: { mode: fixed, amount: 20, currency: EUR }, QualifiedLead: { mode: fixed, amount: 150, currency: EUR }, Purchase: { mode: original } } }
       responses:
         '200':

@@ -1627,6 +1627,7 @@ docs/FoodMenuLabel.md
 docs/FoodMenuSection.md
 docs/ForwardEmailRequest.md
 docs/ForwardingRule.md
+docs/ForwardingRuleAgentPolicy.md
 docs/ForwardingRuleEventValue.md
 docs/ForwardingRuleValueCondition.md
 docs/ForwardingRuleValueOverride.md
@@ -6370,6 +6371,7 @@ src/main/java/dev/zernio/model/FoodMenuLabel.java
 src/main/java/dev/zernio/model/FoodMenuSection.java
 src/main/java/dev/zernio/model/ForwardEmailRequest.java
 src/main/java/dev/zernio/model/ForwardingRule.java
+src/main/java/dev/zernio/model/ForwardingRuleAgentPolicy.java
 src/main/java/dev/zernio/model/ForwardingRuleEventValue.java
 src/main/java/dev/zernio/model/ForwardingRuleValueCondition.java
 src/main/java/dev/zernio/model/ForwardingRuleValueOverride.java
@@ -9361,3 +9363,4 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/ForwardingRuleAgentPolicyTest.java
