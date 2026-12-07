@@ -310,6 +310,10 @@ generateKeywordIdeas	POST	/ad-accounts/{adAccountId}/keyword-ideas	false	NONE
 readKeywordHistoricalMetrics	POST	/ad-accounts/{adAccountId}/keyword-historical-metrics	false	NONE
 updateKeyword	PATCH	/keywords/{keywordId}	false	NONE
 deleteKeyword	DELETE	/keywords/{keywordId}	false	NONE
+listAdAccountExtensionAssets	GET	/ad-accounts/{adAccountId}/extension-assets	false	QUERY
+createAdAccountExtensionAssets	POST	/ad-accounts/{adAccountId}/extension-assets	true	NONE
+updateAdAccountExtensionAssets	PATCH	/ad-accounts/{adAccountId}/extension-assets	false	NONE
+deleteAdAccountExtensionAsset	DELETE	/ad-accounts/{adAccountId}/extension-assets/{assetId}	false	NONE
 validateAdAccountAd	POST	/ad-accounts/{adAccountId}/ads/validations	false	NONE
 createAdAccountBoost	POST	/ad-accounts/{adAccountId}/boosts	true	NONE
 validateAdAccountBoost	POST	/ad-accounts/{adAccountId}/boosts/validations	false	NONE
