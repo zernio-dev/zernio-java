@@ -50,7 +50,7 @@ import dev.zernio.ApiClient;
   OnWhatsAppNumberActionRequiredRequest.JSON_PROPERTY_REVIEWED_AT,
   OnWhatsAppNumberActionRequiredRequest.JSON_PROPERTY_NUMBER
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T22:18:36.910025572Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T22:32:41.222684059Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class OnWhatsAppNumberActionRequiredRequest {
   public static final String JSON_PROPERTY_TEST = "test";
   @javax.annotation.Nullable

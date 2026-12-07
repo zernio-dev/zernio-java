@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   YouTubeDemographicsResponseDateRange.JSON_PROPERTY_START_DATE,
   YouTubeDemographicsResponseDateRange.JSON_PROPERTY_END_DATE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T22:18:36.910025572Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T22:32:41.222684059Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class YouTubeDemographicsResponseDateRange {
   public static final String JSON_PROPERTY_START_DATE = "startDate";
   @javax.annotation.Nullable

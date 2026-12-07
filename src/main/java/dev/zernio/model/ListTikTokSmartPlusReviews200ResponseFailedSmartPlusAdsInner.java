@@ -45,7 +45,7 @@ import dev.zernio.ApiClient;
   ListTikTokSmartPlusReviews200ResponseFailedSmartPlusAdsInner.JSON_PROPERTY_ERROR,
   ListTikTokSmartPlusReviews200ResponseFailedSmartPlusAdsInner.JSON_PROPERTY_REFUSED_AT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T22:18:36.910025572Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T22:32:41.222684059Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListTikTokSmartPlusReviews200ResponseFailedSmartPlusAdsInner {
   public static final String JSON_PROPERTY_SMART_PLUS_AD_ID = "smartPlusAdId";
   @javax.annotation.Nullable

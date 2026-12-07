@@ -983,6 +983,7 @@ listTrackingEvents	GET	/tracking/events	false	QUERY
 getTrackingEvent	GET	/tracking/events/{eventId}	false	NONE
 updateTrackingEvent	PATCH	/tracking/events/{eventId}	false	NONE
 deleteTrackingEvent	DELETE	/tracking/events/{eventId}	false	NONE
+createTrackingAgenticOrder	POST	/tracking/agentic-orders	true	NONE
 listForwardingRules	GET	/tracking/forwarding-rules	false	QUERY
 createForwardingRule	POST	/tracking/forwarding-rules	false	NONE
 getForwardingRule	GET	/tracking/forwarding-rules/{ruleId}	false	NONE

@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   UpdateAutoUpgrade200Response.JSON_PROPERTY_ID,
   UpdateAutoUpgrade200Response.JSON_PROPERTY_AUTO_UPGRADE_ENABLED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T22:18:36.910025572Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T22:32:41.222684059Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateAutoUpgrade200Response {
   public static final String JSON_PROPERTY_ID = "_id";
   @javax.annotation.Nonnull
