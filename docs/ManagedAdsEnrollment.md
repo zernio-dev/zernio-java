@@ -2,7 +2,7 @@
 
 # ManagedAdsEnrollment
 
-The workspace's application for ad accounts by Zernio (Zernio-managed ad accounts), as the applicant sees it.
+One business's application for ad accounts by Zernio (Zernio-managed ad accounts), as the applicant sees it. A workspace (an agency, or a platform for its customers) holds one per business.
 
 ## Properties
 
@@ -37,6 +37,7 @@ The workspace's application for ad accounts by Zernio (Zernio-managed ad account
 |**decisionReason** | **String** | Why the application was rejected. Null otherwise. |  |
 |**decidedAt** | **OffsetDateTime** |  |  |
 |**createdAt** | **OffsetDateTime** |  |  |
+|**profileId** | **String** | The profile the business is linked to, if any. Set when the business applies (&#x60;profileId&#x60;). |  [optional] |
 
 
 

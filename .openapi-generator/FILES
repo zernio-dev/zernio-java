@@ -1732,6 +1732,7 @@ docs/GetAdSetTargeting200ResponseUnmappedTargetingIncludeAndInner.md
 docs/GetAdSpendStatement200Response.md
 docs/GetAdSpendStatement200ResponseAccountsInner.md
 docs/GetAdSpendStatement200ResponseAccountsInnerDaysInner.md
+docs/GetAdSpendStatement200ResponseBusinessesInner.md
 docs/GetAdTrackingTags200Response.md
 docs/GetAdTree202Response.md
 docs/GetAdVideoStatus200Response.md
@@ -3426,6 +3427,7 @@ docs/RequestSmsSenderIdLimitIncreaseRequest.md
 docs/RequestWhatsAppVerificationCode200Response.md
 docs/RequestWhatsAppVerificationCodeRequest.md
 docs/ResendBrandedCallingAuthorizerCode200Response.md
+docs/ResendManagedAdsVerificationRequest.md
 docs/ResendSmsRegistrationOtp200Response.md
 docs/ReserveImessageAvailableNumber200Response.md
 docs/ReserveRfPrediction201Response.md
@@ -6469,6 +6471,7 @@ src/main/java/dev/zernio/model/GetAdSetTargeting200ResponseUnmappedTargetingIncl
 src/main/java/dev/zernio/model/GetAdSpendStatement200Response.java
 src/main/java/dev/zernio/model/GetAdSpendStatement200ResponseAccountsInner.java
 src/main/java/dev/zernio/model/GetAdSpendStatement200ResponseAccountsInnerDaysInner.java
+src/main/java/dev/zernio/model/GetAdSpendStatement200ResponseBusinessesInner.java
 src/main/java/dev/zernio/model/GetAdTrackingTags200Response.java
 src/main/java/dev/zernio/model/GetAdTree202Response.java
 src/main/java/dev/zernio/model/GetAdVideoStatus200Response.java
@@ -8132,6 +8135,7 @@ src/main/java/dev/zernio/model/RequestSmsSenderIdLimitIncreaseRequest.java
 src/main/java/dev/zernio/model/RequestWhatsAppVerificationCode200Response.java
 src/main/java/dev/zernio/model/RequestWhatsAppVerificationCodeRequest.java
 src/main/java/dev/zernio/model/ResendBrandedCallingAuthorizerCode200Response.java
+src/main/java/dev/zernio/model/ResendManagedAdsVerificationRequest.java
 src/main/java/dev/zernio/model/ResendSmsRegistrationOtp200Response.java
 src/main/java/dev/zernio/model/ReserveImessageAvailableNumber200Response.java
 src/main/java/dev/zernio/model/ReserveRfPrediction201Response.java
@@ -9349,3 +9353,5 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/GetAdSpendStatement200ResponseBusinessesInnerTest.java
+src/test/java/dev/zernio/model/ResendManagedAdsVerificationRequestTest.java

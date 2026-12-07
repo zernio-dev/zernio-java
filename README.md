@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261207.132915
+- API version: 1.20261207.135619
 
-- Build date: 2026-12-07T14:06:08.165707186Z[Etc/UTC]
+- Build date: 2026-12-07T14:30:40.348213506Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -62,7 +62,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.20261207.132915</version>
+  <version>1.20261207.135619</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -72,7 +72,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.20261207.132915"
+compile "dev.zernio:zernio-sdk:1.20261207.135619"
 ```
 
 ### Others
@@ -85,7 +85,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.20261207.132915.jar`
+- `target/zernio-sdk-1.20261207.135619.jar`
 - `target/lib/*.jar`
 
 ## v2
@@ -4949,6 +4949,7 @@ Class | Method | HTTP request | Description
  - [GetAdSpendStatement200Response](docs/GetAdSpendStatement200Response.md)
  - [GetAdSpendStatement200ResponseAccountsInner](docs/GetAdSpendStatement200ResponseAccountsInner.md)
  - [GetAdSpendStatement200ResponseAccountsInnerDaysInner](docs/GetAdSpendStatement200ResponseAccountsInnerDaysInner.md)
+ - [GetAdSpendStatement200ResponseBusinessesInner](docs/GetAdSpendStatement200ResponseBusinessesInner.md)
  - [GetAdTrackingTags200Response](docs/GetAdTrackingTags200Response.md)
  - [GetAdTree202Response](docs/GetAdTree202Response.md)
  - [GetAdVideoStatus200Response](docs/GetAdVideoStatus200Response.md)
@@ -6612,6 +6613,7 @@ Class | Method | HTTP request | Description
  - [RequestWhatsAppVerificationCode200Response](docs/RequestWhatsAppVerificationCode200Response.md)
  - [RequestWhatsAppVerificationCodeRequest](docs/RequestWhatsAppVerificationCodeRequest.md)
  - [ResendBrandedCallingAuthorizerCode200Response](docs/ResendBrandedCallingAuthorizerCode200Response.md)
+ - [ResendManagedAdsVerificationRequest](docs/ResendManagedAdsVerificationRequest.md)
  - [ResendSmsRegistrationOtp200Response](docs/ResendSmsRegistrationOtp200Response.md)
  - [ReserveImessageAvailableNumber200Response](docs/ReserveImessageAvailableNumber200Response.md)
  - [ReserveRfPrediction201Response](docs/ReserveRfPrediction201Response.md)

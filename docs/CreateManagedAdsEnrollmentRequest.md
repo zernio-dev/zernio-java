@@ -8,6 +8,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**entityType** | [**EntityTypeEnum**](#EntityTypeEnum) | Who applies: a &#x60;business&#x60;, or an &#x60;individual&#x60; (a sole trader, for example). |  [optional] |
+|**profileId** | **String** | A profile of the workspace to link the business to (404 when it is not one). |  [optional] |
 |**legalName** | **String** | The business&#39;s registered name, or the person&#39;s full legal name with &#x60;entityType: individual&#x60;. |  |
 |**website** | **URI** | The business&#39;s website (http or https). |  |
 |**industry** | [**IndustryEnum**](#IndustryEnum) | The business&#39;s industry. &#x60;crypto&#x60;, &#x60;gambling&#x60;, &#x60;finance&#x60;, &#x60;health&#x60;, &#x60;weight_loss&#x60;, &#x60;political&#x60;, &#x60;dating&#x60;, &#x60;adult&#x60;, &#x60;weapons&#x60; and &#x60;tobacco&#x60; are refused (400): Meta and Google restrict them. |  |

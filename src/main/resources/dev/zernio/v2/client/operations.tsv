@@ -222,6 +222,17 @@ completeGoogleBusinessVerification	POST	/accounts/{accountId}/locations/{locatio
 listGoogleBusinessAttributeMetadata	GET	/accounts/{accountId}/locations/{locationId}/attribute-metadata	false	QUERY
 listGoogleBusinessCategories	GET	/accounts/{accountId}/business-categories	false	QUERY
 listGoogleBusinessCategoryAttributeMetadata	GET	/accounts/{accountId}/business-categories/{categoryId}/attribute-metadata	false	QUERY
+listManagedBusinesses	GET	/ads/managed-businesses	false	QUERY
+createManagedBusiness	POST	/ads/managed-businesses	true	NONE
+getManagedBusiness	GET	/ads/managed-businesses/{enrollmentId}	false	NONE
+updateManagedBusiness	PATCH	/ads/managed-businesses/{enrollmentId}	false	NONE
+confirmManagedBusinessEmail	POST	/ads/managed-businesses/{enrollmentId}/verify-email	false	NONE
+resendManagedBusinessEmailCode	POST	/ads/managed-businesses/{enrollmentId}/resend-verification	false	NONE
+changeManagedBusinessContactEmail	POST	/ads/managed-businesses/{enrollmentId}/contact-email	false	NONE
+answerManagedBusinessInfoRequest	POST	/ads/managed-businesses/{enrollmentId}/info-answer	false	NONE
+openManagedAdAccount	POST	/ads/managed-ad-accounts	true	NONE
+getManagedAdBudget	GET	/ads/managed-budget	false	NONE
+getManagedAdSpendStatement	GET	/ads/managed-spend-statement	false	NONE
 getAdUrlTags	GET	/ads/{adId}/url-tags	false	NONE
 updateAdUrlTags	PATCH	/ads/{adId}/url-tags	false	NONE
 listAdAccounts	GET	/ad-accounts	false	QUERY
