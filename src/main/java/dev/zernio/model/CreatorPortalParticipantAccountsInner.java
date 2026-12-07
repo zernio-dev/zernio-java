@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   CreatorPortalParticipantAccountsInner.JSON_PROPERTY_AVATAR_URL,
   CreatorPortalParticipantAccountsInner.JSON_PROPERTY_COUNTS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T15:43:25.688009555Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T16:11:59.882142317Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreatorPortalParticipantAccountsInner {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull

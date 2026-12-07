@@ -230,6 +230,9 @@ confirmManagedBusinessEmail	POST	/ads/managed-businesses/{enrollmentId}/verify-e
 resendManagedBusinessEmailCode	POST	/ads/managed-businesses/{enrollmentId}/resend-verification	false	NONE
 changeManagedBusinessContactEmail	POST	/ads/managed-businesses/{enrollmentId}/contact-email	false	NONE
 answerManagedBusinessInfoRequest	POST	/ads/managed-businesses/{enrollmentId}/info-answer	false	NONE
+lookupManagedAdsRegistry	POST	/ads/managed-registry-lookups	false	NONE
+createManagedAdsDocumentUpload	POST	/ads/managed-document-uploads	false	NONE
+askManagedAdsOwners	POST	/ads/managed-owner-requests	false	NONE
 openManagedAdAccount	POST	/ads/managed-ad-accounts	true	NONE
 getManagedAdBudget	GET	/ads/managed-budget	false	NONE
 getManagedAdSpendStatement	GET	/ads/managed-spend-statement	false	NONE
