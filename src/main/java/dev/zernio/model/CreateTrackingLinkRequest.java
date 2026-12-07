@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   CreateTrackingLinkRequest.JSON_PROPERTY_DESTINATIONS,
   CreateTrackingLinkRequest.JSON_PROPERTY_CAMPAIGN
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T14:30:40.348213506Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T14:55:44.810091620Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateTrackingLinkRequest {
   public static final String JSON_PROPERTY_SITE_ID = "siteId";
   @javax.annotation.Nonnull

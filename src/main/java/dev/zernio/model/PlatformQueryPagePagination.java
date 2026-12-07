@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   PlatformQueryPagePagination.JSON_PROPERTY_NEXT_CURSOR,
   PlatformQueryPagePagination.JSON_PROPERTY_HAS_MORE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T14:30:40.348213506Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T14:55:44.810091620Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class PlatformQueryPagePagination {
   public static final String JSON_PROPERTY_NEXT_CURSOR = "nextCursor";
   @javax.annotation.Nullable

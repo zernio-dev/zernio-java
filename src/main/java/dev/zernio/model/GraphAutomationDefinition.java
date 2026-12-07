@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   GraphAutomationDefinition.JSON_PROPERTY_STATUS,
   GraphAutomationDefinition.JSON_PROPERTY_GRAPH
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T14:30:40.348213506Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T14:55:44.810091620Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GraphAutomationDefinition {
   public static final String JSON_PROPERTY_NAME = "name";
   @javax.annotation.Nonnull

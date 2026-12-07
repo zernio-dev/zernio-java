@@ -883,6 +883,8 @@ listLogs	GET	/logs	false	QUERY
 listPostLogs	GET	/posts/{postId}/logs	false	QUERY
 verifyAuth	GET	/auth/verify	false	NONE
 listTeamMembers	GET	/team/members	false	QUERY
+removeTeamMember	DELETE	/team/members/{userId}	true	NONE
+createTeamInvitations	POST	/team/invitations	true	NONE
 listApiKeys	GET	/api-keys	false	QUERY
 createApiKey	POST	/api-keys	false	NONE
 deleteApiKey	DELETE	/api-keys/{keyId}	false	NONE
