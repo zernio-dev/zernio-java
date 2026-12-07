@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261207.184142
+- API version: 1.20261207.195417
 
-- Build date: 2026-12-07T19:02:33.579732032Z[Etc/UTC]
+- Build date: 2026-12-07T20:07:13.817474928Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -62,7 +62,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.20261207.184142</version>
+  <version>1.20261207.195417</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -72,7 +72,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.20261207.184142"
+compile "dev.zernio:zernio-sdk:1.20261207.195417"
 ```
 
 ### Others
@@ -85,7 +85,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.20261207.184142.jar`
+- `target/zernio-sdk-1.20261207.195417.jar`
 - `target/lib/*.jar`
 
 ## v2
@@ -6367,6 +6367,7 @@ Class | Method | HTTP request | Description
  - [OwnedPhoneNumberFeatures](docs/OwnedPhoneNumberFeatures.md)
  - [OwnedPhoneNumberProfileId](docs/OwnedPhoneNumberProfileId.md)
  - [OwnedPhoneNumberProfileIdOneOf](docs/OwnedPhoneNumberProfileIdOneOf.md)
+ - [OwnedPhoneNumberSmsInboundWhileOff](docs/OwnedPhoneNumberSmsInboundWhileOff.md)
  - [Pagination](docs/Pagination.md)
  - [PauseWorkflow200Response](docs/PauseWorkflow200Response.md)
  - [PayoutBatch](docs/PayoutBatch.md)

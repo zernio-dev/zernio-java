@@ -3172,6 +3172,7 @@ docs/OwnedPhoneNumber.md
 docs/OwnedPhoneNumberFeatures.md
 docs/OwnedPhoneNumberProfileId.md
 docs/OwnedPhoneNumberProfileIdOneOf.md
+docs/OwnedPhoneNumberSmsInboundWhileOff.md
 docs/Pagination.md
 docs/PauseWorkflow200Response.md
 docs/PayoutBatch.md
@@ -7889,6 +7890,7 @@ src/main/java/dev/zernio/model/OwnedPhoneNumber.java
 src/main/java/dev/zernio/model/OwnedPhoneNumberFeatures.java
 src/main/java/dev/zernio/model/OwnedPhoneNumberProfileId.java
 src/main/java/dev/zernio/model/OwnedPhoneNumberProfileIdOneOf.java
+src/main/java/dev/zernio/model/OwnedPhoneNumberSmsInboundWhileOff.java
 src/main/java/dev/zernio/model/Pagination.java
 src/main/java/dev/zernio/model/PauseWorkflow200Response.java
 src/main/java/dev/zernio/model/PayoutBatch.java
@@ -9353,3 +9355,4 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/OwnedPhoneNumberSmsInboundWhileOffTest.java

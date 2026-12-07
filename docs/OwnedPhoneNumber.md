@@ -55,6 +55,7 @@ A number you bought or ported. Null fields are omitted, except `socialAccountId`
 |**smsRegistrationPending** | **Boolean** | True while a 10DLC registration covering this number is in review. |  [optional] |
 |**smsSendApproved** | **Boolean** | True when outbound SMS is unlocked: an approved 10DLC covers the number, or the number is outside the US. |  [optional] |
 |**smsBrandName** | **String** | Brand of the 10DLC registration covering the number. |  [optional] |
+|**smsInboundWhileOff** | [**OwnedPhoneNumberSmsInboundWhileOff**](OwnedPhoneNumberSmsInboundWhileOff.md) |  |  [optional] |
 |**features** | [**OwnedPhoneNumberFeatures**](OwnedPhoneNumberFeatures.md) |  |  [optional] |
 |**callingEnabled** | **Boolean** | Whether WhatsApp Business Calling is enabled on this number (manage via /v1/whatsapp/phone-numbers/{id}/calling). |  [optional] |
 |**forwardTo** | **String** | WhatsApp calling forward destination. |  [optional] |

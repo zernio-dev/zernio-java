@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261207.184142
+  version: 1.20261207.195417
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -131898,11 +131898,14 @@ components:
         callerIdVerifiedAt: 2000-01-23T04:56:07.000+00:00
         callingEnabled: true
         recordingEnabled: true
+        smsInboundWhileOff:
+          lastAt: 2000-01-23T04:56:07.000+00:00
+          count: 6
         businessHours:
-        - day: 1
+        - day: 5
           close: close
           open: open
-        - day: 1
+        - day: 5
           close: close
           open: open
         metaVerificationStatus: pending
@@ -131915,7 +131918,7 @@ components:
         smsBrandName: smsBrandName
         mmsCapable: true
         domesticOnly: true
-        maxCallDurationSeconds: 6
+        maxCallDurationSeconds: 1
         sipTrunkId: sipTrunkId
       properties:
         _id:
@@ -132101,6 +132104,8 @@ components:
           description: Brand of the 10DLC registration covering the number.
           nullable: true
           type: string
+        smsInboundWhileOff:
+          $ref: "#/components/schemas/OwnedPhoneNumber_smsInboundWhileOff"
         features:
           $ref: "#/components/schemas/OwnedPhoneNumber_features"
         callingEnabled:
@@ -169204,9 +169209,10 @@ components:
         promotedObject:
           $ref: "#/components/schemas/AdTreeCampaign_promotedObject"
         specialAdCategories:
-          description: "Special ad categories declared when Zernio created the campaign,\
-            \ read from the ad that created it (its earliest ad), e.g. [\"HOUSING\"\
-            ]. Absent when none was declared or the campaign was created outside Zernio."
+          description: "Meta only: the special ad categories the campaign declares,\
+            \ e.g. [\"HOUSING\"], as the sync last read them from Meta (for campaigns\
+            \ created anywhere), or from the ad that created it before the first sync.\
+            \ Absent when none is declared."
           items:
             type: string
           type: array
@@ -169481,9 +169487,10 @@ components:
         promotedObject:
           $ref: "#/components/schemas/AdTreeCampaign_promotedObject"
         specialAdCategories:
-          description: "Special ad categories declared when Zernio created the campaign,\
-            \ read from the ad that created it (its earliest ad), e.g. [\"HOUSING\"\
-            ]. Absent when none was declared or the campaign was created outside Zernio."
+          description: "Meta only: the special ad categories the campaign declares,\
+            \ e.g. [\"HOUSING\"], as the sync last read them from Meta (for campaigns\
+            \ created anywhere), or from the ad that created it before the first sync.\
+            \ Absent when none is declared."
           items:
             type: string
           type: array
@@ -218066,11 +218073,14 @@ components:
           callerIdVerifiedAt: 2000-01-23T04:56:07.000+00:00
           callingEnabled: true
           recordingEnabled: true
+          smsInboundWhileOff:
+            lastAt: 2000-01-23T04:56:07.000+00:00
+            count: 6
           businessHours:
-          - day: 1
+          - day: 5
             close: close
             open: open
-          - day: 1
+          - day: 5
             close: close
             open: open
           metaVerificationStatus: pending
@@ -218083,7 +218093,7 @@ components:
           smsBrandName: smsBrandName
           mmsCapable: true
           domesticOnly: true
-          maxCallDurationSeconds: 6
+          maxCallDurationSeconds: 1
           sipTrunkId: sipTrunkId
         - country: country
           numberType: numberType
@@ -218157,11 +218167,14 @@ components:
           callerIdVerifiedAt: 2000-01-23T04:56:07.000+00:00
           callingEnabled: true
           recordingEnabled: true
+          smsInboundWhileOff:
+            lastAt: 2000-01-23T04:56:07.000+00:00
+            count: 6
           businessHours:
-          - day: 1
+          - day: 5
             close: close
             open: open
-          - day: 1
+          - day: 5
             close: close
             open: open
           metaVerificationStatus: pending
@@ -218174,7 +218187,7 @@ components:
           smsBrandName: smsBrandName
           mmsCapable: true
           domesticOnly: true
-          maxCallDurationSeconds: 6
+          maxCallDurationSeconds: 1
           sipTrunkId: sipTrunkId
         imessage:
         - callForwardingAvailable: true
@@ -221497,7 +221510,7 @@ components:
           type: array
     enableVoiceOnNumber_200_response_businessHours_inner:
       example:
-        day: 1
+        day: 5
         close: close
         open: open
       properties:
@@ -221531,10 +221544,10 @@ components:
         transcriptionEnabled: true
         pstnForwardTo: pstnForwardTo
         businessHours:
-        - day: 1
+        - day: 5
           close: close
           open: open
-        - day: 1
+        - day: 5
           close: close
           open: open
         ivrPrompt: ivrPrompt
@@ -284182,7 +284195,7 @@ components:
         - `ad_account_policy_not_accepted`: a business admin has to accept Meta's non-discrimination policy (subcode 2859002, 2859024).
         - `lead_ads_terms_not_accepted`: the Facebook Page has not accepted the Lead Ads terms (subcode 1815089).
         - `custom_audience_terms_not_accepted`: the ad account has not accepted Meta's Custom Audience terms, needed for customer list audiences; `details.fix` links its terms page (subcode 1870090).
-        - `verified_advertiser_required`: the market requires a verified beneficiary and payer; send `regionalRegulationIdentities` (subcode 3858634, 3858636, 3858442, 3858548, 3858495).
+        - `verified_advertiser_required`: the targeting includes a market that requires a Meta Verified identity; send `regionalRegulationIdentities` or remove that market. The EU DSA fields (`dsaBeneficiary`, `dsaPayor`) do not satisfy it (subcode 3858634, 3858636, 3858442, 3858548, 3858495).
         - `ad_account_unusable`: the ad account is not active, or the business is restricted from advertising (subcode 1885316, 2446325, and 2490592, 4841021 below).
         - `meta_security_check_required`: the login behind the connection is held at a security check (code 31). When the connection records that login, `details.heldLogin` names it (`{ kind: "facebook_user", facebookUserId }` or `{ kind: "system_user", businessId }`) and `details.hint` says who clears it.
         - `meta_action_blocked`: Meta temporarily blocked the Facebook user from this action (subcode 2859015).
@@ -285169,6 +285182,21 @@ components:
       oneOf:
       - $ref: "#/components/schemas/OwnedPhoneNumber_profileId_oneOf"
       - type: string
+    OwnedPhoneNumber_smsInboundWhileOff:
+      description: Present when texts reached this number while SMS was off. Those
+        texts are not stored and cannot be recovered; turn on SMS to receive them.
+        Holds no message content.
+      example:
+        lastAt: 2000-01-23T04:56:07.000+00:00
+        count: 6
+      properties:
+        lastAt:
+          description: When the last such text arrived.
+          format: date-time
+          type: string
+        count:
+          description: How many arrived since SMS was last turned off.
+          type: integer
     OwnedPhoneNumber_features:
       example:
         whatsapp: true
