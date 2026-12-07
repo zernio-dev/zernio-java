@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   AutomationAdFilterOneOf4.JSON_PROPERTY_OP,
   AutomationAdFilterOneOf4.JSON_PROPERTY_VALUE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T17:44:42.821109011Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T17:57:19.810184650Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AutomationAdFilterOneOf4 {
   /**
    * Gets or Sets field

@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   ConversionAuditAnswerTopFixesInner.JSON_PROPERTY_POINTS,
   ConversionAuditAnswerTopFixesInner.JSON_PROPERTY_COMPLIANCE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T17:44:42.821109011Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T17:57:19.810184650Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ConversionAuditAnswerTopFixesInner {
   public static final String JSON_PROPERTY_TITLE = "title";
   @javax.annotation.Nonnull
