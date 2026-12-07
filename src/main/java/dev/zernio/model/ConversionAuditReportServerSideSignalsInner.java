@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   ConversionAuditReportServerSideSignalsInner.JSON_PROPERTY_STRENGTH,
   ConversionAuditReportServerSideSignalsInner.JSON_PROPERTY_EVIDENCE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T21:34:42.987437848Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T21:42:56.714721007Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ConversionAuditReportServerSideSignalsInner {
   public static final String JSON_PROPERTY_LABEL = "label";
   @javax.annotation.Nonnull

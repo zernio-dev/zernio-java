@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   AdRuleScheduleTimesInner.JSON_PROPERTY_DAYS,
   AdRuleScheduleTimesInner.JSON_PROPERTY_AT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T21:34:42.987437848Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T21:42:56.714721007Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdRuleScheduleTimesInner {
   /**
    * Gets or Sets days

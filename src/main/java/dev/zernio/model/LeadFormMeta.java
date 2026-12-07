@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   LeadFormMeta.JSON_PROPERTY_FORM_ID,
   LeadFormMeta.JSON_PROPERTY_LAST_UPDATED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T21:34:42.987437848Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T21:42:56.714721007Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class LeadFormMeta {
   /**
    * Gets or Sets platform
