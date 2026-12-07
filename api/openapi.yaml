@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261207.135619
+  version: 1.20261207.165242
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -136960,6 +136960,7 @@ components:
           id: id
           text: text
           parentId: parentId
+        reviewUrl: reviewUrl
         hasReply: true
         rating: 1
         id: id
@@ -137020,6 +137021,13 @@ components:
           items:
             $ref: "#/components/schemas/ReviewWebhookReview_replies_inner"
           type: array
+        reviewUrl:
+          description: "Same link as reviewUrl in GET /v1/inbox/reviews. Facebook:\
+            \ the review itself. Google Business Profile: a Google Maps search for\
+            \ the location's name, the same for every review of the location, because\
+            \ Google gives no link to one review. Absent when Google Business Profile\
+            \ has no location name."
+          type: string
       required:
       - createdAt
       - hasReply
@@ -137052,6 +137060,7 @@ components:
             id: id
             text: text
             parentId: parentId
+          reviewUrl: reviewUrl
           hasReply: true
           rating: 1
           id: id
@@ -137169,6 +137178,7 @@ components:
             id: id
             text: text
             parentId: parentId
+          reviewUrl: reviewUrl
           hasReply: true
           rating: 1
           id: id
@@ -137345,6 +137355,7 @@ components:
             id: id
             text: text
             parentId: parentId
+          reviewUrl: reviewUrl
           hasReply: true
           rating: 1
           id: id
