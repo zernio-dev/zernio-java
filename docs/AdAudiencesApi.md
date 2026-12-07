@@ -353,7 +353,7 @@ ApiResponse<[**CreateAdAudience201Response**](CreateAdAudience201Response.md)>
 
 Delete custom audience
 
-Removes a custom audience from its ad platform (archiving it where the platform does not delete).  Removes the audience on its ad platform, then deletes the Zernio record.  ### By platform  - Deleted: Meta, Google, TikTok, LinkedIn list and engagement segments, X, Reddit, Snapchat and Microsoft Ads. - Archived (how those platforms remove them): Pinterest audiences and LinkedIn &#x60;website_retargeting&#x60; segments. - Local only: &#x60;saved_targeting&#x60; audiences exist only on Zernio, so only the local record is removed.  Google Ads does not allow removing lookalike lists through its API, so those return 422 &#x60;FEATURE_NOT_AVAILABLE&#x60;.  ### Failures and retries  If the platform refuses, the error is returned and the Zernio record is kept, so a retry is safe. An audience the platform no longer has counts as removed. 
+Removes a custom audience from its ad platform (archiving it where the platform does not delete).  Removes the audience on its ad platform, then deletes the Zernio record.  ### By platform  - Deleted: Meta, Google, TikTok, LinkedIn list and engagement segments, X, Reddit, Snapchat and Microsoft Ads. - Archived (how those platforms remove them): Pinterest audiences and LinkedIn &#x60;website_retargeting&#x60; segments. - Local only: &#x60;saved_targeting&#x60; audiences exist only on Zernio, so only the local record is removed.  Google Ads does not allow removing lookalike lists through its API, so those return 422 &#x60;FEATURE_NOT_AVAILABLE&#x60;. A list Google keeps read-only (a Google system list, or a list another account shares with this one) returns the same 422.  A Google list made in Google Ads is deleted the same way: list its ad account (GET /v1/ads/audiences) and send its &#x60;id&#x60; or its Google list id.  With &#x60;stage: true&#x60;, the staged change shows the audience&#39;s live name, so the person who confirms sees which list goes.  ### Failures and retries  If the platform refuses, the error is returned and the Zernio record is kept, so a retry is safe. An audience the platform no longer has counts as removed. 
 
 ### Example
 
@@ -376,7 +376,7 @@ public class Example {
         bearerAuth.setBearerToken("BEARER TOKEN");
 
         AdAudiencesApi apiInstance = new AdAudiencesApi(defaultClient);
-        String audienceId = "audienceId_example"; // String | 
+        String audienceId = "audienceId_example"; // String | The Zernio audience id (the id field of GET /v1/ads/audiences). For a Google Ads user list, its Google list id (`platformAudienceId`, the id campaign targeting takes) works too, once GET /v1/ads/audiences has listed its ad account.
         Boolean stage = true; // Boolean | Send true to store this write as a staged change instead of applying it. The response is `202` with the change, and POST /v1/ads/changes/{changeId}/confirm applies it later.
         try {
             DeleteAccountGroup200Response result = apiInstance.deleteAdAudience(audienceId, stage);
@@ -397,7 +397,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **audienceId** | **String**|  | |
+| **audienceId** | **String**| The Zernio audience id (the id field of GET /v1/ads/audiences). For a Google Ads user list, its Google list id (&#x60;platformAudienceId&#x60;, the id campaign targeting takes) works too, once GET /v1/ads/audiences has listed its ad account. | |
 | **stage** | **Boolean**| Send true to store this write as a staged change instead of applying it. The response is &#x60;202&#x60; with the change, and POST /v1/ads/changes/{changeId}/confirm applies it later. | [optional] |
 
 ### Return type
@@ -432,7 +432,7 @@ public class Example {
 
 Delete custom audience
 
-Removes a custom audience from its ad platform (archiving it where the platform does not delete).  Removes the audience on its ad platform, then deletes the Zernio record.  ### By platform  - Deleted: Meta, Google, TikTok, LinkedIn list and engagement segments, X, Reddit, Snapchat and Microsoft Ads. - Archived (how those platforms remove them): Pinterest audiences and LinkedIn &#x60;website_retargeting&#x60; segments. - Local only: &#x60;saved_targeting&#x60; audiences exist only on Zernio, so only the local record is removed.  Google Ads does not allow removing lookalike lists through its API, so those return 422 &#x60;FEATURE_NOT_AVAILABLE&#x60;.  ### Failures and retries  If the platform refuses, the error is returned and the Zernio record is kept, so a retry is safe. An audience the platform no longer has counts as removed. 
+Removes a custom audience from its ad platform (archiving it where the platform does not delete).  Removes the audience on its ad platform, then deletes the Zernio record.  ### By platform  - Deleted: Meta, Google, TikTok, LinkedIn list and engagement segments, X, Reddit, Snapchat and Microsoft Ads. - Archived (how those platforms remove them): Pinterest audiences and LinkedIn &#x60;website_retargeting&#x60; segments. - Local only: &#x60;saved_targeting&#x60; audiences exist only on Zernio, so only the local record is removed.  Google Ads does not allow removing lookalike lists through its API, so those return 422 &#x60;FEATURE_NOT_AVAILABLE&#x60;. A list Google keeps read-only (a Google system list, or a list another account shares with this one) returns the same 422.  A Google list made in Google Ads is deleted the same way: list its ad account (GET /v1/ads/audiences) and send its &#x60;id&#x60; or its Google list id.  With &#x60;stage: true&#x60;, the staged change shows the audience&#39;s live name, so the person who confirms sees which list goes.  ### Failures and retries  If the platform refuses, the error is returned and the Zernio record is kept, so a retry is safe. An audience the platform no longer has counts as removed. 
 
 ### Example
 
@@ -456,7 +456,7 @@ public class Example {
         bearerAuth.setBearerToken("BEARER TOKEN");
 
         AdAudiencesApi apiInstance = new AdAudiencesApi(defaultClient);
-        String audienceId = "audienceId_example"; // String | 
+        String audienceId = "audienceId_example"; // String | The Zernio audience id (the id field of GET /v1/ads/audiences). For a Google Ads user list, its Google list id (`platformAudienceId`, the id campaign targeting takes) works too, once GET /v1/ads/audiences has listed its ad account.
         Boolean stage = true; // Boolean | Send true to store this write as a staged change instead of applying it. The response is `202` with the change, and POST /v1/ads/changes/{changeId}/confirm applies it later.
         try {
             ApiResponse<DeleteAccountGroup200Response> response = apiInstance.deleteAdAudienceWithHttpInfo(audienceId, stage);
@@ -479,7 +479,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **audienceId** | **String**|  | |
+| **audienceId** | **String**| The Zernio audience id (the id field of GET /v1/ads/audiences). For a Google Ads user list, its Google list id (&#x60;platformAudienceId&#x60;, the id campaign targeting takes) works too, once GET /v1/ads/audiences has listed its ad account. | |
 | **stage** | **Boolean**| Send true to store this write as a staged change instead of applying it. The response is &#x60;202&#x60; with the change, and POST /v1/ads/changes/{changeId}/confirm applies it later. | [optional] |
 
 ### Return type
@@ -515,7 +515,7 @@ ApiResponse<[**DeleteAccountGroup200Response**](DeleteAccountGroup200Response.md
 
 Get audience details
 
-Shows a custom audience&#39;s details, including its latest data from the ad platform when available.  Returns the local audience record and fresh data from Meta (if available). 
+Shows a custom audience&#39;s details, including its latest data from the ad platform when available.  Returns the Zernio audience record and fresh data from the ad platform where Zernio reads it (Meta, Google Ads, Microsoft Ads and Snapchat). 
 
 ### Example
 
@@ -538,7 +538,7 @@ public class Example {
         bearerAuth.setBearerToken("BEARER TOKEN");
 
         AdAudiencesApi apiInstance = new AdAudiencesApi(defaultClient);
-        String audienceId = "audienceId_example"; // String | The Zernio audience id (the id field of GET /v1/ads/audiences), not the platform segment id.
+        String audienceId = "audienceId_example"; // String | The Zernio audience id (the id field of GET /v1/ads/audiences). For a Google Ads user list, its Google list id (`platformAudienceId`, the id campaign targeting takes) works too, once GET /v1/ads/audiences has listed its ad account.
         try {
             GetAdAudience200Response result = apiInstance.getAdAudience(audienceId);
             System.out.println(result);
@@ -558,7 +558,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **audienceId** | **String**| The Zernio audience id (the id field of GET /v1/ads/audiences), not the platform segment id. | |
+| **audienceId** | **String**| The Zernio audience id (the id field of GET /v1/ads/audiences). For a Google Ads user list, its Google list id (&#x60;platformAudienceId&#x60;, the id campaign targeting takes) works too, once GET /v1/ads/audiences has listed its ad account. | |
 
 ### Return type
 
@@ -590,7 +590,7 @@ public class Example {
 
 Get audience details
 
-Shows a custom audience&#39;s details, including its latest data from the ad platform when available.  Returns the local audience record and fresh data from Meta (if available). 
+Shows a custom audience&#39;s details, including its latest data from the ad platform when available.  Returns the Zernio audience record and fresh data from the ad platform where Zernio reads it (Meta, Google Ads, Microsoft Ads and Snapchat). 
 
 ### Example
 
@@ -614,7 +614,7 @@ public class Example {
         bearerAuth.setBearerToken("BEARER TOKEN");
 
         AdAudiencesApi apiInstance = new AdAudiencesApi(defaultClient);
-        String audienceId = "audienceId_example"; // String | The Zernio audience id (the id field of GET /v1/ads/audiences), not the platform segment id.
+        String audienceId = "audienceId_example"; // String | The Zernio audience id (the id field of GET /v1/ads/audiences). For a Google Ads user list, its Google list id (`platformAudienceId`, the id campaign targeting takes) works too, once GET /v1/ads/audiences has listed its ad account.
         try {
             ApiResponse<GetAdAudience200Response> response = apiInstance.getAdAudienceWithHttpInfo(audienceId);
             System.out.println("Status code: " + response.getStatusCode());
@@ -636,7 +636,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **audienceId** | **String**| The Zernio audience id (the id field of GET /v1/ads/audiences), not the platform segment id. | |
+| **audienceId** | **String**| The Zernio audience id (the id field of GET /v1/ads/audiences). For a Google Ads user list, its Google list id (&#x60;platformAudienceId&#x60;, the id campaign targeting takes) works too, once GET /v1/ads/audiences has listed its ad account. | |
 
 ### Return type
 
@@ -835,7 +835,7 @@ ApiResponse<[**GetMetaSavedAudience200Response**](GetMetaSavedAudience200Respons
 
 List custom audiences
 
-Lists the custom audiences in an ad account so you can reuse them for targeting.  Supports Meta, Google, TikTok, Pinterest, LinkedIn, X, Reddit, Snapchat and Microsoft Ads.  On Reddit, &#x60;size&#x60; is the lower bound of Reddit&#39;s matched-users range, and &#x60;status&#x60; is &#x60;too_small&#x60; while the list has matched fewer than 1,000 people. 
+Lists the custom audiences in an ad account so you can reuse them for targeting.  Supports Meta, Google, TikTok, Pinterest, LinkedIn, X, Reddit, Snapchat and Microsoft Ads.  On Reddit, &#x60;size&#x60; is the lower bound of Reddit&#39;s matched-users range, and &#x60;status&#x60; is &#x60;too_small&#x60; while the list has matched fewer than 1,000 people.  On Google Ads, every user list the account can change has an &#x60;id&#x60;, also a list made in Google Ads. The first listing stores it in Zernio, so GET, PUT and DELETE /v1/ads/audiences/{audienceId} take it.  &#x60;platformAudienceId&#x60; is the Google list id, the id campaign targeting takes (&#x60;audienceInclude&#x60;, &#x60;audienceExclude&#x60;), and those routes take it too.  A list Google keeps read-only (a Google system list, or a list another account shares with this one) has &#x60;id: null&#x60;.  The exception is a list Zernio stored under another ad account of the same connection (made under a manager and shared into this customer): it has that row&#39;s &#x60;id&#x60;, and a write through it changes the list in the ad account that owns it. 
 
 ### Example
 
@@ -919,7 +919,7 @@ public class Example {
 
 List custom audiences
 
-Lists the custom audiences in an ad account so you can reuse them for targeting.  Supports Meta, Google, TikTok, Pinterest, LinkedIn, X, Reddit, Snapchat and Microsoft Ads.  On Reddit, &#x60;size&#x60; is the lower bound of Reddit&#39;s matched-users range, and &#x60;status&#x60; is &#x60;too_small&#x60; while the list has matched fewer than 1,000 people. 
+Lists the custom audiences in an ad account so you can reuse them for targeting.  Supports Meta, Google, TikTok, Pinterest, LinkedIn, X, Reddit, Snapchat and Microsoft Ads.  On Reddit, &#x60;size&#x60; is the lower bound of Reddit&#39;s matched-users range, and &#x60;status&#x60; is &#x60;too_small&#x60; while the list has matched fewer than 1,000 people.  On Google Ads, every user list the account can change has an &#x60;id&#x60;, also a list made in Google Ads. The first listing stores it in Zernio, so GET, PUT and DELETE /v1/ads/audiences/{audienceId} take it.  &#x60;platformAudienceId&#x60; is the Google list id, the id campaign targeting takes (&#x60;audienceInclude&#x60;, &#x60;audienceExclude&#x60;), and those routes take it too.  A list Google keeps read-only (a Google system list, or a list another account shares with this one) has &#x60;id: null&#x60;.  The exception is a list Zernio stored under another ad account of the same connection (made under a manager and shared into this customer): it has that row&#39;s &#x60;id&#x60;, and a write through it changes the list in the ad account that owns it. 
 
 ### Example
 
@@ -1499,7 +1499,7 @@ ApiResponse<[**ReplaceAdAudienceCompanies200Response**](ReplaceAdAudienceCompani
 
 Update an audience
 
-Renames or redescribes an audience, or replaces a saved targeting audience&#39;s rules; platform audience rules cannot change.  ### &#x60;saved_targeting&#x60; audiences  They accept &#x60;name&#x60;, &#x60;description&#x60;, and &#x60;spec&#x60;. &#x60;spec&#x60; is a full replacement (no merge), Zernio-only, with no platform call.  Ads already created from a saved_targeting audience are unaffected: they snapshot the targeting at creation.  ### Platform audiences (uploaded/website/lookalike)  - They accept &#x60;name&#x60; and &#x60;description&#x60; only, updated on the platform first and then mirrored locally. - Their rules are immutable, so &#x60;spec&#x60; returns 400 for them. - Platform audience updates are Meta-only for now (other platforms return 501). 
+Renames or redescribes an audience, or replaces a saved targeting audience&#39;s rules; platform audience rules cannot change.  ### &#x60;saved_targeting&#x60; audiences  They accept &#x60;name&#x60;, &#x60;description&#x60;, and &#x60;spec&#x60;. &#x60;spec&#x60; is a full replacement (no merge), Zernio-only, with no platform call.  Ads already created from a saved_targeting audience are unaffected: they snapshot the targeting at creation.  ### Platform audiences (uploaded/website/lookalike)  - They accept &#x60;name&#x60; and &#x60;description&#x60; only, updated on the platform first and then mirrored locally. - Their rules are immutable, so &#x60;spec&#x60; returns 400 for them. - Meta and Google Ads update them; other platforms return 501.  ### Google Ads user lists  - A list made in Google Ads is updated the same way: list its ad account (GET /v1/ads/audiences) and send its &#x60;id&#x60; or its Google list id. - A name another list of the account already uses returns 400 on &#x60;name&#x60;. - A list Google keeps read-only (a Google system list, a list another account shares with this one, a lookalike list) returns 422 &#x60;feature_not_available&#x60;.  With &#x60;stage: true&#x60;, the staged change shows the audience&#39;s live name and description as the values the update replaces. 
 
 ### Example
 
@@ -1522,7 +1522,7 @@ public class Example {
         bearerAuth.setBearerToken("BEARER TOKEN");
 
         AdAudiencesApi apiInstance = new AdAudiencesApi(defaultClient);
-        String audienceId = "audienceId_example"; // String | 
+        String audienceId = "audienceId_example"; // String | The Zernio audience id (the id field of GET /v1/ads/audiences). For a Google Ads user list, its Google list id (`platformAudienceId`, the id campaign targeting takes) works too, once GET /v1/ads/audiences has listed its ad account.
         UpdateAdAudienceRequest updateAdAudienceRequest = new UpdateAdAudienceRequest(); // UpdateAdAudienceRequest | 
         try {
             CreateAdAudience201Response result = apiInstance.updateAdAudience(audienceId, updateAdAudienceRequest);
@@ -1543,7 +1543,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **audienceId** | **String**|  | |
+| **audienceId** | **String**| The Zernio audience id (the id field of GET /v1/ads/audiences). For a Google Ads user list, its Google list id (&#x60;platformAudienceId&#x60;, the id campaign targeting takes) works too, once GET /v1/ads/audiences has listed its ad account. | |
 | **updateAdAudienceRequest** | [**UpdateAdAudienceRequest**](UpdateAdAudienceRequest.md)|  | |
 
 ### Return type
@@ -1568,9 +1568,9 @@ public class Example {
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | Ads access required. Legacy plans need the Ads add-on; included by default on usage-based plans.  Also returned with code &#x60;ad_account_not_selected&#x60; when the connection has selected ad accounts and the targeted ad account is not among them. &#x60;details&#x60; carries &#x60;accountId&#x60;, &#x60;adAccountId&#x60; and &#x60;selectedAdAccountIds&#x60;.  To fix it, add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection) or use a connection that has it selected.  |  -  |
 | **404** | Resource not found |  -  |
-| **422** | The audience has no platform counterpart to update |  -  |
+| **422** | The audience has no platform counterpart to update, or Google Ads keeps the user list read-only (code &#x60;feature_not_available&#x60;) |  -  |
 | **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
-| **501** | Platform audience updates are only supported on Meta |  -  |
+| **501** | Platform audience updates are only supported on Meta and Google Ads |  -  |
 | **202** | Sent with &#x60;stage: true&#x60;. The change was validated and stored, and nothing was written to the ad network. |  -  |
 
 ## updateAdAudienceWithHttpInfo
@@ -1579,7 +1579,7 @@ public class Example {
 
 Update an audience
 
-Renames or redescribes an audience, or replaces a saved targeting audience&#39;s rules; platform audience rules cannot change.  ### &#x60;saved_targeting&#x60; audiences  They accept &#x60;name&#x60;, &#x60;description&#x60;, and &#x60;spec&#x60;. &#x60;spec&#x60; is a full replacement (no merge), Zernio-only, with no platform call.  Ads already created from a saved_targeting audience are unaffected: they snapshot the targeting at creation.  ### Platform audiences (uploaded/website/lookalike)  - They accept &#x60;name&#x60; and &#x60;description&#x60; only, updated on the platform first and then mirrored locally. - Their rules are immutable, so &#x60;spec&#x60; returns 400 for them. - Platform audience updates are Meta-only for now (other platforms return 501). 
+Renames or redescribes an audience, or replaces a saved targeting audience&#39;s rules; platform audience rules cannot change.  ### &#x60;saved_targeting&#x60; audiences  They accept &#x60;name&#x60;, &#x60;description&#x60;, and &#x60;spec&#x60;. &#x60;spec&#x60; is a full replacement (no merge), Zernio-only, with no platform call.  Ads already created from a saved_targeting audience are unaffected: they snapshot the targeting at creation.  ### Platform audiences (uploaded/website/lookalike)  - They accept &#x60;name&#x60; and &#x60;description&#x60; only, updated on the platform first and then mirrored locally. - Their rules are immutable, so &#x60;spec&#x60; returns 400 for them. - Meta and Google Ads update them; other platforms return 501.  ### Google Ads user lists  - A list made in Google Ads is updated the same way: list its ad account (GET /v1/ads/audiences) and send its &#x60;id&#x60; or its Google list id. - A name another list of the account already uses returns 400 on &#x60;name&#x60;. - A list Google keeps read-only (a Google system list, a list another account shares with this one, a lookalike list) returns 422 &#x60;feature_not_available&#x60;.  With &#x60;stage: true&#x60;, the staged change shows the audience&#39;s live name and description as the values the update replaces. 
 
 ### Example
 
@@ -1603,7 +1603,7 @@ public class Example {
         bearerAuth.setBearerToken("BEARER TOKEN");
 
         AdAudiencesApi apiInstance = new AdAudiencesApi(defaultClient);
-        String audienceId = "audienceId_example"; // String | 
+        String audienceId = "audienceId_example"; // String | The Zernio audience id (the id field of GET /v1/ads/audiences). For a Google Ads user list, its Google list id (`platformAudienceId`, the id campaign targeting takes) works too, once GET /v1/ads/audiences has listed its ad account.
         UpdateAdAudienceRequest updateAdAudienceRequest = new UpdateAdAudienceRequest(); // UpdateAdAudienceRequest | 
         try {
             ApiResponse<CreateAdAudience201Response> response = apiInstance.updateAdAudienceWithHttpInfo(audienceId, updateAdAudienceRequest);
@@ -1626,7 +1626,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **audienceId** | **String**|  | |
+| **audienceId** | **String**| The Zernio audience id (the id field of GET /v1/ads/audiences). For a Google Ads user list, its Google list id (&#x60;platformAudienceId&#x60;, the id campaign targeting takes) works too, once GET /v1/ads/audiences has listed its ad account. | |
 | **updateAdAudienceRequest** | [**UpdateAdAudienceRequest**](UpdateAdAudienceRequest.md)|  | |
 
 ### Return type
@@ -1651,8 +1651,8 @@ ApiResponse<[**CreateAdAudience201Response**](CreateAdAudience201Response.md)>
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **403** | Ads access required. Legacy plans need the Ads add-on; included by default on usage-based plans.  Also returned with code &#x60;ad_account_not_selected&#x60; when the connection has selected ad accounts and the targeted ad account is not among them. &#x60;details&#x60; carries &#x60;accountId&#x60;, &#x60;adAccountId&#x60; and &#x60;selectedAdAccountIds&#x60;.  To fix it, add the ad account to the selection (GET /v1/connect/{platform}/ads with adAccountIds, which replaces the selection) or use a connection that has it selected.  |  -  |
 | **404** | Resource not found |  -  |
-| **422** | The audience has no platform counterpart to update |  -  |
+| **422** | The audience has no platform counterpart to update, or Google Ads keeps the user list read-only (code &#x60;feature_not_available&#x60;) |  -  |
 | **429** | Every request authenticated with an API key or OAuth token counts against its per-minute limit (shared by the team, or by the workspace for a workspace key). Over it, the request is refused before anything runs and can be sent again unchanged.  A few analytics reads count per second instead.  &#x60;Retry-After&#x60; gives the seconds to wait. Responses that went through the limiter carry &#x60;X-RateLimit-Limit&#x60;, &#x60;X-RateLimit-Remaining&#x60; and &#x60;X-RateLimit-Reset&#x60; (Unix seconds) when it reported its counters, so a client can slow down before reaching the limit.  Some routes have a tighter limit of their own (polling and analytics reads): &#x60;details.scope&#x60; and &#x60;details.window&#x60; then name it. A route with its own limit for callers without a key (or for one action) answers with the standard error body instead.  |  * Retry-After - Seconds to wait before sending the request again. <br>  * X-RateLimit-Limit - Requests allowed in the window. <br>  * X-RateLimit-Remaining - Requests left in the window. <br>  * X-RateLimit-Reset - When the window resets, in Unix seconds. <br>  |
-| **501** | Platform audience updates are only supported on Meta |  -  |
+| **501** | Platform audience updates are only supported on Meta and Google Ads |  -  |
 | **202** | Sent with &#x60;stage: true&#x60;. The change was validated and stored, and nothing was written to the ad network. |  -  |
 

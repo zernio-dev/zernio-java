@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261207.175428
+  version: 1.20261207.182641
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -93387,6 +93387,19 @@ paths:
 
         On Reddit, `size` is the lower bound of Reddit's matched-users range, and `status` is `too_small`
         while the list has matched fewer than 1,000 people.
+
+        On Google Ads, every user list the account can change has an `id`, also a list made in Google Ads.
+        The first listing stores it in Zernio, so GET, PUT and DELETE /v1/ads/audiences/{audienceId} take it.
+
+        `platformAudienceId` is the Google list id, the id campaign targeting takes (`audienceInclude`,
+        `audienceExclude`), and those routes take it too.
+
+        A list Google keeps read-only (a Google system list, or a list another account shares with this one)
+        has `id: null`.
+
+        The exception is a list Zernio stored under another ad account of the same connection
+        (made under a manager and shared into this customer): it has that row's `id`, and a write through it
+        changes the list in the ad account that owns it.
       operationId: listAdAudiences
       parameters:
       - description: Account ID
@@ -93634,7 +93647,11 @@ paths:
         - Archived (how those platforms remove them): Pinterest audiences and LinkedIn `website_retargeting` segments.
         - Local only: `saved_targeting` audiences exist only on Zernio, so only the local record is removed.
 
-        Google Ads does not allow removing lookalike lists through its API, so those return 422 `FEATURE_NOT_AVAILABLE`.
+        Google Ads does not allow removing lookalike lists through its API, so those return 422 `FEATURE_NOT_AVAILABLE`. A list Google keeps read-only (a Google system list, or a list another account shares with this one) returns the same 422.
+
+        A Google list made in Google Ads is deleted the same way: list its ad account (GET /v1/ads/audiences) and send its `id` or its Google list id.
+
+        With `stage: true`, the staged change shows the audience's live name, so the person who confirms sees which list goes.
 
         ### Failures and retries
 
@@ -93651,7 +93668,11 @@ paths:
         schema:
           type: boolean
         style: form
-      - explode: false
+      - description: "The Zernio audience id (the id field of GET /v1/ads/audiences).\
+          \ For a Google Ads user list, its Google list id (`platformAudienceId`,\
+          \ the id campaign targeting takes) works too, once GET /v1/ads/audiences\
+          \ has listed its ad account."
+        explode: false
         in: path
         name: audienceId
         required: true
@@ -93719,11 +93740,13 @@ paths:
       description: |
         Shows a custom audience's details, including its latest data from the ad platform when available.
 
-        Returns the local audience record and fresh data from Meta (if available).
+        Returns the Zernio audience record and fresh data from the ad platform where Zernio reads it (Meta, Google Ads, Microsoft Ads and Snapchat).
       operationId: getAdAudience
       parameters:
-      - description: "The Zernio audience id (the id field of GET /v1/ads/audiences),\
-          \ not the platform segment id."
+      - description: "The Zernio audience id (the id field of GET /v1/ads/audiences).\
+          \ For a Google Ads user list, its Google list id (`platformAudienceId`,\
+          \ the id campaign targeting takes) works too, once GET /v1/ads/audiences\
+          \ has listed its ad account."
         explode: false
         in: path
         name: audienceId
@@ -93795,10 +93818,22 @@ paths:
 
         - They accept `name` and `description` only, updated on the platform first and then mirrored locally.
         - Their rules are immutable, so `spec` returns 400 for them.
-        - Platform audience updates are Meta-only for now (other platforms return 501).
+        - Meta and Google Ads update them; other platforms return 501.
+
+        ### Google Ads user lists
+
+        - A list made in Google Ads is updated the same way: list its ad account (GET /v1/ads/audiences) and send its `id` or its Google list id.
+        - A name another list of the account already uses returns 400 on `name`.
+        - A list Google keeps read-only (a Google system list, a list another account shares with this one, a lookalike list) returns 422 `feature_not_available`.
+
+        With `stage: true`, the staged change shows the audience's live name and description as the values the update replaces.
       operationId: updateAdAudience
       parameters:
-      - explode: false
+      - description: "The Zernio audience id (the id field of GET /v1/ads/audiences).\
+          \ For a Google Ads user list, its Google list id (`platformAudienceId`,\
+          \ the id campaign targeting takes) works too, once GET /v1/ads/audiences\
+          \ has listed its ad account."
+        explode: false
         in: path
         name: audienceId
         required: true
@@ -93847,7 +93882,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
-          description: The audience has no platform counterpart to update
+          description: "The audience has no platform counterpart to update, or Google\
+            \ Ads keeps the user list read-only (code `feature_not_available`)"
         "429":
           $ref: "#/components/responses/ApiKeyRateLimited"
         "501":
@@ -93855,7 +93891,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
-          description: Platform audience updates are only supported on Meta
+          description: Platform audience updates are only supported on Meta and Google
+            Ads
         "202":
           $ref: "#/components/responses/AdChangeStaged"
       security:
