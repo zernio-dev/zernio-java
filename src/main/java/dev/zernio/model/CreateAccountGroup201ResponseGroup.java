@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   CreateAccountGroup201ResponseGroup.JSON_PROPERTY_NAME,
   CreateAccountGroup201ResponseGroup.JSON_PROPERTY_ACCOUNT_IDS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T22:19:32.404264628Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T22:43:25.101271693Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateAccountGroup201ResponseGroup {
   public static final String JSON_PROPERTY_ID = "_id";
   @javax.annotation.Nullable
