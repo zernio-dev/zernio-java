@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   CreatorCampaignEconomicsCpm.JSON_PROPERTY_MAX_PAYOUT_PER_CLIP_CENTS,
   CreatorCampaignEconomicsCpm.JSON_PROPERTY_BUDGET_CENTS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T18:01:28.268185502Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T18:14:58.470508525Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreatorCampaignEconomicsCpm {
   /**
    * Gets or Sets type

@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   AutomationPreviewSubjectsInner.JSON_PROPERTY_CONDITIONS,
   AutomationPreviewSubjectsInner.JSON_PROPERTY_WOULD_RUN
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T18:01:28.268185502Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T18:14:58.470508525Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AutomationPreviewSubjectsInner {
   public static final String JSON_PROPERTY_SUBJECT = "subject";
   @javax.annotation.Nonnull
