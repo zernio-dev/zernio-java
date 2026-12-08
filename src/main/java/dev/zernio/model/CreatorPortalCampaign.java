@@ -61,7 +61,7 @@ import dev.zernio.ApiClient;
   CreatorPortalCampaign.JSON_PROPERTY_SAMPLE_PRODUCTS,
   CreatorPortalCampaign.JSON_PROPERTY_SAMPLE_CONTENT_DUE_DAYS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T15:53:59.979382176Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T16:02:32.155690770Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreatorPortalCampaign {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull
