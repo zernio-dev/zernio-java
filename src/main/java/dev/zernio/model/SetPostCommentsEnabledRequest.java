@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   SetPostCommentsEnabledRequest.JSON_PROPERTY_ACCOUNT_ID,
   SetPostCommentsEnabledRequest.JSON_PROPERTY_ENABLED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T21:35:06.432919835Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T21:43:27.193684781Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SetPostCommentsEnabledRequest {
   public static final String JSON_PROPERTY_PLATFORM = "platform";
   @javax.annotation.Nonnull

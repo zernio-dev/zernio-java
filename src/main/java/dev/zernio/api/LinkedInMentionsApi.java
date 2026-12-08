@@ -47,7 +47,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Consumer;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T21:35:06.432919835Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T21:43:27.193684781Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class LinkedInMentionsApi {
   /**
    * Utility class for extending HttpRequest.Builder functionality.
