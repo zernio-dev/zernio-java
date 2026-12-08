@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   AutomationPostSchedule.JSON_PROPERTY_STARTS_AT,
   AutomationPostSchedule.JSON_PROPERTY_ENDS_AT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T21:43:27.193684781Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T21:58:08.531039926Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AutomationPostSchedule {
   /**
    * Gets or Sets type

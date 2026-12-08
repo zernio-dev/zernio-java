@@ -53,7 +53,7 @@ import dev.zernio.ApiClient;
   RedditPost.JSON_PROPERTY_FLAIR_TEXT,
   RedditPost.JSON_PROPERTY_IS_GALLERY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T21:43:27.193684781Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T21:58:08.531039926Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class RedditPost {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable
