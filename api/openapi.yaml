@@ -5,6 +5,9 @@ info:
     name: Zernio Support
     url: https://zernio.com
   description: |
+    Marketing infrastructure for agents: posting, DMs and comments inbox, ads,
+    analytics, SMS/WhatsApp/calls and conversions, through one API and MCP.
+
     API reference for Zernio. Authenticate with a Bearer API key, or with an
     OAuth 2.1 access token when your app acts on another Zernio user's workspace
     (see the OAuth Server operations and https://docs.zernio.com/oauth).
@@ -24,7 +27,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261208.192703
+  version: 1.20261208.201012
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |

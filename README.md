@@ -2,11 +2,14 @@
 
 Zernio API
 
-- API version: 1.20261208.192703
+- API version: 1.20261208.201012
 
-- Build date: 2026-12-08T19:42:52.992811397Z[Etc/UTC]
+- Build date: 2026-12-08T20:24:23.015066566Z[Etc/UTC]
 
 - Generator version: 7.19.0
+
+Marketing infrastructure for agents: posting, DMs and comments inbox, ads,
+analytics, SMS/WhatsApp/calls and conversions, through one API and MCP.
 
 API reference for Zernio. Authenticate with a Bearer API key, or with an
 OAuth 2.1 access token when your app acts on another Zernio user's workspace
@@ -62,7 +65,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.20261208.192703</version>
+  <version>1.20261208.201012</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -72,7 +75,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.20261208.192703"
+compile "dev.zernio:zernio-sdk:1.20261208.201012"
 ```
 
 ### Others
@@ -85,7 +88,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.20261208.192703.jar`
+- `target/zernio-sdk-1.20261208.201012.jar`
 - `target/lib/*.jar`
 
 ## v2
