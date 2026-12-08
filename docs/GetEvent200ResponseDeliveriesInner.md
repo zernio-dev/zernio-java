@@ -17,6 +17,7 @@
 |**sentAt** | **OffsetDateTime** |  |  [optional] |
 |**valueSent** | **BigDecimal** | The value this destination got, after its forwarding rule&#39;s &#x60;eventValues&#x60; or &#x60;valueOverride&#x60;. Null when it got none, and on sends before 2026-11-24. |  [optional] |
 |**currencySent** | **String** | The currency sent with &#x60;valueSent&#x60;. |  [optional] |
+|**eventNameSent** | **String** | The event name this destination got when its forwarding rule&#39;s &#x60;eventNameMap&#x60; renamed the event. Null when it got the name the event arrived with, and on sends logged before Zernio recorded it. |  [optional] |
 
 
 
