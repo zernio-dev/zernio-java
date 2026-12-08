@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   ApiChangelogEntryChanges.JSON_PROPERTY_ENDPOINTS,
   ApiChangelogEntryChanges.JSON_PROPERTY_SCHEMAS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T20:24:23.015066566Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T20:36:36.578029937Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ApiChangelogEntryChanges {
   public static final String JSON_PROPERTY_ENDPOINTS = "endpoints";
   @javax.annotation.Nonnull

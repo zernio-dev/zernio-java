@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   EventAgent.JSON_PROPERTY_SESSION_ID,
   EventAgent.JSON_PROPERTY_RUN_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T20:24:23.015066566Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T20:36:36.578029937Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class EventAgent {
   /**
    * The assistant or agent product. &#x60;other&#x60; for anything else, named in &#x60;vendor&#x60;.

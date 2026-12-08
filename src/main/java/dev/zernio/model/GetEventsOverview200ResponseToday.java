@@ -46,7 +46,7 @@ import dev.zernio.ApiClient;
   GetEventsOverview200ResponseToday.JSON_PROPERTY_MATCHED,
   GetEventsOverview200ResponseToday.JSON_PROPERTY_COUNTED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T20:24:23.015066566Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T20:36:36.578029937Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetEventsOverview200ResponseToday {
   public static final String JSON_PROPERTY_CONVERSIONS = "conversions";
   @javax.annotation.Nullable

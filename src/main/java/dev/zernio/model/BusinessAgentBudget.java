@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   BusinessAgentBudget.JSON_PROPERTY_TIME_WINDOW,
   BusinessAgentBudget.JSON_PROPERTY_MAX_BUDGET
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T20:24:23.015066566Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T20:36:36.578029937Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class BusinessAgentBudget {
   public static final String JSON_PROPERTY_BUDGET_ID = "budget_id";
   @javax.annotation.Nullable

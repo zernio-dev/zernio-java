@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   GetVoiceCallEstimate200ResponseBillingIncrementSeconds.JSON_PROPERTY_FIRST,
   GetVoiceCallEstimate200ResponseBillingIncrementSeconds.JSON_PROPERTY_NEXT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T20:24:23.015066566Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T20:36:36.578029937Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetVoiceCallEstimate200ResponseBillingIncrementSeconds {
   public static final String JSON_PROPERTY_FIRST = "first";
   @javax.annotation.Nullable

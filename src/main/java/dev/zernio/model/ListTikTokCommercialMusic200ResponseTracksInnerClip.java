@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   ListTikTokCommercialMusic200ResponseTracksInnerClip.JSON_PROPERTY_DURATION_SEC,
   ListTikTokCommercialMusic200ResponseTracksInnerClip.JSON_PROPERTY_PREVIEW_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T20:24:23.015066566Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T20:36:36.578029937Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListTikTokCommercialMusic200ResponseTracksInnerClip {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable

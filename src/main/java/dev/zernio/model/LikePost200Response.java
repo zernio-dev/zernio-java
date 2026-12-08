@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   LikePost200Response.JSON_PROPERTY_ALREADY_REACTED,
   LikePost200Response.JSON_PROPERTY_REACTION_TYPE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T20:24:23.015066566Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T20:36:36.578029937Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class LikePost200Response {
   public static final String JSON_PROPERTY_STATUS = "status";
   @javax.annotation.Nullable
