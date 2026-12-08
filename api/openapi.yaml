@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261208.1308
+  version: 1.20261208.11616
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -118410,7 +118410,6 @@ components:
           scannedAt: 2000-01-23T04:56:07.000+00:00
           url: https://openapi-generator.tech
         report:
-          estimatedSignalLossPct: 59.621339166831824
           platforms:
           - browserPixel: true
             fired: before-consent
@@ -118418,7 +118417,6 @@ components:
             fixSteps:
             - fixSteps
             - fixSteps
-            estimatedLossBrowserOnly: 5.637376656633329
             relayedBy: zernio-tag
             serverSideVerified: true
             serverSide: true
@@ -118439,7 +118437,6 @@ components:
             fixSteps:
             - fixSteps
             - fixSteps
-            estimatedLossBrowserOnly: 5.637376656633329
             relayedBy: zernio-tag
             serverSideVerified: true
             serverSide: true
@@ -118509,7 +118506,7 @@ components:
           url: url
           checks:
           - tier: essential
-            weight: 7.061401241503109
+            weight: 5.637376656633329
             verify:
               how: how
               copy: copy
@@ -118517,9 +118514,9 @@ components:
             detail: detail
             title: title
             status: pass
-            pointsToGain: 9.301444243932576
+            pointsToGain: 2.3021358869347655
           - tier: essential
-            weight: 7.061401241503109
+            weight: 5.637376656633329
             verify:
               how: how
               copy: copy
@@ -118527,10 +118524,10 @@ components:
             detail: detail
             title: title
             status: pass
-            pointsToGain: 9.301444243932576
+            pointsToGain: 2.3021358869347655
           domain: domain
           grade: A
-          activePlatformCount: 2
+          activePlatformCount: 5
           otherNetworks:
           - relaySupported: true
             name: name
@@ -118541,25 +118538,25 @@ components:
         - compliance: true
           why: why
           title: title
-          points: 2
+          points: 9
         - compliance: true
           why: why
           title: title
-          points: 2
+          points: 9
         - compliance: true
           why: why
           title: title
-          points: 2
+          points: 9
         networks:
         - loadedBy: zernio-tag
           name: name
           setup: verified
-          leakPct: 36
+          leakPct: 7
           key: key
         - loadedBy: zernio-tag
           name: name
           setup: verified
-          leakPct: 36
+          leakPct: 7
           key: key
       properties:
         report:
@@ -118594,7 +118591,6 @@ components:
     ConversionAuditReport:
       description: The scored conversion-tracking audit of one page.
       example:
-        estimatedSignalLossPct: 59.621339166831824
         platforms:
         - browserPixel: true
           fired: before-consent
@@ -118602,7 +118598,6 @@ components:
           fixSteps:
           - fixSteps
           - fixSteps
-          estimatedLossBrowserOnly: 5.637376656633329
           relayedBy: zernio-tag
           serverSideVerified: true
           serverSide: true
@@ -118623,7 +118618,6 @@ components:
           fixSteps:
           - fixSteps
           - fixSteps
-          estimatedLossBrowserOnly: 5.637376656633329
           relayedBy: zernio-tag
           serverSideVerified: true
           serverSide: true
@@ -118693,7 +118687,7 @@ components:
         url: url
         checks:
         - tier: essential
-          weight: 7.061401241503109
+          weight: 5.637376656633329
           verify:
             how: how
             copy: copy
@@ -118701,9 +118695,9 @@ components:
           detail: detail
           title: title
           status: pass
-          pointsToGain: 9.301444243932576
+          pointsToGain: 2.3021358869347655
         - tier: essential
-          weight: 7.061401241503109
+          weight: 5.637376656633329
           verify:
             how: how
             copy: copy
@@ -118711,10 +118705,10 @@ components:
           detail: detail
           title: title
           status: pass
-          pointsToGain: 9.301444243932576
+          pointsToGain: 2.3021358869347655
         domain: domain
         grade: A
-        activePlatformCount: 2
+        activePlatformCount: 5
         otherNetworks:
         - relaySupported: true
           name: name
@@ -118745,15 +118739,6 @@ components:
           type: string
         scoreRange:
           $ref: "#/components/schemas/ConversionAuditReport_scoreRange"
-        estimatedSignalLossPct:
-          deprecated: true
-          description: "Deprecated: shown on no report, kept so existing integrations\
-            \ keep working. The per-network shares averaged over the networks that\
-            \ fire, 0-100, from fixed per-network constants with no cited source,\
-            \ the same for every site. Use `networks[].setup` instead."
-          maximum: 100
-          minimum: 0
-          type: number
         gradeReason:
           description: "One plain line naming what cost the grade points (networks\
             \ with no verified server path, consent, tags not firing, matching). Absent\
@@ -118849,7 +118834,6 @@ components:
       - browserOnly
       - consentManager
       - domain
-      - estimatedSignalLossPct
       - grade
       - platforms
       - score
@@ -276378,7 +276362,6 @@ components:
           scannedAt: 2000-01-23T04:56:07.000+00:00
           url: https://openapi-generator.tech
         report:
-          estimatedSignalLossPct: 59.621339166831824
           platforms:
           - browserPixel: true
             fired: before-consent
@@ -276386,7 +276369,6 @@ components:
             fixSteps:
             - fixSteps
             - fixSteps
-            estimatedLossBrowserOnly: 5.637376656633329
             relayedBy: zernio-tag
             serverSideVerified: true
             serverSide: true
@@ -276407,7 +276389,6 @@ components:
             fixSteps:
             - fixSteps
             - fixSteps
-            estimatedLossBrowserOnly: 5.637376656633329
             relayedBy: zernio-tag
             serverSideVerified: true
             serverSide: true
@@ -276477,7 +276458,7 @@ components:
           url: url
           checks:
           - tier: essential
-            weight: 7.061401241503109
+            weight: 5.637376656633329
             verify:
               how: how
               copy: copy
@@ -276485,9 +276466,9 @@ components:
             detail: detail
             title: title
             status: pass
-            pointsToGain: 9.301444243932576
+            pointsToGain: 2.3021358869347655
           - tier: essential
-            weight: 7.061401241503109
+            weight: 5.637376656633329
             verify:
               how: how
               copy: copy
@@ -276495,10 +276476,10 @@ components:
             detail: detail
             title: title
             status: pass
-            pointsToGain: 9.301444243932576
+            pointsToGain: 2.3021358869347655
           domain: domain
           grade: A
-          activePlatformCount: 2
+          activePlatformCount: 5
           otherNetworks:
           - relaySupported: true
             name: name
@@ -276509,26 +276490,26 @@ components:
         - compliance: true
           why: why
           title: title
-          points: 2
+          points: 9
         - compliance: true
           why: why
           title: title
-          points: 2
+          points: 9
         - compliance: true
           why: why
           title: title
-          points: 2
+          points: 9
         host: host
         networks:
         - loadedBy: zernio-tag
           name: name
           setup: verified
-          leakPct: 36
+          leakPct: 7
           key: key
         - loadedBy: zernio-tag
           name: name
           setup: verified
-          leakPct: 36
+          leakPct: 7
           key: key
     listConversionAuditMonitors_200_response:
       example:
@@ -280340,7 +280321,7 @@ components:
         loadedBy: zernio-tag
         name: name
         setup: verified
-        leakPct: 36
+        leakPct: 7
         key: key
       properties:
         key:
@@ -280365,12 +280346,9 @@ components:
           type: string
         leakPct:
           deprecated: true
-          description: "Deprecated: shown on no report, kept so existing integrations\
-            \ keep working. This network's share, 0-100, null without a working browser\
-            \ pixel, from fixed per-network constants with no cited source, the same\
-            \ for every site. Use `networks[].setup` instead."
-          maximum: 100
-          minimum: 0
+          description: "Deprecated, always null. It held a figure from fixed per-network\
+            \ constants with no cited source, the same for every site. Use `setup`\
+            \ instead."
           nullable: true
           type: integer
         loadedBy:
@@ -280393,7 +280371,7 @@ components:
         compliance: true
         why: why
         title: title
-        points: 2
+        points: 9
       properties:
         title:
           description: The action to take.
@@ -280455,7 +280433,6 @@ components:
         fixSteps:
         - fixSteps
         - fixSteps
-        estimatedLossBrowserOnly: 5.637376656633329
         relayedBy: zernio-tag
         serverSideVerified: true
         serverSide: true
@@ -280521,13 +280498,6 @@ components:
           - not-firing
           - configured
           type: string
-        estimatedLossBrowserOnly:
-          deprecated: true
-          description: "Deprecated: shown on no report, kept so existing integrations\
-            \ keep working. A per-network share, 0-1, from fixed per-network constants\
-            \ with no cited source, the same for every site. Use `networks[].setup`\
-            \ instead."
-          type: number
         note:
           description: Short explanation of the finding.
           type: string
@@ -280555,7 +280525,6 @@ components:
           type: string
       required:
       - browserPixel
-      - estimatedLossBrowserOnly
       - key
       - name
       - note
@@ -280578,7 +280547,7 @@ components:
     ConversionAuditReport_checks_inner:
       example:
         tier: essential
-        weight: 7.061401241503109
+        weight: 5.637376656633329
         verify:
           how: how
           copy: copy
@@ -280586,7 +280555,7 @@ components:
         detail: detail
         title: title
         status: pass
-        pointsToGain: 9.301444243932576
+        pointsToGain: 2.3021358869347655
       properties:
         id:
           description: "Stable check id, such as `pixels`, `server-side`, `first-party`,\
