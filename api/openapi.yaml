@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261208.30431
+  version: 1.20261208.50113
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -136454,6 +136454,7 @@ components:
           setup:
             status: pending
           id: id
+          linksOnly: true
           status: active
           updatedAt: 2000-01-23T04:56:07.000+00:00
         event: tracking_site.ready
@@ -175245,6 +175246,7 @@ components:
         setup:
           status: pending
         id: id
+        linksOnly: true
         status: active
         updatedAt: 2000-01-23T04:56:07.000+00:00
       properties:
@@ -175317,6 +175319,10 @@ components:
           description: "The tag turns a booking or form submission in an embedded\
             \ widget (Calendly, Cal.com, HubSpot, Typeform, Jotform) into a `Schedule`\
             \ or `Lead`."
+          type: boolean
+        linksOnly:
+          description: "The site only uses Zernio tracking links and needs no tag:\
+            \ its install is not checked and setup reminders stop."
           type: boolean
         pixels:
           description: "The ad pixels the tag loads itself. In the EEA, UK and Switzerland\
@@ -267056,6 +267062,7 @@ components:
           setup:
             status: pending
           id: id
+          linksOnly: true
           status: active
           updatedAt: 2000-01-23T04:56:07.000+00:00
         - consentModeBridge: true
@@ -267121,6 +267128,7 @@ components:
           setup:
             status: pending
           id: id
+          linksOnly: true
           status: active
           updatedAt: 2000-01-23T04:56:07.000+00:00
       properties:
@@ -267232,6 +267240,7 @@ components:
           setup:
             status: pending
           id: id
+          linksOnly: true
           status: active
           updatedAt: 2000-01-23T04:56:07.000+00:00
       properties:
@@ -267317,6 +267326,11 @@ components:
         captureWidgets:
           description: "Turn a booking or form submission in an embedded widget (Calendly,\
             \ Cal.com, HubSpot, Typeform, Jotform) into a `Schedule` or `Lead`."
+          type: boolean
+        linksOnly:
+          description: "The site only uses Zernio tracking links and needs no tag:\
+            \ stops the install check and setup reminders. `false` waits for the tag\
+            \ again."
           type: boolean
         customHostname:
           description: "A subdomain of one of the site's domains, never the domain\
