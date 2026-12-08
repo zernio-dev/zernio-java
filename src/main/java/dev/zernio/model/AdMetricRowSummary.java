@@ -79,7 +79,7 @@ import dev.zernio.ApiClient;
   AdMetricRowSummary.JSON_PROPERTY_CONVERSION_RATE_RANKING,
   AdMetricRowSummary.JSON_PROPERTY_VIDEO_TOTAL_WATCH_TIME
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T03:18:38.201528113Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T04:19:12.464191761Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdMetricRowSummary {
   public static final String JSON_PROPERTY_SPEND = "spend";
   @javax.annotation.Nonnull

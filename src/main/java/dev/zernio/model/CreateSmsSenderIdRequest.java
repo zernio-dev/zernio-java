@@ -35,7 +35,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   CreateSmsSenderIdRequest.JSON_PROPERTY_SENDER_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T03:18:38.201528113Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T04:19:12.464191761Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateSmsSenderIdRequest {
   public static final String JSON_PROPERTY_SENDER_ID = "senderId";
   @javax.annotation.Nonnull
