@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261208.133430
+  version: 1.20261208.135735
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -267833,6 +267833,7 @@ components:
     listTrackingSiteAdAccounts_200_response_adAccounts_inner:
       example:
         accountId: accountId
+        deliveryProblem: deliveryProblem
         picked: true
         adAccountId: adAccountId
         destinations:
@@ -267916,6 +267917,12 @@ components:
           description: "Why its destinations could not be read. Reconnect the account,\
             \ then retry."
           type: string
+        deliveryProblem:
+          description: "Why the profile's own events (website, stores, CRM) cannot\
+            \ reach this connection: it was connected by someone outside the profile's\
+            \ team. Its rules that take those events fail, and new ones are refused,\
+            \ until it is reconnected from an account in the team."
+          type: string
         rules:
           description: "The forwarding rules sending this account conversions, one\
             \ per destination linked."
@@ -267935,6 +267942,7 @@ components:
       example:
         adAccounts:
         - accountId: accountId
+          deliveryProblem: deliveryProblem
           picked: true
           adAccountId: adAccountId
           destinations:
@@ -267988,6 +267996,7 @@ components:
           error: error
           platform: platform
         - accountId: accountId
+          deliveryProblem: deliveryProblem
           picked: true
           adAccountId: adAccountId
           destinations:

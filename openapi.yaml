@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261208.133430"
+  version: "1.20261208.135735"
   description: |
     API reference for Zernio. Authenticate with a Bearer API key, or with an
     OAuth 2.1 access token when your app acts on another Zernio user's workspace
@@ -128656,6 +128656,7 @@ paths:
                         canCreate: { type: boolean, description: 'Whether Zernio can create a purchase destination on this account (`newDestination` on link).' }
                         picked: { type: boolean, description: 'The ad account chosen for its connection, or the connection''s only one.' }
                         error: { type: string, description: 'Why its destinations could not be read. Reconnect the account, then retry.' }
+                        deliveryProblem: { type: string, description: "Why the profile's own events (website, stores, CRM) cannot reach this connection: it was connected by someone outside the profile's team. Its rules that take those events fail, and new ones are refused, until it is reconnected from an account in the team." }
                         rules:
                           type: array
                           description: 'The forwarding rules sending this account conversions, one per destination linked.'
