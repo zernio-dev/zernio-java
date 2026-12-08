@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261208.155736
+  version: 1.20261208.161329
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -255086,9 +255086,9 @@ components:
             still adjust it.
           type: boolean
         heldSpendCents:
-          description: "Google: cost Google served that day above what it bills (past\
-            \ twice the daily budget, or the month's limit). Google covers it, so\
-            \ it is never charged to your balance."
+          description: "Google: spend Google served above what can be billed so far.\
+            \ Cost above 2x the daily budget is never charged; other excess may be\
+            \ charged later in the month."
           type: integer
       required:
       - day
