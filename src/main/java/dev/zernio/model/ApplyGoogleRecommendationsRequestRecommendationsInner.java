@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   ApplyGoogleRecommendationsRequestRecommendationsInner.JSON_PROPERTY_RESOURCE_NAME,
   ApplyGoogleRecommendationsRequestRecommendationsInner.JSON_PROPERTY_PARAMETERS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T23:21:27.090178255Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T23:44:16.159749102Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ApplyGoogleRecommendationsRequestRecommendationsInner {
   public static final String JSON_PROPERTY_RESOURCE_NAME = "resourceName";
   @javax.annotation.Nonnull

@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   TwitterPlatformDataPoll.JSON_PROPERTY_OPTIONS,
   TwitterPlatformDataPoll.JSON_PROPERTY_DURATION_MINUTES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T23:21:27.090178255Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T23:44:16.159749102Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class TwitterPlatformDataPoll {
   public static final String JSON_PROPERTY_OPTIONS = "options";
   @javax.annotation.Nonnull
