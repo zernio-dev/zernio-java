@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261207.232825
+  version: 1.20261208.1308
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -609,7 +609,7 @@ tags:
     The API changelog (https://docs.zernio.com/changelog) as data: the entries the `api.changelog.published` webhook announces, newest first, for agents that automate against API changes and need to back-fill what they missed.
   name: Changelog
 - description: |
-    The free Conversion Leak Report as data: scan any public URL for ad-platform conversion tracking and score how much conversion signal it leaks to ad blockers, browser limits and short cookie windows before the ad platforms see it, counting only visitors who accept tracking.
+    The free Conversion Tracking Report as data: scan any public URL for ad-platform conversion tracking and score its setup: which networks send server-side and which depend on the browser, where ad blockers, browser limits and short cookie windows can stop conversions. Only visitors who accept tracking count.
 
     Over REST the API key is optional; the MCP tools use your key.
   name: Conversion Audit
@@ -113286,20 +113286,20 @@ paths:
 
         It names the networks that depend on the browser alone, where ad blockers and browser privacy limits can stop conversions. It estimates no share of lost conversions.
 
-        Visitors who decline consent are never treated as a leak.
+        Visitors who decline consent are never treated as a gap.
 
         The scan reads the page only and changes nothing on the site. Like the free page, it publishes the result as the host's public report.
 
         Reading the result:
 
         - `report.visibility: "limited"` means some pixels load through a tag manager or a store platform, so only part of the setup is visible from outside. It does not mean the tracking failed or is missing.
-        - `status: "warn"` (browser-only) is the leak: the platform is tracked in the browser but not server-side.
+        - `status: "warn"` (browser-only) is the gap: the platform is tracked in the browser but not server-side.
         - `status: "good"` (server-side) means conversions reach the platform server-side, which recovers most of that signal.
         - `networks` and `topFixes` are the per-network setup and ordered fixes exactly as the public report page
         computes them; read them instead of deriving your own from `report`.
 
-        - `fixPrompt` is the same fix prompt the Conversion Leak Report page shows: this scan's findings, then the steps to send conversions server-side with `POST /v1/events` and to verify them.
-        - To fix the leak with Zernio, follow https://docs.zernio.com/products/server-side-tracking/fix-with-agent: a tracking site, its tag, a forwarding rule per network to the pixel the page runs, then a rescan. A network turns `good` once the site's events reached that pixel in the last 7 days.
+        - `fixPrompt` is the same fix prompt the Conversion Tracking Report page shows: this scan's findings, then the steps to send conversions server-side with `POST /v1/events` and to verify them.
+        - To fix the gap with Zernio, follow https://docs.zernio.com/products/server-side-tracking/fix-with-agent: a tracking site, its tag, a forwarding rule per network to the pixel the page runs, then a rescan. A network turns `good` once the site's events reached that pixel in the last 7 days.
         - `publicReport` links the host's public page on is-bleeding.com. A homepage scan that could read the site's pixels becomes that page's snapshot, the same as a scan on is-bleeding.com. Any other scan links the stored snapshot, taken at `scannedAt`, or returns null when the host has none.
 
         Without a key, each IP address also shares one hourly ceiling with every other keyless caller. With a key, a user gets 60 scans a minute.
@@ -113342,7 +113342,7 @@ paths:
   /v1/conversion-audit/latest:
     get:
       description: |
-        Read the latest stored Conversion Leak Report for a host without running a new scan. Each homepage scan on is-bleeding.com that could read the site's pixels replaces that host's stored report. Scans made with `auditConversionTracking` are stored the same way.
+        Read the latest stored Conversion Tracking Report for a host without running a new scan. Each homepage scan on is-bleeding.com that could read the site's pixels replaces that host's stored report. Scans made with `auditConversionTracking` are stored the same way.
 
         The API key is optional. Without one, a caller's IP address gets 60 requests a minute. The Zernio MCP server always needs a key.
 
@@ -113387,7 +113387,7 @@ paths:
   /v1/conversion-audit/meta-audit:
     get:
       description: |
-        The connected follow-up to the Conversion Leak Report. A page scan only sees the browser; this reads what Meta itself recorded for the ad account's pixel (dataset) with the connection's own token, over the last 7 days.
+        The connected follow-up to the Conversion Tracking Report. A page scan only sees the browser; this reads what Meta itself recorded for the ad account's pixel (dataset) with the connection's own token, over the last 7 days.
 
         ### What it reads
 
@@ -113487,7 +113487,7 @@ paths:
   /v1/conversion-audit/monitors:
     get:
       description: |
-        The domains you watch with the Conversion Leak Report, each with its last score and the score of each daily check.
+        The domains you watch with the Conversion Tracking Report, each with its last score and the score of each daily check.
 
         Zernio rescans every watched domain once a day. When tracking breaks, it emails you what changed and the fix prompt. `createConversionAuditMonitor` lists what counts as a break.
       operationId: listConversionAuditMonitors
@@ -280509,7 +280509,7 @@ components:
             \ from the page."
           type: string
         status:
-          description: "`good`: server-side. `warn`: browser-only (the leak). `missing`:\
+          description: "`good`: server-side. `warn`: browser-only (the gap). `missing`:\
             \ not tracked. `not-firing`: installed but sent nothing during a full\
             \ visit. `configured`: only in a Google Tag Manager container and not\
             \ seen firing on a visit where silence proves nothing, so not counted\
@@ -284435,7 +284435,7 @@ components:
         - `ad_account_policy_not_accepted`: a business admin has to accept Meta's non-discrimination policy (subcode 2859002, 2859024).
         - `lead_ads_terms_not_accepted`: the Facebook Page has not accepted the Lead Ads terms (subcode 1815089).
         - `custom_audience_terms_not_accepted`: the ad account has not accepted Meta's Custom Audience terms, needed for customer list audiences; `details.fix` links its terms page (subcode 1870090).
-        - `verified_advertiser_required`: a targeted location needs a Meta Verified identity (regulated markets; EU countries on some ad accounts). Send `regionalRegulatedCategories` (`VOLUNTARY_VERIFICATION` outside regulated markets) with `regionalRegulationIdentities`, or remove that location. The EU DSA fields (`dsaBeneficiary`, `dsaPayor`) do not satisfy it (subcode 3858634, 3858636, 3858442, 3858548, 3858495).
+        - `verified_advertiser_required`: Meta needs a verified advertiser for a targeted location (on some ad accounts, EU countries). Verify the advertiser (`details.fix`), then send `regionalRegulatedCategories` with `regionalRegulationIdentities`, or remove that location. The EU DSA fields (`dsaBeneficiary`, `dsaPayor`) do not satisfy it (subcode 3858634, 3858636, 3858442, 3858548, 3858495).
         - `ad_account_unusable`: the ad account is not active, or the business is restricted from advertising (subcode 1885316, 2446325, and 2490592, 4841021 below).
         - `meta_security_check_required`: the login behind the connection is held at a security check (code 31). When the connection records that login, `details.heldLogin` names it (`{ kind: "facebook_user", facebookUserId }` or `{ kind: "system_user", businessId }`) and `details.hint` says who clears it.
         - `meta_action_blocked`: Meta temporarily blocked the Facebook user from this action (subcode 2859015).
