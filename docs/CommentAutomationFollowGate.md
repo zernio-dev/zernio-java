@@ -12,6 +12,7 @@ Copy for the follow gate. Sensible defaults are used for any field left empty.
 |**buttonLabel** | **String** | Confirm button label. Defaults to \&quot;I&#39;m following\&quot; (whenUnknown&#x3D;verify) or \&quot;Unlock\&quot; (tapToUnlock). |  [optional] |
 |**profileButtonLabel** | **String** | Optional. When set, the follow gate DM and the not-following message with the confirm button also carry a URL button with this label that opens the connected Instagram account&#39;s profile. Omit for the confirm button only. Instagram only. |  [optional] |
 |**notFollowingMessage** | **String** | Sent to a commenter we know does not follow (followerStatus&#x3D;follower), and after a confirm tap that does not unlock the DM.  - When following would unlock it, the message carries the confirm button so they can re-check once they follow. Above 640 characters it goes out as plain text without the button. - Omit to stay silent on a keyword comment. A confirm tap always gets an answer (a default message is used).  |  [optional] |
+|**notFollowingButtonLabel** | **String** | Optional. Labels the confirm button on the not-following messages (the one sent to a known non-follower and every one after a tap that does not unlock the DM), so it can read differently from the first gate DM&#39;s &#x60;buttonLabel&#x60;, e.g. \&quot;I followed\&quot;. Omit to use &#x60;buttonLabel&#x60; on every message. |  [optional] |
 
 
 
