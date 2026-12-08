@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261208.161329"
+  version: "1.20261208.192703"
   description: |
     API reference for Zernio. Authenticate with a Bearer API key, or with an
     OAuth 2.1 access token when your app acts on another Zernio user's workspace
@@ -49340,7 +49340,7 @@ paths:
       operationId: getMediaPresignedUrl
       tags: [Media]
       summary: Get upload URL
-      description: Get a presigned URL to upload files directly to cloud storage (up to 5GB). Returns an uploadUrl and publicUrl. PUT your file to the uploadUrl, then use the publicUrl in your posts.
+      description: Get a presigned URL to upload files directly to cloud storage (up to 5GB). Returns an uploadUrl and publicUrl. PUT your file to the uploadUrl, then use the publicUrl in your posts. An empty or corrupt file is refused with 400 `media_empty_or_corrupt`.
       requestBody:
         required: true
         content:
@@ -51465,7 +51465,16 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/BalanceRequiredError' }
         '400':
-          description: 'Validation error. `code: ACCOUNT_NOTIFICATION_ONLY` means a target account is connected for notifications only (`purpose=notifications`) and cannot publish; reconnect it without the purpose to publish with it.'
+          description: |-
+            Validation error.
+
+            `code: ACCOUNT_NOTIFICATION_ONLY` means a target account is connected for notifications only (`purpose=notifications`) and cannot publish; reconnect it without the purpose to publish with it.
+
+            `code: media_empty_or_corrupt` means a media file is empty or corrupt: 0 bytes, a video under 10 KB, an MP4/MOV cut short or without a video track, or an image whose bytes are no image. Upload the file again, then retry.
+
+            `details.files` lists each `url` and its `reason`.
+
+            Files on media.zernio.com are checked fully. Files on other hosts are refused only when they are clearly broken, and a host that does not answer in time is not refused. Drafts are checked when they are scheduled.
           content:
             application/json:
               schema:
@@ -81696,7 +81705,7 @@ paths:
                   contentType: { type: string, description: MIME type of the file }
                   size: { type: integer, description: File size in bytes }
         '400':
-          description: No file provided or file too large
+          description: 'No file provided, file too large, or (code `media_empty_or_corrupt`) the file is empty or corrupt: 0 bytes, a video under 10 KB, an MP4/MOV cut short or without a video track, or an image whose bytes are no image. `details.files` names the file and the `reason`.'
         '401': { $ref: '#/components/responses/Unauthorized' }
         '429': { $ref: '#/components/responses/ApiKeyRateLimited' }
 
