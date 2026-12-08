@@ -2,7 +2,7 @@
 
 # GoogleBusinessPlatformDataEvent
 
-Event details. Required when topicType is EVENT. Google returns 400 if omitted for EVENT posts.
+Name and dates of the event or offer. Required when topicType is EVENT or OFFER: Google rejects those posts without it, so the post fails to publish.
 
 ## Properties
 

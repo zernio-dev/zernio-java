@@ -24,7 +24,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261208.50113
+  version: 1.20261208.102506
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -146135,9 +146135,9 @@ components:
           type: string
         topicType:
           default: STANDARD
-          description: Post type. STANDARD is a regular update. EVENT requires the
-            event object. OFFER requires the offer object. Defaults to STANDARD if
-            omitted.
+          description: Post type. STANDARD is a regular update. EVENT and OFFER both
+            require the event object. OFFER also takes the optional offer object.
+            Defaults to STANDARD if omitted.
           enum:
           - STANDARD
           - EVENT
@@ -293336,7 +293336,7 @@ components:
       properties:
         type:
           description: "Button action type: LEARN_MORE, BOOK, ORDER, SHOP, SIGN_UP,\
-            \ CALL"
+            \ CALL. CALL dials the phone number of the listing and ignores url."
           enum:
           - LEARN_MORE
           - BOOK
@@ -293346,8 +293346,8 @@ components:
           - CALL
           type: string
         url:
-          description: Destination URL for the CTA button (required when callToAction
-            is provided)
+          description: "Destination URL for the CTA button. Ignored for CALL, which\
+            \ dials the phone number of the listing."
           format: uri
           type: string
       required:
@@ -293434,8 +293434,9 @@ components:
       - endDate
       - startDate
     GoogleBusinessPlatformData_event:
-      description: Event details. Required when topicType is EVENT. Google returns
-        400 if omitted for EVENT posts.
+      description: "Name and dates of the event or offer. Required when topicType\
+        \ is EVENT or OFFER: Google rejects those posts without it, so the post fails\
+        \ to publish."
       properties:
         title:
           description: Event name (displayed as the event heading on Google Search
@@ -293448,8 +293449,9 @@ components:
       - schedule
       - title
     GoogleBusinessPlatformData_offer:
-      description: "Offer details. Required when topicType is OFFER. All fields are\
-        \ optional per Google's API, but at least one is recommended."
+      description: "Offer details for OFFER posts. Optional, and so is each of its\
+        \ fields: only the fields you set are sent to Google. Ignored on other post\
+        \ types."
       properties:
         redeemOnlineUrl:
           description: URL where the offer can be redeemed online

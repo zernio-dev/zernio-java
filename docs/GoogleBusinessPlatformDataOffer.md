@@ -2,7 +2,7 @@
 
 # GoogleBusinessPlatformDataOffer
 
-Offer details. Required when topicType is OFFER. All fields are optional per Google's API, but at least one is recommended.
+Offer details for OFFER posts. Optional, and so is each of its fields: only the fields you set are sent to Google. Ignored on other post types.
 
 ## Properties
 

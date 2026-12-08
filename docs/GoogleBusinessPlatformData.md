@@ -10,7 +10,7 @@ Text and single image only (no videos). Supports STANDARD, EVENT, OFFER, and ALE
 |------------ | ------------- | ------------- | -------------|
 |**locationId** | **String** | Target Google Business Profile location ID (e.g. \&quot;locations/123456789\&quot;). If omitted, uses the default location. Use GET /v1/accounts/{id}/gmb-locations to list locations. |  [optional] |
 |**languageCode** | **String** | BCP 47 language code (e.g. \&quot;en\&quot;, \&quot;de\&quot;, \&quot;es\&quot;). Auto-detected if omitted. Set explicitly for short or mixed-language posts. |  [optional] |
-|**topicType** | [**TopicTypeEnum**](#TopicTypeEnum) | Post type. STANDARD is a regular update. EVENT requires the event object. OFFER requires the offer object. Defaults to STANDARD if omitted. |  [optional] |
+|**topicType** | [**TopicTypeEnum**](#TopicTypeEnum) | Post type. STANDARD is a regular update. EVENT and OFFER both require the event object. OFFER also takes the optional offer object. Defaults to STANDARD if omitted. |  [optional] |
 |**callToAction** | [**GoogleBusinessPlatformDataCallToAction**](GoogleBusinessPlatformDataCallToAction.md) |  |  [optional] |
 |**event** | [**GoogleBusinessPlatformDataEvent**](GoogleBusinessPlatformDataEvent.md) |  |  [optional] |
 |**offer** | [**GoogleBusinessPlatformDataOffer**](GoogleBusinessPlatformDataOffer.md) |  |  [optional] |
