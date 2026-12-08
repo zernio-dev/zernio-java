@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   RecoverCreatorPortalLinks202Response.JSON_PROPERTY_STATUS,
   RecoverCreatorPortalLinks202Response.JSON_PROPERTY_MESSAGE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T21:58:08.531039926Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T22:19:32.404264628Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class RecoverCreatorPortalLinks202Response {
   /**
    * Gets or Sets status

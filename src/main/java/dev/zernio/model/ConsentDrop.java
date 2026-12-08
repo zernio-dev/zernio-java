@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   ConsentDrop.JSON_PROPERTY_EVENT_ID,
   ConsentDrop.JSON_PROPERTY_REASON
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T21:58:08.531039926Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T22:19:32.404264628Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ConsentDrop {
   public static final String JSON_PROPERTY_EVENT_INDEX = "eventIndex";
   @javax.annotation.Nullable
