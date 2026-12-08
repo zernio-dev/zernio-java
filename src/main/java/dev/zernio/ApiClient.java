@@ -352,7 +352,7 @@ public class ApiClient {
    * @return The custom interceptor that was set, or null if there isn't any.
    */
   public Consumer<HttpRequest.Builder> getRequestInterceptor() {
-    return interceptor;
+    return SdkUserAgent.withUserAgent(interceptor);
   }
 
   /**

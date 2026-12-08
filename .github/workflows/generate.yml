@@ -78,6 +78,9 @@ jobs:
           rm -f .github/workflows/maven.yml || true
           git checkout .github/workflows/generate.yml
 
+      - name: Send the zernio-java User-Agent from v1
+        run: python3 scripts/patch-v1-user-agent.py
+
       - name: Add v2 section to README
         run: python3 scripts/insert-readme-v2.py
 
