@@ -3926,6 +3926,7 @@ docs/UpdateAdAccount200ResponseUrlTracking.md
 docs/UpdateAdAccountManagerLinkRequest.md
 docs/UpdateAdAccountRequest.md
 docs/UpdateAdAudienceRequest.md
+docs/UpdateAdAudienceRequestCombinedListRulesInner.md
 docs/UpdateAdCampaign200Response.md
 docs/UpdateAdCampaignRequest.md
 docs/UpdateAdCampaignRequestBudget.md
@@ -8630,6 +8631,7 @@ src/main/java/dev/zernio/model/UpdateAdAccount200ResponseUrlTracking.java
 src/main/java/dev/zernio/model/UpdateAdAccountManagerLinkRequest.java
 src/main/java/dev/zernio/model/UpdateAdAccountRequest.java
 src/main/java/dev/zernio/model/UpdateAdAudienceRequest.java
+src/main/java/dev/zernio/model/UpdateAdAudienceRequestCombinedListRulesInner.java
 src/main/java/dev/zernio/model/UpdateAdCampaign200Response.java
 src/main/java/dev/zernio/model/UpdateAdCampaignRequest.java
 src/main/java/dev/zernio/model/UpdateAdCampaignRequestBudget.java
@@ -9363,3 +9365,4 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/UpdateAdAudienceRequestCombinedListRulesInnerTest.java

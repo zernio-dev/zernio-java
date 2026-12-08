@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261208.153007
+- API version: 1.20261208.154759
 
-- Build date: 2026-12-08T15:44:36.654737947Z[Etc/UTC]
+- Build date: 2026-12-08T15:53:59.979382176Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -62,7 +62,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.20261208.153007</version>
+  <version>1.20261208.154759</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -72,7 +72,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.20261208.153007"
+compile "dev.zernio:zernio-sdk:1.20261208.154759"
 ```
 
 ### Others
@@ -85,7 +85,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.20261208.153007.jar`
+- `target/zernio-sdk-1.20261208.154759.jar`
 - `target/lib/*.jar`
 
 ## v2
@@ -7103,6 +7103,7 @@ Class | Method | HTTP request | Description
  - [UpdateAdAccountManagerLinkRequest](docs/UpdateAdAccountManagerLinkRequest.md)
  - [UpdateAdAccountRequest](docs/UpdateAdAccountRequest.md)
  - [UpdateAdAudienceRequest](docs/UpdateAdAudienceRequest.md)
+ - [UpdateAdAudienceRequestCombinedListRulesInner](docs/UpdateAdAudienceRequestCombinedListRulesInner.md)
  - [UpdateAdCampaign200Response](docs/UpdateAdCampaign200Response.md)
  - [UpdateAdCampaignRequest](docs/UpdateAdCampaignRequest.md)
  - [UpdateAdCampaignRequestBudget](docs/UpdateAdCampaignRequestBudget.md)
