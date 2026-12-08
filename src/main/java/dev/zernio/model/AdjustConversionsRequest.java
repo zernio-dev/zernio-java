@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   AdjustConversionsRequest.JSON_PROPERTY_DESTINATION_ID,
   AdjustConversionsRequest.JSON_PROPERTY_ADJUSTMENTS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T22:58:26.511396907Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T23:21:27.090178255Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdjustConversionsRequest {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nonnull
