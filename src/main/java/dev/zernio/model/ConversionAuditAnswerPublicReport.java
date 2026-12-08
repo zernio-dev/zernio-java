@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   ConversionAuditAnswerPublicReport.JSON_PROPERTY_URL,
   ConversionAuditAnswerPublicReport.JSON_PROPERTY_SCANNED_AT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T16:29:34.953548930Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T18:01:28.268185502Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ConversionAuditAnswerPublicReport {
   public static final String JSON_PROPERTY_URL = "url";
   @javax.annotation.Nonnull
