@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   BusinessAgentSkill.JSON_PROPERTY_CREATED_AT,
   BusinessAgentSkill.JSON_PROPERTY_STATUS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T23:45:19.540736439Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T00:09:58.070608954Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class BusinessAgentSkill {
   public static final String JSON_PROPERTY_TITLE = "title";
   @javax.annotation.Nullable

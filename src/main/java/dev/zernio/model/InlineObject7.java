@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   InlineObject7.JSON_PROPERTY_RETRY_AFTER_SECONDS,
   InlineObject7.JSON_PROPERTY_META
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-07T23:45:19.540736439Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T00:09:58.070608954Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class InlineObject7 {
   /**
    * Gets or Sets status
