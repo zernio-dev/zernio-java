@@ -387,6 +387,8 @@ restageAdChange	POST	/ads/changes/{changeId}/restage	false	NONE
 getCampaign	GET	/campaigns/{campaignId}	false	NONE
 updateCampaign	PATCH	/campaigns/{campaignId}	false	NONE
 deleteCampaign	DELETE	/campaigns/{campaignId}	false	NONE
+getCampaignTargeting	GET	/campaigns/{campaignId}/targeting	false	NONE
+updateCampaignTargeting	PATCH	/campaigns/{campaignId}/targeting	false	NONE
 getAdSet	GET	/ad-sets/{adSetId}	false	NONE
 updateAdSet	PATCH	/ad-sets/{adSetId}	false	NONE
 deleteAdSet	DELETE	/ad-sets/{adSetId}	false	NONE
