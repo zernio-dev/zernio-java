@@ -45,7 +45,7 @@ import com.fasterxml.jackson.databind.ser.std.StdSerializer;
 import dev.zernio.ApiClient;
 import dev.zernio.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T18:14:58.470508525Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T19:11:30.121862764Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 @JsonDeserialize(using=CrmNativePropertiesValue.CrmNativePropertiesValueDeserializer.class)
 @JsonSerialize(using = CrmNativePropertiesValue.CrmNativePropertiesValueSerializer.class)
 public class CrmNativePropertiesValue extends AbstractOpenApiSchema {
