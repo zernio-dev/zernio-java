@@ -51,7 +51,7 @@ import dev.zernio.ApiClient;
   GetEvent200ResponseTouchesInner.JSON_PROPERTY_DETAIL,
   GetEvent200ResponseTouchesInner.JSON_PROPERTY_CREDIT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T18:26:00.937838193Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T18:33:07.594111620Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetEvent200ResponseTouchesInner {
   public static final String JSON_PROPERTY_AT = "at";
   @javax.annotation.Nullable

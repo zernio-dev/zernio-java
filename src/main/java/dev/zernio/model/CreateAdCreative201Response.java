@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   CreateAdCreative201Response.JSON_PROPERTY_AD_ACCOUNT_ID,
   CreateAdCreative201Response.JSON_PROPERTY_CREATIVE_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T18:26:00.937838193Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T18:33:07.594111620Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateAdCreative201Response {
   public static final String JSON_PROPERTY_AD_ACCOUNT_ID = "adAccountId";
   @javax.annotation.Nullable
