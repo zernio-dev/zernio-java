@@ -36,7 +36,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261209.140034
+  version: 1.20261209.140601
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -101606,7 +101606,14 @@ paths:
       description: |
         Creates a tracking site. With `storeAccountId`, Zernio installs its tag on the connected Shopify, WordPress (WooCommerce), Wix or Webflow store. With only `url`, paste the returned `install.snippet` into the site. Adding a `url` the profile already tracks returns that site and its snippet instead of creating a second one.
 
-        The ad accounts you picked for each connection get a forwarding rule, so website conversions reach them at once. `checks` shows each step; `setup.status` turns `ready` when all have passed.
+        Without `adAccounts`, the ad accounts you picked for each connection get a forwarding rule, so website conversions reach them at once. With `adAccounts`, the site sends its conversions to those ad accounts only:
+
+        - Each one is checked before the site is created, so a refused one creates nothing.
+        - The site's `destinationsMode` is `manual`, so no other ad account is linked to it.
+        - A destination the profile already sends to keeps its rule and filters, and the new site joins it.
+        - Adding a `url` the profile already tracks links the ad accounts to that site.
+
+        `checks` shows each step; `setup.status` turns `ready` when all have passed.
       operationId: createTrackingSite
       parameters:
       - description: "A unique key per site you create, such as a UUID. A retry with\
@@ -101622,6 +101629,13 @@ paths:
       requestBody:
         content:
           application/json:
+            example:
+              profileId: 64f0c2a1b2c3d4e5f6a7b8c9
+              url: https://brand.com
+              adAccounts:
+              - accountId: 64f0c2a1b2c3d4e5f6a7b8d0
+                adAccountId: act_1234567890
+                destinationId: "1122334455667788"
             schema:
               $ref: "#/components/schemas/createTrackingSite_request"
         required: true
@@ -101649,17 +101663,25 @@ paths:
         "403":
           $ref: "#/components/responses/ResourceGroupForbidden"
         "404":
-          $ref: "#/components/responses/NotFound"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: "The profile or store is not in your workspace, or an entry\
+            \ of `adAccounts` names an ad account or destination the profile does\
+            \ not have (`param` names the entry, such as `adAccounts.0.adAccountId`)."
         "409":
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
-          description: "The store already has a site (code `store_already_tracked`,\
-            \ with `details.siteId`), the workspace already tracks the `url` with\
-            \ another site, profile or install method (code `site_already_tracked`,\
-            \ with `details.siteId` when the caller can see it), or the store is disconnected\
-            \ (code `reconnect_required`)."
+          description: |
+            - The store already has a site (code `store_already_tracked`, with `details.siteId`).
+            - The workspace already tracks the `url` with another site, profile or install method (code `site_already_tracked`, with `details.siteId` when the caller can see it).
+            - The store or an ad account in `adAccounts` must be reconnected (code `reconnect_required`).
+            - An ad account in `adAccounts` has no destination Zernio can use or create (code `invalid_resource_state`).
+
+            A link that fails after the site was created carries `details.siteId`.
         "422":
           $ref: "#/components/responses/IdempotencyKeyReused"
         "429":
@@ -102236,6 +102258,7 @@ paths:
           application/json:
             example:
               to: dev@brand.com
+              platform: webflow
             schema:
               $ref: "#/components/schemas/sendTrackingSiteInstallEmail_request"
         required: true
@@ -181042,6 +181065,16 @@ components:
       required:
       - id
       - platform
+    TrackingSiteAdAccounts:
+      description: "The ad accounts the new site sends its conversions to, named as\
+        \ `POST /v1/tracking-sites/ad-accounts/link` names them (from the ad accounts\
+        \ list). Each one is linked to this site only; each ad account and destination\
+        \ may appear once."
+      items:
+        $ref: "#/components/schemas/TrackingSiteAdAccounts_inner"
+      maxItems: 20
+      minItems: 1
+      type: array
     TrackingSite:
       example:
         consentModeBridge: true
@@ -273149,14 +273182,30 @@ components:
         profileId:
           type: string
         storeAccountId:
-          description: "A Shopify, WordPress, Wix or Webflow account connected to\
-            \ the profile."
+          description: "A Shopify, WordPress, Wix, Webflow or Google Tag Manager account\
+            \ connected to the profile."
           type: string
         url:
           description: "The store's public address, when it differs from the one the\
-            \ store reports."
+            \ store reports. Required with a Google Tag Manager connection."
           format: uri
           type: string
+        tagManagerContainer:
+          description: "With a Google Tag Manager connection (required there, refused\
+            \ with any other store): the container the tag is published in, as `accounts/{accountId}/containers/{containerId}`\
+            \ (`path` from the containers list)."
+          pattern: ^accounts/\d+/containers/\d+$
+          type: string
+        adAccounts:
+          description: "The ad accounts the new site sends its conversions to, named\
+            \ as `POST /v1/tracking-sites/ad-accounts/link` names them (from the ad\
+            \ accounts list). Each one is linked to this site only; each ad account\
+            \ and destination may appear once."
+          items:
+            $ref: "#/components/schemas/TrackingSiteAdAccounts_inner"
+          maxItems: 20
+          minItems: 1
+          type: array
       required:
       - profileId
       - storeAccountId
@@ -273171,6 +273220,16 @@ components:
             \ allows its `www.` host."
           format: uri
           type: string
+        adAccounts:
+          description: "The ad accounts the new site sends its conversions to, named\
+            \ as `POST /v1/tracking-sites/ad-accounts/link` names them (from the ad\
+            \ accounts list). Each one is linked to this site only; each ad account\
+            \ and destination may appear once."
+          items:
+            $ref: "#/components/schemas/TrackingSiteAdAccounts_inner"
+          maxItems: 20
+          minItems: 1
+          type: array
       required:
       - profileId
       - url
@@ -273532,6 +273591,20 @@ components:
           description: The address to send the install line to.
           format: email
           maxLength: 320
+          type: string
+        platform:
+          description: "The site builder, so the email adds its install steps."
+          enum:
+          - shopify
+          - wix
+          - webflow
+          - squarespace
+          - framer
+          - highlevel
+          - nextjs
+          - wordpress
+          - lovable
+          - vite
           type: string
       required:
       - to
@@ -309945,6 +310018,39 @@ components:
       - amount
       - mode
       title: Percent
+    TrackingSiteAdAccounts_inner:
+      additionalProperties: false
+      properties:
+        accountId:
+          description: The connected ad platform account (`accountId` from the ad
+            accounts list).
+          type: string
+        adAccountId:
+          description: '`adAccountId` from the ad accounts list (null where it is
+            null there).'
+          maxLength: 100
+          minLength: 1
+          nullable: true
+          type: string
+        destinationId:
+          description: "One of the ad account's `destinations`. Left out: its purchase\
+            \ destination, else one Zernio creates."
+          maxLength: 200
+          minLength: 1
+          type: string
+        eventNames:
+          description: Event names to forward; null or left out forwards every event.
+          items:
+            maxLength: 100
+            minLength: 1
+            type: string
+          maxItems: 50
+          minItems: 1
+          nullable: true
+          type: array
+      required:
+      - accountId
+      - adAccountId
     TrackingSite_install:
       example:
         snippet: snippet

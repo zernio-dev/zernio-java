@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261209.140034
+- API version: 1.20261209.140601
 
-- Build date: 2026-12-09T14:11:22.887756818Z[Etc/UTC]
+- Build date: 2026-12-09T14:23:00.480913005Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -74,7 +74,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.20261209.140034</version>
+  <version>1.20261209.140601</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -84,7 +84,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.20261209.140034"
+compile "dev.zernio:zernio-sdk:1.20261209.140601"
 ```
 
 ### Others
@@ -97,7 +97,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.20261209.140034.jar`
+- `target/zernio-sdk-1.20261209.140601.jar`
 - `target/lib/*.jar`
 
 ## v2
@@ -7037,6 +7037,7 @@ Class | Method | HTTP request | Description
  - [TrackingLinkStatsDestinationsInner](docs/TrackingLinkStatsDestinationsInner.md)
  - [TrackingLinkStatsRevenueInner](docs/TrackingLinkStatsRevenueInner.md)
  - [TrackingSite](docs/TrackingSite.md)
+ - [TrackingSiteAdAccountsInner](docs/TrackingSiteAdAccountsInner.md)
  - [TrackingSiteChecksInner](docs/TrackingSiteChecksInner.md)
  - [TrackingSiteConsentMode](docs/TrackingSiteConsentMode.md)
  - [TrackingSiteCustomEventsInner](docs/TrackingSiteCustomEventsInner.md)

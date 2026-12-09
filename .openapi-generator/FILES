@@ -3845,6 +3845,7 @@ docs/TrackingLinkStatsDestinationsInner.md
 docs/TrackingLinkStatsRevenueInner.md
 docs/TrackingLinksApi.md
 docs/TrackingSite.md
+docs/TrackingSiteAdAccountsInner.md
 docs/TrackingSiteChecksInner.md
 docs/TrackingSiteConsentMode.md
 docs/TrackingSiteCustomEventsInner.md
@@ -8556,6 +8557,7 @@ src/main/java/dev/zernio/model/TrackingLinkStats.java
 src/main/java/dev/zernio/model/TrackingLinkStatsDestinationsInner.java
 src/main/java/dev/zernio/model/TrackingLinkStatsRevenueInner.java
 src/main/java/dev/zernio/model/TrackingSite.java
+src/main/java/dev/zernio/model/TrackingSiteAdAccountsInner.java
 src/main/java/dev/zernio/model/TrackingSiteChecksInner.java
 src/main/java/dev/zernio/model/TrackingSiteConsentMode.java
 src/main/java/dev/zernio/model/TrackingSiteCustomEventsInner.java
@@ -9371,3 +9373,4 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/TrackingSiteAdAccountsInnerTest.java
