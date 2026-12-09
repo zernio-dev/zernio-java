@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   PrefillManagedAdsEnrollment200ResponsePrefillWebsite.JSON_PROPERTY_SUGGESTED_WEBSITE,
   PrefillManagedAdsEnrollment200ResponsePrefillWebsite.JSON_PROPERTY_INDUSTRY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T17:03:18.497213990Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T17:11:26.128978184Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class PrefillManagedAdsEnrollment200ResponsePrefillWebsite {
   /**
    * Gets or Sets verdict

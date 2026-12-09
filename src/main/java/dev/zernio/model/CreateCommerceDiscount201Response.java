@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   CreateCommerceDiscount201Response.JSON_PROPERTY_DISCOUNT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T17:03:18.497213990Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T17:11:26.128978184Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateCommerceDiscount201Response {
   public static final String JSON_PROPERTY_DISCOUNT = "discount";
   @javax.annotation.Nullable
