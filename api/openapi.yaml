@@ -36,7 +36,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261209.140601
+  version: 1.20261209.145216
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -550,7 +550,7 @@ tags:
     - Messages: `message.received`, `message.sent`, `message.edited`, `message.deleted`, `message.delivered`, `message.read`, `message.played`, `message.held`, `message.failed`, `reaction.received`, `referral.received`, `conversation.started`, `conversation.control_changed`
     - Calls: `call.received`, `call.ended`, `call.failed`, `call.permission_request`, `call.transcript_segment`, `call.recording_ready`
     - Engagement and leads: `comment.received`, `mention.received`, `review.new`, `review.updated`, `review.deleted`, `review.restored`, `lead.received`
-    - Ads: `ad.status_changed`, `ad.created`, `ad.updated`, `campaign.created`, `campaign.updated`, `ad_set.created`, `ad_set.updated`, `ad.review.approved`, `ad.review.rejected`, `ad.delivery_issue`, `campaign.budget.depleted`, `ad_account.status_changed`, `campaign.status_changed`, `ad.video.processed`, `ad_rule.triggered`, `tracking_site.ready`
+    - Ads: `ad.status_changed`, `ad.created`, `ad.updated`, `campaign.created`, `campaign.updated`, `ad_set.created`, `ad_set.updated`, `ad.review.approved`, `ad.review.rejected`, `ad.delivery_issue`, `campaign.budget.depleted`, `ad_account.status_changed`, `campaign.status_changed`, `ad.video.processed`, `ad_rule.triggered`, `tracking_site.ready`, `tracking_site.status_changed`
     - Ad accounts by Zernio: `managed_ads.application.submitted`, `managed_ads.application.needs_info`, `managed_ads.application.approved`, `managed_ads.application.rejected`, `managed_ads.account.opened`, `managed_ads.account.ready`, `managed_ads.account.paused`, `managed_ads.account.resumed`, `managed_ads.verification.action_needed`, `managed_ads.verification.verified`, `managed_ads.balance.low`, `managed_ads.ad.review`
     - WhatsApp: `whatsapp.template.status_updated`, `whatsapp.template.category_updated`, `whatsapp.account.name_status_updated`, `whatsapp.account.quality_updated`, `whatsapp.account.status_updated`, `whatsapp.account.alert_received`, `whatsapp.contact.identity_changed`, `whatsapp.automatic_event`
     - WhatsApp numbers: `whatsapp.number.activated`, `whatsapp.number.declined`, `whatsapp.number.action_required`, `whatsapp.number.verification_required`, `whatsapp.number.suspended`, `whatsapp.number.reactivated`, `whatsapp.number.released`, `whatsapp.number.kyc_submitted`
@@ -101556,6 +101556,21 @@ paths:
         schema:
           type: string
         style: form
+      - description: "Only the sites with this `trackingStatus`, for example `no_ad_account_linked`\
+          \ or `choose_ad_account` to find the sites that need action. A site Zernio\
+          \ has not evaluated yet matches none but `tag_not_installed`."
+        explode: true
+        in: query
+        name: trackingStatus
+        required: false
+        schema:
+          enum:
+          - tag_not_installed
+          - ready
+          - choose_ad_account
+          - no_ad_account_linked
+          type: string
+        style: form
       - explode: true
         in: query
         name: limit
@@ -137049,6 +137064,7 @@ components:
             - lead.received
             - conversion.received
             - tracking_site.ready
+            - tracking_site.status_changed
             - ad.status_changed
             - ad.created
             - ad.updated
@@ -142207,7 +142223,22 @@ components:
         truncated: true
         id: id
         trackingSite:
+          customHostname:
+            hostname: hostname
+            dnsRecord:
+              name: name
+              type: CNAME
+              target: target
+            status: pending
+          captureWidgets: true
+          destinationsMode: auto
+          createdAt: 2000-01-23T04:56:07.000+00:00
+          conversionValue: revenue
+          captureLeads: true
+          id: id
+          updatedAt: 2000-01-23T04:56:07.000+00:00
           consentModeBridge: true
+          trackingStatusDetail: trackingStatusDetail
           googleTagIds:
           - googleTagIds
           - googleTagIds
@@ -142218,19 +142249,10 @@ components:
           - as: as
             name: name
             conversion: true
-          customHostname:
-            hostname: hostname
-            dnsRecord:
-              name: name
-              type: CNAME
-              target: target
-            status: pending
-          captureWidgets: true
           storeOrders: true
           domains:
           - domains
           - domains
-          destinationsMode: auto
           proxy:
             path: path
             checkedAt: 2000-01-23T04:56:07.000+00:00
@@ -142241,7 +142263,6 @@ components:
             - src: src
               id: id
             status: verified
-          createdAt: 2000-01-23T04:56:07.000+00:00
           siteKey: siteKey
           pixels:
           - id: id
@@ -142263,16 +142284,13 @@ components:
             storeAccountId: storeAccountId
             method: shopify
             tagManagerContainer: tagManagerContainer
-          conversionValue: revenue
           profileId: profileId
-          captureLeads: true
           name: name
           setup:
             status: pending
-          id: id
+          trackingStatus: tag_not_installed
           linksOnly: true
           status: active
-          updatedAt: 2000-01-23T04:56:07.000+00:00
         event: tracking_site.ready
         timestamp: 2000-01-23T04:56:07.000+00:00
       properties:
@@ -142317,6 +142335,144 @@ components:
       required:
       - event
       - id
+      - profileId
+      - timestamp
+      - trackingSite
+    WebhookPayloadTrackingSiteStatusChanged:
+      description: Webhook payload for tracking_site.status_changed events.
+      example:
+        previousTrackingStatus: tag_not_installed
+        test: true
+        profileId: profileId
+        profiles:
+        - externalId: tenant_42
+          id: id
+        - externalId: tenant_42
+          id: id
+        truncated: true
+        id: id
+        trackingSite:
+          customHostname:
+            hostname: hostname
+            dnsRecord:
+              name: name
+              type: CNAME
+              target: target
+            status: pending
+          captureWidgets: true
+          destinationsMode: auto
+          createdAt: 2000-01-23T04:56:07.000+00:00
+          conversionValue: revenue
+          captureLeads: true
+          id: id
+          updatedAt: 2000-01-23T04:56:07.000+00:00
+          consentModeBridge: true
+          trackingStatusDetail: trackingStatusDetail
+          googleTagIds:
+          - googleTagIds
+          - googleTagIds
+          customEvents:
+          - as: as
+            name: name
+            conversion: true
+          - as: as
+            name: name
+            conversion: true
+          storeOrders: true
+          domains:
+          - domains
+          - domains
+          proxy:
+            path: path
+            checkedAt: 2000-01-23T04:56:07.000+00:00
+            secret: secret
+            googleTags:
+            - src: src
+              id: id
+            - src: src
+              id: id
+            status: verified
+          siteKey: siteKey
+          pixels:
+          - id: id
+            platform: meta
+          - id: id
+            platform: meta
+          checks:
+          - checkedAt: 2000-01-23T04:56:07.000+00:00
+            detail: detail
+            key: key
+            status: pending
+          - checkedAt: 2000-01-23T04:56:07.000+00:00
+            detail: detail
+            key: key
+            status: pending
+          consentMode: eu_opt_in
+          install:
+            snippet: snippet
+            storeAccountId: storeAccountId
+            method: shopify
+            tagManagerContainer: tagManagerContainer
+          profileId: profileId
+          name: name
+          setup:
+            status: pending
+          trackingStatus: tag_not_installed
+          linksOnly: true
+          status: active
+        event: tracking_site.status_changed
+        timestamp: 2000-01-23T04:56:07.000+00:00
+      properties:
+        id:
+          description: "Webhook event ID: the dedupe key, also sent as the X-Zernio-Event-Id\
+            \ header."
+          type: string
+        profiles:
+          description: |
+            The profiles this event belongs to, each with the externalId you set on it (null when none is set). Use it to route the event to your tenant without storing Zernio profile ids.
+
+            Present on every event tied to a profile, absent on events that belong to none. Events spanning several profiles (a post published to accounts of different profiles) list each once.
+          items:
+            $ref: "#/components/schemas/WebhookProfiles_inner"
+          type: array
+        test:
+          description: "Always true when present: only a sample sent by POST /v1/webhooks/test\
+            \ with an event carries it. Real deliveries never do."
+          type: boolean
+        truncated:
+          description: "Always true when present: the payload was over the delivery\
+            \ size limit (about 125 KB), so its longest text fields, such as an email\
+            \ body, were cut to fit. Fetch the full resource by its id for the cut\
+            \ text."
+          type: boolean
+        event:
+          enum:
+          - tracking_site.status_changed
+          type: string
+        trackingSite:
+          $ref: "#/components/schemas/TrackingSite"
+        previousTrackingStatus:
+          description: The `trackingStatus` the site had before this change. The new
+            one is `trackingSite.trackingStatus`.
+          enum:
+          - tag_not_installed
+          - ready
+          - choose_ad_account
+          - no_ad_account_linked
+          type: string
+        profileId:
+          type: string
+        timestamp:
+          description: "UTC time at which Zernio generated this event (set once when\
+            \ the event payload is built, before delivery is queued). Retries and\
+            \ redeliveries keep the original value, so it reflects the event, not\
+            \ the delivery attempt."
+          format: date-time
+          type: string
+      required:
+      - event
+      - id
+      - previousTrackingStatus
       - profileId
       - timestamp
       - trackingSite
@@ -181077,7 +181233,22 @@ components:
       type: array
     TrackingSite:
       example:
+        customHostname:
+          hostname: hostname
+          dnsRecord:
+            name: name
+            type: CNAME
+            target: target
+          status: pending
+        captureWidgets: true
+        destinationsMode: auto
+        createdAt: 2000-01-23T04:56:07.000+00:00
+        conversionValue: revenue
+        captureLeads: true
+        id: id
+        updatedAt: 2000-01-23T04:56:07.000+00:00
         consentModeBridge: true
+        trackingStatusDetail: trackingStatusDetail
         googleTagIds:
         - googleTagIds
         - googleTagIds
@@ -181088,19 +181259,10 @@ components:
         - as: as
           name: name
           conversion: true
-        customHostname:
-          hostname: hostname
-          dnsRecord:
-            name: name
-            type: CNAME
-            target: target
-          status: pending
-        captureWidgets: true
         storeOrders: true
         domains:
         - domains
         - domains
-        destinationsMode: auto
         proxy:
           path: path
           checkedAt: 2000-01-23T04:56:07.000+00:00
@@ -181111,7 +181273,6 @@ components:
           - src: src
             id: id
           status: verified
-        createdAt: 2000-01-23T04:56:07.000+00:00
         siteKey: siteKey
         pixels:
         - id: id
@@ -181133,16 +181294,13 @@ components:
           storeAccountId: storeAccountId
           method: shopify
           tagManagerContainer: tagManagerContainer
-        conversionValue: revenue
         profileId: profileId
-        captureLeads: true
         name: name
         setup:
           status: pending
-        id: id
+        trackingStatus: tag_not_installed
         linksOnly: true
         status: active
-        updatedAt: 2000-01-23T04:56:07.000+00:00
       properties:
         id:
           type: string
@@ -181238,6 +181396,28 @@ components:
           type: array
         setup:
           $ref: "#/components/schemas/TrackingSite_setup"
+        trackingStatus:
+          description: |
+            Whether the site's conversions reach an ad account. The first that applies:
+
+            - `tag_not_installed`: the tag has not been seen on the site yet (its `script` check has not passed).
+            - `ready`: the tag was seen, and a forwarding rule sends the site's website events to an ad account on its profile.
+            - `choose_ad_account`: one ad network has several ad accounts on the profile and none is linked: choose the one that gets the conversions.
+            - `no_ad_account_linked`: the tag was seen, but no forwarding rule sends the site's events to an ad account.
+
+            Null for a live site Zernio has not evaluated yet (every site is evaluated at least hourly). `tracking_site.status_changed` fires when it changes.
+          enum:
+          - tag_not_installed
+          - ready
+          - choose_ad_account
+          - no_ad_account_linked
+          - null
+          nullable: true
+          type: string
+        trackingStatusDetail:
+          description: "`trackingStatus` in a sentence, with what to do next."
+          nullable: true
+          type: string
         createdAt:
           format: date-time
           type: string
@@ -208450,6 +208630,7 @@ components:
             - lead.received
             - conversion.received
             - tracking_site.ready
+            - tracking_site.status_changed
             - ad.status_changed
             - ad.created
             - ad.updated
@@ -208719,6 +208900,7 @@ components:
             - lead.received
             - conversion.received
             - tracking_site.ready
+            - tracking_site.status_changed
             - ad.status_changed
             - ad.created
             - ad.updated
@@ -209109,6 +209291,7 @@ components:
           - lead.received
           - conversion.received
           - tracking_site.ready
+          - tracking_site.status_changed
           - managed_ads.application.submitted
           - managed_ads.application.needs_info
           - managed_ads.application.approved
@@ -273037,7 +273220,22 @@ components:
         pagination:
           nextCursor: nextCursor
         sites:
-        - consentModeBridge: true
+        - customHostname:
+            hostname: hostname
+            dnsRecord:
+              name: name
+              type: CNAME
+              target: target
+            status: pending
+          captureWidgets: true
+          destinationsMode: auto
+          createdAt: 2000-01-23T04:56:07.000+00:00
+          conversionValue: revenue
+          captureLeads: true
+          id: id
+          updatedAt: 2000-01-23T04:56:07.000+00:00
+          consentModeBridge: true
+          trackingStatusDetail: trackingStatusDetail
           googleTagIds:
           - googleTagIds
           - googleTagIds
@@ -273048,19 +273246,10 @@ components:
           - as: as
             name: name
             conversion: true
-          customHostname:
-            hostname: hostname
-            dnsRecord:
-              name: name
-              type: CNAME
-              target: target
-            status: pending
-          captureWidgets: true
           storeOrders: true
           domains:
           - domains
           - domains
-          destinationsMode: auto
           proxy:
             path: path
             checkedAt: 2000-01-23T04:56:07.000+00:00
@@ -273071,7 +273260,6 @@ components:
             - src: src
               id: id
             status: verified
-          createdAt: 2000-01-23T04:56:07.000+00:00
           siteKey: siteKey
           pixels:
           - id: id
@@ -273093,17 +273281,29 @@ components:
             storeAccountId: storeAccountId
             method: shopify
             tagManagerContainer: tagManagerContainer
-          conversionValue: revenue
           profileId: profileId
-          captureLeads: true
           name: name
           setup:
             status: pending
-          id: id
+          trackingStatus: tag_not_installed
           linksOnly: true
           status: active
+        - customHostname:
+            hostname: hostname
+            dnsRecord:
+              name: name
+              type: CNAME
+              target: target
+            status: pending
+          captureWidgets: true
+          destinationsMode: auto
+          createdAt: 2000-01-23T04:56:07.000+00:00
+          conversionValue: revenue
+          captureLeads: true
+          id: id
           updatedAt: 2000-01-23T04:56:07.000+00:00
-        - consentModeBridge: true
+          consentModeBridge: true
+          trackingStatusDetail: trackingStatusDetail
           googleTagIds:
           - googleTagIds
           - googleTagIds
@@ -273114,19 +273314,10 @@ components:
           - as: as
             name: name
             conversion: true
-          customHostname:
-            hostname: hostname
-            dnsRecord:
-              name: name
-              type: CNAME
-              target: target
-            status: pending
-          captureWidgets: true
           storeOrders: true
           domains:
           - domains
           - domains
-          destinationsMode: auto
           proxy:
             path: path
             checkedAt: 2000-01-23T04:56:07.000+00:00
@@ -273137,7 +273328,6 @@ components:
             - src: src
               id: id
             status: verified
-          createdAt: 2000-01-23T04:56:07.000+00:00
           siteKey: siteKey
           pixels:
           - id: id
@@ -273159,16 +273349,13 @@ components:
             storeAccountId: storeAccountId
             method: shopify
             tagManagerContainer: tagManagerContainer
-          conversionValue: revenue
           profileId: profileId
-          captureLeads: true
           name: name
           setup:
             status: pending
-          id: id
+          trackingStatus: tag_not_installed
           linksOnly: true
           status: active
-          updatedAt: 2000-01-23T04:56:07.000+00:00
       properties:
         sites:
           items:
@@ -273241,7 +273428,22 @@ components:
     createTrackingSite_201_response:
       example:
         site:
+          customHostname:
+            hostname: hostname
+            dnsRecord:
+              name: name
+              type: CNAME
+              target: target
+            status: pending
+          captureWidgets: true
+          destinationsMode: auto
+          createdAt: 2000-01-23T04:56:07.000+00:00
+          conversionValue: revenue
+          captureLeads: true
+          id: id
+          updatedAt: 2000-01-23T04:56:07.000+00:00
           consentModeBridge: true
+          trackingStatusDetail: trackingStatusDetail
           googleTagIds:
           - googleTagIds
           - googleTagIds
@@ -273252,19 +273454,10 @@ components:
           - as: as
             name: name
             conversion: true
-          customHostname:
-            hostname: hostname
-            dnsRecord:
-              name: name
-              type: CNAME
-              target: target
-            status: pending
-          captureWidgets: true
           storeOrders: true
           domains:
           - domains
           - domains
-          destinationsMode: auto
           proxy:
             path: path
             checkedAt: 2000-01-23T04:56:07.000+00:00
@@ -273275,7 +273468,6 @@ components:
             - src: src
               id: id
             status: verified
-          createdAt: 2000-01-23T04:56:07.000+00:00
           siteKey: siteKey
           pixels:
           - id: id
@@ -273297,16 +273489,13 @@ components:
             storeAccountId: storeAccountId
             method: shopify
             tagManagerContainer: tagManagerContainer
-          conversionValue: revenue
           profileId: profileId
-          captureLeads: true
           name: name
           setup:
             status: pending
-          id: id
+          trackingStatus: tag_not_installed
           linksOnly: true
           status: active
-          updatedAt: 2000-01-23T04:56:07.000+00:00
       properties:
         site:
           $ref: "#/components/schemas/TrackingSite"
@@ -312308,6 +312497,7 @@ x-documentation:
     - `review.restored` - A review reported by `review.deleted` is returned by Google or Facebook again. Same payload as `review.new`.
     - `conversion.received` - Zernio stored an event sent to `POST /v1/events`, by the relay or by a connected source (lead forms, stores, HubSpot), new or a newer version. `conversion.campaign` is the campaign it counts for.
     - `tracking_site.ready` - A tracked website's tag is confirmed on it: by its store or Tag Manager install, or by its first real visit for a pasted line. `trackingSite` is the site as `GET /v1/tracking-sites/{siteId}` returns it.
+    - `tracking_site.status_changed` - A tracked website's `trackingStatus` changed: its tag was seen, or an ad account was linked or unlinked. `previousTrackingStatus` is the status it had before.
     - `managed_ads.application.submitted` - A business applied for ad accounts by Zernio.
     - `managed_ads.application.needs_info` - An application waits on the business (`application.needs`), today the code emailed to its contact address.
     - `managed_ads.application.approved` - An application for ad accounts by Zernio is approved.

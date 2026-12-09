@@ -8787,7 +8787,7 @@ ApiResponse<[**ListTrackingSiteSeenEvents200Response**](ListTrackingSiteSeenEven
 
 ## listTrackingSites
 
-> ListTrackingSites200Response listTrackingSites(profileId, limit, cursor)
+> ListTrackingSites200Response listTrackingSites(profileId, trackingStatus, limit, cursor)
 
 List tracking sites
 
@@ -8815,10 +8815,11 @@ public class Example {
 
         ConversionsApi apiInstance = new ConversionsApi(defaultClient);
         String profileId = "profileId_example"; // String | 
+        String trackingStatus = "tag_not_installed"; // String | Only the sites with this `trackingStatus`, for example `no_ad_account_linked` or `choose_ad_account` to find the sites that need action. A site Zernio has not evaluated yet matches none but `tag_not_installed`.
         Integer limit = 50; // Integer | 
         String cursor = "cursor_example"; // String | `pagination.nextCursor` from the previous page.
         try {
-            ListTrackingSites200Response result = apiInstance.listTrackingSites(profileId, limit, cursor);
+            ListTrackingSites200Response result = apiInstance.listTrackingSites(profileId, trackingStatus, limit, cursor);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling ConversionsApi#listTrackingSites");
@@ -8837,6 +8838,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **profileId** | **String**|  | [optional] |
+| **trackingStatus** | **String**| Only the sites with this &#x60;trackingStatus&#x60;, for example &#x60;no_ad_account_linked&#x60; or &#x60;choose_ad_account&#x60; to find the sites that need action. A site Zernio has not evaluated yet matches none but &#x60;tag_not_installed&#x60;. | [optional] [enum: tag_not_installed, ready, choose_ad_account, no_ad_account_linked] |
 | **limit** | **Integer**|  | [optional] [default to 50] |
 | **cursor** | **String**| &#x60;pagination.nextCursor&#x60; from the previous page. | [optional] |
 
@@ -8866,7 +8868,7 @@ public class Example {
 
 ## listTrackingSitesWithHttpInfo
 
-> ApiResponse<ListTrackingSites200Response> listTrackingSites listTrackingSitesWithHttpInfo(profileId, limit, cursor)
+> ApiResponse<ListTrackingSites200Response> listTrackingSites listTrackingSitesWithHttpInfo(profileId, trackingStatus, limit, cursor)
 
 List tracking sites
 
@@ -8895,10 +8897,11 @@ public class Example {
 
         ConversionsApi apiInstance = new ConversionsApi(defaultClient);
         String profileId = "profileId_example"; // String | 
+        String trackingStatus = "tag_not_installed"; // String | Only the sites with this `trackingStatus`, for example `no_ad_account_linked` or `choose_ad_account` to find the sites that need action. A site Zernio has not evaluated yet matches none but `tag_not_installed`.
         Integer limit = 50; // Integer | 
         String cursor = "cursor_example"; // String | `pagination.nextCursor` from the previous page.
         try {
-            ApiResponse<ListTrackingSites200Response> response = apiInstance.listTrackingSitesWithHttpInfo(profileId, limit, cursor);
+            ApiResponse<ListTrackingSites200Response> response = apiInstance.listTrackingSitesWithHttpInfo(profileId, trackingStatus, limit, cursor);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -8919,6 +8922,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **profileId** | **String**|  | [optional] |
+| **trackingStatus** | **String**| Only the sites with this &#x60;trackingStatus&#x60;, for example &#x60;no_ad_account_linked&#x60; or &#x60;choose_ad_account&#x60; to find the sites that need action. A site Zernio has not evaluated yet matches none but &#x60;tag_not_installed&#x60;. | [optional] [enum: tag_not_installed, ready, choose_ad_account, no_ad_account_linked] |
 | **limit** | **Integer**|  | [optional] [default to 50] |
 | **cursor** | **String**| &#x60;pagination.nextCursor&#x60; from the previous page. | [optional] |
 

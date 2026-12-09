@@ -318,6 +318,8 @@ All URIs are relative to *https://zernio.com/api*
 | [**onSupportRunFailedWithHttpInfo**](WebhookEventsApi.md#onSupportRunFailedWithHttpInfo) | **POST** /support.run.failed | Support Assistant failed event |
 | [**onTrackingSiteReady**](WebhookEventsApi.md#onTrackingSiteReady) | **POST** /tracking_site.ready | Tracking site ready event |
 | [**onTrackingSiteReadyWithHttpInfo**](WebhookEventsApi.md#onTrackingSiteReadyWithHttpInfo) | **POST** /tracking_site.ready | Tracking site ready event |
+| [**onTrackingSiteStatusChanged**](WebhookEventsApi.md#onTrackingSiteStatusChanged) | **POST** /tracking_site.status_changed | Tracking site status changed event |
+| [**onTrackingSiteStatusChangedWithHttpInfo**](WebhookEventsApi.md#onTrackingSiteStatusChangedWithHttpInfo) | **POST** /tracking_site.status_changed | Tracking site status changed event |
 | [**onVerificationApproved**](WebhookEventsApi.md#onVerificationApproved) | **POST** /verification.approved | Verification approved event |
 | [**onVerificationApprovedWithHttpInfo**](WebhookEventsApi.md#onVerificationApprovedWithHttpInfo) | **POST** /verification.approved | Verification approved event |
 | [**onVerificationFailed**](WebhookEventsApi.md#onVerificationFailed) | **POST** /verification.failed | Verification failed event |
@@ -22638,6 +22640,148 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **webhookPayloadTrackingSite** | [**WebhookPayloadTrackingSite**](WebhookPayloadTrackingSite.md)|  | |
+
+### Return type
+
+
+ApiResponse<Void>
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+
+## onTrackingSiteStatusChanged
+
+> void onTrackingSiteStatusChanged(webhookPayloadTrackingSiteStatusChanged)
+
+Tracking site status changed event
+
+A tracked website&#39;s &#x60;trackingStatus&#x60; changed. &#x60;trackingSite&#x60; carries the new one, &#x60;previousTrackingStatus&#x60; the one before.  ### When it fires  Zernio evaluates a site&#39;s status:  - when its tag is seen or checked, - when a forwarding rule of its profile is created or deleted (an ad account linked or unlinked), - when an ad account is connected or picked on its profile, - and every hour, for every site.  Only a change fires. A site evaluated for the first time (a new site, or one created before the status existed) fires nothing: read &#x60;trackingStatus&#x60; from the site itself.  &#x60;trackingSite&#x60; is the site as &#x60;GET /v1/tracking-sites/{siteId}&#x60; returns it, without &#x60;proxy.secret&#x60;.  ### Deduplication  Each change is delivered once, by the evaluation that stored it. Deduplicate on the event &#x60;id&#x60;. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.WebhookEventsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        WebhookEventsApi apiInstance = new WebhookEventsApi(defaultClient);
+        WebhookPayloadTrackingSiteStatusChanged webhookPayloadTrackingSiteStatusChanged = new WebhookPayloadTrackingSiteStatusChanged(); // WebhookPayloadTrackingSiteStatusChanged | 
+        try {
+            apiInstance.onTrackingSiteStatusChanged(webhookPayloadTrackingSiteStatusChanged);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling WebhookEventsApi#onTrackingSiteStatusChanged");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **webhookPayloadTrackingSiteStatusChanged** | [**WebhookPayloadTrackingSiteStatusChanged**](WebhookPayloadTrackingSiteStatusChanged.md)|  | |
+
+### Return type
+
+
+null (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+## onTrackingSiteStatusChangedWithHttpInfo
+
+> ApiResponse<Void> onTrackingSiteStatusChanged onTrackingSiteStatusChangedWithHttpInfo(webhookPayloadTrackingSiteStatusChanged)
+
+Tracking site status changed event
+
+A tracked website&#39;s &#x60;trackingStatus&#x60; changed. &#x60;trackingSite&#x60; carries the new one, &#x60;previousTrackingStatus&#x60; the one before.  ### When it fires  Zernio evaluates a site&#39;s status:  - when its tag is seen or checked, - when a forwarding rule of its profile is created or deleted (an ad account linked or unlinked), - when an ad account is connected or picked on its profile, - and every hour, for every site.  Only a change fires. A site evaluated for the first time (a new site, or one created before the status existed) fires nothing: read &#x60;trackingStatus&#x60; from the site itself.  &#x60;trackingSite&#x60; is the site as &#x60;GET /v1/tracking-sites/{siteId}&#x60; returns it, without &#x60;proxy.secret&#x60;.  ### Deduplication  Each change is delivered once, by the evaluation that stored it. Deduplicate on the event &#x60;id&#x60;. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.WebhookEventsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        WebhookEventsApi apiInstance = new WebhookEventsApi(defaultClient);
+        WebhookPayloadTrackingSiteStatusChanged webhookPayloadTrackingSiteStatusChanged = new WebhookPayloadTrackingSiteStatusChanged(); // WebhookPayloadTrackingSiteStatusChanged | 
+        try {
+            ApiResponse<Void> response = apiInstance.onTrackingSiteStatusChangedWithHttpInfo(webhookPayloadTrackingSiteStatusChanged);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling WebhookEventsApi#onTrackingSiteStatusChanged");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **webhookPayloadTrackingSiteStatusChanged** | [**WebhookPayloadTrackingSiteStatusChanged**](WebhookPayloadTrackingSiteStatusChanged.md)|  | |
 
 ### Return type
 

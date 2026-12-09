@@ -76,6 +76,7 @@
 | LEAD_RECEIVED | &quot;lead.received&quot; |
 | CONVERSION_RECEIVED | &quot;conversion.received&quot; |
 | TRACKING_SITE_READY | &quot;tracking_site.ready&quot; |
+| TRACKING_SITE_STATUS_CHANGED | &quot;tracking_site.status_changed&quot; |
 | AD_STATUS_CHANGED | &quot;ad.status_changed&quot; |
 | AD_CREATED | &quot;ad.created&quot; |
 | AD_UPDATED | &quot;ad.updated&quot; |

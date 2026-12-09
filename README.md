@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261209.140601
+- API version: 1.20261209.145216
 
-- Build date: 2026-12-09T14:51:39.984701093Z[Etc/UTC]
+- Build date: 2026-12-09T15:00:15.785481390Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -74,7 +74,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.20261209.140601</version>
+  <version>1.20261209.145216</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -84,7 +84,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.20261209.140601"
+compile "dev.zernio:zernio-sdk:1.20261209.145216"
 ```
 
 ### Others
@@ -97,7 +97,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.20261209.140601.jar`
+- `target/zernio-sdk-1.20261209.145216.jar`
 - `target/lib/*.jar`
 
 ## v2
@@ -7754,6 +7754,7 @@ Class | Method | HTTP request | Description
  - [WebhookPayloadSupportRun](docs/WebhookPayloadSupportRun.md)
  - [WebhookPayloadTest](docs/WebhookPayloadTest.md)
  - [WebhookPayloadTrackingSite](docs/WebhookPayloadTrackingSite.md)
+ - [WebhookPayloadTrackingSiteStatusChanged](docs/WebhookPayloadTrackingSiteStatusChanged.md)
  - [WebhookPayloadWhatsAppAccountAlertReceived](docs/WebhookPayloadWhatsAppAccountAlertReceived.md)
  - [WebhookPayloadWhatsAppAccountAlertReceivedAlert](docs/WebhookPayloadWhatsAppAccountAlertReceivedAlert.md)
  - [WebhookPayloadWhatsAppAccountNameStatusUpdated](docs/WebhookPayloadWhatsAppAccountNameStatusUpdated.md)
