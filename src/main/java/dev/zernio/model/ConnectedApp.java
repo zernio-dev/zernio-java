@@ -52,7 +52,7 @@ import dev.zernio.ApiClient;
   ConnectedApp.JSON_PROPERTY_TOKEN_COUNT,
   ConnectedApp.JSON_PROPERTY_WORKSPACES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T20:21:50.045585248Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T20:30:33.896979061Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ConnectedApp {
   public static final String JSON_PROPERTY_CLIENT_ID = "clientId";
   @javax.annotation.Nullable

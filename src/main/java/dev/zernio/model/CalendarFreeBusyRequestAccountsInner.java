@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   CalendarFreeBusyRequestAccountsInner.JSON_PROPERTY_CALENDAR_IDS,
   CalendarFreeBusyRequestAccountsInner.JSON_PROPERTY_EMAILS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T20:21:50.045585248Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T20:30:33.896979061Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CalendarFreeBusyRequestAccountsInner {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nonnull

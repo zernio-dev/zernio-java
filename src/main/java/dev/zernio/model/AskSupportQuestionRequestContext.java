@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   AskSupportQuestionRequestContext.JSON_PROPERTY_PROFILE_ID,
   AskSupportQuestionRequestContext.JSON_PROPERTY_REQUEST_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T20:21:50.045585248Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T20:30:33.896979061Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AskSupportQuestionRequestContext {
   public static final String JSON_PROPERTY_POST_ID = "postId";
   @javax.annotation.Nullable
