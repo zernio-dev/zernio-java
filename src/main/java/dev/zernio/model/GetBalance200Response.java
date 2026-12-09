@@ -57,7 +57,7 @@ import dev.zernio.ApiClient;
   GetBalance200Response.JSON_PROPERTY_RECENT_TOPUPS,
   GetBalance200Response.JSON_PROPERTY_RECENT_CREDIT_RECHARGES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T20:05:43.304101966Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T20:14:35.986971046Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetBalance200Response {
   public static final String JSON_PROPERTY_AVAILABLE_CENTS = "availableCents";
   @javax.annotation.Nullable

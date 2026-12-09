@@ -55,7 +55,7 @@ import dev.zernio.ApiClient;
   StorePixelInstall.JSON_PROPERTY_WIDGET_ID,
   StorePixelInstall.JSON_PROPERTY_SIDEBAR_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T20:05:43.304101966Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T20:14:35.986971046Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class StorePixelInstall {
   public static final String JSON_PROPERTY_STORE_ACCOUNT_ID = "storeAccountId";
   @javax.annotation.Nullable
