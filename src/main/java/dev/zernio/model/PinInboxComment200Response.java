@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   PinInboxComment200Response.JSON_PROPERTY_PINNED,
   PinInboxComment200Response.JSON_PROPERTY_PLATFORM
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T21:10:17.178132871Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T21:18:15.382276736Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class PinInboxComment200Response {
   public static final String JSON_PROPERTY_STATUS = "status";
   @javax.annotation.Nullable
