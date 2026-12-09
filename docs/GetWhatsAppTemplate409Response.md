@@ -28,6 +28,7 @@
 | Name | Value |
 |---- | -----|
 | AMBIGUOUS_TEMPLATE | &quot;ambiguous_template&quot; |
+| ACCOUNT_PARKED | &quot;account_parked&quot; |
 
 
 

@@ -18,6 +18,7 @@
 |---- | -----|
 | RECIPIENT_OPTED_OUT | &quot;recipient_opted_out&quot; |
 | RECIPIENT_MUST_MESSAGE_FIRST | &quot;recipient_must_message_first&quot; |
+| ACCOUNT_PARKED | &quot;account_parked&quot; |
 
 
 

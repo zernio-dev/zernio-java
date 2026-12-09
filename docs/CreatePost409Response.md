@@ -19,6 +19,7 @@
 |---- | -----|
 | DUPLICATE_CONTENT | &quot;duplicate_content&quot; |
 | IDEMPOTENCY_CONFLICT | &quot;idempotency_conflict&quot; |
+| ACCOUNT_PARKED | &quot;account_parked&quot; |
 
 
 
