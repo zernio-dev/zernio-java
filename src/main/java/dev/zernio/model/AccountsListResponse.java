@@ -47,7 +47,7 @@ import dev.zernio.ApiClient;
   AccountsListResponse.JSON_PROPERTY_PROFILE_TOTALS,
   AccountsListResponse.JSON_PROPERTY_STATUS_COUNTS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T12:51:46.648214952Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T13:22:00.251369194Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AccountsListResponse {
   public static final String JSON_PROPERTY_ACCOUNTS = "accounts";
   @javax.annotation.Nonnull

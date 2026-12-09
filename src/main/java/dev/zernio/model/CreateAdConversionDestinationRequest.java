@@ -47,7 +47,7 @@ import dev.zernio.ApiClient;
   CreateAdConversionDestinationRequest.JSON_PROPERTY_COUNTING_TYPE,
   CreateAdConversionDestinationRequest.JSON_PROPERTY_PRIMARY_FOR_GOAL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T12:51:46.648214952Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T13:22:00.251369194Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateAdConversionDestinationRequest {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nonnull

@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   ImapDiscoveryAuth.JSON_PROPERTY_STEPS,
   ImapDiscoveryAuth.JSON_PROPERTY_NOTE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T12:51:46.648214952Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T13:22:00.251369194Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ImapDiscoveryAuth {
   /**
    * Gets or Sets kind

@@ -55,7 +55,7 @@ import com.fasterxml.jackson.databind.ser.std.StdSerializer;
 import dev.zernio.ApiClient;
 import dev.zernio.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T12:51:46.648214952Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T13:22:00.251369194Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 @JsonDeserialize(using = GetTrackingSiteDnsSetup200Response.GetTrackingSiteDnsSetup200ResponseDeserializer.class)
 @JsonSerialize(using = GetTrackingSiteDnsSetup200Response.GetTrackingSiteDnsSetup200ResponseSerializer.class)
 public class GetTrackingSiteDnsSetup200Response extends AbstractOpenApiSchema {
