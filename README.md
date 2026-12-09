@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261209.102107
+- API version: 1.20261209.103440
 
-- Build date: 2026-12-09T10:34:41.157976756Z[Etc/UTC]
+- Build date: 2026-12-09T10:42:15.263025987Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -74,7 +74,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.20261209.102107</version>
+  <version>1.20261209.103440</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -84,7 +84,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.20261209.102107"
+compile "dev.zernio:zernio-sdk:1.20261209.103440"
 ```
 
 ### Others
@@ -97,7 +97,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.20261209.102107.jar`
+- `target/zernio-sdk-1.20261209.103440.jar`
 - `target/lib/*.jar`
 
 ## v2
@@ -6663,6 +6663,7 @@ Class | Method | HTTP request | Description
  - [ReviewPhoneNumberKycPacketRequest](docs/ReviewPhoneNumberKycPacketRequest.md)
  - [ReviewPostRequest](docs/ReviewPostRequest.md)
  - [ReviewWebhookReview](docs/ReviewWebhookReview.md)
+ - [ReviewWebhookReviewPhotosInner](docs/ReviewWebhookReviewPhotosInner.md)
  - [ReviewWebhookReviewRepliesInner](docs/ReviewWebhookReviewRepliesInner.md)
  - [ReviewWebhookReviewReply](docs/ReviewWebhookReviewReply.md)
  - [ReviewWebhookReviewReviewer](docs/ReviewWebhookReviewReviewer.md)

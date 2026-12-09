@@ -3465,6 +3465,7 @@ docs/ReviewPhoneNumberKycPacket200ResponseAdvisoriesInner.md
 docs/ReviewPhoneNumberKycPacketRequest.md
 docs/ReviewPostRequest.md
 docs/ReviewWebhookReview.md
+docs/ReviewWebhookReviewPhotosInner.md
 docs/ReviewWebhookReviewRepliesInner.md
 docs/ReviewWebhookReviewReply.md
 docs/ReviewWebhookReviewReviewer.md
@@ -8181,6 +8182,7 @@ src/main/java/dev/zernio/model/ReviewPhoneNumberKycPacket200ResponseAdvisoriesIn
 src/main/java/dev/zernio/model/ReviewPhoneNumberKycPacketRequest.java
 src/main/java/dev/zernio/model/ReviewPostRequest.java
 src/main/java/dev/zernio/model/ReviewWebhookReview.java
+src/main/java/dev/zernio/model/ReviewWebhookReviewPhotosInner.java
 src/main/java/dev/zernio/model/ReviewWebhookReviewRepliesInner.java
 src/main/java/dev/zernio/model/ReviewWebhookReviewReply.java
 src/main/java/dev/zernio/model/ReviewWebhookReviewReviewer.java
@@ -9369,4 +9371,4 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
-src/test/java/dev/zernio/model/InlineObject8DetailsTest.java
+src/test/java/dev/zernio/model/ReviewWebhookReviewPhotosInnerTest.java
