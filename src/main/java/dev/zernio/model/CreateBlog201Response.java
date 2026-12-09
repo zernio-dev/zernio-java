@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   CreateBlog201Response.JSON_PROPERTY_PLATFORM,
   CreateBlog201Response.JSON_PROPERTY_BLOG
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T23:44:16.159749102Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T23:59:09.014681673Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateBlog201Response {
   /**
    * Gets or Sets platform

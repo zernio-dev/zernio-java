@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   DetachNumberFromSipTrunk200Response.JSON_PROPERTY_ATTACHED,
   DetachNumberFromSipTrunk200Response.JSON_PROPERTY_PHONE_NUMBER
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T23:44:16.159749102Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-08T23:59:09.014681673Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class DetachNumberFromSipTrunk200Response {
   public static final String JSON_PROPERTY_ATTACHED = "attached";
   @javax.annotation.Nullable
