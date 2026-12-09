@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   GetLinkedInSupplyForecast200ResponseForecastInner.JSON_PROPERTY_GRANULARITY,
   GetLinkedInSupplyForecast200ResponseForecastInner.JSON_PROPERTY_TIME_SERIES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T22:30:03.346889237Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T22:38:33.195527012Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetLinkedInSupplyForecast200ResponseForecastInner {
   public static final String JSON_PROPERTY_METRIC_TYPE = "metricType";
   @javax.annotation.Nullable
