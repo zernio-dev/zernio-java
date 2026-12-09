@@ -36,7 +36,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261209.121321
+  version: 1.20261209.123952
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -74947,6 +74947,7 @@ paths:
         - `LOWEST_COST_WITHOUT_CAP`: Maximize Conversions, no target
         - `COST_CAP` + `bidAmount`: Target CPA
         - `LOWEST_COST_WITH_MIN_ROAS` + `roasAverageFloor`: Target ROAS
+        - `LOWEST_COST_WITH_MIN_ROAS` without `roasAverageFloor`: Maximize Conversion Value with no target ROAS
         - `LOWEST_COST_WITH_BID_CAP` + `bidAmount`: Maximize Clicks with a CPC ceiling
         - `LOWEST_COST_WITH_BID_CAP` without `bidAmount`: Maximize Clicks with no CPC ceiling
 
@@ -75351,6 +75352,7 @@ paths:
         - `LOWEST_COST_WITHOUT_CAP` = Maximize Conversions
         - `COST_CAP` + `bidAmount` = Target CPA
         - `LOWEST_COST_WITH_MIN_ROAS` + `roasAverageFloor` = Target ROAS
+        - `LOWEST_COST_WITH_MIN_ROAS` without `roasAverageFloor` = Maximize Conversion Value with no target ROAS (on a campaign that had one, the target is removed; 400 on Demand Gen)
         - `LOWEST_COST_WITH_BID_CAP` + `bidAmount` = Maximize Clicks with a CPC ceiling
         - `LOWEST_COST_WITH_BID_CAP` without `bidAmount` = Maximize Clicks with no CPC ceiling (on a campaign that had one, the ceiling is removed)
         - `portfolioBidStrategyId` attaches a portfolio strategy instead (exclusive with `bidStrategy`)
@@ -98302,6 +98304,15 @@ paths:
 
         With `stage: true`, the staged change shows the audience's live name, so the person who confirms sees which list goes.
 
+        ### Google lists still in use
+
+        Google cannot bring a removed user list back through its API, so a Google list that is still used is not removed. A use is a campaign or ad group that includes or excludes the list, an Audience that includes or excludes it, or a combined list built from it.
+
+        - Such a list returns 409 `audience_in_use`, at staging and again when a staged delete is confirmed.
+        - `details.uses` lists each use (at most 100): `kind` (`campaign`, `ad_group`, `audience` or `combined_list`), `id`, `name`, `mode` (`include` or `exclude`), and for an ad group its `campaign`. `details.useCount` counts them all.
+        - Remove the list from those first, or close it instead (PUT /v1/ads/audiences/{audienceId} with `membershipStatus: closed`), which can be undone.
+        - If the check fails, nothing is removed: 502 `platform_api_error` (or Google's 503) when Google does not answer, 429 on a Google rate limit, and Google's own refusal (for example a permission error) as Google gave it.
+
         ### Failures and retries
 
         If the platform refuses, the error is returned and the Zernio record is kept, so a retry is safe. An audience the platform no longer has counts as removed.
@@ -98362,6 +98373,14 @@ paths:
             \ Ads access or add the account to the connection's selection."
         "404":
           $ref: "#/components/responses/NotFound"
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: "The Google Ads user list is still used by a campaign, an ad\
+            \ group, an Audience or a combined list (code `audience_in_use`). `details.uses`\
+            \ lists the uses and `details.useCount` counts them."
         "422":
           content:
             application/json:
@@ -98371,6 +98390,14 @@ paths:
             \ its API (Google lookalike lists), or refused the removal."
         "429":
           $ref: "#/components/responses/ApiKeyRateLimited"
+        "502":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: "Google Ads did not answer the check for where the user list\
+            \ is used, so nothing was removed (code `platform_api_error`). Try again\
+            \ later."
       security:
       - bearerAuth: []
       summary: Delete custom audience
@@ -98477,7 +98504,7 @@ paths:
 
         ### Platform audiences (uploaded/website/lookalike)
 
-        - They accept `name` and `description`, updated on the platform first and then mirrored locally.
+        - They accept `name` and `description` (and `membershipStatus` on Google Ads user lists, below), updated on the platform first and then mirrored locally.
         - `spec` returns 400 for them. Google Ads website and combined lists take their own rule fields (below).
         - Meta and Google Ads update them; other platforms return 501.
 
@@ -98486,6 +98513,9 @@ paths:
         - A list made in Google Ads is updated the same way: list its ad account (GET /v1/ads/audiences) and send its `id` or its Google list id.
         - A name another list of the account already uses returns 400 on `name`.
         - A list Google keeps read-only (a Google system list, a list another account shares with this one, a lookalike list) returns 422 `feature_not_available`.
+        - `membershipStatus` closes (`closed`) or reopens (`open`) the list. A closed list gains no new members and cannot be used for targeting, and it can be reopened, unlike a delete.
+        - Google says campaigns and ad groups that target a closed list may stop serving.
+        - Other platforms return 422 `feature_not_available` on `membershipStatus`, and a `saved_targeting` audience 400.
 
         ### Google Ads list rules
 
@@ -98503,7 +98533,7 @@ paths:
         - A field Google refuses returns 400 `invalid_field_value` on that field, with Google's reason.
         - Google does not document whether a list keeps its members after a rule change. It may count them again from the new rule.
 
-        With `stage: true`, the staged change shows the audience's live name and description as the values the update replaces. For a Google list, it also shows the live `urlContains`, `retentionDays` or `combinedListRules`, and keeps Google's full rule in `googleRule`.
+        With `stage: true`, the staged change shows the audience's live name and description as the values the update replaces. For a Google list, it also shows the live `membershipStatus` and the live `urlContains`, `retentionDays` or `combinedListRules`, and keeps Google's full rule in `googleRule`.
       operationId: updateAdAudience
       parameters:
       - description: "The Zernio audience id (the id field of GET /v1/ads/audiences).\
@@ -98568,9 +98598,9 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: "The audience has no platform counterpart to update, Google\
-            \ Ads keeps the user list read-only, a list rule field was sent for a\
-            \ network other than Google Ads, or `urlContains` would drop conditions\
-            \ it cannot express (code `feature_not_available`)"
+            \ Ads keeps the user list read-only, a list rule field or `membershipStatus`\
+            \ was sent for a network other than Google Ads, or `urlContains` would\
+            \ drop conditions it cannot express (code `feature_not_available`)"
         "429":
           $ref: "#/components/responses/ApiKeyRateLimited"
         "501":
@@ -242346,7 +242376,7 @@ components:
             **Meta, Google and AppLovin.**
 
             - Meta: the campaign default that ad sets inherit unless they override it.
-            - Google: the campaign's own bidding strategy. LOWEST_COST_WITHOUT_CAP = Maximize Conversions, COST_CAP + bidAmount = Target CPA, LOWEST_COST_WITH_MIN_ROAS + roasAverageFloor = Target ROAS, LOWEST_COST_WITH_BID_CAP + bidAmount = Maximize Clicks with a CPC ceiling, and without bidAmount Maximize Clicks with no ceiling.
+            - Google: the campaign's own bidding strategy. LOWEST_COST_WITHOUT_CAP = Maximize Conversions, COST_CAP + bidAmount = Target CPA, LOWEST_COST_WITH_MIN_ROAS + roasAverageFloor = Target ROAS, and without roasAverageFloor Maximize Conversion Value with no target ROAS (400 on Demand Gen), LOWEST_COST_WITH_BID_CAP + bidAmount = Maximize Clicks with a CPC ceiling, and without bidAmount Maximize Clicks with no ceiling.
             - Google: portfolioBidStrategyId attaches a portfolio strategy instead.
             - AppLovin: sets the campaign goal value; the goal type itself cannot change. COST_CAP + bidAmount for a CPI, CPE or CPP goal, LOWEST_COST_WITH_MIN_ROAS + roasAverageFloor for a ROAS goal.
             - AppLovin app limits, checked before AppLovin is called: CPI below 200, CPE and CPP below 500, AD_ROAS at least 0.1, CHK_ROAS at least 0.01, BLD_ROAS at least 0.05.
@@ -242358,8 +242388,10 @@ components:
             \ AppLovin: the CPI, CPE or CPP goal value, with COST_CAP."
           type: number
         roasAverageFloor:
-          description: "**Google and AppLovin.** Decimal ROAS multiplier (2.0 = 2.0x),\
-            \ required for LOWEST_COST_WITH_MIN_ROAS. AppLovin: the ROAS goal value."
+          description: "**Google and AppLovin.** Decimal ROAS multiplier (2.0 = 2.0x).\
+            \ Google: the target ROAS for LOWEST_COST_WITH_MIN_ROAS (omit it for Maximize\
+            \ Conversion Value with no target ROAS). AppLovin: the ROAS goal value,\
+            \ required for LOWEST_COST_WITH_MIN_ROAS."
           type: number
         portfolioBidStrategyId:
           description: '**Google only.** Attach an existing portfolio bid strategy
@@ -265071,7 +265103,7 @@ components:
             - **OpenAI Ads:** only this flat field works (`platformSpecificData` is Meta/LinkedIn-only and returns 400 for OpenAI). `LOWEST_COST_WITH_BID_CAP` or `COST_CAP` with `bidAmount` sets a fixed bid (`fixed_bid`, the CPA bid on `conversions`).
             - **OpenAI Ads, automatic:** omitted or `LOWEST_COST_WITHOUT_CAP` uses OpenAI's Maximize Results (`maximize_clicks` for `traffic`, `maximize_conversions` for `conversions`). It needs `budgetType: daily`; a lifetime budget or the `awareness` goal returns 400.
             - **Reddit Ads:** flat field, applied to the new ad group. LOWEST_COST_WITHOUT_CAP or omitted = automatic bidding (BIDLESS). LOWEST_COST_WITH_BID_CAP + `bidAmount` = MANUAL_BIDDING with that bid. COST_CAP + `bidAmount` = MAXIMIZE_VOLUME with that cap. Any other strategy returns 422 before anything is created.
-            - **Google:** not deprecated (this flat field is Google's only shape), applied to the campaign this call creates. LOWEST_COST_WITHOUT_CAP = Maximize Conversions. COST_CAP + bidAmount = Target CPA. LOWEST_COST_WITH_MIN_ROAS + roasAverageFloor = Target ROAS.
+            - **Google:** not deprecated (this flat field is Google's only shape), applied to the campaign this call creates. LOWEST_COST_WITHOUT_CAP = Maximize Conversions. COST_CAP + bidAmount = Target CPA. LOWEST_COST_WITH_MIN_ROAS + roasAverageFloor = Target ROAS; without roasAverageFloor, Maximize Conversion Value with no target ROAS (400 on Demand Gen).
             - **Google, continued:** LOWEST_COST_WITH_BID_CAP + bidAmount = Maximize Clicks with a CPC ceiling; without bidAmount, Maximize Clicks with no ceiling. portfolioBidStrategyId attaches a portfolio strategy instead. Omitted, the campaign falls back to a goal-based default.
             - **TikTok:** flat field, applied to the new ad group. LOWEST_COST_WITHOUT_CAP or omitted = automatic bidding (`BID_TYPE_NO_BID`). LOWEST_COST_WITH_BID_CAP or COST_CAP + `bidAmount` = `BID_TYPE_CUSTOM` with `bid_price` set to that amount. On goal `video_views` with a custom bid, `bid_display_mode` is sent as `CPV` automatically.
             - **TikTok, Smart+:** `smartPlus` accepts only LOWEST_COST_WITHOUT_CAP or no `bidStrategy`; any other strategy returns 400.
@@ -265091,7 +265123,7 @@ components:
           description: |
             Deprecated: send it inside `platformSpecificData` instead (Meta today; TikTok's nested shape is planned). The flat field keeps working during the deprecation window. Sending both shapes returns a 400.
 
-            Minimum ROAS as a decimal multiplier (e.g. 2.0 = 2.0x ROAS). Required when `bidStrategy` is `LOWEST_COST_WITH_MIN_ROAS`; sending it without `bidStrategy` is a 400. Sent to Meta as `bid_constraints.roas_average_floor` × 10000.
+            Minimum ROAS as a decimal multiplier (e.g. 2.0 = 2.0x ROAS). Required when `bidStrategy` is `LOWEST_COST_WITH_MIN_ROAS`, except on Google, where `LOWEST_COST_WITH_MIN_ROAS` without it is Maximize Conversion Value with no target ROAS; sending it without `bidStrategy` is a 400. Sent to Meta as `bid_constraints.roas_average_floor` × 10000.
 
             Known gap: a CBO campaign's ROAS floor lives on the campaign only (set via `POST /v1/ads/campaigns`). There is no supported way to set it while joining a CBO campaign here.
           type: number
@@ -268796,6 +268828,14 @@ components:
           maxItems: 10
           minItems: 1
           type: array
+        membershipStatus:
+          description: Google Ads user lists only. `closed` stops the list from gaining
+            members and from being used for targeting; `open` reopens it. The reversible
+            alternative to a delete.
+          enum:
+          - open
+          - closed
+          type: string
     addUsersToAdAudience_request:
       properties:
         users:
