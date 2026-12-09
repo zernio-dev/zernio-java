@@ -2743,6 +2743,8 @@ docs/ListContacts200ResponseContactsInner.md
 docs/ListContacts200ResponseFilters.md
 docs/ListConversionActions200Response.md
 docs/ListConversionAuditMonitors200Response.md
+docs/ListConversionDestinations200Response.md
+docs/ListConversionDestinations200ResponseDestinationsInner.md
 docs/ListCreatorCampaigns200Response.md
 docs/ListCrmDeals200Response.md
 docs/ListCrmOwners200Response.md
@@ -4308,6 +4310,7 @@ docs/WebhookAdsAccount.md
 docs/WebhookAdsSyncAccount.md
 docs/WebhookAdsSyncAdAccount.md
 docs/WebhookAutomationRef.md
+docs/WebhookBlogArticle.md
 docs/WebhookEmailTrackedMessage.md
 docs/WebhookEventsApi.md
 docs/WebhookLog.md
@@ -4389,6 +4392,10 @@ docs/WebhookPayloadBillingPublishingBlocked.md
 docs/WebhookPayloadBillingPublishingBlockedBilling.md
 docs/WebhookPayloadBillingPublishingUnblocked.md
 docs/WebhookPayloadBillingPublishingUnblockedBilling.md
+docs/WebhookPayloadBlogArticleFailed.md
+docs/WebhookPayloadBlogArticleFailedFailure.md
+docs/WebhookPayloadBlogArticlePublished.md
+docs/WebhookPayloadBlogArticlePublishedAccount.md
 docs/WebhookPayloadCalendarEvent.md
 docs/WebhookPayloadCalendarEventAccount.md
 docs/WebhookPayloadCalendarEventCalendarEvent.md
@@ -7478,6 +7485,8 @@ src/main/java/dev/zernio/model/ListContacts200ResponseContactsInner.java
 src/main/java/dev/zernio/model/ListContacts200ResponseFilters.java
 src/main/java/dev/zernio/model/ListConversionActions200Response.java
 src/main/java/dev/zernio/model/ListConversionAuditMonitors200Response.java
+src/main/java/dev/zernio/model/ListConversionDestinations200Response.java
+src/main/java/dev/zernio/model/ListConversionDestinations200ResponseDestinationsInner.java
 src/main/java/dev/zernio/model/ListCreatorCampaigns200Response.java
 src/main/java/dev/zernio/model/ListCrmDeals200Response.java
 src/main/java/dev/zernio/model/ListCrmOwners200Response.java
@@ -9013,6 +9022,7 @@ src/main/java/dev/zernio/model/WebhookAdsAccount.java
 src/main/java/dev/zernio/model/WebhookAdsSyncAccount.java
 src/main/java/dev/zernio/model/WebhookAdsSyncAdAccount.java
 src/main/java/dev/zernio/model/WebhookAutomationRef.java
+src/main/java/dev/zernio/model/WebhookBlogArticle.java
 src/main/java/dev/zernio/model/WebhookEmailTrackedMessage.java
 src/main/java/dev/zernio/model/WebhookLog.java
 src/main/java/dev/zernio/model/WebhookPayloadAccountAdsInitialSyncCompleted.java
@@ -9093,6 +9103,10 @@ src/main/java/dev/zernio/model/WebhookPayloadBillingPublishingBlocked.java
 src/main/java/dev/zernio/model/WebhookPayloadBillingPublishingBlockedBilling.java
 src/main/java/dev/zernio/model/WebhookPayloadBillingPublishingUnblocked.java
 src/main/java/dev/zernio/model/WebhookPayloadBillingPublishingUnblockedBilling.java
+src/main/java/dev/zernio/model/WebhookPayloadBlogArticleFailed.java
+src/main/java/dev/zernio/model/WebhookPayloadBlogArticleFailedFailure.java
+src/main/java/dev/zernio/model/WebhookPayloadBlogArticlePublished.java
+src/main/java/dev/zernio/model/WebhookPayloadBlogArticlePublishedAccount.java
 src/main/java/dev/zernio/model/WebhookPayloadCalendarEvent.java
 src/main/java/dev/zernio/model/WebhookPayloadCalendarEventAccount.java
 src/main/java/dev/zernio/model/WebhookPayloadCalendarEventCalendarEvent.java
@@ -9375,3 +9389,8 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/WebhookBlogArticleTest.java
+src/test/java/dev/zernio/model/WebhookPayloadBlogArticleFailedFailureTest.java
+src/test/java/dev/zernio/model/WebhookPayloadBlogArticleFailedTest.java
+src/test/java/dev/zernio/model/WebhookPayloadBlogArticlePublishedAccountTest.java
+src/test/java/dev/zernio/model/WebhookPayloadBlogArticlePublishedTest.java

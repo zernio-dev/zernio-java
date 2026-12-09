@@ -1401,7 +1401,7 @@ public class Example {
 
         AnalyticsApi apiInstance = new AnalyticsApi(defaultClient);
         String accountId = "accountId_example"; // String | Zernio account ID of the Campaign Manager 360 connection.
-        String floodlightConfigurationId = "floodlightConfigurationId_example"; // String | Floodlight configuration ID: the part before the colon of a destination `id` from GET /v1/ads/conversions/destinations.
+        String floodlightConfigurationId = "floodlightConfigurationId_example"; // String | Floodlight configuration ID: the part before the colon of a destination `id` from GET /v1/ads/conversions/destinations, or, for any advertiser including one with no Floodlight activities, its `floodlightConfigurationId` in `meta.advertisers` of GET /v2/tracking/destinations.
         LocalDate fromDate = LocalDate.now(); // LocalDate | First day, inclusive (YYYY-MM-DD). Defaults to 27 days before toDate.
         LocalDate toDate = LocalDate.now(); // LocalDate | Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate.
         try {
@@ -1424,7 +1424,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **accountId** | **String**| Zernio account ID of the Campaign Manager 360 connection. | |
-| **floodlightConfigurationId** | **String**| Floodlight configuration ID: the part before the colon of a destination &#x60;id&#x60; from GET /v1/ads/conversions/destinations. | |
+| **floodlightConfigurationId** | **String**| Floodlight configuration ID: the part before the colon of a destination &#x60;id&#x60; from GET /v1/ads/conversions/destinations, or, for any advertiser including one with no Floodlight activities, its &#x60;floodlightConfigurationId&#x60; in &#x60;meta.advertisers&#x60; of GET /v2/tracking/destinations. | |
 | **fromDate** | **LocalDate**| First day, inclusive (YYYY-MM-DD). Defaults to 27 days before toDate. | [optional] |
 | **toDate** | **LocalDate**| Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate. | [optional] |
 
@@ -1487,7 +1487,7 @@ public class Example {
 
         AnalyticsApi apiInstance = new AnalyticsApi(defaultClient);
         String accountId = "accountId_example"; // String | Zernio account ID of the Campaign Manager 360 connection.
-        String floodlightConfigurationId = "floodlightConfigurationId_example"; // String | Floodlight configuration ID: the part before the colon of a destination `id` from GET /v1/ads/conversions/destinations.
+        String floodlightConfigurationId = "floodlightConfigurationId_example"; // String | Floodlight configuration ID: the part before the colon of a destination `id` from GET /v1/ads/conversions/destinations, or, for any advertiser including one with no Floodlight activities, its `floodlightConfigurationId` in `meta.advertisers` of GET /v2/tracking/destinations.
         LocalDate fromDate = LocalDate.now(); // LocalDate | First day, inclusive (YYYY-MM-DD). Defaults to 27 days before toDate.
         LocalDate toDate = LocalDate.now(); // LocalDate | Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate.
         try {
@@ -1512,7 +1512,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **accountId** | **String**| Zernio account ID of the Campaign Manager 360 connection. | |
-| **floodlightConfigurationId** | **String**| Floodlight configuration ID: the part before the colon of a destination &#x60;id&#x60; from GET /v1/ads/conversions/destinations. | |
+| **floodlightConfigurationId** | **String**| Floodlight configuration ID: the part before the colon of a destination &#x60;id&#x60; from GET /v1/ads/conversions/destinations, or, for any advertiser including one with no Floodlight activities, its &#x60;floodlightConfigurationId&#x60; in &#x60;meta.advertisers&#x60; of GET /v2/tracking/destinations. | |
 | **fromDate** | **LocalDate**| First day, inclusive (YYYY-MM-DD). Defaults to 27 days before toDate. | [optional] |
 | **toDate** | **LocalDate**| Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate. | [optional] |
 

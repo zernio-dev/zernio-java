@@ -36,7 +36,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261209.180532
+  version: 1.20261209.192553
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -546,6 +546,7 @@ tags:
     **Events:**
 
     - Posts: `post.scheduled`, `post.pending_approval`, `post.published`, `post.failed`, `post.partial`, `post.cancelled`, `post.recycled`, `post.platform.published`, `post.platform.failed`, `post.platform.deleted`, `post.tiktok.url_resolved`, `post.external.created`, `post.external.updated`, `post.external.deleted`, `post.tracking_completed`, `post.authenticity_changed`
+    - Blogs: `blog.article.published`, `blog.article.failed`
     - Accounts and analytics: `account.connected`, `account.disconnected`, `account.permissions_changed`, `account.ads.initial_sync_completed`, `account.ads.sync_failed`, `account.ads.sync_recovered`, `account.rate_limited`, `account.restricted`, `account.recovered`, `account.privacy_request`, `analytics.synced`
     - Messages: `message.received`, `message.sent`, `message.edited`, `message.deleted`, `message.delivered`, `message.read`, `message.played`, `message.held`, `message.failed`, `reaction.received`, `referral.received`, `conversation.started`, `conversation.control_changed`
     - Calls: `call.received`, `call.ended`, `call.failed`, `call.permission_request`, `call.transcript_segment`, `call.recording_ready`
@@ -9961,7 +9962,9 @@ paths:
           type: string
         style: form
       - description: "Floodlight configuration ID: the part before the colon of a\
-          \ destination `id` from GET /v1/ads/conversions/destinations."
+          \ destination `id` from GET /v1/ads/conversions/destinations, or, for any\
+          \ advertiser including one with no Floodlight activities, its `floodlightConfigurationId`\
+          \ in `meta.advertisers` of GET /v2/tracking/destinations."
         explode: true
         in: query
         name: floodlightConfigurationId
@@ -103190,6 +103193,11 @@ paths:
         account the connected token can access; the `adAccountId` field on
         each destination identifies the parent ad account and is required for
         subsequent CRUD calls (update, delete, associations, metrics).
+
+        For Campaign Manager 360, the Floodlight activities of every advertiser the connected
+        profile reaches, each listed once with one advertiser of its Floodlight configuration as
+        `adAccountId`. Each advertiser's `floodlightConfigurationId`, also for an advertiser with no
+        activities Zernio can read, is in `GET /v2/tracking/destinations` with the connection as `accountId`.
       operationId: listAdConversionDestinations
       parameters:
       - description: "SocialAccount ID (metaads, googleads, linkedinads, tiktokads,\
@@ -103260,6 +103268,7 @@ paths:
       - linkedin
       - pinterest
       - reddit
+      - campaignmanager360
       x-accepts:
       - application/json
     post:
@@ -104279,7 +104288,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/listAdConversionDestinations_200_response"
+                $ref: "#/components/schemas/listConversionDestinations_200_response"
           description: Destinations listed
         "400":
           description: Account's platform is not supported by the Conversions API.
@@ -137037,6 +137046,8 @@ components:
             - post.external.created
             - post.external.updated
             - post.external.deleted
+            - blog.article.published
+            - blog.article.failed
             - account.connected
             - account.disconnected
             - account.permissions_changed
@@ -142350,6 +142361,217 @@ components:
       - profileId
       - timestamp
       - trackingSite
+    WebhookBlogArticle:
+      description: "The article a blog.article.* event is about. `GET /v2/blogs/{blogId}/articles/{id}`\
+        \ returns all of it."
+      example:
+        publishedAt: 2000-01-23T04:56:07.000+00:00
+        publishDate: 2000-01-23T04:56:07.000+00:00
+        handle: handle
+        id: id
+        title: title
+        blogId: blogId
+        platform: shopify
+        url: url
+      properties:
+        id:
+          description: The platform's article id.
+          type: string
+        blogId:
+          description: "The blog id of `GET /v2/blogs`: `{accountId}.{platformBlogId}`."
+          type: string
+        platform:
+          enum:
+          - shopify
+          - wordpress
+          - wix
+          - webflow
+          type: string
+        title:
+          type: string
+        handle:
+          type: string
+        url:
+          description: "The live address, when the platform gives one (WordPress,\
+            \ Wix, Webflow)."
+          nullable: true
+          type: string
+        publishDate:
+          description: The time the article was scheduled for.
+          format: date-time
+          type: string
+        publishedAt:
+          description: When the platform published it. Null on `blog.article.failed`.
+          format: date-time
+          nullable: true
+          type: string
+      required:
+      - blogId
+      - handle
+      - id
+      - platform
+      - publishDate
+      - publishedAt
+      - title
+      - url
+    WebhookPayloadBlogArticlePublished:
+      description: Webhook payload for blog.article.published events.
+      example:
+        test: true
+        profileId: profileId
+        profiles:
+        - externalId: tenant_42
+          id: id
+        - externalId: tenant_42
+          id: id
+        truncated: true
+        id: id
+        event: blog.article.published
+        article:
+          publishedAt: 2000-01-23T04:56:07.000+00:00
+          publishDate: 2000-01-23T04:56:07.000+00:00
+          handle: handle
+          id: id
+          title: title
+          blogId: blogId
+          platform: shopify
+          url: url
+        account:
+          id: id
+          platform: shopify
+          username: username
+        timestamp: 2000-01-23T04:56:07.000+00:00
+      properties:
+        id:
+          description: "Webhook event ID: the dedupe key, also sent as the X-Zernio-Event-Id\
+            \ header."
+          type: string
+        profiles:
+          description: |
+            The profiles this event belongs to, each with the externalId you set on it (null when none is set). Use it to route the event to your tenant without storing Zernio profile ids.
+
+            Present on every event tied to a profile, absent on events that belong to none. Events spanning several profiles (a post published to accounts of different profiles) list each once.
+          items:
+            $ref: "#/components/schemas/WebhookProfiles_inner"
+          type: array
+        test:
+          description: "Always true when present: only a sample sent by POST /v1/webhooks/test\
+            \ with an event carries it. Real deliveries never do."
+          type: boolean
+        truncated:
+          description: "Always true when present: the payload was over the delivery\
+            \ size limit (about 125 KB), so its longest text fields, such as an email\
+            \ body, were cut to fit. Fetch the full resource by its id for the cut\
+            \ text."
+          type: boolean
+        event:
+          enum:
+          - blog.article.published
+          type: string
+        article:
+          $ref: "#/components/schemas/WebhookBlogArticle"
+        account:
+          $ref: "#/components/schemas/WebhookPayloadBlogArticlePublished_account"
+        profileId:
+          description: The account's profile. Null when the account was disconnected.
+          nullable: true
+          type: string
+        timestamp:
+          description: "UTC time at which Zernio generated this event (set once when\
+            \ the event payload is built, before delivery is queued). Retries and\
+            \ redeliveries keep the original value, so it reflects the event, not\
+            \ the delivery attempt."
+          format: date-time
+          type: string
+      required:
+      - account
+      - article
+      - event
+      - id
+      - profileId
+      - timestamp
+    WebhookPayloadBlogArticleFailed:
+      description: Webhook payload for blog.article.failed events.
+      example:
+        test: true
+        profileId: profileId
+        failure:
+          reason: not_published
+          message: message
+        profiles:
+        - externalId: tenant_42
+          id: id
+        - externalId: tenant_42
+          id: id
+        truncated: true
+        id: id
+        event: blog.article.failed
+        article:
+          publishedAt: 2000-01-23T04:56:07.000+00:00
+          publishDate: 2000-01-23T04:56:07.000+00:00
+          handle: handle
+          id: id
+          title: title
+          blogId: blogId
+          platform: shopify
+          url: url
+        account:
+          id: id
+          platform: shopify
+          username: username
+        timestamp: 2000-01-23T04:56:07.000+00:00
+      properties:
+        id:
+          description: "Webhook event ID: the dedupe key, also sent as the X-Zernio-Event-Id\
+            \ header."
+          type: string
+        profiles:
+          description: |
+            The profiles this event belongs to, each with the externalId you set on it (null when none is set). Use it to route the event to your tenant without storing Zernio profile ids.
+
+            Present on every event tied to a profile, absent on events that belong to none. Events spanning several profiles (a post published to accounts of different profiles) list each once.
+          items:
+            $ref: "#/components/schemas/WebhookProfiles_inner"
+          type: array
+        test:
+          description: "Always true when present: only a sample sent by POST /v1/webhooks/test\
+            \ with an event carries it. Real deliveries never do."
+          type: boolean
+        truncated:
+          description: "Always true when present: the payload was over the delivery\
+            \ size limit (about 125 KB), so its longest text fields, such as an email\
+            \ body, were cut to fit. Fetch the full resource by its id for the cut\
+            \ text."
+          type: boolean
+        event:
+          enum:
+          - blog.article.failed
+          type: string
+        article:
+          $ref: "#/components/schemas/WebhookBlogArticle"
+        account:
+          $ref: "#/components/schemas/WebhookPayloadBlogArticlePublished_account"
+        profileId:
+          description: The account's profile. Null when the account was disconnected.
+          nullable: true
+          type: string
+        failure:
+          $ref: "#/components/schemas/WebhookPayloadBlogArticleFailed_failure"
+        timestamp:
+          description: "UTC time at which Zernio generated this event (set once when\
+            \ the event payload is built, before delivery is queued). Retries and\
+            \ redeliveries keep the original value, so it reflects the event, not\
+            \ the delivery attempt."
+          format: date-time
+          type: string
+      required:
+      - account
+      - article
+      - event
+      - failure
+      - id
+      - profileId
+      - timestamp
     WebhookPayloadTrackingSiteStatusChanged:
       description: Webhook payload for tracking_site.status_changed events.
       example:
@@ -208603,6 +208825,8 @@ components:
             - post.external.created
             - post.external.updated
             - post.external.deleted
+            - blog.article.published
+            - blog.article.failed
             - account.connected
             - account.disconnected
             - account.permissions_changed
@@ -208873,6 +209097,8 @@ components:
             - post.external.created
             - post.external.updated
             - post.external.deleted
+            - blog.article.published
+            - blog.article.failed
             - account.connected
             - account.disconnected
             - account.permissions_changed
@@ -209189,6 +209415,8 @@ components:
           - post.external.created
           - post.external.updated
           - post.external.deleted
+          - blog.article.published
+          - blog.article.failed
           - account.connected
           - account.disconnected
           - account.permissions_changed
@@ -274783,6 +275011,8 @@ components:
             Nextdoor Ads: pixel ID.
 
             AdRoll: Advertisable EID.
+
+            Campaign Manager 360: `<floodlightConfigurationId>:<floodlightActivityId>`.
           type: string
         name:
           type: string
@@ -274804,7 +275034,9 @@ components:
           description: |
             Set by adapters whose destinations are scoped to a
             specific ad account (LinkedIn, Reddit). On LinkedIn,
-            pass it back on subsequent CRUD calls.
+            pass it back on subsequent CRUD calls. On Campaign
+            Manager 360, one advertiser of the activity's Floodlight
+            configuration.
           type: string
         conversionEvents:
           description: |
@@ -275323,6 +275555,160 @@ components:
       - name
       - pixelId
       - rule
+    listConversionDestinations_200_response_destinations_inner:
+      example:
+        adAccountId: adAccountId
+        name: name
+        conversionEvents:
+        - archived: true
+          optimizable: true
+          name: name
+          id: id
+          eventType: eventType
+          customEventName: customEventName
+        - archived: true
+          optimizable: true
+          name: name
+          id: id
+          eventType: eventType
+          customEventName: customEventName
+        id: id
+        type: type
+        status: active
+      properties:
+        id:
+          description: |
+            Identifier. Meta: pixel ID. Google:
+            conversion action resource name. LinkedIn:
+            numeric conversion rule ID. OpenAI Ads: pixel wire
+            id. Reddit: pixel id (`a2_...`). Microsoft
+            Advertising: `accounts/{id}/conversionGoals/{id}`
+            or `accounts/{id}/uetTags/{id}`.
+            X Ads: pixel event id (`tw-...`). Snapchat:
+            Snap Pixel ID (a UUID). Taboola: numeric
+            Account ID. Outbrain: marketer id. Criteo:
+            partner ID.
+
+            Spotify Ads: connection ID (a UUID).
+
+            Quora Ads: numeric Account ID.
+
+            Nextdoor Ads: pixel ID.
+
+            AdRoll: Advertisable EID.
+          type: string
+        name:
+          type: string
+        type:
+          description: |
+            Present when the platform locks event type to the
+            destination (Google conversion actions, LinkedIn
+            conversion rules).
+          type: string
+        status:
+          description: "On Google Ads, `inactive` also marks an action Zernio cannot\
+            \ send to: one that is not enabled, or whose source is not an import of\
+            \ conversions from clicks (`UPLOAD_CLICKS`)."
+          enum:
+          - active
+          - inactive
+          type: string
+        adAccountId:
+          description: |
+            Set by adapters whose destinations are scoped to a
+            specific ad account (LinkedIn, Reddit). On LinkedIn,
+            pass it back on subsequent CRUD calls.
+          type: string
+        conversionEvents:
+          description: |
+            OpenAI Ads only: the conversion event settings wired
+            to this pixel. Pass one's `id`, `eventType` or `name`
+            as `promotedObject.customEventType` on a
+            `goal: conversions` create (POST /v1/ads/create or
+            POST /v1/ads/campaigns) to optimize for it. Without
+            it, the account's most recently created `optimizable`
+            event is used; when none is, the create returns 400.
+          items:
+            $ref: "#/components/schemas/listAdConversionDestinations_200_response_destinations_inner_conversionEvents_inner"
+          type: array
+    listConversionDestinations_200_response:
+      example:
+        destinations:
+        - adAccountId: adAccountId
+          name: name
+          conversionEvents:
+          - archived: true
+            optimizable: true
+            name: name
+            id: id
+            eventType: eventType
+            customEventName: customEventName
+          - archived: true
+            optimizable: true
+            name: name
+            id: id
+            eventType: eventType
+            customEventName: customEventName
+          id: id
+          type: type
+          status: active
+        - adAccountId: adAccountId
+          name: name
+          conversionEvents:
+          - archived: true
+            optimizable: true
+            name: name
+            id: id
+            eventType: eventType
+            customEventName: customEventName
+          - archived: true
+            optimizable: true
+            name: name
+            id: id
+            eventType: eventType
+            customEventName: customEventName
+          id: id
+          type: type
+          status: active
+        platform: metaads
+      properties:
+        platform:
+          enum:
+          - metaads
+          - googleads
+          - linkedinads
+          - tiktokads
+          - openaiads
+          - pinterestads
+          - redditads
+          - applovinads
+          - microsoftads
+          - xads
+          - snapchatads
+          - taboolaads
+          - outbrainads
+          - criteoads
+          - spotifyads
+          - quoraads
+          - nextdoorads
+          - adrollads
+          - googleanalytics
+          - klaviyo
+          - attentive
+          - impact
+          - awin
+          - campaignmanager360
+          - tradedeskads
+          - amazonads
+          - hubspot
+          - salesforce
+          - mailchimp
+          - customendpoint
+          type: string
+        destinations:
+          items:
+            $ref: "#/components/schemas/listConversionDestinations_200_response_destinations_inner"
+          type: array
     createConversionDestination_request:
       properties:
         adAccountId:
@@ -293741,6 +294127,52 @@ components:
       - id
       - platform
       - username
+    WebhookPayloadBlogArticlePublished_account:
+      example:
+        id: id
+        platform: shopify
+        username: username
+      properties:
+        id:
+          description: The connected blog account.
+          type: string
+        platform:
+          enum:
+          - shopify
+          - wordpress
+          - wix
+          - webflow
+          type: string
+        username:
+          nullable: true
+          type: string
+      required:
+      - id
+      - platform
+      - username
+    WebhookPayloadBlogArticleFailed_failure:
+      example:
+        reason: not_published
+        message: message
+      properties:
+        reason:
+          description: |
+            - `not_published`: an hour after its publish time the platform still had it scheduled (a WordPress site whose WP-Cron did not run, for example).
+            - `not_found`: the platform no longer has the article (deleted on the platform).
+            - `platform_error`: for an hour after its publish time the platform answered errors when Zernio read the article.
+            - `account_unavailable`: the account was disconnected, so Zernio could not read the article for an hour after its publish time.
+          enum:
+          - not_published
+          - not_found
+          - platform_error
+          - account_unavailable
+          type: string
+        message:
+          description: "What happened, in a sentence."
+          type: string
+      required:
+      - message
+      - reason
     WebhookPayloadManagedAds_application:
       description: managed_ads.application.* only.
       example:
@@ -312540,6 +312972,8 @@ x-documentation:
     - `post.external.created` - A native post authored outside Zernio (e.g. a Google Business Profile localPost created in the Google UI) was detected by our sync for the first time. Poll-driven (~hourly), not real-time. Payload carries `post.source: "external"`.
     - `post.external.updated` - A tracked native post's text or media changed on the platform. Edits are detected by comparing text/media structure and (where the platform exposes it) the platform's own edit timestamp; media-URL-only refreshes do not fire this.
     - `post.external.deleted` - A tracked native post was detected as removed from the platform. `post.deletedAt` carries the detection time. Coverage is bounded to the most recent posts the platform listing returns, and detection is a diff against posts a prior sync already indexed, so an account for which no post has ever been indexed never emits it.
+    - `blog.article.published` - A blog article scheduled through the API went live on the platform. `article.url` is its live address. Checked every few minutes after its publish time.
+    - `blog.article.failed` - A blog article scheduled through the API is not live an hour after its publish time, or the platform no longer has it. `failure.reason` says which. Sent once per publish time.
     - `account.connected` - Account connected
     - `account.disconnected` - Account disconnected: deactivated after its token was revoked or rejected (or the platform refused it, e.g. a Facebook Page left out of a later authorization), or flagged as needing reconnection. Not sent again while the account stays deactivated
     - `account.permissions_changed` - An account connected with `scopes` or through your own OAuth app lost a permission area (for example posting) while staying connected

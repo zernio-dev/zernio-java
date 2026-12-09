@@ -6183,7 +6183,7 @@ ApiResponse<[**ListAdConversionAssociations200Response**](ListAdConversionAssoci
 
 List conversion destinations
 
-Lists where an ad account can receive conversion events (pixels, conversion actions or rules), so you know where to send them.  Returns the list of pixels (Meta), conversion actions (Google), conversion rules (LinkedIn), pixels (OpenAI Ads, Reddit) or ad accounts (Pinterest) accessible to the connected ads account. Save the returned &#x60;id&#x60; as a destination with &#x60;POST /v1/events/forwarding-rules&#x60; (or pass it in &#x60;destinations&#x60; on &#x60;POST /v1/events&#x60;).  For Google and LinkedIn, each destination&#39;s &#x60;type&#x60; reflects the conversion type (PURCHASE, LEAD, SIGN_UP, etc.), and the event type is locked to the destination. For Meta, OpenAI Ads and Reddit, &#x60;type&#x60; is absent: pixels accept any event name per request.  For Reddit, the pixels of every ad account the connection reaches (only the scoped ones when the connection has an ad-account scope), each with the &#x60;adAccountId&#x60; that owns it. Reddit pixels are created in Reddit Ads Manager, not through Zernio.  For LinkedIn, destinations are returned across every sponsored ad account the connected token can access; the &#x60;adAccountId&#x60; field on each destination identifies the parent ad account and is required for subsequent CRUD calls (update, delete, associations, metrics). 
+Lists where an ad account can receive conversion events (pixels, conversion actions or rules), so you know where to send them.  Returns the list of pixels (Meta), conversion actions (Google), conversion rules (LinkedIn), pixels (OpenAI Ads, Reddit) or ad accounts (Pinterest) accessible to the connected ads account. Save the returned &#x60;id&#x60; as a destination with &#x60;POST /v1/events/forwarding-rules&#x60; (or pass it in &#x60;destinations&#x60; on &#x60;POST /v1/events&#x60;).  For Google and LinkedIn, each destination&#39;s &#x60;type&#x60; reflects the conversion type (PURCHASE, LEAD, SIGN_UP, etc.), and the event type is locked to the destination. For Meta, OpenAI Ads and Reddit, &#x60;type&#x60; is absent: pixels accept any event name per request.  For Reddit, the pixels of every ad account the connection reaches (only the scoped ones when the connection has an ad-account scope), each with the &#x60;adAccountId&#x60; that owns it. Reddit pixels are created in Reddit Ads Manager, not through Zernio.  For LinkedIn, destinations are returned across every sponsored ad account the connected token can access; the &#x60;adAccountId&#x60; field on each destination identifies the parent ad account and is required for subsequent CRUD calls (update, delete, associations, metrics).  For Campaign Manager 360, the Floodlight activities of every advertiser the connected profile reaches, each listed once with one advertiser of its Floodlight configuration as &#x60;adAccountId&#x60;. Each advertiser&#39;s &#x60;floodlightConfigurationId&#x60;, also for an advertiser with no activities Zernio can read, is in &#x60;GET /v2/tracking/destinations&#x60; with the connection as &#x60;accountId&#x60;. 
 
 ### Example
 
@@ -6260,7 +6260,7 @@ public class Example {
 
 List conversion destinations
 
-Lists where an ad account can receive conversion events (pixels, conversion actions or rules), so you know where to send them.  Returns the list of pixels (Meta), conversion actions (Google), conversion rules (LinkedIn), pixels (OpenAI Ads, Reddit) or ad accounts (Pinterest) accessible to the connected ads account. Save the returned &#x60;id&#x60; as a destination with &#x60;POST /v1/events/forwarding-rules&#x60; (or pass it in &#x60;destinations&#x60; on &#x60;POST /v1/events&#x60;).  For Google and LinkedIn, each destination&#39;s &#x60;type&#x60; reflects the conversion type (PURCHASE, LEAD, SIGN_UP, etc.), and the event type is locked to the destination. For Meta, OpenAI Ads and Reddit, &#x60;type&#x60; is absent: pixels accept any event name per request.  For Reddit, the pixels of every ad account the connection reaches (only the scoped ones when the connection has an ad-account scope), each with the &#x60;adAccountId&#x60; that owns it. Reddit pixels are created in Reddit Ads Manager, not through Zernio.  For LinkedIn, destinations are returned across every sponsored ad account the connected token can access; the &#x60;adAccountId&#x60; field on each destination identifies the parent ad account and is required for subsequent CRUD calls (update, delete, associations, metrics). 
+Lists where an ad account can receive conversion events (pixels, conversion actions or rules), so you know where to send them.  Returns the list of pixels (Meta), conversion actions (Google), conversion rules (LinkedIn), pixels (OpenAI Ads, Reddit) or ad accounts (Pinterest) accessible to the connected ads account. Save the returned &#x60;id&#x60; as a destination with &#x60;POST /v1/events/forwarding-rules&#x60; (or pass it in &#x60;destinations&#x60; on &#x60;POST /v1/events&#x60;).  For Google and LinkedIn, each destination&#39;s &#x60;type&#x60; reflects the conversion type (PURCHASE, LEAD, SIGN_UP, etc.), and the event type is locked to the destination. For Meta, OpenAI Ads and Reddit, &#x60;type&#x60; is absent: pixels accept any event name per request.  For Reddit, the pixels of every ad account the connection reaches (only the scoped ones when the connection has an ad-account scope), each with the &#x60;adAccountId&#x60; that owns it. Reddit pixels are created in Reddit Ads Manager, not through Zernio.  For LinkedIn, destinations are returned across every sponsored ad account the connected token can access; the &#x60;adAccountId&#x60; field on each destination identifies the parent ad account and is required for subsequent CRUD calls (update, delete, associations, metrics).  For Campaign Manager 360, the Floodlight activities of every advertiser the connected profile reaches, each listed once with one advertiser of its Floodlight configuration as &#x60;adAccountId&#x60;. Each advertiser&#39;s &#x60;floodlightConfigurationId&#x60;, also for an advertiser with no activities Zernio can read, is in &#x60;GET /v2/tracking/destinations&#x60; with the connection as &#x60;accountId&#x60;. 
 
 ### Example
 
@@ -7011,7 +7011,7 @@ ApiResponse<[**ListAdConversionAssociations200Response**](ListAdConversionAssoci
 
 ## listConversionDestinations
 
-> ListAdConversionDestinations200Response listConversionDestinations(accountId)
+> ListConversionDestinations200Response listConversionDestinations(accountId)
 
 List conversion destinations
 
@@ -7040,7 +7040,7 @@ public class Example {
         ConversionsApi apiInstance = new ConversionsApi(defaultClient);
         String accountId = "accountId_example"; // String | SocialAccount ID (metaads, googleads, linkedinads, tiktokads, openaiads, pinterestads, or redditads).
         try {
-            ListAdConversionDestinations200Response result = apiInstance.listConversionDestinations(accountId);
+            ListConversionDestinations200Response result = apiInstance.listConversionDestinations(accountId);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling ConversionsApi#listConversionDestinations");
@@ -7062,7 +7062,7 @@ public class Example {
 
 ### Return type
 
-[**ListAdConversionDestinations200Response**](ListAdConversionDestinations200Response.md)
+[**ListConversionDestinations200Response**](ListConversionDestinations200Response.md)
 
 
 ### Authorization
@@ -7088,7 +7088,7 @@ public class Example {
 
 ## listConversionDestinationsWithHttpInfo
 
-> ApiResponse<ListAdConversionDestinations200Response> listConversionDestinations listConversionDestinationsWithHttpInfo(accountId)
+> ApiResponse<ListConversionDestinations200Response> listConversionDestinations listConversionDestinationsWithHttpInfo(accountId)
 
 List conversion destinations
 
@@ -7118,7 +7118,7 @@ public class Example {
         ConversionsApi apiInstance = new ConversionsApi(defaultClient);
         String accountId = "accountId_example"; // String | SocialAccount ID (metaads, googleads, linkedinads, tiktokads, openaiads, pinterestads, or redditads).
         try {
-            ApiResponse<ListAdConversionDestinations200Response> response = apiInstance.listConversionDestinationsWithHttpInfo(accountId);
+            ApiResponse<ListConversionDestinations200Response> response = apiInstance.listConversionDestinationsWithHttpInfo(accountId);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -7142,7 +7142,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**ListAdConversionDestinations200Response**](ListAdConversionDestinations200Response.md)>
+ApiResponse<[**ListConversionDestinations200Response**](ListConversionDestinations200Response.md)>
 
 
 ### Authorization

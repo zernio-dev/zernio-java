@@ -74,6 +74,10 @@ All URIs are relative to *https://zernio.com/api*
 | [**onBillingPublishingBlockedWithHttpInfo**](WebhookEventsApi.md#onBillingPublishingBlockedWithHttpInfo) | **POST** /billing.publishing_blocked | Publishing paused for a failed payment |
 | [**onBillingPublishingUnblocked**](WebhookEventsApi.md#onBillingPublishingUnblocked) | **POST** /billing.publishing_unblocked | Publishing resumed after payment |
 | [**onBillingPublishingUnblockedWithHttpInfo**](WebhookEventsApi.md#onBillingPublishingUnblockedWithHttpInfo) | **POST** /billing.publishing_unblocked | Publishing resumed after payment |
+| [**onBlogArticleFailed**](WebhookEventsApi.md#onBlogArticleFailed) | **POST** /blog.article.failed | Blog article failed event |
+| [**onBlogArticleFailedWithHttpInfo**](WebhookEventsApi.md#onBlogArticleFailedWithHttpInfo) | **POST** /blog.article.failed | Blog article failed event |
+| [**onBlogArticlePublished**](WebhookEventsApi.md#onBlogArticlePublished) | **POST** /blog.article.published | Blog article published event |
+| [**onBlogArticlePublishedWithHttpInfo**](WebhookEventsApi.md#onBlogArticlePublishedWithHttpInfo) | **POST** /blog.article.published | Blog article published event |
 | [**onBrandedCallingIdentityActionRequired**](WebhookEventsApi.md#onBrandedCallingIdentityActionRequired) | **POST** /branded_calling.identity.action_required | Caller identity action required event |
 | [**onBrandedCallingIdentityActionRequiredWithHttpInfo**](WebhookEventsApi.md#onBrandedCallingIdentityActionRequiredWithHttpInfo) | **POST** /branded_calling.identity.action_required | Caller identity action required event |
 | [**onBrandedCallingIdentityStatusUpdated**](WebhookEventsApi.md#onBrandedCallingIdentityStatusUpdated) | **POST** /branded_calling.identity.status_updated | Caller identity status updated event |
@@ -5316,6 +5320,290 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **webhookPayloadBillingPublishingUnblocked** | [**WebhookPayloadBillingPublishingUnblocked**](WebhookPayloadBillingPublishingUnblocked.md)|  | |
+
+### Return type
+
+
+ApiResponse<Void>
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+
+## onBlogArticleFailed
+
+> void onBlogArticleFailed(webhookPayloadBlogArticleFailed)
+
+Blog article failed event
+
+A blog article scheduled through the API did not go live. &#x60;failure.reason&#x60; says why: still not published an hour after its publish time (&#x60;not_published&#x60;), gone from the platform (&#x60;not_found&#x60;), the platform answering errors for that hour (&#x60;platform_error&#x60;), or the account disconnected (&#x60;account_unavailable&#x60;).  ### When it fires  &#x60;not_found&#x60; fires as soon as Zernio finds the article missing; the other reasons an hour after the publish time, the margin a WordPress site needs when its WP-Cron runs only on visits. Fires once per publish time: if the platform publishes the article later, no &#x60;blog.article.published&#x60; follows.  ### Deduplication  Delivered once per article and publish time. Deduplicate on the event &#x60;id&#x60;. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.WebhookEventsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        WebhookEventsApi apiInstance = new WebhookEventsApi(defaultClient);
+        WebhookPayloadBlogArticleFailed webhookPayloadBlogArticleFailed = new WebhookPayloadBlogArticleFailed(); // WebhookPayloadBlogArticleFailed | 
+        try {
+            apiInstance.onBlogArticleFailed(webhookPayloadBlogArticleFailed);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling WebhookEventsApi#onBlogArticleFailed");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **webhookPayloadBlogArticleFailed** | [**WebhookPayloadBlogArticleFailed**](WebhookPayloadBlogArticleFailed.md)|  | |
+
+### Return type
+
+
+null (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+## onBlogArticleFailedWithHttpInfo
+
+> ApiResponse<Void> onBlogArticleFailed onBlogArticleFailedWithHttpInfo(webhookPayloadBlogArticleFailed)
+
+Blog article failed event
+
+A blog article scheduled through the API did not go live. &#x60;failure.reason&#x60; says why: still not published an hour after its publish time (&#x60;not_published&#x60;), gone from the platform (&#x60;not_found&#x60;), the platform answering errors for that hour (&#x60;platform_error&#x60;), or the account disconnected (&#x60;account_unavailable&#x60;).  ### When it fires  &#x60;not_found&#x60; fires as soon as Zernio finds the article missing; the other reasons an hour after the publish time, the margin a WordPress site needs when its WP-Cron runs only on visits. Fires once per publish time: if the platform publishes the article later, no &#x60;blog.article.published&#x60; follows.  ### Deduplication  Delivered once per article and publish time. Deduplicate on the event &#x60;id&#x60;. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.WebhookEventsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        WebhookEventsApi apiInstance = new WebhookEventsApi(defaultClient);
+        WebhookPayloadBlogArticleFailed webhookPayloadBlogArticleFailed = new WebhookPayloadBlogArticleFailed(); // WebhookPayloadBlogArticleFailed | 
+        try {
+            ApiResponse<Void> response = apiInstance.onBlogArticleFailedWithHttpInfo(webhookPayloadBlogArticleFailed);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling WebhookEventsApi#onBlogArticleFailed");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **webhookPayloadBlogArticleFailed** | [**WebhookPayloadBlogArticleFailed**](WebhookPayloadBlogArticleFailed.md)|  | |
+
+### Return type
+
+
+ApiResponse<Void>
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+
+## onBlogArticlePublished
+
+> void onBlogArticlePublished(webhookPayloadBlogArticlePublished)
+
+Blog article published event
+
+A blog article scheduled through the API (a future &#x60;publishDate&#x60;, or Shopify&#39;s future &#x60;publishedAt&#x60;) went live on the platform. &#x60;article.url&#x60; is its live address.  ### When it fires  From its publish time, Zernio reads the article on the platform every few minutes until it is live, then fires this event once.  - Only articles written through Zernio are followed. - An article published at once (&#x60;isPublished: true&#x60;, or a past &#x60;publishDate&#x60;) fires nothing: the create or update answer already confirms it. - An article rescheduled on the platform is followed to its new time; one taken back to draft fires nothing.  ### Deduplication  Delivered once per article and publish time. Deduplicate on the event &#x60;id&#x60;. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.WebhookEventsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        WebhookEventsApi apiInstance = new WebhookEventsApi(defaultClient);
+        WebhookPayloadBlogArticlePublished webhookPayloadBlogArticlePublished = new WebhookPayloadBlogArticlePublished(); // WebhookPayloadBlogArticlePublished | 
+        try {
+            apiInstance.onBlogArticlePublished(webhookPayloadBlogArticlePublished);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling WebhookEventsApi#onBlogArticlePublished");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **webhookPayloadBlogArticlePublished** | [**WebhookPayloadBlogArticlePublished**](WebhookPayloadBlogArticlePublished.md)|  | |
+
+### Return type
+
+
+null (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+## onBlogArticlePublishedWithHttpInfo
+
+> ApiResponse<Void> onBlogArticlePublished onBlogArticlePublishedWithHttpInfo(webhookPayloadBlogArticlePublished)
+
+Blog article published event
+
+A blog article scheduled through the API (a future &#x60;publishDate&#x60;, or Shopify&#39;s future &#x60;publishedAt&#x60;) went live on the platform. &#x60;article.url&#x60; is its live address.  ### When it fires  From its publish time, Zernio reads the article on the platform every few minutes until it is live, then fires this event once.  - Only articles written through Zernio are followed. - An article published at once (&#x60;isPublished: true&#x60;, or a past &#x60;publishDate&#x60;) fires nothing: the create or update answer already confirms it. - An article rescheduled on the platform is followed to its new time; one taken back to draft fires nothing.  ### Deduplication  Delivered once per article and publish time. Deduplicate on the event &#x60;id&#x60;. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.WebhookEventsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        WebhookEventsApi apiInstance = new WebhookEventsApi(defaultClient);
+        WebhookPayloadBlogArticlePublished webhookPayloadBlogArticlePublished = new WebhookPayloadBlogArticlePublished(); // WebhookPayloadBlogArticlePublished | 
+        try {
+            ApiResponse<Void> response = apiInstance.onBlogArticlePublishedWithHttpInfo(webhookPayloadBlogArticlePublished);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling WebhookEventsApi#onBlogArticlePublished");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **webhookPayloadBlogArticlePublished** | [**WebhookPayloadBlogArticlePublished**](WebhookPayloadBlogArticlePublished.md)|  | |
 
 ### Return type
 

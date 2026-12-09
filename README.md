@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261209.180532
+- API version: 1.20261209.192553
 
-- Build date: 2026-12-09T18:40:48.113990881Z[Etc/UTC]
+- Build date: 2026-12-09T19:39:34.409604114Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -74,7 +74,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.20261209.180532</version>
+  <version>1.20261209.192553</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -84,7 +84,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.20261209.180532"
+compile "dev.zernio:zernio-sdk:1.20261209.192553"
 ```
 
 ### Others
@@ -97,7 +97,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.20261209.180532.jar`
+- `target/zernio-sdk-1.20261209.192553.jar`
 - `target/lib/*.jar`
 
 ## v2
@@ -5957,6 +5957,8 @@ Class | Method | HTTP request | Description
  - [ListContacts200ResponseFilters](docs/ListContacts200ResponseFilters.md)
  - [ListConversionActions200Response](docs/ListConversionActions200Response.md)
  - [ListConversionAuditMonitors200Response](docs/ListConversionAuditMonitors200Response.md)
+ - [ListConversionDestinations200Response](docs/ListConversionDestinations200Response.md)
+ - [ListConversionDestinations200ResponseDestinationsInner](docs/ListConversionDestinations200ResponseDestinationsInner.md)
  - [ListCreatorCampaigns200Response](docs/ListCreatorCampaigns200Response.md)
  - [ListCrmDeals200Response](docs/ListCrmDeals200Response.md)
  - [ListCrmOwners200Response](docs/ListCrmOwners200Response.md)
@@ -7492,6 +7494,7 @@ Class | Method | HTTP request | Description
  - [WebhookAdsSyncAccount](docs/WebhookAdsSyncAccount.md)
  - [WebhookAdsSyncAdAccount](docs/WebhookAdsSyncAdAccount.md)
  - [WebhookAutomationRef](docs/WebhookAutomationRef.md)
+ - [WebhookBlogArticle](docs/WebhookBlogArticle.md)
  - [WebhookEmailTrackedMessage](docs/WebhookEmailTrackedMessage.md)
  - [WebhookLog](docs/WebhookLog.md)
  - [WebhookPayloadAccountAdsInitialSyncCompleted](docs/WebhookPayloadAccountAdsInitialSyncCompleted.md)
@@ -7572,6 +7575,10 @@ Class | Method | HTTP request | Description
  - [WebhookPayloadBillingPublishingBlockedBilling](docs/WebhookPayloadBillingPublishingBlockedBilling.md)
  - [WebhookPayloadBillingPublishingUnblocked](docs/WebhookPayloadBillingPublishingUnblocked.md)
  - [WebhookPayloadBillingPublishingUnblockedBilling](docs/WebhookPayloadBillingPublishingUnblockedBilling.md)
+ - [WebhookPayloadBlogArticleFailed](docs/WebhookPayloadBlogArticleFailed.md)
+ - [WebhookPayloadBlogArticleFailedFailure](docs/WebhookPayloadBlogArticleFailedFailure.md)
+ - [WebhookPayloadBlogArticlePublished](docs/WebhookPayloadBlogArticlePublished.md)
+ - [WebhookPayloadBlogArticlePublishedAccount](docs/WebhookPayloadBlogArticlePublishedAccount.md)
  - [WebhookPayloadCalendarEvent](docs/WebhookPayloadCalendarEvent.md)
  - [WebhookPayloadCalendarEventAccount](docs/WebhookPayloadCalendarEventAccount.md)
  - [WebhookPayloadCalendarEventCalendarEvent](docs/WebhookPayloadCalendarEventCalendarEvent.md)
