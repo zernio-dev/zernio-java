@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   MessengerIceBreakerLocale.JSON_PROPERTY_LOCALE,
   MessengerIceBreakerLocale.JSON_PROPERTY_CALL_TO_ACTIONS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T19:39:34.409604114Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T19:56:15.912340894Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class MessengerIceBreakerLocale {
   public static final String JSON_PROPERTY_LOCALE = "locale";
   @javax.annotation.Nonnull
