@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   ConnectImpactCredentialsRequest.JSON_PROPERTY_STATE,
   ConnectImpactCredentialsRequest.JSON_PROPERTY_REDIRECT_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T04:56:22.379494554Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T05:04:34.107864615Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ConnectImpactCredentialsRequest {
   public static final String JSON_PROPERTY_ACCOUNT_SID = "accountSid";
   @javax.annotation.Nonnull
