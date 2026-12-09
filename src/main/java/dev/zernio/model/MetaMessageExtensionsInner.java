@@ -35,7 +35,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   MetaMessageExtensionsInner.JSON_PROPERTY_TYPE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T14:31:46.052741053Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T14:41:09.269610037Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class MetaMessageExtensionsInner {
   /**
    * The messaging app the add-on button opens.

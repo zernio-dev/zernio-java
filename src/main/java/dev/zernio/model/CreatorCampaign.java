@@ -97,7 +97,7 @@ import dev.zernio.ApiClient;
   CreatorCampaign.JSON_PROPERTY_SAMPLE_COUNTS,
   CreatorCampaign.JSON_PROPERTY_PAY_TERMS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T14:31:46.052741053Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T14:41:09.269610037Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreatorCampaign {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull
