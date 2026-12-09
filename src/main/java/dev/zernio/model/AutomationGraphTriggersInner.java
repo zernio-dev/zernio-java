@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   AutomationGraphTriggersInner.JSON_PROPERTY_CONFIG,
   AutomationGraphTriggersInner.JSON_PROPERTY_ENTRY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T10:42:15.263025987Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T10:50:41.690096373Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AutomationGraphTriggersInner {
   public static final String JSON_PROPERTY_TYPE = "type";
   @javax.annotation.Nonnull

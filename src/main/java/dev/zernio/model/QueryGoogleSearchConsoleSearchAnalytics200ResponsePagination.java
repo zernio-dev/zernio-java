@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   QueryGoogleSearchConsoleSearchAnalytics200ResponsePagination.JSON_PROPERTY_HAS_MORE,
   QueryGoogleSearchConsoleSearchAnalytics200ResponsePagination.JSON_PROPERTY_NEXT_START_ROW
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T10:42:15.263025987Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T10:50:41.690096373Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class QueryGoogleSearchConsoleSearchAnalytics200ResponsePagination {
   public static final String JSON_PROPERTY_HAS_MORE = "hasMore";
   @javax.annotation.Nullable

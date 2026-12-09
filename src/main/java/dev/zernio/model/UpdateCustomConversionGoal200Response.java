@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   UpdateCustomConversionGoal200Response.JSON_PROPERTY_CUSTOMER_ID,
   UpdateCustomConversionGoal200Response.JSON_PROPERTY_GOAL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T10:42:15.263025987Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T10:50:41.690096373Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateCustomConversionGoal200Response {
   public static final String JSON_PROPERTY_CUSTOMER_ID = "customerId";
   @javax.annotation.Nullable
