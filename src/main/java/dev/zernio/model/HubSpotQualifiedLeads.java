@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   HubSpotQualifiedLeads.JSON_PROPERTY_PROPERTY,
   HubSpotQualifiedLeads.JSON_PROPERTY_VALUES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T04:36:59.473264433Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T04:48:08.773837706Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class HubSpotQualifiedLeads {
   public static final String JSON_PROPERTY_ENABLED = "enabled";
   @javax.annotation.Nonnull

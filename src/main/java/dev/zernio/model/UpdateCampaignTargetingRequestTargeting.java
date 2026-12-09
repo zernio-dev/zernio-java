@@ -50,7 +50,7 @@ import dev.zernio.ApiClient;
   UpdateCampaignTargetingRequestTargeting.JSON_PROPERTY_AUDIENCE_EXCLUDE,
   UpdateCampaignTargetingRequestTargeting.JSON_PROPERTY_AUDIENCE_MODE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T04:36:59.473264433Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T04:48:08.773837706Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateCampaignTargetingRequestTargeting {
   public static final String JSON_PROPERTY_DEVICES = "devices";
   @javax.annotation.Nullable

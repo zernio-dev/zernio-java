@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   NameOrGoal.JSON_PROPERTY_OP,
   NameOrGoal.JSON_PROPERTY_VALUE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T04:36:59.473264433Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T04:48:08.773837706Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class NameOrGoal {
   /**
    * The object&#39;s own name, its campaign&#39;s or ad set&#39;s name, or the campaign goal (objective) as the platform reports it.
