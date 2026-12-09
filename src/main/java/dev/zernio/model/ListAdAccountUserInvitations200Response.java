@@ -46,7 +46,7 @@ import dev.zernio.ApiClient;
   ListAdAccountUserInvitations200Response.JSON_PROPERTY_CACHED_AT,
   ListAdAccountUserInvitations200Response.JSON_PROPERTY_STALE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T23:32:42.242853984Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T23:47:12.969581245Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListAdAccountUserInvitations200Response {
   public static final String JSON_PROPERTY_CUSTOMER_ID = "customerId";
   @javax.annotation.Nullable
