@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   GetYoutubeCaptions200ResponseCuesInner.JSON_PROPERTY_END,
   GetYoutubeCaptions200ResponseCuesInner.JSON_PROPERTY_TEXT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T09:03:40.522953666Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T09:11:48.053385596Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetYoutubeCaptions200ResponseCuesInner {
   public static final String JSON_PROPERTY_START = "start";
   @javax.annotation.Nullable

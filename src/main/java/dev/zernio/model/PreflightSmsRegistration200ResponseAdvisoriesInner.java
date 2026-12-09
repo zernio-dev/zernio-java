@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   PreflightSmsRegistration200ResponseAdvisoriesInner.JSON_PROPERTY_CONCERN,
   PreflightSmsRegistration200ResponseAdvisoriesInner.JSON_PROPERTY_SEVERITY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T09:03:40.522953666Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T09:11:48.053385596Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class PreflightSmsRegistration200ResponseAdvisoriesInner {
   public static final String JSON_PROPERTY_FIELD = "field";
   private JsonNullable<String> field = JsonNullable.<String>undefined();

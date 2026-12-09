@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   ListAdsInstagramAccounts200Response.JSON_PROPERTY_PAGES,
   ListAdsInstagramAccounts200Response.JSON_PROPERTY_RESOLVED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T09:03:40.522953666Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T09:11:48.053385596Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListAdsInstagramAccounts200Response {
   public static final String JSON_PROPERTY_ACCOUNTS = "accounts";
   @javax.annotation.Nonnull

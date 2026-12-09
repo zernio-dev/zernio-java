@@ -48,7 +48,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadCallRecordingReadyCall.JSON_PROPERTY_CONVERSATION_ID,
   WebhookPayloadCallRecordingReadyCall.JSON_PROPERTY_IS_VOICEMAIL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T09:03:40.522953666Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T09:11:48.053385596Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadCallRecordingReadyCall {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable
