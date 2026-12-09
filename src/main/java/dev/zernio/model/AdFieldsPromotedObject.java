@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   AdFieldsPromotedObject.JSON_PROPERTY_APPLICATION_ID,
   AdFieldsPromotedObject.JSON_PROPERTY_PRODUCT_SET_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T22:38:33.195527012Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T22:51:57.828640438Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdFieldsPromotedObject {
   public static final String JSON_PROPERTY_CUSTOM_EVENT_TYPE = "custom_event_type";
   @javax.annotation.Nullable

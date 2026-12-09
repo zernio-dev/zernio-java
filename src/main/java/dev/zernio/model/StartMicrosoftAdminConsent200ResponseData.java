@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   StartMicrosoftAdminConsent200ResponseData.JSON_PROPERTY_ADMIN_CONSENT_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T22:38:33.195527012Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T22:51:57.828640438Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class StartMicrosoftAdminConsent200ResponseData {
   public static final String JSON_PROPERTY_ADMIN_CONSENT_URL = "adminConsentUrl";
   @javax.annotation.Nullable
