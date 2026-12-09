@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   AdRuleGroupsInner.JSON_PROPERTY_NAME,
   AdRuleGroupsInner.JSON_PROPERTY_FILTERS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T12:38:16.747773040Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T12:45:40.526930100Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdRuleGroupsInner {
   public static final String JSON_PROPERTY_NAME = "name";
   @javax.annotation.Nonnull
