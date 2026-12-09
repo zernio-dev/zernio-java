@@ -46,7 +46,7 @@ import dev.zernio.ApiClient;
   CustomConversion.JSON_PROPERTY_IS_ARCHIVED,
   CustomConversion.JSON_PROPERTY_DEFAULT_CONVERSION_VALUE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T12:30:17.437714973Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T12:38:16.747773040Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CustomConversion {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable
