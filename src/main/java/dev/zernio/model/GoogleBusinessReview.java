@@ -51,7 +51,7 @@ import dev.zernio.ApiClient;
   GoogleBusinessReview.JSON_PROPERTY_PHOTO_COUNT,
   GoogleBusinessReview.JSON_PROPERTY_PHOTOS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T17:37:26.464310222Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T17:47:24.457340198Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GoogleBusinessReview {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable
