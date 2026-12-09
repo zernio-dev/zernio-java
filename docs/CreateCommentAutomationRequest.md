@@ -10,7 +10,8 @@
 |**profileId** | **String** |  |  |
 |**accountId** | **String** | Instagram, Facebook, TikTok, Threads, LinkedIn or YouTube account ID. On the last four the automation only posts the public reply. X accounts are refused (400, code platform_not_supported) while X comment polling is off. |  |
 |**trigger** | [**TriggerEnum**](#TriggerEnum) | What fires the automation:  - &#39;comment&#39;: keyword comment on a post. - &#39;live_comment&#39;: keyword comment on an Instagram live broadcast. - &#39;story_reply&#39;: keyword reply to an Instagram story. platformPostId is the story media id (omit for any story). - &#39;story_mention&#39;: a story mentioning the Instagram account.  Every trigger but &#39;comment&#39; is Instagram only; reply-only platforms accept &#39;comment&#39; only. |  [optional] |
-|**platformPostId** | **String** | Platform media/post ID (or story media id when trigger&#x3D;story_reply). Omit for an account-wide (any-post / any-story) automation. |  [optional] |
+|**platformPostId** | **String** | Platform media/post ID (or story media id when trigger&#x3D;story_reply, or the Meta ad id when targetType is ad: pass the ad id itself, since a post id that several ads share binds just one of them). Omit for an account-wide (any-post / any-story) automation. |  [optional] |
+|**targetType** | [**TargetTypeEnum**](#TargetTypeEnum) | ad: platformPostId is a Meta ad id (platformAdId from GET /v1/ads) of the profile&#39;s ad accounts, running on this account.  A comment on any post of that ad fires the automation: its placement and dynamic creative variants, its story and its Instagram media. Comment trigger on Instagram and Facebook only. postTitle defaults to the ad&#39;s name. |  [optional] |
 |**postId** | **String** | Zernio post ID (24 hexadecimal characters); platform IDs return 400. Optional and never required.  Use it INSTEAD of platformPostId to bind a per-post automation to a not-yet-published Zernio post: the automation stays pending and arms itself when that post publishes. For a post already live on the platform, pass platformPostId alone and omit this. |  [optional] |
 |**postTitle** | **String** | Post content snippet for display |  [optional] |
 |**name** | **String** | Automation label |  |
@@ -49,6 +50,15 @@
 | LIVE_COMMENT | &quot;live_comment&quot; |
 | STORY_REPLY | &quot;story_reply&quot; |
 | STORY_MENTION | &quot;story_mention&quot; |
+
+
+
+## Enum: TargetTypeEnum
+
+| Name | Value |
+|---- | -----|
+| POST | &quot;post&quot; |
+| AD | &quot;ad&quot; |
 
 
 

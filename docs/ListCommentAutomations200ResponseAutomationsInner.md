@@ -13,6 +13,7 @@
 |**trigger** | [**TriggerEnum**](#TriggerEnum) |  |  [optional] |
 |**accountId** | **String** |  |  [optional] |
 |**platformPostId** | **String** |  |  [optional] |
+|**targetType** | [**TargetTypeEnum**](#TargetTypeEnum) | ad: platformPostId is the Meta ad id the automation answers every post of. |  [optional] |
 |**postTitle** | **String** |  |  [optional] |
 |**postId** | **String** |  |  [optional] |
 |**keywords** | **List&lt;String&gt;** |  |  [optional] |
@@ -65,6 +66,15 @@
 | LIVE_COMMENT | &quot;live_comment&quot; |
 | STORY_REPLY | &quot;story_reply&quot; |
 | STORY_MENTION | &quot;story_mention&quot; |
+
+
+
+## Enum: TargetTypeEnum
+
+| Name | Value |
+|---- | -----|
+| POST | &quot;post&quot; |
+| AD | &quot;ad&quot; |
 
 
 
