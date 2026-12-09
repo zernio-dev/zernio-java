@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   AdTreeResponsePreviousRange.JSON_PROPERTY_FROM_DATE,
   AdTreeResponsePreviousRange.JSON_PROPERTY_TO_DATE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T20:14:35.986971046Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T20:21:50.045585248Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdTreeResponsePreviousRange {
   public static final String JSON_PROPERTY_FROM_DATE = "fromDate";
   @javax.annotation.Nullable

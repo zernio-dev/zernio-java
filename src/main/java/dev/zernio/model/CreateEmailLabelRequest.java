@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   CreateEmailLabelRequest.JSON_PROPERTY_NAME,
   CreateEmailLabelRequest.JSON_PROPERTY_COLOR
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T20:14:35.986971046Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T20:21:50.045585248Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateEmailLabelRequest {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nonnull
