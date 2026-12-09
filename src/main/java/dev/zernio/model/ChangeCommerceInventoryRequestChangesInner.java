@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   ChangeCommerceInventoryRequestChangesInner.JSON_PROPERTY_LOCATION_ID,
   ChangeCommerceInventoryRequestChangesInner.JSON_PROPERTY_QUANTITY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T23:13:06.489864241Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T23:23:08.093554729Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ChangeCommerceInventoryRequestChangesInner {
   public static final String JSON_PROPERTY_VARIANT_ID = "variantId";
   @javax.annotation.Nonnull
