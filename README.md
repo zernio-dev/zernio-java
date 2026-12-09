@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261209.85501
+- API version: 1.20261209.100109
 
-- Build date: 2026-12-09T09:40:10.556012742Z[Etc/UTC]
+- Build date: 2026-12-09T10:11:06.416921407Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -65,7 +65,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.20261209.85501</version>
+  <version>1.20261209.100109</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -75,7 +75,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.20261209.85501"
+compile "dev.zernio:zernio-sdk:1.20261209.100109"
 ```
 
 ### Others
@@ -88,7 +88,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.20261209.85501.jar`
+- `target/zernio-sdk-1.20261209.100109.jar`
 - `target/lib/*.jar`
 
 ## v2
@@ -831,8 +831,8 @@ Class | Method | HTTP request | Description
 *AdInsightsApi* | [**getAdAnalyticsWithHttpInfo**](docs/AdInsightsApi.md#getAdAnalyticsWithHttpInfo) | **GET** /v1/ads/{adId}/analytics | Get ad analytics
 *AdInsightsApi* | [**getAdInsightsReport**](docs/AdInsightsApi.md#getAdInsightsReport) | **GET** /v1/ads/insights/reports/{reportRunId} | Poll an async insights report run
 *AdInsightsApi* | [**getAdInsightsReportWithHttpInfo**](docs/AdInsightsApi.md#getAdInsightsReportWithHttpInfo) | **GET** /v1/ads/insights/reports/{reportRunId} | Poll an async insights report run
-*AdInsightsApi* | [**getAdsSearchTerms**](docs/AdInsightsApi.md#getAdsSearchTerms) | **GET** /v1/ads/search-terms | Google Ads search terms report
-*AdInsightsApi* | [**getAdsSearchTermsWithHttpInfo**](docs/AdInsightsApi.md#getAdsSearchTermsWithHttpInfo) | **GET** /v1/ads/search-terms | Google Ads search terms report
+*AdInsightsApi* | [**getAdsSearchTerms**](docs/AdInsightsApi.md#getAdsSearchTerms) | **GET** /v1/ads/search-terms | Search terms report
+*AdInsightsApi* | [**getAdsSearchTermsWithHttpInfo**](docs/AdInsightsApi.md#getAdsSearchTermsWithHttpInfo) | **GET** /v1/ads/search-terms | Search terms report
 *AdInsightsApi* | [**getCampaignAnalytics**](docs/AdInsightsApi.md#getCampaignAnalytics) | **GET** /v1/ads/campaigns/{campaignId}/analytics | Get campaign analytics
 *AdInsightsApi* | [**getCampaignAnalyticsWithHttpInfo**](docs/AdInsightsApi.md#getCampaignAnalyticsWithHttpInfo) | **GET** /v1/ads/campaigns/{campaignId}/analytics | Get campaign analytics
 *AdInsightsApi* | [**getTikTokSmartPlusMaterialReport**](docs/AdInsightsApi.md#getTikTokSmartPlusMaterialReport) | **GET** /v1/ads/tiktok-smart-plus-materials | Per-creative performance inside TikTok Smart+ ads
@@ -3540,6 +3540,8 @@ Class | Method | HTTP request | Description
  - [AppLovinAdsPlatformDataTracking](docs/AppLovinAdsPlatformDataTracking.md)
  - [AppealSmsRegistration200Response](docs/AppealSmsRegistration200Response.md)
  - [AppealSmsRegistrationRequest](docs/AppealSmsRegistrationRequest.md)
+ - [AppleAdsCampaignPlatformData](docs/AppleAdsCampaignPlatformData.md)
+ - [AppleAdsPlatformData](docs/AppleAdsPlatformData.md)
  - [ApplyGoogleRecommendations200Response](docs/ApplyGoogleRecommendations200Response.md)
  - [ApplyGoogleRecommendationsRequest](docs/ApplyGoogleRecommendationsRequest.md)
  - [ApplyGoogleRecommendationsRequestRecommendationsInner](docs/ApplyGoogleRecommendationsRequestRecommendationsInner.md)

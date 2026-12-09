@@ -27,7 +27,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261209.85501
+  version: 1.20261209.100109
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -64516,19 +64516,31 @@ paths:
   /v1/ads/search-terms:
     get:
       description: |
-        Shows the actual Google searches that triggered your ads, with spend and results, so you can spot wasted spend and add negative keywords.
+        Shows the actual searches that triggered your Google Ads or Apple Ads ads, with spend and results, so you can spot wasted spend and add negative keywords.
 
         Each row is a search query with its matched-keyword status and spend metrics: the raw material for wasted-spend analysis and negative-keyword lists.
 
+        Both networks default to the last 30 days.
+
+        ### Google Ads
+
         - Reads Google's `search_term_view`, cached for the quota window.
-        - Defaults to the last 30 days.
         - Rows are ordered by cost, descending.
         - Draws on the shared Google Ads operations budget.
 
         The response carries `cachedAt` and `stale`, set when a quota-exhausted call falls back to the last-good copy instead of a live read.
+
+        ### Apple Ads
+
+        On an Apple Ads connection the rows are App Store searches from Apple's search term report, read live per campaign and returned in one page: `cachedAt` is null, `stale` false and `paging.nextPageToken` null. `adAccountId` is required.
+
+        - `status` is `ADDED` when the keyword that matched the search is the term itself, otherwise `NONE`.
+        - `matchSource` is `TARGETED` (a keyword) or `AUTO` (Search Match).
+        - `clicks` are taps and `conversions` installs.
+        - Apple groups searches too rare to show into a row with no `searchTerm`.
       operationId: getAdsSearchTerms
       parameters:
-      - description: Google ads SocialAccount id.
+      - description: Google Ads or Apple Ads SocialAccount id.
         explode: true
         in: query
         name: accountId
@@ -64536,8 +64548,9 @@ paths:
         schema:
           type: string
         style: form
-      - description: "Platform ad account ID (Google customer ID, digits only). Defaults\
-          \ to the account's connected customer."
+      - description: "Platform ad account ID: the Google customer ID (digits only),\
+          \ which defaults to the account's connected customer, or the Apple Ads ad\
+          \ account ID, required on Apple Ads."
         explode: true
         in: query
         name: adAccountId
@@ -64572,7 +64585,7 @@ paths:
           format: date
           type: string
         style: form
-      - description: Numeric Google campaign id filter.
+      - description: Numeric campaign id filter.
         explode: true
         in: query
         name: campaignId
@@ -64580,8 +64593,8 @@ paths:
         schema:
           type: string
         style: form
-      - description: "Platform ad set ID (Google ad group). Same value as adSetId\
-          \ on listAdKeywords and /ad-sets/{adSetId}/assets."
+      - description: "Platform ad set ID (the ad group). Same value as adSetId on\
+          \ listAdKeywords and /ad-sets/{adSetId}/assets."
         explode: true
         in: query
         name: adSetId
@@ -64640,7 +64653,7 @@ paths:
           description: Only available on Google Ads accounts
       security:
       - bearerAuth: []
-      summary: Google Ads search terms report
+      summary: Search terms report
       tags:
       - Ad Insights
       x-resource-group: ads
@@ -65539,11 +65552,11 @@ paths:
   /v1/ads/keywords:
     get:
       description: |
-        Lists the keywords and negative keywords in your Google Search ad groups.
+        Lists the keywords and negative keywords in your Google Search, Amazon Ads and Apple Ads ad groups.
 
         Returns the Google Search keyword criteria (positive and negative) synced from connected Google Ads accounts, one row per ad-group keyword.
 
-        Campaign-level negative keywords are not included; only ad-group-level criteria are.
+        On Google, campaign-level negative keywords are not included; only ad-group-level criteria are.
 
         ### Freshness
 
@@ -65555,6 +65568,10 @@ paths:
         ### Amazon
 
         Amazon Sponsored Products and Sponsored Brands keywords and ad group negatives are listed too (`platform: amazon`), refreshed about every six hours with their trailing 30-day metrics from the targeting reports. `resourceName` is `{adGroupId}~{keywordId}` there. Campaign-level negatives are under `GET /v1/ads/campaigns/{campaignId}/negative-keywords`.
+
+        ### Apple Ads
+
+        Apple Ads keywords, ad group negatives and campaign negatives are listed too (`platform: apple`; a campaign negative has an empty `adSetId`), with their trailing 30-day metrics from Apple's keyword report: `clicks` are taps and `conversions` installs. `cpcBid` is the keyword's own max CPT, or null when it bids its ad group's.
       operationId: listAdKeywords
       parameters:
       - $ref: "#/components/parameters/PageParam"
@@ -65576,8 +65593,8 @@ paths:
         schema:
           type: string
         style: form
-      - description: Platform ad account ID (Google customer ID). Mirrors the same
-          filter on /v1/ads.
+      - description: "Platform ad account ID (Google customer ID, Amazon profile ID\
+          \ or Apple Ads ad account ID). Mirrors the same filter on /v1/ads."
         explode: true
         in: query
         name: adAccountId
@@ -65690,7 +65707,7 @@ paths:
       - application/json
     post:
       description: |
-        Adds keywords, or negative keywords, to a Google Search ad group without replacing the ones already there.
+        Adds keywords, or negative keywords, to a Google Search, Amazon Ads or Apple Ads ad group without replacing the ones already there.
 
         Adds one or more keyword criteria to an existing Google Search ad group,
         without touching the keywords already there (unlike the whole-set diff on
@@ -65701,6 +65718,10 @@ paths:
         ### Amazon
 
         On an Amazon Ads connection the keywords go to a Sponsored Products or Sponsored Brands ad group (a Sponsored Display ad group returns 422). Positives bid the ad group default. Negatives match exact or phrase: a negative sent without `matchType` is exact, and a broad negative returns 422.
+
+        ### Apple Ads
+
+        On an Apple Ads connection the keywords go to the ad group in `adSetId` and bid its max CPT. Keywords and negatives match `exact` or `broad`: Apple has no phrase match.
       operationId: addAdKeywords
       parameters:
       - $ref: "#/components/parameters/IdempotencyKeyHeader"
@@ -65755,13 +65776,17 @@ paths:
   /v1/ads/keywords/{keywordId}:
     delete:
       description: |
-        Removes a single keyword or negative keyword from a Google Search ad group.
+        Removes a single keyword or negative keyword from a Google Search, Amazon Ads or Apple Ads ad group.
 
         Removes one keyword criterion (positive or negative) from its ad group (M.140).
 
         ### Amazon
 
         On Amazon the keyword is archived, which is Amazon's delete: it stays in reports and can never be enabled again.
+
+        ### Apple Ads
+
+        On Apple Ads the keyword, or an ad group or campaign negative, is deleted.
       operationId: removeAdKeyword
       parameters:
       - description: "Send true to store this write as a staged change instead of\
@@ -65822,7 +65847,7 @@ paths:
       - application/json
     patch:
       description: |
-        Pauses, re-enables or sets the bid of a single Google Search keyword. Send `status`, `cpcBid` or both.
+        Pauses, re-enables or sets the bid of a single Google Search, Amazon Ads or Apple Ads keyword. Send `status`, `cpcBid` or both.
 
         Changes `ad_group_criterion.status` (M.140) and `ad_group_criterion.cpc_bid_micros` for one keyword criterion.
 
@@ -65833,6 +65858,10 @@ paths:
         ### Amazon
 
         Amazon keywords take `status` and `cpcBid`. Amazon negative keywords take `status` only (a `cpcBid` on one returns 422), and a Sponsored Brands negative cannot be paused (422).
+
+        ### Apple Ads
+
+        Apple keywords take `status` and `cpcBid`, their own max CPT in the ad account currency. Apple negative keywords take `status` only (a `cpcBid` on one returns 422).
       operationId: updateAdKeyword
       parameters:
       - $ref: "#/components/parameters/IdempotencyKeyHeader"
@@ -146001,6 +146030,51 @@ components:
           type: string
       required:
       - adProduct
+    AppleAdsPlatformData:
+      additionalProperties: {}
+      description: "Apple Ads options in platformSpecificData on POST /v1/ads/create.\
+        \ `appId` names the app of a new campaign and is refused with `existingCampaignId`,\
+        \ whose campaign keeps its own; the other fields set the new ad group."
+      properties:
+        appId:
+          description: "The App Store id of the app: the digits after `id` in its\
+            \ App Store URL. Required for a new campaign."
+          example: "6449012345"
+          pattern: "^[0-9]+$"
+          type: string
+        defaultBid:
+          description: "The ad group's max cost per tap (CPT), in the ad account currency."
+          example: 1.5
+          type: number
+        searchMatch:
+          description: Lets Apple match the ad group to searches from the app's metadata.
+            Off when omitted.
+          type: boolean
+        devices:
+          description: The devices the ad group shows on.
+          items:
+            enum:
+            - IPHONE
+            - IPAD
+            type: string
+          minItems: 1
+          type: array
+      required:
+      - defaultBid
+    AppleAdsCampaignPlatformData:
+      additionalProperties: false
+      description: "Apple Ads options in platformSpecificData on POST /v1/ads/campaigns:\
+        \ the app the campaign promotes. The ad group fields (`defaultBid`, `searchMatch`,\
+        \ `devices`) belong to POST /v1/ads/create."
+      properties:
+        appId:
+          description: "The App Store id of the app: the digits after `id` in its\
+            \ App Store URL."
+          example: "6449012345"
+          pattern: "^[0-9]+$"
+          type: string
+      required:
+      - appId
     AmazonAdsCampaignPlatformData:
       description: |
         Amazon Ads: the ad product of the campaign and its settings. Unknown keys return a 400.
@@ -235968,12 +236042,16 @@ components:
       required:
       - key
     createAdCampaign_request_platformSpecificData:
-      description: "Amazon Ads (required there: the ad product and its campaign settings)\
-        \ and AppLovin (the campaign type, app or website, goal, bidding and tracking;\
-        \ its creative set fields do not apply here) only, 400 elsewhere."
+      description: |-
+        Amazon Ads, AppLovin and Apple Ads only, 400 elsewhere.
+
+        - Amazon Ads (required): the ad product and its campaign settings.
+        - AppLovin: the campaign type, app or website, goal, bidding and tracking; its creative set fields do not apply here.
+        - Apple Ads (required): `appId`, the App Store id of the app (`AppleAdsCampaignPlatformData`); the ad group fields do not apply here.
       oneOf:
       - $ref: "#/components/schemas/AmazonAdsCampaignPlatformData"
       - $ref: "#/components/schemas/AppLovinAdsPlatformData"
+      - $ref: "#/components/schemas/AppleAdsCampaignPlatformData"
     createAdCampaign_request:
       properties:
         stage:
@@ -236064,24 +236142,24 @@ components:
           - PAUSED
           type: string
         startDate:
-          description: "Reddit, Amazon and AppLovin only (400 elsewhere). Campaign\
-            \ start (ISO 8601); a value without an offset is read in the ad account\
-            \ time zone. Requires a campaign budget (`budgetAmount` + `budgetType`,\
-            \ 400 otherwise). AppLovin reads it in UTC and refuses a start before\
-            \ today. Defaults to now."
+          description: "Reddit, Amazon, AppLovin, Snapchat and Apple Ads only (400\
+            \ elsewhere). Campaign start (ISO 8601); a value without an offset is\
+            \ read in the ad account time zone. Requires a campaign budget (`budgetAmount`\
+            \ + `budgetType`, 400 otherwise). AppLovin reads it in UTC and refuses\
+            \ a start before today. Defaults to now."
           format: date-time
           type: string
         endDate:
-          description: "Reddit, Amazon and AppLovin only (400 elsewhere). Campaign\
-            \ end (ISO 8601); a value without an offset is read in the ad account\
-            \ time zone. Requires a campaign budget (400 otherwise), and is required\
-            \ for `budgetType: lifetime`. On AppLovin no endDate means continuous\
-            \ delivery."
+          description: "Reddit, Amazon, AppLovin, Snapchat and Apple Ads only (400\
+            \ elsewhere). Campaign end (ISO 8601); a value without an offset is read\
+            \ in the ad account time zone. Requires a campaign budget (400 otherwise),\
+            \ and is required for `budgetType: lifetime`. On AppLovin no endDate means\
+            \ continuous delivery."
           format: date-time
           type: string
         countries:
-          description: "AppLovin only (400 elsewhere), where the campaign carries\
-            \ the targeting: the countries it serves, at least one."
+          description: "AppLovin and Apple Ads only (400 elsewhere), where the campaign\
+            \ carries the targeting: the countries it serves, at least one."
           example:
           - US
           - CA
@@ -238664,7 +238742,7 @@ components:
           description: |-
             Rename the ad set. At least one of budget/status/bidStrategy/name is required.
 
-            Supported on Meta, Google (the ad group), TikTok, LinkedIn (the campaign), Pinterest, X (the line item `name`), OpenAI and Reddit. Platforms without a rename return 501.
+            Supported on Meta, Google (the ad group), TikTok, LinkedIn (the campaign), Pinterest, X (the line item `name`), OpenAI, Reddit and Apple Ads (the ad group). Platforms without a rename return 501.
 
             The new name is stored right away, so GET /v1/ads/ad-sets and GET /v1/ads/tree return it without a sync.
           maxLength: 255
@@ -238761,7 +238839,9 @@ components:
             - $ref: "#/components/schemas/TargetingSpec"
             nullable: true
           description: |
-            Targeting fields to change. Meta and Reddit (400 elsewhere).
+            Targeting fields to change. Meta, Reddit and Apple Ads (400 elsewhere).
+
+            **Apple Ads**: `ageMin`, `ageMax` and `gender` only; any other field returns 400 (the countries belong to the campaign).
 
             **Reddit** (see the description above):
 
@@ -258020,9 +258100,13 @@ components:
       - type: boolean
     createStandaloneAd_request_platformSpecificData:
       description: |
-        Platform-specific options. The platform is derived from `accountId`; options for a different platform return a 400. LinkedIn (campaign bidding and delivery controls), Meta (the bid trio), Amazon Ads (required: the ad product, products, creative and targeting), AppLovin (the campaign and creative set) and TikTok (`placements`, see `TikTokAdsPlatformData`) have options today.
+        Platform-specific options. The platform is derived from `accountId`; options for a different platform return a 400.
+
+        LinkedIn (campaign bidding and delivery controls), Meta (the bid trio), Amazon Ads (required: the ad product, products, creative and targeting), AppLovin (the campaign and creative set), Apple Ads (the app and the ad group's max CPT, Search Match and devices) and TikTok (`placements`, see `TikTokAdsPlatformData`) have options today.
 
         **Amazon Ads**: see `AmazonAdsPlatformData`. Amazon has no dry run, so `validateOnly` returns a 501.
+
+        **Apple Ads**: see `AppleAdsPlatformData`. `defaultBid` is required, and `appId` too on a new campaign.
 
         **AppLovin**
 
@@ -258041,6 +258125,7 @@ components:
       - $ref: "#/components/schemas/AmazonAdsPlatformData"
       - $ref: "#/components/schemas/AppLovinAdsPlatformData"
       - $ref: "#/components/schemas/TikTokAdsPlatformData"
+      - $ref: "#/components/schemas/AppleAdsPlatformData"
     createStandaloneAd_request_brandIdentity:
       description: |
         TikTok only; non-TikTok platforms ignore this field. Synthetic Brand Identity used when the ad attributes to a CUSTOMIZED_USER (instead of a real TT_USER @username).
@@ -258081,14 +258166,14 @@ components:
           type: string
         campaignName:
           description: |-
-            Meta, Reddit and Google. Exact campaign name; overrides the default `<name> - Campaign`. Ignored when the request joins an existing campaign or ad set.
+            Meta, Reddit, Google and Apple Ads. Exact campaign name; overrides the default `<name> - Campaign`. Ignored when the request joins an existing campaign or ad set.
 
             Google: no line breaks and at most 255 characters, checked before calling Google. Names are unique in the Google Ads account, and on Search and Display a taken name is a 400 naming this field.
           maxLength: 255
           type: string
         adSetName:
           description: |-
-            Exact ad set name. Meta, Reddit and Google (the ad group).
+            Exact ad set name. Meta, Reddit, Google and Apple Ads (the ad group).
 
             - Overrides the default `<name> - Ad Set` (Google Search and Display: `<name> - Ad Group`).
             - Ignored when the request joins an existing ad set (`adSetId`).
@@ -258725,7 +258810,7 @@ components:
           type: string
         existingCampaignId:
           description: |
-            Create the new objects under this EXISTING campaign instead of creating a new one. Supported on Meta, Google Ads, LinkedIn, TikTok, Reddit Ads and Microsoft Ads. Mutually exclusive with `adSetId`.
+            Create the new objects under this EXISTING campaign instead of creating a new one. Supported on Meta, Google Ads, LinkedIn, TikTok, Reddit Ads, Microsoft Ads and Apple Ads. Mutually exclusive with `adSetId`.
 
             - TikTok: creates the ad group and the ad under this campaign. The campaign is neither created nor activated, and its objective must fit `goal`. Not with `smartPlus`.
             - Meta: adds the new ad set under this campaign (multi-ad-set audience testing). Its budget matches the campaign's mode: for a CBO campaign (campaign-level budget) omit `budgetAmount`/`budgetType`, since the campaign owns the budget; for an ABO campaign pass them (they go on the new ad set).
@@ -258740,6 +258825,7 @@ components:
             - Reddit Ads, campaign without a campaign budget: send `budgetAmount`/`budgetType` for the new ad group (400 without them). Bid, conversion event and pixel work as on a new campaign.
             - Reddit Ads under campaign budget optimization: the ad group takes the campaign's bid, goal type, optimization event and pixel and has no budget of its own. `budgetAmount`/`budgetType`, bid fields, or another conversion event or pixel return 400, as does an `endDate` when the campaign has no end date.
             - Reddit Ads errors: a campaign of another ad account returns 404, a Reddit Max campaign 422.
+            - Apple Ads: creates a new ad group, with its keywords and negatives, under this App Store campaign; the ad group starts with the campaign. The campaign keeps its own `platformSpecificData.appId`, `budgetAmount`, `budgetType`, `countries`, `startDate`, `endDate` and `campaignNegativeKeywords` (each returns 400), and an Apple Maps campaign returns 400.
           type: string
         phoneNumber:
           description: |
@@ -259208,7 +259294,7 @@ components:
           $ref: "#/components/schemas/GoogleDemandGenInput"
         keywords:
           description: |-
-            Google Search, Microsoft Ads, and Amazon Sponsored Products (MANUAL campaigns) and Sponsored Brands. Keywords on the new ad group; entries are strings (BROAD) or { text, matchType }. Editable later via PUT /v1/ads/{adId} targeting.keywords.
+            Google Search, Microsoft Ads, Amazon Sponsored Products (MANUAL campaigns) and Sponsored Brands, and Apple Ads (EXACT or BROAD). Keywords on the new ad group; entries are strings (BROAD) or { text, matchType }. Editable later via PUT /v1/ads/{adId} targeting.keywords.
 
             On Google, start a new campaign with 5 to 15 short, common terms (2 to 3 words) in broad match. Long, very specific phrases get too few searches for a new campaign's ads to show. Add narrower ones once the campaign has impressions.
           items:
@@ -259216,20 +259302,20 @@ components:
           maxItems: 1000
           type: array
         negativeKeywords:
-          description: "Google Search, Microsoft Ads, and Amazon Sponsored Products\
-            \ and Sponsored Brands (EXACT or PHRASE only on Amazon and Microsoft;\
-            \ on Microsoft a bare string is PHRASE); other platforms return 400. Ad-group-level\
-            \ negative keywords on the new ad group. Editable later via PUT /v1/ads/{adId}\
-            \ targeting.negativeKeywords (Google and Amazon only)."
+          description: |-
+            Google Search, Microsoft Ads, Amazon Sponsored Products and Sponsored Brands, and Apple Ads; other platforms return 400. EXACT or PHRASE only on Amazon and Microsoft (on Microsoft a bare string is PHRASE), EXACT or BROAD on Apple.
+
+            Ad-group-level negative keywords on the new ad group. Editable later via PUT /v1/ads/{adId} targeting.negativeKeywords (Google and Amazon only).
           items:
             $ref: "#/components/schemas/KeywordEntry"
           maxItems: 1000
           type: array
         campaignNegativeKeywords:
           description: "Google Search, Microsoft Ads (EXACT or PHRASE, a bare string\
-            \ is PHRASE) and Amazon Sponsored Products; other platforms return 400.\
-            \ Campaign-level negative keywords (campaign_criterion.negative on Google),\
-            \ created alongside the ad group. Editable later via PUT /v1/ads/campaigns/{campaignId}/negative-keywords\
+            \ is PHRASE), Amazon Sponsored Products and Apple Ads (on a new campaign\
+            \ only, not with existingCampaignId); other platforms return 400. Campaign-level\
+            \ negative keywords (campaign_criterion.negative on Google), created alongside\
+            \ the ad group. Editable later via PUT /v1/ads/campaigns/{campaignId}/negative-keywords\
             \ (Google and Amazon only)."
           items:
             $ref: "#/components/schemas/KeywordEntry"
@@ -259336,8 +259422,8 @@ components:
           default: all
           description: "Restrict the audience by gender. 'male' targets men only,\
             \ 'female' targets women only, 'all' (default) targets everyone. Applied\
-            \ on Meta, TikTok, Pinterest and Reddit. Ignored on Google, LinkedIn and\
-            \ X."
+            \ on Meta, TikTok, Pinterest, Reddit and Apple Ads. Ignored on Google,\
+            \ LinkedIn and X."
           enum:
           - all
           - male

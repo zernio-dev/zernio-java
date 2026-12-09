@@ -157,7 +157,7 @@ All URIs are relative to *https://zernio.com/api*
 
 Add Search ad-group keywords
 
-Adds keywords, or negative keywords, to a Google Search ad group without replacing the ones already there.  Adds one or more keyword criteria to an existing Google Search ad group, without touching the keywords already there (unlike the whole-set diff on &#x60;PUT /v1/ads/{adId}&#x60;, &#x60;keywords&#x60;/&#x60;negativeKeywords&#x60; in &#x60;platformSpecificData&#x60;, which replaces the set). Set &#x60;negative: true&#x60; to add ad-group-level negatives instead of positive keywords.  ### Amazon  On an Amazon Ads connection the keywords go to a Sponsored Products or Sponsored Brands ad group (a Sponsored Display ad group returns 422). Positives bid the ad group default. Negatives match exact or phrase: a negative sent without &#x60;matchType&#x60; is exact, and a broad negative returns 422. 
+Adds keywords, or negative keywords, to a Google Search, Amazon Ads or Apple Ads ad group without replacing the ones already there.  Adds one or more keyword criteria to an existing Google Search ad group, without touching the keywords already there (unlike the whole-set diff on &#x60;PUT /v1/ads/{adId}&#x60;, &#x60;keywords&#x60;/&#x60;negativeKeywords&#x60; in &#x60;platformSpecificData&#x60;, which replaces the set). Set &#x60;negative: true&#x60; to add ad-group-level negatives instead of positive keywords.  ### Amazon  On an Amazon Ads connection the keywords go to a Sponsored Products or Sponsored Brands ad group (a Sponsored Display ad group returns 422). Positives bid the ad group default. Negatives match exact or phrase: a negative sent without &#x60;matchType&#x60; is exact, and a broad negative returns 422.  ### Apple Ads  On an Apple Ads connection the keywords go to the ad group in &#x60;adSetId&#x60; and bid its max CPT. Keywords and negatives match &#x60;exact&#x60; or &#x60;broad&#x60;: Apple has no phrase match. 
 
 ### Example
 
@@ -237,7 +237,7 @@ public class Example {
 
 Add Search ad-group keywords
 
-Adds keywords, or negative keywords, to a Google Search ad group without replacing the ones already there.  Adds one or more keyword criteria to an existing Google Search ad group, without touching the keywords already there (unlike the whole-set diff on &#x60;PUT /v1/ads/{adId}&#x60;, &#x60;keywords&#x60;/&#x60;negativeKeywords&#x60; in &#x60;platformSpecificData&#x60;, which replaces the set). Set &#x60;negative: true&#x60; to add ad-group-level negatives instead of positive keywords.  ### Amazon  On an Amazon Ads connection the keywords go to a Sponsored Products or Sponsored Brands ad group (a Sponsored Display ad group returns 422). Positives bid the ad group default. Negatives match exact or phrase: a negative sent without &#x60;matchType&#x60; is exact, and a broad negative returns 422. 
+Adds keywords, or negative keywords, to a Google Search, Amazon Ads or Apple Ads ad group without replacing the ones already there.  Adds one or more keyword criteria to an existing Google Search ad group, without touching the keywords already there (unlike the whole-set diff on &#x60;PUT /v1/ads/{adId}&#x60;, &#x60;keywords&#x60;/&#x60;negativeKeywords&#x60; in &#x60;platformSpecificData&#x60;, which replaces the set). Set &#x60;negative: true&#x60; to add ad-group-level negatives instead of positive keywords.  ### Amazon  On an Amazon Ads connection the keywords go to a Sponsored Products or Sponsored Brands ad group (a Sponsored Display ad group returns 422). Positives bid the ad group default. Negatives match exact or phrase: a negative sent without &#x60;matchType&#x60; is exact, and a broad negative returns 422.  ### Apple Ads  On an Apple Ads connection the keywords go to the ad group in &#x60;adSetId&#x60; and bid its max CPT. Keywords and negatives match &#x60;exact&#x60; or &#x60;broad&#x60;: Apple has no phrase match. 
 
 ### Example
 
@@ -6557,7 +6557,7 @@ ApiResponse<[**ListAdGroupAssets200Response**](ListAdGroupAssets200Response.md)>
 
 List Search keywords
 
-Lists the keywords and negative keywords in your Google Search ad groups.  Returns the Google Search keyword criteria (positive and negative) synced from connected Google Ads accounts, one row per ad-group keyword.  Campaign-level negative keywords are not included; only ad-group-level criteria are.  ### Freshness  Keywords are refreshed about once a day per Google Ads customer (the keyword sweep rides the ads discovery pass on a slower slot). So keywords added on Google can take up to a day to appear.  - A customer synced for the first time is populated on the next discovery pass rather than waiting for its daily slot. - Connecting an account or triggering a manual sync refreshes it immediately.  ### Amazon  Amazon Sponsored Products and Sponsored Brands keywords and ad group negatives are listed too (&#x60;platform: amazon&#x60;), refreshed about every six hours with their trailing 30-day metrics from the targeting reports. &#x60;resourceName&#x60; is &#x60;{adGroupId}~{keywordId}&#x60; there. Campaign-level negatives are under &#x60;GET /v1/ads/campaigns/{campaignId}/negative-keywords&#x60;. 
+Lists the keywords and negative keywords in your Google Search, Amazon Ads and Apple Ads ad groups.  Returns the Google Search keyword criteria (positive and negative) synced from connected Google Ads accounts, one row per ad-group keyword.  On Google, campaign-level negative keywords are not included; only ad-group-level criteria are.  ### Freshness  Keywords are refreshed about once a day per Google Ads customer (the keyword sweep rides the ads discovery pass on a slower slot). So keywords added on Google can take up to a day to appear.  - A customer synced for the first time is populated on the next discovery pass rather than waiting for its daily slot. - Connecting an account or triggering a manual sync refreshes it immediately.  ### Amazon  Amazon Sponsored Products and Sponsored Brands keywords and ad group negatives are listed too (&#x60;platform: amazon&#x60;), refreshed about every six hours with their trailing 30-day metrics from the targeting reports. &#x60;resourceName&#x60; is &#x60;{adGroupId}~{keywordId}&#x60; there. Campaign-level negatives are under &#x60;GET /v1/ads/campaigns/{campaignId}/negative-keywords&#x60;.  ### Apple Ads  Apple Ads keywords, ad group negatives and campaign negatives are listed too (&#x60;platform: apple&#x60;; a campaign negative has an empty &#x60;adSetId&#x60;), with their trailing 30-day metrics from Apple&#39;s keyword report: &#x60;clicks&#x60; are taps and &#x60;conversions&#x60; installs. &#x60;cpcBid&#x60; is the keyword&#39;s own max CPT, or null when it bids its ad group&#39;s. 
 
 ### Example
 
@@ -6583,7 +6583,7 @@ public class Example {
         Integer page = 1; // Integer | Page number (1-based)
         Integer limit = 50; // Integer | 
         String accountId = "accountId_example"; // String | Account ID
-        String adAccountId = "adAccountId_example"; // String | Platform ad account ID (Google customer ID). Mirrors the same filter on /v1/ads.
+        String adAccountId = "adAccountId_example"; // String | Platform ad account ID (Google customer ID, Amazon profile ID or Apple Ads ad account ID). Mirrors the same filter on /v1/ads.
         String profileId = "profileId_example"; // String | Profile ID
         String campaignId = "campaignId_example"; // String | Platform campaign ID
         String adSetId = "adSetId_example"; // String | Platform ad group ID (Google ad group)
@@ -6613,7 +6613,7 @@ public class Example {
 | **page** | **Integer**| Page number (1-based) | [optional] [default to 1] |
 | **limit** | **Integer**|  | [optional] [default to 50] |
 | **accountId** | **String**| Account ID | [optional] |
-| **adAccountId** | **String**| Platform ad account ID (Google customer ID). Mirrors the same filter on /v1/ads. | [optional] |
+| **adAccountId** | **String**| Platform ad account ID (Google customer ID, Amazon profile ID or Apple Ads ad account ID). Mirrors the same filter on /v1/ads. | [optional] |
 | **profileId** | **String**| Profile ID | [optional] |
 | **campaignId** | **String**| Platform campaign ID | [optional] |
 | **adSetId** | **String**| Platform ad group ID (Google ad group) | [optional] |
@@ -6651,7 +6651,7 @@ public class Example {
 
 List Search keywords
 
-Lists the keywords and negative keywords in your Google Search ad groups.  Returns the Google Search keyword criteria (positive and negative) synced from connected Google Ads accounts, one row per ad-group keyword.  Campaign-level negative keywords are not included; only ad-group-level criteria are.  ### Freshness  Keywords are refreshed about once a day per Google Ads customer (the keyword sweep rides the ads discovery pass on a slower slot). So keywords added on Google can take up to a day to appear.  - A customer synced for the first time is populated on the next discovery pass rather than waiting for its daily slot. - Connecting an account or triggering a manual sync refreshes it immediately.  ### Amazon  Amazon Sponsored Products and Sponsored Brands keywords and ad group negatives are listed too (&#x60;platform: amazon&#x60;), refreshed about every six hours with their trailing 30-day metrics from the targeting reports. &#x60;resourceName&#x60; is &#x60;{adGroupId}~{keywordId}&#x60; there. Campaign-level negatives are under &#x60;GET /v1/ads/campaigns/{campaignId}/negative-keywords&#x60;. 
+Lists the keywords and negative keywords in your Google Search, Amazon Ads and Apple Ads ad groups.  Returns the Google Search keyword criteria (positive and negative) synced from connected Google Ads accounts, one row per ad-group keyword.  On Google, campaign-level negative keywords are not included; only ad-group-level criteria are.  ### Freshness  Keywords are refreshed about once a day per Google Ads customer (the keyword sweep rides the ads discovery pass on a slower slot). So keywords added on Google can take up to a day to appear.  - A customer synced for the first time is populated on the next discovery pass rather than waiting for its daily slot. - Connecting an account or triggering a manual sync refreshes it immediately.  ### Amazon  Amazon Sponsored Products and Sponsored Brands keywords and ad group negatives are listed too (&#x60;platform: amazon&#x60;), refreshed about every six hours with their trailing 30-day metrics from the targeting reports. &#x60;resourceName&#x60; is &#x60;{adGroupId}~{keywordId}&#x60; there. Campaign-level negatives are under &#x60;GET /v1/ads/campaigns/{campaignId}/negative-keywords&#x60;.  ### Apple Ads  Apple Ads keywords, ad group negatives and campaign negatives are listed too (&#x60;platform: apple&#x60;; a campaign negative has an empty &#x60;adSetId&#x60;), with their trailing 30-day metrics from Apple&#39;s keyword report: &#x60;clicks&#x60; are taps and &#x60;conversions&#x60; installs. &#x60;cpcBid&#x60; is the keyword&#39;s own max CPT, or null when it bids its ad group&#39;s. 
 
 ### Example
 
@@ -6678,7 +6678,7 @@ public class Example {
         Integer page = 1; // Integer | Page number (1-based)
         Integer limit = 50; // Integer | 
         String accountId = "accountId_example"; // String | Account ID
-        String adAccountId = "adAccountId_example"; // String | Platform ad account ID (Google customer ID). Mirrors the same filter on /v1/ads.
+        String adAccountId = "adAccountId_example"; // String | Platform ad account ID (Google customer ID, Amazon profile ID or Apple Ads ad account ID). Mirrors the same filter on /v1/ads.
         String profileId = "profileId_example"; // String | Profile ID
         String campaignId = "campaignId_example"; // String | Platform campaign ID
         String adSetId = "adSetId_example"; // String | Platform ad group ID (Google ad group)
@@ -6710,7 +6710,7 @@ public class Example {
 | **page** | **Integer**| Page number (1-based) | [optional] [default to 1] |
 | **limit** | **Integer**|  | [optional] [default to 50] |
 | **accountId** | **String**| Account ID | [optional] |
-| **adAccountId** | **String**| Platform ad account ID (Google customer ID). Mirrors the same filter on /v1/ads. | [optional] |
+| **adAccountId** | **String**| Platform ad account ID (Google customer ID, Amazon profile ID or Apple Ads ad account ID). Mirrors the same filter on /v1/ads. | [optional] |
 | **profileId** | **String**| Profile ID | [optional] |
 | **campaignId** | **String**| Platform campaign ID | [optional] |
 | **adSetId** | **String**| Platform ad group ID (Google ad group) | [optional] |
@@ -9021,7 +9021,7 @@ ApiResponse<[**RemoveCampaignAssets200Response**](RemoveCampaignAssets200Respons
 
 Remove a Search keyword
 
-Removes a single keyword or negative keyword from a Google Search ad group.  Removes one keyword criterion (positive or negative) from its ad group (M.140).  ### Amazon  On Amazon the keyword is archived, which is Amazon&#39;s delete: it stays in reports and can never be enabled again. 
+Removes a single keyword or negative keyword from a Google Search, Amazon Ads or Apple Ads ad group.  Removes one keyword criterion (positive or negative) from its ad group (M.140).  ### Amazon  On Amazon the keyword is archived, which is Amazon&#39;s delete: it stays in reports and can never be enabled again.  ### Apple Ads  On Apple Ads the keyword, or an ad group or campaign negative, is deleted. 
 
 ### Example
 
@@ -9102,7 +9102,7 @@ public class Example {
 
 Remove a Search keyword
 
-Removes a single keyword or negative keyword from a Google Search ad group.  Removes one keyword criterion (positive or negative) from its ad group (M.140).  ### Amazon  On Amazon the keyword is archived, which is Amazon&#39;s delete: it stays in reports and can never be enabled again. 
+Removes a single keyword or negative keyword from a Google Search, Amazon Ads or Apple Ads ad group.  Removes one keyword criterion (positive or negative) from its ad group (M.140).  ### Amazon  On Amazon the keyword is archived, which is Amazon&#39;s delete: it stays in reports and can never be enabled again.  ### Apple Ads  On Apple Ads the keyword, or an ad group or campaign negative, is deleted. 
 
 ### Example
 
@@ -10723,7 +10723,7 @@ ApiResponse<[**UpdateCampaignAssets200Response**](UpdateCampaignAssets200Respons
 
 Update a Search keyword
 
-Pauses, re-enables or sets the bid of a single Google Search keyword. Send &#x60;status&#x60;, &#x60;cpcBid&#x60; or both.  Changes &#x60;ad_group_criterion.status&#x60; (M.140) and &#x60;ad_group_criterion.cpc_bid_micros&#x60; for one keyword criterion.  &#x60;cpcBid&#x60; is in the ad account currency and takes effect only under Manual CPC bidding. A keyword with no bid of its own reads back &#x60;cpcBid: null&#x60; and uses its ad group bid.  Negative keywords have no status or bid on Google and cannot be paused, enabled or given a bid.  ### Amazon  Amazon keywords take &#x60;status&#x60; and &#x60;cpcBid&#x60;. Amazon negative keywords take &#x60;status&#x60; only (a &#x60;cpcBid&#x60; on one returns 422), and a Sponsored Brands negative cannot be paused (422). 
+Pauses, re-enables or sets the bid of a single Google Search, Amazon Ads or Apple Ads keyword. Send &#x60;status&#x60;, &#x60;cpcBid&#x60; or both.  Changes &#x60;ad_group_criterion.status&#x60; (M.140) and &#x60;ad_group_criterion.cpc_bid_micros&#x60; for one keyword criterion.  &#x60;cpcBid&#x60; is in the ad account currency and takes effect only under Manual CPC bidding. A keyword with no bid of its own reads back &#x60;cpcBid: null&#x60; and uses its ad group bid.  Negative keywords have no status or bid on Google and cannot be paused, enabled or given a bid.  ### Amazon  Amazon keywords take &#x60;status&#x60; and &#x60;cpcBid&#x60;. Amazon negative keywords take &#x60;status&#x60; only (a &#x60;cpcBid&#x60; on one returns 422), and a Sponsored Brands negative cannot be paused (422).  ### Apple Ads  Apple keywords take &#x60;status&#x60; and &#x60;cpcBid&#x60;, their own max CPT in the ad account currency. Apple negative keywords take &#x60;status&#x60; only (a &#x60;cpcBid&#x60; on one returns 422). 
 
 ### Example
 
@@ -10805,7 +10805,7 @@ public class Example {
 
 Update a Search keyword
 
-Pauses, re-enables or sets the bid of a single Google Search keyword. Send &#x60;status&#x60;, &#x60;cpcBid&#x60; or both.  Changes &#x60;ad_group_criterion.status&#x60; (M.140) and &#x60;ad_group_criterion.cpc_bid_micros&#x60; for one keyword criterion.  &#x60;cpcBid&#x60; is in the ad account currency and takes effect only under Manual CPC bidding. A keyword with no bid of its own reads back &#x60;cpcBid: null&#x60; and uses its ad group bid.  Negative keywords have no status or bid on Google and cannot be paused, enabled or given a bid.  ### Amazon  Amazon keywords take &#x60;status&#x60; and &#x60;cpcBid&#x60;. Amazon negative keywords take &#x60;status&#x60; only (a &#x60;cpcBid&#x60; on one returns 422), and a Sponsored Brands negative cannot be paused (422). 
+Pauses, re-enables or sets the bid of a single Google Search, Amazon Ads or Apple Ads keyword. Send &#x60;status&#x60;, &#x60;cpcBid&#x60; or both.  Changes &#x60;ad_group_criterion.status&#x60; (M.140) and &#x60;ad_group_criterion.cpc_bid_micros&#x60; for one keyword criterion.  &#x60;cpcBid&#x60; is in the ad account currency and takes effect only under Manual CPC bidding. A keyword with no bid of its own reads back &#x60;cpcBid: null&#x60; and uses its ad group bid.  Negative keywords have no status or bid on Google and cannot be paused, enabled or given a bid.  ### Amazon  Amazon keywords take &#x60;status&#x60; and &#x60;cpcBid&#x60;. Amazon negative keywords take &#x60;status&#x60; only (a &#x60;cpcBid&#x60; on one returns 422), and a Sponsored Brands negative cannot be paused (422).  ### Apple Ads  Apple keywords take &#x60;status&#x60; and &#x60;cpcBid&#x60;, their own max CPT in the ad account currency. Apple negative keywords take &#x60;status&#x60; only (a &#x60;cpcBid&#x60; on one returns 422). 
 
 ### Example
 

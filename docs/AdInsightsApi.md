@@ -14,8 +14,8 @@ All URIs are relative to *https://zernio.com/api*
 | [**getAdAnalyticsWithHttpInfo**](AdInsightsApi.md#getAdAnalyticsWithHttpInfo) | **GET** /v1/ads/{adId}/analytics | Get ad analytics |
 | [**getAdInsightsReport**](AdInsightsApi.md#getAdInsightsReport) | **GET** /v1/ads/insights/reports/{reportRunId} | Poll an async insights report run |
 | [**getAdInsightsReportWithHttpInfo**](AdInsightsApi.md#getAdInsightsReportWithHttpInfo) | **GET** /v1/ads/insights/reports/{reportRunId} | Poll an async insights report run |
-| [**getAdsSearchTerms**](AdInsightsApi.md#getAdsSearchTerms) | **GET** /v1/ads/search-terms | Google Ads search terms report |
-| [**getAdsSearchTermsWithHttpInfo**](AdInsightsApi.md#getAdsSearchTermsWithHttpInfo) | **GET** /v1/ads/search-terms | Google Ads search terms report |
+| [**getAdsSearchTerms**](AdInsightsApi.md#getAdsSearchTerms) | **GET** /v1/ads/search-terms | Search terms report |
+| [**getAdsSearchTermsWithHttpInfo**](AdInsightsApi.md#getAdsSearchTermsWithHttpInfo) | **GET** /v1/ads/search-terms | Search terms report |
 | [**getCampaignAnalytics**](AdInsightsApi.md#getCampaignAnalytics) | **GET** /v1/ads/campaigns/{campaignId}/analytics | Get campaign analytics |
 | [**getCampaignAnalyticsWithHttpInfo**](AdInsightsApi.md#getCampaignAnalyticsWithHttpInfo) | **GET** /v1/ads/campaigns/{campaignId}/analytics | Get campaign analytics |
 | [**getTikTokSmartPlusMaterialReport**](AdInsightsApi.md#getTikTokSmartPlusMaterialReport) | **GET** /v1/ads/tiktok-smart-plus-materials | Per-creative performance inside TikTok Smart+ ads |
@@ -847,9 +847,9 @@ ApiResponse<[**GetAdInsightsReport200Response**](GetAdInsightsReport200Response.
 
 > GetAdsSearchTerms200Response getAdsSearchTerms(accountId, adAccountId, customerId, fromDate, toDate, campaignId, adSetId, adGroupId, pageToken)
 
-Google Ads search terms report
+Search terms report
 
-Shows the actual Google searches that triggered your ads, with spend and results, so you can spot wasted spend and add negative keywords.  Each row is a search query with its matched-keyword status and spend metrics: the raw material for wasted-spend analysis and negative-keyword lists.  - Reads Google&#39;s &#x60;search_term_view&#x60;, cached for the quota window. - Defaults to the last 30 days. - Rows are ordered by cost, descending. - Draws on the shared Google Ads operations budget.  The response carries &#x60;cachedAt&#x60; and &#x60;stale&#x60;, set when a quota-exhausted call falls back to the last-good copy instead of a live read. 
+Shows the actual searches that triggered your Google Ads or Apple Ads ads, with spend and results, so you can spot wasted spend and add negative keywords.  Each row is a search query with its matched-keyword status and spend metrics: the raw material for wasted-spend analysis and negative-keyword lists.  Both networks default to the last 30 days.  ### Google Ads  - Reads Google&#39;s &#x60;search_term_view&#x60;, cached for the quota window. - Rows are ordered by cost, descending. - Draws on the shared Google Ads operations budget.  The response carries &#x60;cachedAt&#x60; and &#x60;stale&#x60;, set when a quota-exhausted call falls back to the last-good copy instead of a live read.  ### Apple Ads  On an Apple Ads connection the rows are App Store searches from Apple&#39;s search term report, read live per campaign and returned in one page: &#x60;cachedAt&#x60; is null, &#x60;stale&#x60; false and &#x60;paging.nextPageToken&#x60; null. &#x60;adAccountId&#x60; is required.  - &#x60;status&#x60; is &#x60;ADDED&#x60; when the keyword that matched the search is the term itself, otherwise &#x60;NONE&#x60;. - &#x60;matchSource&#x60; is &#x60;TARGETED&#x60; (a keyword) or &#x60;AUTO&#x60; (Search Match). - &#x60;clicks&#x60; are taps and &#x60;conversions&#x60; installs. - Apple groups searches too rare to show into a row with no &#x60;searchTerm&#x60;. 
 
 ### Example
 
@@ -872,13 +872,13 @@ public class Example {
         bearerAuth.setBearerToken("BEARER TOKEN");
 
         AdInsightsApi apiInstance = new AdInsightsApi(defaultClient);
-        String accountId = "accountId_example"; // String | Google ads SocialAccount id.
-        String adAccountId = "adAccountId_example"; // String | Platform ad account ID (Google customer ID, digits only). Defaults to the account's connected customer.
+        String accountId = "accountId_example"; // String | Google Ads or Apple Ads SocialAccount id.
+        String adAccountId = "adAccountId_example"; // String | Platform ad account ID: the Google customer ID (digits only), which defaults to the account's connected customer, or the Apple Ads ad account ID, required on Apple Ads.
         String customerId = "customerId_example"; // String | Alias of adAccountId, kept for existing callers
         LocalDate fromDate = LocalDate.now(); // LocalDate | Defaults to 30 days ago.
         LocalDate toDate = LocalDate.now(); // LocalDate | Defaults to today.
-        String campaignId = "campaignId_example"; // String | Numeric Google campaign id filter.
-        String adSetId = "adSetId_example"; // String | Platform ad set ID (Google ad group). Same value as adSetId on listAdKeywords and /ad-sets/{adSetId}/assets.
+        String campaignId = "campaignId_example"; // String | Numeric campaign id filter.
+        String adSetId = "adSetId_example"; // String | Platform ad set ID (the ad group). Same value as adSetId on listAdKeywords and /ad-sets/{adSetId}/assets.
         String adGroupId = "adGroupId_example"; // String | Alias of adSetId, kept for existing callers.
         String pageToken = "pageToken_example"; // String | Cursor from paging.nextPageToken of the previous page.
         try {
@@ -900,13 +900,13 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **accountId** | **String**| Google ads SocialAccount id. | |
-| **adAccountId** | **String**| Platform ad account ID (Google customer ID, digits only). Defaults to the account&#39;s connected customer. | [optional] |
+| **accountId** | **String**| Google Ads or Apple Ads SocialAccount id. | |
+| **adAccountId** | **String**| Platform ad account ID: the Google customer ID (digits only), which defaults to the account&#39;s connected customer, or the Apple Ads ad account ID, required on Apple Ads. | [optional] |
 | **customerId** | **String**| Alias of adAccountId, kept for existing callers | [optional] |
 | **fromDate** | **LocalDate**| Defaults to 30 days ago. | [optional] |
 | **toDate** | **LocalDate**| Defaults to today. | [optional] |
-| **campaignId** | **String**| Numeric Google campaign id filter. | [optional] |
-| **adSetId** | **String**| Platform ad set ID (Google ad group). Same value as adSetId on listAdKeywords and /ad-sets/{adSetId}/assets. | [optional] |
+| **campaignId** | **String**| Numeric campaign id filter. | [optional] |
+| **adSetId** | **String**| Platform ad set ID (the ad group). Same value as adSetId on listAdKeywords and /ad-sets/{adSetId}/assets. | [optional] |
 | **adGroupId** | **String**| Alias of adSetId, kept for existing callers. | [optional] |
 | **pageToken** | **String**| Cursor from paging.nextPageToken of the previous page. | [optional] |
 
@@ -940,9 +940,9 @@ public class Example {
 
 > ApiResponse<GetAdsSearchTerms200Response> getAdsSearchTerms getAdsSearchTermsWithHttpInfo(accountId, adAccountId, customerId, fromDate, toDate, campaignId, adSetId, adGroupId, pageToken)
 
-Google Ads search terms report
+Search terms report
 
-Shows the actual Google searches that triggered your ads, with spend and results, so you can spot wasted spend and add negative keywords.  Each row is a search query with its matched-keyword status and spend metrics: the raw material for wasted-spend analysis and negative-keyword lists.  - Reads Google&#39;s &#x60;search_term_view&#x60;, cached for the quota window. - Defaults to the last 30 days. - Rows are ordered by cost, descending. - Draws on the shared Google Ads operations budget.  The response carries &#x60;cachedAt&#x60; and &#x60;stale&#x60;, set when a quota-exhausted call falls back to the last-good copy instead of a live read. 
+Shows the actual searches that triggered your Google Ads or Apple Ads ads, with spend and results, so you can spot wasted spend and add negative keywords.  Each row is a search query with its matched-keyword status and spend metrics: the raw material for wasted-spend analysis and negative-keyword lists.  Both networks default to the last 30 days.  ### Google Ads  - Reads Google&#39;s &#x60;search_term_view&#x60;, cached for the quota window. - Rows are ordered by cost, descending. - Draws on the shared Google Ads operations budget.  The response carries &#x60;cachedAt&#x60; and &#x60;stale&#x60;, set when a quota-exhausted call falls back to the last-good copy instead of a live read.  ### Apple Ads  On an Apple Ads connection the rows are App Store searches from Apple&#39;s search term report, read live per campaign and returned in one page: &#x60;cachedAt&#x60; is null, &#x60;stale&#x60; false and &#x60;paging.nextPageToken&#x60; null. &#x60;adAccountId&#x60; is required.  - &#x60;status&#x60; is &#x60;ADDED&#x60; when the keyword that matched the search is the term itself, otherwise &#x60;NONE&#x60;. - &#x60;matchSource&#x60; is &#x60;TARGETED&#x60; (a keyword) or &#x60;AUTO&#x60; (Search Match). - &#x60;clicks&#x60; are taps and &#x60;conversions&#x60; installs. - Apple groups searches too rare to show into a row with no &#x60;searchTerm&#x60;. 
 
 ### Example
 
@@ -966,13 +966,13 @@ public class Example {
         bearerAuth.setBearerToken("BEARER TOKEN");
 
         AdInsightsApi apiInstance = new AdInsightsApi(defaultClient);
-        String accountId = "accountId_example"; // String | Google ads SocialAccount id.
-        String adAccountId = "adAccountId_example"; // String | Platform ad account ID (Google customer ID, digits only). Defaults to the account's connected customer.
+        String accountId = "accountId_example"; // String | Google Ads or Apple Ads SocialAccount id.
+        String adAccountId = "adAccountId_example"; // String | Platform ad account ID: the Google customer ID (digits only), which defaults to the account's connected customer, or the Apple Ads ad account ID, required on Apple Ads.
         String customerId = "customerId_example"; // String | Alias of adAccountId, kept for existing callers
         LocalDate fromDate = LocalDate.now(); // LocalDate | Defaults to 30 days ago.
         LocalDate toDate = LocalDate.now(); // LocalDate | Defaults to today.
-        String campaignId = "campaignId_example"; // String | Numeric Google campaign id filter.
-        String adSetId = "adSetId_example"; // String | Platform ad set ID (Google ad group). Same value as adSetId on listAdKeywords and /ad-sets/{adSetId}/assets.
+        String campaignId = "campaignId_example"; // String | Numeric campaign id filter.
+        String adSetId = "adSetId_example"; // String | Platform ad set ID (the ad group). Same value as adSetId on listAdKeywords and /ad-sets/{adSetId}/assets.
         String adGroupId = "adGroupId_example"; // String | Alias of adSetId, kept for existing callers.
         String pageToken = "pageToken_example"; // String | Cursor from paging.nextPageToken of the previous page.
         try {
@@ -996,13 +996,13 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **accountId** | **String**| Google ads SocialAccount id. | |
-| **adAccountId** | **String**| Platform ad account ID (Google customer ID, digits only). Defaults to the account&#39;s connected customer. | [optional] |
+| **accountId** | **String**| Google Ads or Apple Ads SocialAccount id. | |
+| **adAccountId** | **String**| Platform ad account ID: the Google customer ID (digits only), which defaults to the account&#39;s connected customer, or the Apple Ads ad account ID, required on Apple Ads. | [optional] |
 | **customerId** | **String**| Alias of adAccountId, kept for existing callers | [optional] |
 | **fromDate** | **LocalDate**| Defaults to 30 days ago. | [optional] |
 | **toDate** | **LocalDate**| Defaults to today. | [optional] |
-| **campaignId** | **String**| Numeric Google campaign id filter. | [optional] |
-| **adSetId** | **String**| Platform ad set ID (Google ad group). Same value as adSetId on listAdKeywords and /ad-sets/{adSetId}/assets. | [optional] |
+| **campaignId** | **String**| Numeric campaign id filter. | [optional] |
+| **adSetId** | **String**| Platform ad set ID (the ad group). Same value as adSetId on listAdKeywords and /ad-sets/{adSetId}/assets. | [optional] |
 | **adGroupId** | **String**| Alias of adSetId, kept for existing callers. | [optional] |
 | **pageToken** | **String**| Cursor from paging.nextPageToken of the previous page. | [optional] |
 
