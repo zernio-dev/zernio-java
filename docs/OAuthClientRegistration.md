@@ -18,8 +18,8 @@
 |**tokenEndpointAuthMethod** | [**TokenEndpointAuthMethodEnum**](#TokenEndpointAuthMethodEnum) |  |  |
 |**scope** | **String** | Space-separated scopes the client may request. |  |
 |**logoUri** | **URI** | Present when the logo was kept (see the request field). |  [optional] |
-|**registrationAccessToken** | **String** | Shown once. Authenticates DELETE on registration_client_uri (RFC 7592). |  [optional] |
-|**registrationClientUri** | **URI** | https://zernio.com/api/oauth/register/{client_id}. |  [optional] |
+|**registrationAccessToken** | **String** | Shown once. Authenticates DELETE on registration_client_uri (RFC 7592). Absent on a shared client. |  [optional] |
+|**registrationClientUri** | **URI** | https://zernio.com/api/oauth/register/{client_id}. Absent on a shared client. |  [optional] |
 
 
 
