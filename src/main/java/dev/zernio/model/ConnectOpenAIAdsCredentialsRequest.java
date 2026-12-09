@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   ConnectOpenAIAdsCredentialsRequest.JSON_PROPERTY_REDIRECT_URL,
   ConnectOpenAIAdsCredentialsRequest.JSON_PROPERTY_REDIRECT_URI
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T20:30:33.896979061Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T20:47:45.183487677Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ConnectOpenAIAdsCredentialsRequest {
   public static final String JSON_PROPERTY_API_KEY = "apiKey";
   @javax.annotation.Nonnull
