@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   WhatsAppCommerceSettings.JSON_PROPERTY_IS_CART_ENABLED,
   WhatsAppCommerceSettings.JSON_PROPERTY_IS_CATALOG_VISIBLE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T23:23:08.093554729Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T23:32:42.242853984Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WhatsAppCommerceSettings {
   public static final String JSON_PROPERTY_IS_CART_ENABLED = "isCartEnabled";
   @javax.annotation.Nullable

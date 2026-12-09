@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   DeleteCommerceRedirect200Response.JSON_PROPERTY_DELETED,
   DeleteCommerceRedirect200Response.JSON_PROPERTY_REDIRECT_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T23:23:08.093554729Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T23:32:42.242853984Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class DeleteCommerceRedirect200Response {
   public static final String JSON_PROPERTY_DELETED = "deleted";
   @javax.annotation.Nullable

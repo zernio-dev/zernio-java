@@ -49,7 +49,7 @@ import dev.zernio.ApiClient;
   GetAdSetTargeting200Response.JSON_PROPERTY_UNMAPPED_TARGETING,
   GetAdSetTargeting200Response.JSON_PROPERTY_CREATIVES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T23:23:08.093554729Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T23:32:42.242853984Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAdSetTargeting200Response {
   public static final String JSON_PROPERTY_AD_SET_ID = "adSetId";
   @javax.annotation.Nullable

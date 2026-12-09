@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   CreateCampaignPayoutBatch201Response.JSON_PROPERTY_BATCH,
   CreateCampaignPayoutBatch201Response.JSON_PROPERTY_PAYMENT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T23:23:08.093554729Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T23:32:42.242853984Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateCampaignPayoutBatch201Response {
   public static final String JSON_PROPERTY_BATCH = "batch";
   @javax.annotation.Nonnull

@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   CreateSmsSenderId200Response.JSON_PROPERTY_SENDER_ID,
   CreateSmsSenderId200Response.JSON_PROPERTY_IS_ACTIVE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T23:23:08.093554729Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T23:32:42.242853984Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateSmsSenderId200Response {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable
