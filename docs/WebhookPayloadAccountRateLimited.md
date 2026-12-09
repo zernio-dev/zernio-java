@@ -2,7 +2,7 @@
 
 # WebhookPayloadAccountRateLimited
 
-Webhook payload for account.rate_limited: a mailbox entered a sending cooldown.
+Webhook payload for account.rate_limited: a mailbox entered a sending cooldown, or (reason daily_cap on a TikTok account) the posts TikTok's daily cap queues run more than 2 days out and the last should publish by resetsAt.
 
 ## Properties
 
