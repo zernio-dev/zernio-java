@@ -1402,7 +1402,7 @@ public class Example {
         AnalyticsApi apiInstance = new AnalyticsApi(defaultClient);
         String accountId = "accountId_example"; // String | Zernio account ID of the Campaign Manager 360 connection.
         String floodlightConfigurationId = "floodlightConfigurationId_example"; // String | Floodlight configuration ID: the part before the colon of a destination `id` from GET /v1/ads/conversions/destinations.
-        LocalDate fromDate = LocalDate.now(); // LocalDate | First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate.
+        LocalDate fromDate = LocalDate.now(); // LocalDate | First day, inclusive (YYYY-MM-DD). Defaults to 27 days before toDate.
         LocalDate toDate = LocalDate.now(); // LocalDate | Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate.
         try {
             GetCampaignManagerFloodlightReport200Response result = apiInstance.getCampaignManagerFloodlightReport(accountId, floodlightConfigurationId, fromDate, toDate);
@@ -1425,7 +1425,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **accountId** | **String**| Zernio account ID of the Campaign Manager 360 connection. | |
 | **floodlightConfigurationId** | **String**| Floodlight configuration ID: the part before the colon of a destination &#x60;id&#x60; from GET /v1/ads/conversions/destinations. | |
-| **fromDate** | **LocalDate**| First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate. | [optional] |
+| **fromDate** | **LocalDate**| First day, inclusive (YYYY-MM-DD). Defaults to 27 days before toDate. | [optional] |
 | **toDate** | **LocalDate**| Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate. | [optional] |
 
 ### Return type
@@ -1488,7 +1488,7 @@ public class Example {
         AnalyticsApi apiInstance = new AnalyticsApi(defaultClient);
         String accountId = "accountId_example"; // String | Zernio account ID of the Campaign Manager 360 connection.
         String floodlightConfigurationId = "floodlightConfigurationId_example"; // String | Floodlight configuration ID: the part before the colon of a destination `id` from GET /v1/ads/conversions/destinations.
-        LocalDate fromDate = LocalDate.now(); // LocalDate | First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate.
+        LocalDate fromDate = LocalDate.now(); // LocalDate | First day, inclusive (YYYY-MM-DD). Defaults to 27 days before toDate.
         LocalDate toDate = LocalDate.now(); // LocalDate | Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate.
         try {
             ApiResponse<GetCampaignManagerFloodlightReport200Response> response = apiInstance.getCampaignManagerFloodlightReportWithHttpInfo(accountId, floodlightConfigurationId, fromDate, toDate);
@@ -1513,7 +1513,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **accountId** | **String**| Zernio account ID of the Campaign Manager 360 connection. | |
 | **floodlightConfigurationId** | **String**| Floodlight configuration ID: the part before the colon of a destination &#x60;id&#x60; from GET /v1/ads/conversions/destinations. | |
-| **fromDate** | **LocalDate**| First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate. | [optional] |
+| **fromDate** | **LocalDate**| First day, inclusive (YYYY-MM-DD). Defaults to 27 days before toDate. | [optional] |
 | **toDate** | **LocalDate**| Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate. | [optional] |
 
 ### Return type
@@ -1576,7 +1576,7 @@ public class Example {
         AnalyticsApi apiInstance = new AnalyticsApi(defaultClient);
         String accountId = "accountId_example"; // String | Zernio account ID of the Campaign Manager 360 connection.
         String advertiserId = "advertiserId_example"; // String | CM360 advertiser ID, as listed in `adAccountId` by GET /v1/ads/conversions/destinations.
-        LocalDate fromDate = LocalDate.now(); // LocalDate | First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate.
+        LocalDate fromDate = LocalDate.now(); // LocalDate | First day, inclusive (YYYY-MM-DD). Defaults to 27 days before toDate.
         LocalDate toDate = LocalDate.now(); // LocalDate | Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate.
         try {
             GetCampaignManagerStandardReport200Response result = apiInstance.getCampaignManagerStandardReport(accountId, advertiserId, fromDate, toDate);
@@ -1599,7 +1599,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **accountId** | **String**| Zernio account ID of the Campaign Manager 360 connection. | |
 | **advertiserId** | **String**| CM360 advertiser ID, as listed in &#x60;adAccountId&#x60; by GET /v1/ads/conversions/destinations. | |
-| **fromDate** | **LocalDate**| First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate. | [optional] |
+| **fromDate** | **LocalDate**| First day, inclusive (YYYY-MM-DD). Defaults to 27 days before toDate. | [optional] |
 | **toDate** | **LocalDate**| Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate. | [optional] |
 
 ### Return type
@@ -1662,7 +1662,7 @@ public class Example {
         AnalyticsApi apiInstance = new AnalyticsApi(defaultClient);
         String accountId = "accountId_example"; // String | Zernio account ID of the Campaign Manager 360 connection.
         String advertiserId = "advertiserId_example"; // String | CM360 advertiser ID, as listed in `adAccountId` by GET /v1/ads/conversions/destinations.
-        LocalDate fromDate = LocalDate.now(); // LocalDate | First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate.
+        LocalDate fromDate = LocalDate.now(); // LocalDate | First day, inclusive (YYYY-MM-DD). Defaults to 27 days before toDate.
         LocalDate toDate = LocalDate.now(); // LocalDate | Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate.
         try {
             ApiResponse<GetCampaignManagerStandardReport200Response> response = apiInstance.getCampaignManagerStandardReportWithHttpInfo(accountId, advertiserId, fromDate, toDate);
@@ -1687,7 +1687,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **accountId** | **String**| Zernio account ID of the Campaign Manager 360 connection. | |
 | **advertiserId** | **String**| CM360 advertiser ID, as listed in &#x60;adAccountId&#x60; by GET /v1/ads/conversions/destinations. | |
-| **fromDate** | **LocalDate**| First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate. | [optional] |
+| **fromDate** | **LocalDate**| First day, inclusive (YYYY-MM-DD). Defaults to 27 days before toDate. | [optional] |
 | **toDate** | **LocalDate**| Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate. | [optional] |
 
 ### Return type
