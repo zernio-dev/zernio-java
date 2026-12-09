@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   AnalyticsShareCardPeriod.JSON_PROPERTY_FROM_DATE,
   AnalyticsShareCardPeriod.JSON_PROPERTY_TO_DATE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T05:04:34.107864615Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T07:50:56.123409460Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AnalyticsShareCardPeriod {
   public static final String JSON_PROPERTY_FROM_DATE = "fromDate";
   @javax.annotation.Nonnull
