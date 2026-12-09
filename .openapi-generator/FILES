@@ -2440,7 +2440,6 @@ docs/InitiateWhatsAppCallRequest.md
 docs/InlineObject.md
 docs/InlineObject1.md
 docs/InlineObject10.md
-docs/InlineObject10Details.md
 docs/InlineObject2.md
 docs/InlineObject3.md
 docs/InlineObject3Data.md
@@ -2449,6 +2448,7 @@ docs/InlineObject5.md
 docs/InlineObject6.md
 docs/InlineObject7.md
 docs/InlineObject8.md
+docs/InlineObject8Details.md
 docs/InlineObject9.md
 docs/InlineObject9Details.md
 docs/InlineObjectOneOf.md
@@ -7177,7 +7177,6 @@ src/main/java/dev/zernio/model/InitiateWhatsAppCallRequest.java
 src/main/java/dev/zernio/model/InlineObject.java
 src/main/java/dev/zernio/model/InlineObject1.java
 src/main/java/dev/zernio/model/InlineObject10.java
-src/main/java/dev/zernio/model/InlineObject10Details.java
 src/main/java/dev/zernio/model/InlineObject2.java
 src/main/java/dev/zernio/model/InlineObject3.java
 src/main/java/dev/zernio/model/InlineObject3Data.java
@@ -7186,6 +7185,7 @@ src/main/java/dev/zernio/model/InlineObject5.java
 src/main/java/dev/zernio/model/InlineObject6.java
 src/main/java/dev/zernio/model/InlineObject7.java
 src/main/java/dev/zernio/model/InlineObject8.java
+src/main/java/dev/zernio/model/InlineObject8Details.java
 src/main/java/dev/zernio/model/InlineObject9.java
 src/main/java/dev/zernio/model/InlineObject9Details.java
 src/main/java/dev/zernio/model/InlineObjectOneOf.java
@@ -9369,3 +9369,4 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/InlineObject8DetailsTest.java

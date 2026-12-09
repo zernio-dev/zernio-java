@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261209.100109
+- API version: 1.20261209.102107
 
-- Build date: 2026-12-09T10:17:34.927094737Z[Etc/UTC]
+- Build date: 2026-12-09T10:34:41.157976756Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -24,6 +24,15 @@ existing versions keep working. Deprecated operations are marked
 
 Errors: every 4xx/5xx response is application/json with a machine-readable
 'code' and a human-readable 'error' message (see the ErrorResponse schema).
+
+Gates that run before an operation: 402 'PAYMENT_REQUIRED' while the
+account is paused, 402 'workspace_billing_required' on a write by an API
+key or OAuth token in a workspace with no billing set up, and 403
+'insufficient_permissions' when the key, OAuth grant or member may not do it.
+
+A missing payment method answers 402 with 'code' spelled either
+'PAYMENT_REQUIRED' or 'payment_required', depending on the check that
+refused it. Compare it case-insensitively.
 
 Request ids: responses carry an X-Request-Id header with the id we log the
 request under. Quote it when reporting a problem. A valid x-request-id you
@@ -65,7 +74,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.20261209.100109</version>
+  <version>1.20261209.102107</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -75,7 +84,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.20261209.100109"
+compile "dev.zernio:zernio-sdk:1.20261209.102107"
 ```
 
 ### Others
@@ -88,7 +97,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.20261209.100109.jar`
+- `target/zernio-sdk-1.20261209.102107.jar`
 - `target/lib/*.jar`
 
 ## v2
@@ -5650,7 +5659,6 @@ Class | Method | HTTP request | Description
  - [InlineObject](docs/InlineObject.md)
  - [InlineObject1](docs/InlineObject1.md)
  - [InlineObject10](docs/InlineObject10.md)
- - [InlineObject10Details](docs/InlineObject10Details.md)
  - [InlineObject2](docs/InlineObject2.md)
  - [InlineObject3](docs/InlineObject3.md)
  - [InlineObject3Data](docs/InlineObject3Data.md)
@@ -5659,6 +5667,7 @@ Class | Method | HTTP request | Description
  - [InlineObject6](docs/InlineObject6.md)
  - [InlineObject7](docs/InlineObject7.md)
  - [InlineObject8](docs/InlineObject8.md)
+ - [InlineObject8Details](docs/InlineObject8Details.md)
  - [InlineObject9](docs/InlineObject9.md)
  - [InlineObject9Details](docs/InlineObject9Details.md)
  - [InlineObjectOneOf](docs/InlineObjectOneOf.md)
