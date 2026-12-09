@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadCreatorCampaignCampaign.JSON_PROPERTY_BUDGET_EXHAUSTED_AT,
   WebhookPayloadCreatorCampaignCampaign.JSON_PROPERTY_CLOSED_AT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T11:41:11.831982902Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T12:03:32.994066576Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadCreatorCampaignCampaign {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull

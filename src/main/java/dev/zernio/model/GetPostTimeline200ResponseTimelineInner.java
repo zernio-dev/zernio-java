@@ -62,7 +62,7 @@ import dev.zernio.ApiClient;
   GetPostTimeline200ResponseTimelineInner.JSON_PROPERTY_REPLAYS,
   GetPostTimeline200ResponseTimelineInner.JSON_PROPERTY_RETENTION_CURVE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T11:41:11.831982902Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T12:03:32.994066576Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetPostTimeline200ResponseTimelineInner {
   public static final String JSON_PROPERTY_DATE = "date";
   @javax.annotation.Nullable
