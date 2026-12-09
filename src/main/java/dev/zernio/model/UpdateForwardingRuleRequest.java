@@ -51,7 +51,7 @@ import dev.zernio.ApiClient;
   UpdateForwardingRuleRequest.JSON_PROPERTY_AGENT_POLICY,
   UpdateForwardingRuleRequest.JSON_PROPERTY_AGENT_EVENT_NAME
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T21:29:53.172911224Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T21:47:18.061484165Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateForwardingRuleRequest {
   public static final String JSON_PROPERTY_API_SECRET = "apiSecret";
   @javax.annotation.Nullable
