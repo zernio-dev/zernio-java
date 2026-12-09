@@ -50,7 +50,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadAutomationAction.JSON_PROPERTY_ACTION,
   WebhookPayloadAutomationAction.JSON_PROPERTY_TIMESTAMP
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T16:13:54.447305915Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T16:21:57.138511072Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadAutomationAction {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull
