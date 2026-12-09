@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261208.212628"
+  version: "1.20261209.41504"
   description: |
     Marketing infrastructure for agents: posting, DMs and comments inbox, ads,
     analytics, SMS/WhatsApp/calls and conversions, through one API and MCP.
@@ -16818,7 +16818,7 @@ components:
         startDate:
           type: string
           format: date-time
-          description: When to start the recycling cycle. Defaults to the post's scheduledFor date.
+          description: The first copy is scheduled one `gap` after the later of this date and the post's publish time.
         expireCount:
           type: [integer, "null"]
           minimum: 1

@@ -27,7 +27,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261208.212628
+  version: 1.20261209.41504
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -144164,8 +144164,8 @@ components:
           - month
           type: string
         startDate:
-          description: When to start the recycling cycle. Defaults to the post's scheduledFor
-            date.
+          description: The first copy is scheduled one `gap` after the later of this
+            date and the post's publish time.
           format: date-time
           type: string
         expireCount:
