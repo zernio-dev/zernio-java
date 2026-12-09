@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   CreateTransferRequest.JSON_PROPERTY_AMOUNT_CENTS,
   CreateTransferRequest.JSON_PROPERTY_REFERENCE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T09:11:48.053385596Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T09:40:10.556012742Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateTransferRequest {
   public static final String JSON_PROPERTY_PAYEE_ID = "payeeId";
   @javax.annotation.Nonnull

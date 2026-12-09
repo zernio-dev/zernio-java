@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   UnlikePost200Response.JSON_PROPERTY_PLATFORM,
   UnlikePost200Response.JSON_PROPERTY_LIKED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T09:11:48.053385596Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T09:40:10.556012742Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UnlikePost200Response {
   public static final String JSON_PROPERTY_STATUS = "status";
   @javax.annotation.Nullable

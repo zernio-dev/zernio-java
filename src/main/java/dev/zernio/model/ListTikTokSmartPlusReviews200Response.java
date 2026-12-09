@@ -64,7 +64,7 @@ import dev.zernio.ApiClient;
   ListTikTokSmartPlusReviews200Response.JSON_PROPERTY_RETRY_AFTER_SECONDS,
   ListTikTokSmartPlusReviews200Response.JSON_PROPERTY_REFRESH_STATE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T09:11:48.053385596Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T09:40:10.556012742Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListTikTokSmartPlusReviews200Response {
   public static final String JSON_PROPERTY_AD_ACCOUNT_ID = "adAccountId";
   @javax.annotation.Nullable
