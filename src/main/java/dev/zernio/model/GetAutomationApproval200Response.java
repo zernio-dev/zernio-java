@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   GetAutomationApproval200Response.JSON_PROPERTY_APPROVAL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T15:00:15.785481390Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T15:08:18.830800824Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAutomationApproval200Response {
   public static final String JSON_PROPERTY_APPROVAL = "approval";
   @javax.annotation.Nonnull

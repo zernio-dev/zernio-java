@@ -63,7 +63,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadConversionConversion.JSON_PROPERTY_PROFILE_ID,
   WebhookPayloadConversionConversion.JSON_PROPERTY_COUNTED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T15:00:15.785481390Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T15:08:18.830800824Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadConversionConversion {
   public static final String JSON_PROPERTY_EVENT_ID = "eventId";
   @javax.annotation.Nonnull
