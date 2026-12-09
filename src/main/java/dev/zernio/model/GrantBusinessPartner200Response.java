@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   GrantBusinessPartner200Response.JSON_PROPERTY_PARTNER,
   GrantBusinessPartner200Response.JSON_PROPERTY_ALREADY_SHARED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T15:42:14.935336785Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T15:51:18.397421984Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GrantBusinessPartner200Response {
   public static final String JSON_PROPERTY_PAGE = "page";
   @javax.annotation.Nullable

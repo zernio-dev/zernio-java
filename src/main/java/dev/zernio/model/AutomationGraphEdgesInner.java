@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   AutomationGraphEdgesInner.JSON_PROPERTY_TARGET,
   AutomationGraphEdgesInner.JSON_PROPERTY_SOURCE_HANDLE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T15:42:14.935336785Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T15:51:18.397421984Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AutomationGraphEdgesInner {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull

@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadFilePickedPicker.JSON_PROPERTY_SESSION_ID,
   WebhookPayloadFilePickedPicker.JSON_PROPERTY_FILES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T15:42:14.935336785Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T15:51:18.397421984Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadFilePickedPicker {
   public static final String JSON_PROPERTY_SESSION_ID = "sessionId";
   @javax.annotation.Nullable

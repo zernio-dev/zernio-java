@@ -48,7 +48,7 @@ import dev.zernio.ApiClient;
   ScheduledAutomationCheck.JSON_PROPERTY_ACTIONS,
   ScheduledAutomationCheck.JSON_PROPERTY_ERROR
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T15:42:14.935336785Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T15:51:18.397421984Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ScheduledAutomationCheck {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull
