@@ -27,7 +27,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261209.82910
+  version: 1.20261209.85501
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -77900,23 +77900,24 @@ paths:
           minimum: 1
           type: integer
         style: form
-      - description: TikTok-only start date. Defaults to 30 days before until. Maximum
-          window is 30 days.
+      - description: "TikTok-only start date, as YYYY-MM-DD or an ISO 8601 date-time\
+          \ with Z or an offset (its UTC date is used). Defaults to 30 days before\
+          \ until. Maximum window is 30 days. Other ads ignore it."
         explode: true
         in: query
         name: since
         required: false
         schema:
-          format: date
           type: string
         style: form
-      - description: TikTok-only end date. Defaults to today in UTC.
+      - description: "TikTok-only end date, as YYYY-MM-DD or an ISO 8601 date-time\
+          \ with Z or an offset (its UTC date is used). Defaults to today in UTC.\
+          \ Other ads ignore it."
         explode: true
         in: query
         name: until
         required: false
         schema:
-          format: date
           type: string
         style: form
       - description: Pagination cursor from a previous response.
@@ -78073,23 +78074,24 @@ paths:
           pattern: ^\d+(_\d+)?$
           type: string
         style: simple
-      - description: Start date of the comment lookup window. Defaults to 30 days
-          before until.
+      - description: "Start date of the comment lookup window, as YYYY-MM-DD or an\
+          \ ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults\
+          \ to 30 days before until."
         explode: true
         in: query
         name: since
         required: false
         schema:
-          format: date
           type: string
         style: form
-      - description: End date of the comment lookup window. Defaults to today in UTC.
+      - description: "End date of the comment lookup window, as YYYY-MM-DD or an ISO\
+          \ 8601 date-time with Z or an offset (its UTC date is used). Defaults to\
+          \ today in UTC."
         explode: true
         in: query
         name: until
         required: false
         schema:
-          format: date
           type: string
         style: form
       requestBody:
@@ -78214,23 +78216,24 @@ paths:
           pattern: ^\d+(_\d+)?$
           type: string
         style: simple
-      - description: Start date of the comment lookup window. Defaults to 30 days
-          before until.
+      - description: "Start date of the comment lookup window, as YYYY-MM-DD or an\
+          \ ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults\
+          \ to 30 days before until."
         explode: true
         in: query
         name: since
         required: false
         schema:
-          format: date
           type: string
         style: form
-      - description: End date of the comment lookup window. Defaults to today in UTC.
+      - description: "End date of the comment lookup window, as YYYY-MM-DD or an ISO\
+          \ 8601 date-time with Z or an offset (its UTC date is used). Defaults to\
+          \ today in UTC."
         explode: true
         in: query
         name: until
         required: false
         schema:
-          format: date
           type: string
         style: form
       requestBody:
@@ -78353,23 +78356,24 @@ paths:
           pattern: ^\d+(_\d+)?$
           type: string
         style: simple
-      - description: Start date of the comment lookup window. Defaults to 30 days
-          before until.
+      - description: "Start date of the comment lookup window, as YYYY-MM-DD or an\
+          \ ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults\
+          \ to 30 days before until."
         explode: true
         in: query
         name: since
         required: false
         schema:
-          format: date
           type: string
         style: form
-      - description: End date of the comment lookup window. Defaults to today in UTC.
+      - description: "End date of the comment lookup window, as YYYY-MM-DD or an ISO\
+          \ 8601 date-time with Z or an offset (its UTC date is used). Defaults to\
+          \ today in UTC."
         explode: true
         in: query
         name: until
         required: false
         schema:
-          format: date
           type: string
         style: form
       responses:

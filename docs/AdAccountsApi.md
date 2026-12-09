@@ -4256,8 +4256,8 @@ public class Example {
         AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
         String adId = "adId_example"; // String | Internal Zernio ad ID or indexed platform ad ID.
         String commentId = "commentId_example"; // String | TikTok comment ID from the ad comment listing. A Meta comment ID (post_comment) answers 501 with the inbox comment endpoints to use.
-        LocalDate since = LocalDate.now(); // LocalDate | Start date of the comment lookup window. Defaults to 30 days before until.
-        LocalDate until = LocalDate.now(); // LocalDate | End date of the comment lookup window. Defaults to today in UTC.
+        String since = "since_example"; // String | Start date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until.
+        String until = "until_example"; // String | End date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC.
         try {
             ReplyToAdComment200Response result = apiInstance.deleteAdComment(adId, commentId, since, until);
             System.out.println(result);
@@ -4279,8 +4279,8 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **adId** | **String**| Internal Zernio ad ID or indexed platform ad ID. | |
 | **commentId** | **String**| TikTok comment ID from the ad comment listing. A Meta comment ID (post_comment) answers 501 with the inbox comment endpoints to use. | |
-| **since** | **LocalDate**| Start date of the comment lookup window. Defaults to 30 days before until. | [optional] |
-| **until** | **LocalDate**| End date of the comment lookup window. Defaults to today in UTC. | [optional] |
+| **since** | **String**| Start date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until. | [optional] |
+| **until** | **String**| End date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC. | [optional] |
 
 ### Return type
 
@@ -4341,8 +4341,8 @@ public class Example {
         AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
         String adId = "adId_example"; // String | Internal Zernio ad ID or indexed platform ad ID.
         String commentId = "commentId_example"; // String | TikTok comment ID from the ad comment listing. A Meta comment ID (post_comment) answers 501 with the inbox comment endpoints to use.
-        LocalDate since = LocalDate.now(); // LocalDate | Start date of the comment lookup window. Defaults to 30 days before until.
-        LocalDate until = LocalDate.now(); // LocalDate | End date of the comment lookup window. Defaults to today in UTC.
+        String since = "since_example"; // String | Start date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until.
+        String until = "until_example"; // String | End date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC.
         try {
             ApiResponse<ReplyToAdComment200Response> response = apiInstance.deleteAdCommentWithHttpInfo(adId, commentId, since, until);
             System.out.println("Status code: " + response.getStatusCode());
@@ -4366,8 +4366,8 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **adId** | **String**| Internal Zernio ad ID or indexed platform ad ID. | |
 | **commentId** | **String**| TikTok comment ID from the ad comment listing. A Meta comment ID (post_comment) answers 501 with the inbox comment endpoints to use. | |
-| **since** | **LocalDate**| Start date of the comment lookup window. Defaults to 30 days before until. | [optional] |
-| **until** | **LocalDate**| End date of the comment lookup window. Defaults to today in UTC. | [optional] |
+| **since** | **String**| Start date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until. | [optional] |
+| **until** | **String**| End date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC. | [optional] |
 
 ### Return type
 
@@ -6281,8 +6281,8 @@ public class Example {
         String adId = "adId_example"; // String | Internal Zernio ad ID or indexed platform ad/post ID.
         String placement = "facebook"; // String | Which side of the ad to return comments for. Omit to default to the Instagram side when present, else Facebook. Returns ad_not_commentable if the ad has no such placement.
         Integer limit = 25; // Integer | 
-        LocalDate since = LocalDate.now(); // LocalDate | TikTok-only start date. Defaults to 30 days before until. Maximum window is 30 days.
-        LocalDate until = LocalDate.now(); // LocalDate | TikTok-only end date. Defaults to today in UTC.
+        String since = "since_example"; // String | TikTok-only start date, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until. Maximum window is 30 days. Other ads ignore it.
+        String until = "until_example"; // String | TikTok-only end date, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC. Other ads ignore it.
         String cursor = "cursor_example"; // String | Pagination cursor from a previous response.
         try {
             GetAdComments200Response result = apiInstance.getAdComments(adId, placement, limit, since, until, cursor);
@@ -6306,8 +6306,8 @@ public class Example {
 | **adId** | **String**| Internal Zernio ad ID or indexed platform ad/post ID. | |
 | **placement** | **String**| Which side of the ad to return comments for. Omit to default to the Instagram side when present, else Facebook. Returns ad_not_commentable if the ad has no such placement. | [optional] [enum: facebook, instagram] |
 | **limit** | **Integer**|  | [optional] [default to 25] |
-| **since** | **LocalDate**| TikTok-only start date. Defaults to 30 days before until. Maximum window is 30 days. | [optional] |
-| **until** | **LocalDate**| TikTok-only end date. Defaults to today in UTC. | [optional] |
+| **since** | **String**| TikTok-only start date, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until. Maximum window is 30 days. Other ads ignore it. | [optional] |
+| **until** | **String**| TikTok-only end date, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC. Other ads ignore it. | [optional] |
 | **cursor** | **String**| Pagination cursor from a previous response. | [optional] |
 
 ### Return type
@@ -6368,8 +6368,8 @@ public class Example {
         String adId = "adId_example"; // String | Internal Zernio ad ID or indexed platform ad/post ID.
         String placement = "facebook"; // String | Which side of the ad to return comments for. Omit to default to the Instagram side when present, else Facebook. Returns ad_not_commentable if the ad has no such placement.
         Integer limit = 25; // Integer | 
-        LocalDate since = LocalDate.now(); // LocalDate | TikTok-only start date. Defaults to 30 days before until. Maximum window is 30 days.
-        LocalDate until = LocalDate.now(); // LocalDate | TikTok-only end date. Defaults to today in UTC.
+        String since = "since_example"; // String | TikTok-only start date, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until. Maximum window is 30 days. Other ads ignore it.
+        String until = "until_example"; // String | TikTok-only end date, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC. Other ads ignore it.
         String cursor = "cursor_example"; // String | Pagination cursor from a previous response.
         try {
             ApiResponse<GetAdComments200Response> response = apiInstance.getAdCommentsWithHttpInfo(adId, placement, limit, since, until, cursor);
@@ -6395,8 +6395,8 @@ public class Example {
 | **adId** | **String**| Internal Zernio ad ID or indexed platform ad/post ID. | |
 | **placement** | **String**| Which side of the ad to return comments for. Omit to default to the Instagram side when present, else Facebook. Returns ad_not_commentable if the ad has no such placement. | [optional] [enum: facebook, instagram] |
 | **limit** | **Integer**|  | [optional] [default to 25] |
-| **since** | **LocalDate**| TikTok-only start date. Defaults to 30 days before until. Maximum window is 30 days. | [optional] |
-| **until** | **LocalDate**| TikTok-only end date. Defaults to today in UTC. | [optional] |
+| **since** | **String**| TikTok-only start date, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until. Maximum window is 30 days. Other ads ignore it. | [optional] |
+| **until** | **String**| TikTok-only end date, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC. Other ads ignore it. | [optional] |
 | **cursor** | **String**| Pagination cursor from a previous response. | [optional] |
 
 ### Return type
@@ -8389,8 +8389,8 @@ public class Example {
         String adId = "adId_example"; // String | Internal Zernio ad ID or indexed platform ad ID.
         String commentId = "commentId_example"; // String | TikTok comment ID from the ad comment listing. A Meta comment ID (post_comment) answers 501 with the inbox comment endpoints to use.
         HideAdCommentRequest hideAdCommentRequest = new HideAdCommentRequest(); // HideAdCommentRequest | 
-        LocalDate since = LocalDate.now(); // LocalDate | Start date of the comment lookup window. Defaults to 30 days before until.
-        LocalDate until = LocalDate.now(); // LocalDate | End date of the comment lookup window. Defaults to today in UTC.
+        String since = "since_example"; // String | Start date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until.
+        String until = "until_example"; // String | End date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC.
         try {
             HideAdComment200Response result = apiInstance.hideAdComment(adId, commentId, hideAdCommentRequest, since, until);
             System.out.println(result);
@@ -8413,8 +8413,8 @@ public class Example {
 | **adId** | **String**| Internal Zernio ad ID or indexed platform ad ID. | |
 | **commentId** | **String**| TikTok comment ID from the ad comment listing. A Meta comment ID (post_comment) answers 501 with the inbox comment endpoints to use. | |
 | **hideAdCommentRequest** | [**HideAdCommentRequest**](HideAdCommentRequest.md)|  | |
-| **since** | **LocalDate**| Start date of the comment lookup window. Defaults to 30 days before until. | [optional] |
-| **until** | **LocalDate**| End date of the comment lookup window. Defaults to today in UTC. | [optional] |
+| **since** | **String**| Start date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until. | [optional] |
+| **until** | **String**| End date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC. | [optional] |
 
 ### Return type
 
@@ -8476,8 +8476,8 @@ public class Example {
         String adId = "adId_example"; // String | Internal Zernio ad ID or indexed platform ad ID.
         String commentId = "commentId_example"; // String | TikTok comment ID from the ad comment listing. A Meta comment ID (post_comment) answers 501 with the inbox comment endpoints to use.
         HideAdCommentRequest hideAdCommentRequest = new HideAdCommentRequest(); // HideAdCommentRequest | 
-        LocalDate since = LocalDate.now(); // LocalDate | Start date of the comment lookup window. Defaults to 30 days before until.
-        LocalDate until = LocalDate.now(); // LocalDate | End date of the comment lookup window. Defaults to today in UTC.
+        String since = "since_example"; // String | Start date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until.
+        String until = "until_example"; // String | End date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC.
         try {
             ApiResponse<HideAdComment200Response> response = apiInstance.hideAdCommentWithHttpInfo(adId, commentId, hideAdCommentRequest, since, until);
             System.out.println("Status code: " + response.getStatusCode());
@@ -8502,8 +8502,8 @@ public class Example {
 | **adId** | **String**| Internal Zernio ad ID or indexed platform ad ID. | |
 | **commentId** | **String**| TikTok comment ID from the ad comment listing. A Meta comment ID (post_comment) answers 501 with the inbox comment endpoints to use. | |
 | **hideAdCommentRequest** | [**HideAdCommentRequest**](HideAdCommentRequest.md)|  | |
-| **since** | **LocalDate**| Start date of the comment lookup window. Defaults to 30 days before until. | [optional] |
-| **until** | **LocalDate**| End date of the comment lookup window. Defaults to today in UTC. | [optional] |
+| **since** | **String**| Start date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until. | [optional] |
+| **until** | **String**| End date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC. | [optional] |
 
 ### Return type
 
@@ -14733,8 +14733,8 @@ public class Example {
         String adId = "adId_example"; // String | Internal Zernio ad ID or indexed platform ad ID.
         String commentId = "commentId_example"; // String | TikTok comment ID from the ad comment listing. A Meta comment ID (post_comment) answers 501 with the inbox comment endpoints to use.
         ReplyToAdCommentRequest replyToAdCommentRequest = new ReplyToAdCommentRequest(); // ReplyToAdCommentRequest | 
-        LocalDate since = LocalDate.now(); // LocalDate | Start date of the comment lookup window. Defaults to 30 days before until.
-        LocalDate until = LocalDate.now(); // LocalDate | End date of the comment lookup window. Defaults to today in UTC.
+        String since = "since_example"; // String | Start date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until.
+        String until = "until_example"; // String | End date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC.
         try {
             ReplyToAdComment200Response result = apiInstance.replyToAdComment(adId, commentId, replyToAdCommentRequest, since, until);
             System.out.println(result);
@@ -14757,8 +14757,8 @@ public class Example {
 | **adId** | **String**| Internal Zernio ad ID or indexed platform ad ID. | |
 | **commentId** | **String**| TikTok comment ID from the ad comment listing. A Meta comment ID (post_comment) answers 501 with the inbox comment endpoints to use. | |
 | **replyToAdCommentRequest** | [**ReplyToAdCommentRequest**](ReplyToAdCommentRequest.md)|  | |
-| **since** | **LocalDate**| Start date of the comment lookup window. Defaults to 30 days before until. | [optional] |
-| **until** | **LocalDate**| End date of the comment lookup window. Defaults to today in UTC. | [optional] |
+| **since** | **String**| Start date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until. | [optional] |
+| **until** | **String**| End date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC. | [optional] |
 
 ### Return type
 
@@ -14820,8 +14820,8 @@ public class Example {
         String adId = "adId_example"; // String | Internal Zernio ad ID or indexed platform ad ID.
         String commentId = "commentId_example"; // String | TikTok comment ID from the ad comment listing. A Meta comment ID (post_comment) answers 501 with the inbox comment endpoints to use.
         ReplyToAdCommentRequest replyToAdCommentRequest = new ReplyToAdCommentRequest(); // ReplyToAdCommentRequest | 
-        LocalDate since = LocalDate.now(); // LocalDate | Start date of the comment lookup window. Defaults to 30 days before until.
-        LocalDate until = LocalDate.now(); // LocalDate | End date of the comment lookup window. Defaults to today in UTC.
+        String since = "since_example"; // String | Start date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until.
+        String until = "until_example"; // String | End date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC.
         try {
             ApiResponse<ReplyToAdComment200Response> response = apiInstance.replyToAdCommentWithHttpInfo(adId, commentId, replyToAdCommentRequest, since, until);
             System.out.println("Status code: " + response.getStatusCode());
@@ -14846,8 +14846,8 @@ public class Example {
 | **adId** | **String**| Internal Zernio ad ID or indexed platform ad ID. | |
 | **commentId** | **String**| TikTok comment ID from the ad comment listing. A Meta comment ID (post_comment) answers 501 with the inbox comment endpoints to use. | |
 | **replyToAdCommentRequest** | [**ReplyToAdCommentRequest**](ReplyToAdCommentRequest.md)|  | |
-| **since** | **LocalDate**| Start date of the comment lookup window. Defaults to 30 days before until. | [optional] |
-| **until** | **LocalDate**| End date of the comment lookup window. Defaults to today in UTC. | [optional] |
+| **since** | **String**| Start date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until. | [optional] |
+| **until** | **String**| End date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC. | [optional] |
 
 ### Return type
 
