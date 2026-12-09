@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   ConnectedStore.JSON_PROPERTY_TAG_MANAGER_CONTAINER,
   ConnectedStore.JSON_PROPERTY_AD_ACCOUNTS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T18:33:07.594111620Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T18:40:48.113990881Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ConnectedStore {
   public static final String JSON_PROPERTY_PROFILE_ID = "profileId";
   @javax.annotation.Nonnull

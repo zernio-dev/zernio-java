@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   OpenedManagedAdAccountConversions.JSON_PROPERTY_MISSED_EVENTS,
   OpenedManagedAdAccountConversions.JSON_PROPERTY_REASON
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T18:33:07.594111620Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T18:40:48.113990881Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class OpenedManagedAdAccountConversions {
   /**
    * Gets or Sets state

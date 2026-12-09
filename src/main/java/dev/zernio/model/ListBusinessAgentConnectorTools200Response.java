@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   ListBusinessAgentConnectorTools200Response.JSON_PROPERTY_TOOLS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T18:33:07.594111620Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T18:40:48.113990881Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListBusinessAgentConnectorTools200Response {
   public static final String JSON_PROPERTY_TOOLS = "tools";
   @javax.annotation.Nonnull
