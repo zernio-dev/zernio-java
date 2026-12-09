@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   ScheduledAutomationCheckActionsInner.JSON_PROPERTY_REASON,
   ScheduledAutomationCheckActionsInner.JSON_PROPERTY_POST_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T16:46:05.664883211Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T17:03:18.497213990Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ScheduledAutomationCheckActionsInner {
   /**
    * Gets or Sets type
