@@ -27,11 +27,11 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261209.41504
+  version: 1.20261209.82910
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
-    Zernio is the social media API that replaces 34 integrations. Schedule posts, retrieve analytics,
+    Zernio is the social media API that replaces 35 integrations. Schedule posts, retrieve analytics,
     manage DMs, comments, and reviews across X, Instagram, WhatsApp, TikTok, LinkedIn,
     Facebook, YouTube, Threads, Pinterest, Bluesky, Telegram, Google Business Profile, Snapchat,
     Discord, Slack, iMessage, LINE, and WeChat, all from a single REST API. Run paid ads on Meta (Facebook + Instagram), Google,
@@ -40,9 +40,9 @@ info:
     Connect Shopify, WordPress and Wix as blog accounts to list sites and manage
     articles, drafts, featured images, tags, authors, and native scheduling.
 
-    Key features: Unified posting and messaging across 18 platforms, ads management on 12 ad networks (via /v1/ads), aggregated analytics, unified inbox (DMs, comments, reviews), webhooks, OAuth connect, queue scheduling, and white-label support for agencies managing unlimited accounts.
+    Key features: Unified posting and messaging across 18 platforms, ads management on 13 ad networks (via /v1/ads), aggregated analytics, unified inbox (DMs, comments, reviews), webhooks, OAuth connect, queue scheduling, and white-label support for agencies managing unlimited accounts.
 
-    Supported posting platforms: X, Instagram, WhatsApp, Facebook, LinkedIn, TikTok, YouTube, Pinterest, Bluesky, Threads, Google Business Profile, Telegram, Snapchat, Discord, Slack. Supported ad platforms: Meta Ads, Google Ads, TikTok Ads, LinkedIn Ads, Pinterest Ads, X Ads, OpenAI Ads, Reddit Ads, Microsoft Ads, Amazon Ads, The Trade Desk, Snapchat Ads. AppLovin is not available yet: AppLovin has not given Zernio access to its Campaign Management API, so its connect answers 403 `platform_not_available_yet`. Organic Snapchat posting is a closed beta with no public release date: its connections are gated behind approval and return 403 `PLATFORM_BETA_RESTRICTED` until then (Snapchat Ads is not affected). Organic Reddit is temporarily unavailable: Reddit has blocked third-party apps from its API, so Reddit posting, messages, analytics and the Reddit endpoints return 503 `PLATFORM_DISABLED` until Reddit restores access. Your Reddit accounts stay connected. Reddit Ads is not affected.
+    Supported posting platforms: X, Instagram, WhatsApp, Facebook, LinkedIn, TikTok, YouTube, Pinterest, Bluesky, Threads, Google Business Profile, Telegram, Snapchat, Discord, Slack. Supported ad platforms: Meta Ads, Google Ads, TikTok Ads, LinkedIn Ads, Pinterest Ads, X Ads, OpenAI Ads, Reddit Ads, Microsoft Ads, Amazon Ads, The Trade Desk, Snapchat Ads, Apple Ads. AppLovin is not available yet: AppLovin has not given Zernio access to its Campaign Management API, so its connect answers 403 `platform_not_available_yet`. Organic Snapchat posting is a closed beta with no public release date: its connections are gated behind approval and return 403 `PLATFORM_BETA_RESTRICTED` until then (Snapchat Ads is not affected). Organic Reddit is temporarily unavailable: Reddit has blocked third-party apps from its API, so Reddit posting, messages, analytics and the Reddit endpoints return 503 `PLATFORM_DISABLED` until Reddit restores access. Your Reddit accounts stay connected. Reddit Ads is not affected.
   x-category: Social
   x-website: https://zernio.com
   x-thumbnail: https://rapidapi-prod-apis.s3.amazonaws.com/b24d3df5-563c-4a50-9e1e-1ad3eb1fce69.png
@@ -17759,6 +17759,7 @@ paths:
           - campaignmanager360
           - tradedeskads
           - tradedeskdsp
+          - appleads
           - amazonads
           type: string
         style: form
@@ -64300,6 +64301,7 @@ paths:
           - snapchat
           - taboola
           - applovin
+          - apple
           - metaads
           - tiktokads
           - linkedinads
@@ -64314,6 +64316,7 @@ paths:
           - snapchatads
           - taboolaads
           - applovinads
+          - appleads
           type: string
         style: form
       - description: Account ID
@@ -64507,6 +64510,7 @@ paths:
       - amazon
       - tradedesk
       - snapchat
+      - apple
       x-accepts:
       - application/json
   /v1/ads/search-terms:
@@ -64645,6 +64649,7 @@ paths:
       - ads:read
       x-platforms:
       - google
+      - apple
       x-accepts:
       - application/json
   /v1/ads/recommendations:
@@ -65680,6 +65685,7 @@ paths:
       x-platforms:
       - google
       - amazon
+      - apple
       x-accepts:
       - application/json
     post:
@@ -65742,6 +65748,7 @@ paths:
       x-platforms:
       - google
       - amazon
+      - apple
       x-content-type: application/json
       x-accepts:
       - application/json
@@ -65810,6 +65817,7 @@ paths:
       x-platforms:
       - google
       - amazon
+      - apple
       x-accepts:
       - application/json
     patch:
@@ -65883,6 +65891,7 @@ paths:
       x-platforms:
       - google
       - amazon
+      - apple
       x-content-type: application/json
       x-accepts:
       - application/json
@@ -70409,6 +70418,7 @@ paths:
           - snapchat
           - taboola
           - applovin
+          - apple
           - metaads
           - tiktokads
           - linkedinads
@@ -70423,6 +70433,7 @@ paths:
           - snapchatads
           - taboolaads
           - applovinads
+          - appleads
           type: string
         style: form
       - description: Filter by derived campaign status (post-aggregation). `not_deleted`
@@ -70609,6 +70620,7 @@ paths:
       - amazon
       - tradedesk
       - snapchat
+      - apple
       x-accepts:
       - application/json
     post:
@@ -70756,6 +70768,7 @@ paths:
       - amazon
       - tradedesk
       - snapchat
+      - apple
       x-content-type: application/json
       x-accepts:
       - application/json
@@ -70908,6 +70921,7 @@ paths:
       - amazon
       - tradedesk
       - snapchat
+      - apple
       x-content-type: application/json
       x-accepts:
       - application/json
@@ -71451,6 +71465,7 @@ paths:
       - amazon
       - tradedesk
       - snapchat
+      - apple
       x-content-type: application/json
       x-accepts:
       - application/json
@@ -71718,6 +71733,7 @@ paths:
       - amazon
       - tradedesk
       - snapchat
+      - apple
       x-content-type: application/json
       x-accepts:
       - application/json
@@ -72068,6 +72084,7 @@ paths:
       - amazon
       - tradedesk
       - snapchat
+      - apple
       x-content-type: application/json
       x-accepts:
       - application/json
@@ -72605,6 +72622,7 @@ paths:
           - snapchat
           - taboola
           - applovin
+          - apple
           - metaads
           - tiktokads
           - linkedinads
@@ -72619,6 +72637,7 @@ paths:
           - snapchatads
           - taboolaads
           - applovinads
+          - appleads
           type: string
         style: form
       - description: "Filter by the ad set's stored `status`, the value each row returns.\
@@ -72708,6 +72727,7 @@ paths:
       - amazon
       - tradedesk
       - snapchat
+      - apple
       x-accepts:
       - application/json
     post:
@@ -73149,6 +73169,7 @@ paths:
       - amazon
       - tradedesk
       - snapchat
+      - apple
       x-accepts:
       - application/json
     get:
@@ -73468,6 +73489,7 @@ paths:
       - amazon
       - tradedesk
       - snapchat
+      - apple
       x-content-type: application/json
       x-accepts:
       - application/json
@@ -73565,6 +73587,7 @@ paths:
       - amazon
       - snapchat
       - linkedin
+      - apple
       x-accepts:
       - application/json
   /v1/ads/ad-sets/{adSetId}/status:
@@ -73705,6 +73728,7 @@ paths:
       - amazon
       - tradedesk
       - snapchat
+      - apple
       x-content-type: application/json
       x-accepts:
       - application/json
@@ -73812,6 +73836,7 @@ paths:
           - snapchat
           - taboola
           - applovin
+          - apple
           - metaads
           - tiktokads
           - linkedinads
@@ -73826,6 +73851,7 @@ paths:
           - snapchatads
           - taboolaads
           - applovinads
+          - appleads
           type: string
         style: form
       - description: Filter by derived campaign status (post-aggregation). `not_deleted`
@@ -74140,6 +74166,7 @@ paths:
       - amazon
       - tradedesk
       - snapchat
+      - apple
       x-accepts:
       - application/json
   /v1/ads/performance:
@@ -74298,6 +74325,7 @@ paths:
       - microsoft
       - amazon
       - snapchat
+      - apple
       x-accepts:
       - application/json
   /v1/ads/timeline:
@@ -74473,6 +74501,7 @@ paths:
       - microsoft
       - amazon
       - snapchat
+      - apple
       x-accepts:
       - application/json
   /v1/ads/{adId}:
@@ -74590,6 +74619,7 @@ paths:
       - amazon
       - tradedesk
       - snapchat
+      - apple
       x-accepts:
       - application/json
     get:
@@ -74728,6 +74758,7 @@ paths:
       - amazon
       - tradedesk
       - snapchat
+      - apple
       x-accepts:
       - application/json
     put:
@@ -75032,6 +75063,7 @@ paths:
       - microsoft
       - amazon
       - snapchat
+      - apple
       x-content-type: application/json
       x-accepts:
       - application/json
@@ -75178,6 +75210,7 @@ paths:
       - microsoft
       - amazon
       - snapchat
+      - apple
       x-content-type: application/json
       x-accepts:
       - application/json
@@ -76224,6 +76257,7 @@ paths:
       - microsoft
       - amazon
       - snapchat
+      - apple
       x-accepts:
       - application/json
   /v1/ads/preview:
@@ -77559,6 +77593,7 @@ paths:
       - microsoft
       - amazon
       - snapchat
+      - apple
       x-accepts:
       - application/json
   /v1/ads/{adId}/tracking-tags:
@@ -86411,6 +86446,7 @@ paths:
       - amazon
       - tradedesk
       - snapchat
+      - apple
       x-accepts:
       - application/json
     patch:
@@ -89819,6 +89855,7 @@ paths:
       - microsoft
       - amazon
       - snapchat
+      - apple
       x-content-type: application/json
       x-accepts:
       - application/json
@@ -150958,6 +150995,7 @@ components:
           - campaignmanager360
           - tradedeskads
           - tradedeskdsp
+          - appleads
           - amazonads
           - gohighlevel
           type: string
@@ -236184,6 +236222,7 @@ components:
           - amazon
           - tradedesk
           - snapchat
+          - apple
           type: string
         accountId:
           description: "A Zernio Meta Ads or Facebook connection id (also accepted\
@@ -236582,6 +236621,7 @@ components:
           - amazon
           - tradedesk
           - snapchat
+          - apple
           type: string
         accountId:
           description: '**Meta only.** Zernio SocialAccount id owning the ad account.
@@ -236750,6 +236790,7 @@ components:
           - amazon
           - tradedesk
           - snapchat
+          - apple
           type: string
         accountId:
           description: "Zernio SocialAccount id owning the ad account. Required only\
@@ -239128,6 +239169,7 @@ components:
           - amazon
           - tradedesk
           - snapchat
+          - apple
           type: string
         accountId:
           description: "A Zernio Meta Ads or Facebook connection id (also accepted\
@@ -306222,7 +306264,7 @@ x-documentation:
   readme: |
     # Zernio API
 
-    The social media API that replaces 34 integrations. Build social media and blog publishing features into your app in minutes, not months.
+    The social media API that replaces 35 integrations. Build social media and blog publishing features into your app in minutes, not months.
 
     ## Quick Start
 

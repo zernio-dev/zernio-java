@@ -40,6 +40,7 @@
 | AMAZON | &quot;amazon&quot; |
 | TRADEDESK | &quot;tradedesk&quot; |
 | SNAPCHAT | &quot;snapchat&quot; |
+| APPLE | &quot;apple&quot; |
 
 
 
