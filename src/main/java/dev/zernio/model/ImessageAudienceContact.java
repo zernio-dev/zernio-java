@@ -49,7 +49,7 @@ import dev.zernio.ApiClient;
   ImessageAudienceContact.JSON_PROPERTY_FIRST_SEEN_AT,
   ImessageAudienceContact.JSON_PROPERTY_OPT_IN
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T18:18:30.022556775Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T18:26:00.937838193Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ImessageAudienceContact {
   public static final String JSON_PROPERTY_CONVERSATION_ID = "conversationId";
   @javax.annotation.Nullable

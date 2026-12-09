@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   SendEventsRequestDestinationsInner.JSON_PROPERTY_ACCOUNT_ID,
   SendEventsRequestDestinationsInner.JSON_PROPERTY_DESTINATION_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T18:18:30.022556775Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T18:26:00.937838193Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SendEventsRequestDestinationsInner {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nonnull
