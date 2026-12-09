@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   ListRcsAgents200Response.JSON_PROPERTY_AGENTS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T13:22:00.251369194Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T14:03:19.330989544Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListRcsAgents200Response {
   public static final String JSON_PROPERTY_AGENTS = "agents";
   @javax.annotation.Nullable

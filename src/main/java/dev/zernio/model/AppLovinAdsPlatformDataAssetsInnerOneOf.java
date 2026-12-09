@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   AppLovinAdsPlatformDataAssetsInnerOneOf.JSON_PROPERTY_TYPE,
   AppLovinAdsPlatformDataAssetsInnerOneOf.JSON_PROPERTY_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T13:22:00.251369194Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T14:03:19.330989544Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AppLovinAdsPlatformDataAssetsInnerOneOf {
   /**
    * Gets or Sets type

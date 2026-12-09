@@ -45,7 +45,7 @@ import dev.zernio.ApiClient;
   AdFieldsCreativeAssetFeed.JSON_PROPERTY_IMAGES,
   AdFieldsCreativeAssetFeed.JSON_PROPERTY_VIDEOS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T13:22:00.251369194Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T14:03:19.330989544Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdFieldsCreativeAssetFeed {
   public static final String JSON_PROPERTY_OPTIMIZATION_TYPE = "optimizationType";
   private JsonNullable<String> optimizationType = JsonNullable.<String>undefined();
