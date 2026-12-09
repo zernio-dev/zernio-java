@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   AnalyticsShareCardSubjectOneOf1PlatformsInnerExposure.JSON_PROPERTY_METRIC,
   AnalyticsShareCardSubjectOneOf1PlatformsInnerExposure.JSON_PROPERTY_VALUE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T04:28:16.592043790Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T04:36:59.473264433Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AnalyticsShareCardSubjectOneOf1PlatformsInnerExposure {
   /**
    * Views where the platform reports them, impressions otherwise.

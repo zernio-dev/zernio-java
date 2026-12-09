@@ -35,7 +35,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   AdFieldsCreativeAssetsSquareMarketingImagesInner.JSON_PROPERTY_RESOURCE_NAME
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T04:28:16.592043790Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T04:36:59.473264433Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdFieldsCreativeAssetsSquareMarketingImagesInner {
   public static final String JSON_PROPERTY_RESOURCE_NAME = "resourceName";
   @javax.annotation.Nullable

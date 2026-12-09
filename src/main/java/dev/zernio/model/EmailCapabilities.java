@@ -53,7 +53,7 @@ import dev.zernio.ApiClient;
   EmailCapabilities.JSON_PROPERTY_SCHEDULED_SEND,
   EmailCapabilities.JSON_PROPERTY_TRACKING
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T04:28:16.592043790Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T04:36:59.473264433Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class EmailCapabilities {
   public static final String JSON_PROPERTY_SYNC = "sync";
   @javax.annotation.Nullable

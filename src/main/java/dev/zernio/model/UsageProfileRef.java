@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   UsageProfileRef.JSON_PROPERTY_PROFILE_ID,
   UsageProfileRef.JSON_PROPERTY_EXTERNAL_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T04:28:16.592043790Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T04:36:59.473264433Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UsageProfileRef {
   public static final String JSON_PROPERTY_PROFILE_ID = "profileId";
   @javax.annotation.Nonnull
