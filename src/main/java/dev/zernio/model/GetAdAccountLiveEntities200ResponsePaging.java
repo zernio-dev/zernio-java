@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   GetAdAccountLiveEntities200ResponsePaging.JSON_PROPERTY_CAMPAIGNS,
   GetAdAccountLiveEntities200ResponsePaging.JSON_PROPERTY_AD_SETS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T12:23:28.338180333Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T12:30:17.437714973Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAdAccountLiveEntities200ResponsePaging {
   public static final String JSON_PROPERTY_CAMPAIGNS = "campaigns";
   @javax.annotation.Nullable
