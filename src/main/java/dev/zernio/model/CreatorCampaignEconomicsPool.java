@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   CreatorCampaignEconomicsPool.JSON_PROPERTY_MIN_VIEWS_TO_QUALIFY,
   CreatorCampaignEconomicsPool.JSON_PROPERTY_ORGANIC_VIEWS_ONLY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T15:31:59.603545448Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T15:42:14.935336785Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreatorCampaignEconomicsPool {
   /**
    * Gets or Sets type
