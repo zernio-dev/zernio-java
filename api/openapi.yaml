@@ -36,7 +36,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261209.155902
+  version: 1.20261209.162634
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -305086,10 +305086,10 @@ components:
           nullable: true
           type: string
         creativeId:
-          description: "Meta ad creative id backing this ad, refreshed from Meta on\
-            \ every sync. Reusable via existingCreativeId on POST /v1/ads/create,\
-            \ and readable raw through GET /v1/ads/creatives/{creativeId}. Ads synced\
-            \ from Meta also carry it as the legacy `id` key."
+          description: |-
+            Meta ad creative id backing this ad. Set on create (POST /v1/ads/create and POST /v1/ads/boost) and refreshed from Meta on every sync.
+
+            Reusable via existingCreativeId on POST /v1/ads/create, and readable raw through GET /v1/ads/creatives/{creativeId}. Ads synced from Meta also carry it as the legacy `id` key.
           nullable: true
           type: string
         creativeFeatures:
