@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   GetEventsOverview200ResponsePlatformsInnerDroppedToday.JSON_PROPERTY_BRAID_ONE_PER_CLICK,
   GetEventsOverview200ResponsePlatformsInnerDroppedToday.JSON_PROPERTY_INVALID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T10:50:41.690096373Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T11:03:46.439909927Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetEventsOverview200ResponsePlatformsInnerDroppedToday {
   public static final String JSON_PROPERTY_CONSENT_DENIED = "consentDenied";
   @javax.annotation.Nullable

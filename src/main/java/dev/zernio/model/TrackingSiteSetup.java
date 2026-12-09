@@ -35,7 +35,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   TrackingSiteSetup.JSON_PROPERTY_STATUS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T10:50:41.690096373Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T11:03:46.439909927Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class TrackingSiteSetup {
   /**
    * &#x60;failed&#x60; when any check failed, &#x60;ready&#x60; when all passed.

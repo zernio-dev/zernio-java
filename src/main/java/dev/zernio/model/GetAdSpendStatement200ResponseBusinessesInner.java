@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   GetAdSpendStatement200ResponseBusinessesInner.JSON_PROPERTY_FEE_CENTS,
   GetAdSpendStatement200ResponseBusinessesInner.JSON_PROPERTY_MANAGED_AD_ACCOUNT_IDS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T10:50:41.690096373Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T11:03:46.439909927Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAdSpendStatement200ResponseBusinessesInner {
   public static final String JSON_PROPERTY_ENROLLMENT_ID = "enrollmentId";
   @javax.annotation.Nullable

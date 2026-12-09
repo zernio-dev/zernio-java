@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   ListAccountGroups200ResponseGroupsInner.JSON_PROPERTY_CREATED_BY,
   ListAccountGroups200ResponseGroupsInner.JSON_PROPERTY_PROFILE_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T10:50:41.690096373Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T11:03:46.439909927Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListAccountGroups200ResponseGroupsInner {
   public static final String JSON_PROPERTY_ID = "_id";
   @javax.annotation.Nullable
