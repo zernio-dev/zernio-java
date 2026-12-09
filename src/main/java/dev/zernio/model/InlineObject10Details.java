@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   InlineObject10Details.JSON_PROPERTY_VERIFICATION_AMOUNT_CENTS,
   InlineObject10Details.JSON_PROPERTY_EFFECTIVE_ACCOUNT_LIMIT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T10:11:06.416921407Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T10:17:34.927094737Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class InlineObject10Details {
   public static final String JSON_PROPERTY_FREE_TIER_ACCOUNT_LIMIT = "free_tier_account_limit";
   @javax.annotation.Nullable
