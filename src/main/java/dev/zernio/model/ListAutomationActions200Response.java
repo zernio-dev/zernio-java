@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   ListAutomationActions200Response.JSON_PROPERTY_ACTIONS,
   ListAutomationActions200Response.JSON_PROPERTY_NEXT_CURSOR
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T14:47:36.094121431Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T15:00:36.954244964Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListAutomationActions200Response {
   public static final String JSON_PROPERTY_ACTIONS = "actions";
   @javax.annotation.Nonnull

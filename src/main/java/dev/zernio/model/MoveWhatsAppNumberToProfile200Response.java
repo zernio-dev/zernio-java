@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   MoveWhatsAppNumberToProfile200Response.JSON_PROPERTY_PROFILE_ID,
   MoveWhatsAppNumberToProfile200Response.JSON_PROPERTY_MOVED_PLATFORMS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T14:47:36.094121431Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T15:00:36.954244964Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class MoveWhatsAppNumberToProfile200Response {
   public static final String JSON_PROPERTY_MESSAGE = "message";
   @javax.annotation.Nullable
