@@ -46,7 +46,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadManagedAdsVerification.JSON_PROPERTY_DOCUMENTS,
   WebhookPayloadManagedAdsVerification.JSON_PROPERTY_DEADLINE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:07:40.764114371Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:18:23.170107605Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadManagedAdsVerification {
   /**
    * Gets or Sets state
