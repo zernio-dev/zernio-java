@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   GetYoutubeCaptions200ResponseAvailableTracksInner.JSON_PROPERTY_TRACK_KIND,
   GetYoutubeCaptions200ResponseAvailableTracksInner.JSON_PROPERTY_NAME
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T12:38:42.117411419Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T12:51:49.626286219Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetYoutubeCaptions200ResponseAvailableTracksInner {
   public static final String JSON_PROPERTY_TRACK_ID = "trackId";
   @javax.annotation.Nullable

@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   BusinessAgentSettingsHandoff.JSON_PROPERTY_MESSAGE,
   BusinessAgentSettingsHandoff.JSON_PROPERTY_MESSAGE_SELECTION
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T12:38:42.117411419Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T12:51:49.626286219Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class BusinessAgentSettingsHandoff {
   public static final String JSON_PROPERTY_ENABLED = "enabled";
   @javax.annotation.Nullable
