@@ -36,7 +36,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261210.130125
+  version: 1.20261210.131652
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -99723,6 +99723,8 @@ paths:
             \ has no platform ID yet"
         "429":
           $ref: "#/components/responses/ApiKeyRateLimited"
+        "503":
+          $ref: "#/components/responses/TemporarilyUnavailable"
       security:
       - bearerAuth: []
       summary: Replace audience companies
