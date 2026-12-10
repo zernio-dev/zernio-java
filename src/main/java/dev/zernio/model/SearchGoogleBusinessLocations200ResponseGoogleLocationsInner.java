@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   SearchGoogleBusinessLocations200ResponseGoogleLocationsInner.JSON_PROPERTY_LOCATION,
   SearchGoogleBusinessLocations200ResponseGoogleLocationsInner.JSON_PROPERTY_REQUEST_ADMIN_RIGHTS_URI
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T16:54:37.631588181Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T17:10:47.592452665Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SearchGoogleBusinessLocations200ResponseGoogleLocationsInner {
   public static final String JSON_PROPERTY_NAME = "name";
   @javax.annotation.Nullable

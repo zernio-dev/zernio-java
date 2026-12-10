@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   InlineObject3Data.JSON_PROPERTY_PROFILE_ID,
   InlineObject3Data.JSON_PROPERTY_ORG_CONNECTION_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T16:54:37.631588181Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T17:10:47.592452665Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class InlineObject3Data {
   public static final String JSON_PROPERTY_ID = "_id";
   @javax.annotation.Nullable
