@@ -58,7 +58,7 @@ import dev.zernio.ApiClient;
   CreateForwardingRuleRequest.JSON_PROPERTY_AGENT_EVENT_NAME,
   CreateForwardingRuleRequest.JSON_PROPERTY_API_SECRET
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T23:47:12.969581245Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T23:56:16.108275751Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateForwardingRuleRequest {
   public static final String JSON_PROPERTY_PROFILE_ID = "profileId";
   @javax.annotation.Nonnull
