@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   InstagramVideoFallback.JSON_PROPERTY_VIDEO_ID,
   InstagramVideoFallback.JSON_PROPERTY_PLATFORM_ERROR
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T13:15:07.683249082Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T13:23:04.818201825Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class InstagramVideoFallback {
   /**
    * Gets or Sets kind

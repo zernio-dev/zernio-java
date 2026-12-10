@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   GetWebhookLogHistogram200Response.JSON_PROPERTY_BUCKETS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T13:15:07.683249082Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T13:23:04.818201825Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetWebhookLogHistogram200Response {
   public static final String JSON_PROPERTY_BUCKETS = "buckets";
   @javax.annotation.Nonnull
