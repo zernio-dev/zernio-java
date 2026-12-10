@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   CommentAutomationFilter.JSON_PROPERTY_OP,
   CommentAutomationFilter.JSON_PROPERTY_RIGHT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T11:38:24.071939539Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T11:46:14.046068064Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CommentAutomationFilter {
   public static final String JSON_PROPERTY_LEFT = "left";
   @javax.annotation.Nonnull
