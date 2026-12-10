@@ -1423,7 +1423,7 @@ public class Example {
         String accountId = "accountId_example"; // String | 
         String tagId = "tagId_example"; // String | Tag id (`TrackingTag.id`).
         String adAccountId = "adAccountId_example"; // String | Scopes the lookup on platforms whose tag ids live inside an ad account. Ignored elsewhere.
-        String aggregation = "event"; // String | Meta only (400 on other platforms): aggregation dimension. Defaults to `event`.
+        String aggregation = "event"; // String | Meta only: aggregation dimension. Omit it for every other platform (sending it there is a 400). When omitted on Meta, the server uses `event`.
         Integer startTime = 56; // Integer | Unix seconds lower bound.
         Integer endTime = 56; // Integer | Unix seconds upper bound.
         try {
@@ -1448,7 +1448,7 @@ public class Example {
 | **accountId** | **String**|  | |
 | **tagId** | **String**| Tag id (&#x60;TrackingTag.id&#x60;). | |
 | **adAccountId** | **String**| Scopes the lookup on platforms whose tag ids live inside an ad account. Ignored elsewhere. | [optional] |
-| **aggregation** | **String**| Meta only (400 on other platforms): aggregation dimension. Defaults to &#x60;event&#x60;. | [optional] [default to event] [enum: event, host, url, url_by_rule, pixel_fire, device_type, device_os, browser_type, had_pii, custom_data_field, match_keys, event_source, event_detection_method, event_processing_results, event_total_counts, event_value_count] |
+| **aggregation** | **String**| Meta only: aggregation dimension. Omit it for every other platform (sending it there is a 400). When omitted on Meta, the server uses &#x60;event&#x60;. | [optional] [enum: event, host, url, url_by_rule, pixel_fire, device_type, device_os, browser_type, had_pii, custom_data_field, match_keys, event_source, event_detection_method, event_processing_results, event_total_counts, event_value_count] |
 | **startTime** | **Integer**| Unix seconds lower bound. | [optional] |
 | **endTime** | **Integer**| Unix seconds upper bound. | [optional] |
 
@@ -1513,7 +1513,7 @@ public class Example {
         String accountId = "accountId_example"; // String | 
         String tagId = "tagId_example"; // String | Tag id (`TrackingTag.id`).
         String adAccountId = "adAccountId_example"; // String | Scopes the lookup on platforms whose tag ids live inside an ad account. Ignored elsewhere.
-        String aggregation = "event"; // String | Meta only (400 on other platforms): aggregation dimension. Defaults to `event`.
+        String aggregation = "event"; // String | Meta only: aggregation dimension. Omit it for every other platform (sending it there is a 400). When omitted on Meta, the server uses `event`.
         Integer startTime = 56; // Integer | Unix seconds lower bound.
         Integer endTime = 56; // Integer | Unix seconds upper bound.
         try {
@@ -1540,7 +1540,7 @@ public class Example {
 | **accountId** | **String**|  | |
 | **tagId** | **String**| Tag id (&#x60;TrackingTag.id&#x60;). | |
 | **adAccountId** | **String**| Scopes the lookup on platforms whose tag ids live inside an ad account. Ignored elsewhere. | [optional] |
-| **aggregation** | **String**| Meta only (400 on other platforms): aggregation dimension. Defaults to &#x60;event&#x60;. | [optional] [default to event] [enum: event, host, url, url_by_rule, pixel_fire, device_type, device_os, browser_type, had_pii, custom_data_field, match_keys, event_source, event_detection_method, event_processing_results, event_total_counts, event_value_count] |
+| **aggregation** | **String**| Meta only: aggregation dimension. Omit it for every other platform (sending it there is a 400). When omitted on Meta, the server uses &#x60;event&#x60;. | [optional] [enum: event, host, url, url_by_rule, pixel_fire, device_type, device_os, browser_type, had_pii, custom_data_field, match_keys, event_source, event_detection_method, event_processing_results, event_total_counts, event_value_count] |
 | **startTime** | **Integer**| Unix seconds lower bound. | [optional] |
 | **endTime** | **Integer**| Unix seconds upper bound. | [optional] |
 

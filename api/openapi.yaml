@@ -36,7 +36,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261210.190158
+  version: 1.20261210.202317
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -111450,14 +111450,13 @@ paths:
         schema:
           type: string
         style: form
-      - description: "Meta only (400 on other platforms): aggregation dimension. Defaults\
-          \ to `event`."
+      - description: "Meta only: aggregation dimension. Omit it for every other platform\
+          \ (sending it there is a 400). When omitted on Meta, the server uses `event`."
         explode: true
         in: query
         name: aggregation
         required: false
         schema:
-          default: event
           enum:
           - event
           - host
