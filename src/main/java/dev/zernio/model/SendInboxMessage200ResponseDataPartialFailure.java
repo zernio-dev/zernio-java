@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   SendInboxMessage200ResponseDataPartialFailure.JSON_PROPERTY_ERROR,
   SendInboxMessage200ResponseDataPartialFailure.JSON_PROPERTY_PLATFORM_ERROR
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T21:43:19.053599438Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:07:40.764114371Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SendInboxMessage200ResponseDataPartialFailure {
   /**
    * Gets or Sets part

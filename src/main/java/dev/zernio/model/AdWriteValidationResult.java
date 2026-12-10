@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   AdWriteValidationResult.JSON_PROPERTY_NODE,
   AdWriteValidationResult.JSON_PROPERTY_STATUS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T21:43:19.053599438Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:07:40.764114371Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdWriteValidationResult {
   /**
    * The object Meta validated.

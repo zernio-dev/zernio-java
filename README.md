@@ -4,7 +4,7 @@ Zernio API
 
 - API version: 1.20261210.202317
 
-- Build date: 2026-12-10T21:43:19.053599438Z[Etc/UTC]
+- Build date: 2026-12-10T22:07:40.764114371Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
