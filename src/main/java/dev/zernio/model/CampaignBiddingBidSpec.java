@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   CampaignBiddingBidSpec.JSON_PROPERTY_ROAS_AVERAGE_FLOOR,
   CampaignBiddingBidSpec.JSON_PROPERTY_PORTFOLIO_BID_STRATEGY_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T01:50:26.465035129Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T02:00:18.498447227Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CampaignBiddingBidSpec {
   public static final String JSON_PROPERTY_BID_STRATEGY = "bidStrategy";
   @javax.annotation.Nullable

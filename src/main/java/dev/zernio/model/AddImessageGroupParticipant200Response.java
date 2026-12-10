@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   AddImessageGroupParticipant200Response.JSON_PROPERTY_CONVERSATION_ID,
   AddImessageGroupParticipant200Response.JSON_PROPERTY_CONTACT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T01:50:26.465035129Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T02:00:18.498447227Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AddImessageGroupParticipant200Response {
   public static final String JSON_PROPERTY_SUCCESS = "success";
   @javax.annotation.Nullable

@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   CreateWorkspace201ResponseApiKeyError.JSON_PROPERTY_CODE,
   CreateWorkspace201ResponseApiKeyError.JSON_PROPERTY_MESSAGE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T01:50:26.465035129Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T02:00:18.498447227Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateWorkspace201ResponseApiKeyError {
   /**
    * Gets or Sets code
