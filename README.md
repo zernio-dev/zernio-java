@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261210.13831
+- API version: 1.20261210.15810
 
-- Build date: 2026-12-10T02:00:18.498447227Z[Etc/UTC]
+- Build date: 2026-12-10T02:14:34.984433368Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -74,7 +74,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>dev.zernio</groupId>
   <artifactId>zernio-sdk</artifactId>
-  <version>1.20261210.13831</version>
+  <version>1.20261210.15810</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -84,7 +84,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.20261210.13831"
+compile "dev.zernio:zernio-sdk:1.20261210.15810"
 ```
 
 ### Others
@@ -97,7 +97,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/zernio-sdk-1.20261210.13831.jar`
+- `target/zernio-sdk-1.20261210.15810.jar`
 - `target/lib/*.jar`
 
 ## v2
@@ -2920,8 +2920,8 @@ Class | Method | HTTP request | Description
 *TwitterEngagementApi* | [**undoRetweetWithHttpInfo**](docs/TwitterEngagementApi.md#undoRetweetWithHttpInfo) | **DELETE** /v1/twitter/retweet | Undo retweet
 *TwitterEngagementApi* | [**unfollowUser**](docs/TwitterEngagementApi.md#unfollowUser) | **DELETE** /v1/twitter/follow | Unfollow a user
 *TwitterEngagementApi* | [**unfollowUserWithHttpInfo**](docs/TwitterEngagementApi.md#unfollowUserWithHttpInfo) | **DELETE** /v1/twitter/follow | Unfollow a user
-*UsageApi* | [**getAdsAddonAccess**](docs/UsageApi.md#getAdsAddonAccess) | **GET** /v1/user/ads-access | Check Ads add-on access
-*UsageApi* | [**getAdsAddonAccessWithHttpInfo**](docs/UsageApi.md#getAdsAddonAccessWithHttpInfo) | **GET** /v1/user/ads-access | Check Ads add-on access
+*UsageApi* | [**getAdsAddonAccess**](docs/UsageApi.md#getAdsAddonAccess) | **GET** /v1/user/ads-access | Check ads access
+*UsageApi* | [**getAdsAddonAccessWithHttpInfo**](docs/UsageApi.md#getAdsAddonAccessWithHttpInfo) | **GET** /v1/user/ads-access | Check ads access
 *UsageApi* | [**getAnalyticsAddonAccess**](docs/UsageApi.md#getAnalyticsAddonAccess) | **GET** /v1/user/analytics-access | Check Analytics add-on access
 *UsageApi* | [**getAnalyticsAddonAccessWithHttpInfo**](docs/UsageApi.md#getAnalyticsAddonAccessWithHttpInfo) | **GET** /v1/user/analytics-access | Check Analytics add-on access
 *UsageApi* | [**getBilling**](docs/UsageApi.md#getBilling) | **GET** /v1/billing | Account billing snapshot (plan, cycle, balance, caps, status)

@@ -4403,7 +4403,7 @@ ApiResponse<[**ListAutomationTemplates200Response**](ListAutomationTemplates200R
 
 List automations
 
-Lists the automations on the profiles your key can reach, newest first, across every kind: ad rules, event automations, scheduled automations, sequences, comment to DM and flows. One &#x60;cursor&#x60; pages them all.  Each kind is listed only for callers its own route lets read it; the others are left out, never an error:  - **Sequences and comment to DM** need inbox access and a key with the &#x60;messages&#x60; group, as &#x60;/v1/sequences&#x60; and &#x60;/v1/comment-automations&#x60; do. - **Flows** need inbox access and a full-access key, as &#x60;/v1/workflows&#x60; does. - **Ad rules, event and scheduled automations** need only access to their profile, as reading, pausing and deleting them does. Creating, editing, activating or previewing an ad rule needs the ads add-on. 
+Lists the automations on the profiles your key can reach, newest first, across every kind: ad rules, event automations, scheduled automations, sequences, comment to DM and flows. One &#x60;cursor&#x60; pages them all.  Each kind is listed only for callers its own route lets read it; the others are left out, never an error:  - **Sequences and comment to DM** need inbox access and a key with the &#x60;messages&#x60; group, as &#x60;/v1/sequences&#x60; and &#x60;/v1/comment-automations&#x60; do. - **Flows** need inbox access and a full-access key, as &#x60;/v1/workflows&#x60; does. - **Ad rules, event and scheduled automations** need only access to their profile, as reading, pausing and deleting them does. Creating, editing, activating or previewing an ad rule needs ads access. 
 
 ### Example
 
@@ -4488,7 +4488,7 @@ public class Example {
 
 List automations
 
-Lists the automations on the profiles your key can reach, newest first, across every kind: ad rules, event automations, scheduled automations, sequences, comment to DM and flows. One &#x60;cursor&#x60; pages them all.  Each kind is listed only for callers its own route lets read it; the others are left out, never an error:  - **Sequences and comment to DM** need inbox access and a key with the &#x60;messages&#x60; group, as &#x60;/v1/sequences&#x60; and &#x60;/v1/comment-automations&#x60; do. - **Flows** need inbox access and a full-access key, as &#x60;/v1/workflows&#x60; does. - **Ad rules, event and scheduled automations** need only access to their profile, as reading, pausing and deleting them does. Creating, editing, activating or previewing an ad rule needs the ads add-on. 
+Lists the automations on the profiles your key can reach, newest first, across every kind: ad rules, event automations, scheduled automations, sequences, comment to DM and flows. One &#x60;cursor&#x60; pages them all.  Each kind is listed only for callers its own route lets read it; the others are left out, never an error:  - **Sequences and comment to DM** need inbox access and a key with the &#x60;messages&#x60; group, as &#x60;/v1/sequences&#x60; and &#x60;/v1/comment-automations&#x60; do. - **Flows** need inbox access and a full-access key, as &#x60;/v1/workflows&#x60; does. - **Ad rules, event and scheduled automations** need only access to their profile, as reading, pausing and deleting them does. Creating, editing, activating or previewing an ad rule needs ads access. 
 
 ### Example
 

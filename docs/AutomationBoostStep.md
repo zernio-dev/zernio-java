@@ -2,7 +2,7 @@
 
 # AutomationBoostStep
 
-Promotes each matched Facebook or Instagram post once, as a Meta ad with a lifetime budget. Posts on other platforms are not boosted.  Ads access is included on usage-based plans; legacy plans need the Ads add-on.  One boost step per automation, and `limits.maxChangesPerDay` (up to 20) is required: the most posts boosted in a day. At most 5 posts are boosted per check. 
+Promotes each matched Facebook or Instagram post once, as a Meta ad with a lifetime budget. Posts on other platforms are not boosted.  Ads access is included on usage-based plans; on a legacy plan, switch to usage-based billing.  One boost step per automation, and `limits.maxChangesPerDay` (up to 20) is required: the most posts boosted in a day. At most 5 posts are boosted per check. 
 
 ## Properties
 

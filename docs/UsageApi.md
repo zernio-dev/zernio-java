@@ -4,8 +4,8 @@ All URIs are relative to *https://zernio.com/api*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
-| [**getAdsAddonAccess**](UsageApi.md#getAdsAddonAccess) | **GET** /v1/user/ads-access | Check Ads add-on access |
-| [**getAdsAddonAccessWithHttpInfo**](UsageApi.md#getAdsAddonAccessWithHttpInfo) | **GET** /v1/user/ads-access | Check Ads add-on access |
+| [**getAdsAddonAccess**](UsageApi.md#getAdsAddonAccess) | **GET** /v1/user/ads-access | Check ads access |
+| [**getAdsAddonAccessWithHttpInfo**](UsageApi.md#getAdsAddonAccessWithHttpInfo) | **GET** /v1/user/ads-access | Check ads access |
 | [**getAnalyticsAddonAccess**](UsageApi.md#getAnalyticsAddonAccess) | **GET** /v1/user/analytics-access | Check Analytics add-on access |
 | [**getAnalyticsAddonAccessWithHttpInfo**](UsageApi.md#getAnalyticsAddonAccessWithHttpInfo) | **GET** /v1/user/analytics-access | Check Analytics add-on access |
 | [**getBilling**](UsageApi.md#getBilling) | **GET** /v1/billing | Account billing snapshot (plan, cycle, balance, caps, status) |
@@ -35,9 +35,9 @@ All URIs are relative to *https://zernio.com/api*
 
 > GetAdsAddonAccess200Response getAdsAddonAccess()
 
-Check Ads add-on access
+Check ads access
 
-Whether the caller can use the Ads endpoints (boosts, campaigns and ad accounts), and what the ads add-on would cost on their plan.  A teammate inherits access from the team or workspace that pays (&#x60;inheritedFromRootUser&#x60;). 
+Whether the caller can use the Ads endpoints (boosts, campaigns and ad accounts), and, on a legacy plan without ads, what ads would cost on that plan.  A teammate inherits access from the team or workspace that pays (&#x60;inheritedFromRootUser&#x60;). 
 
 ### Example
 
@@ -106,9 +106,9 @@ This endpoint does not need any parameter.
 
 > ApiResponse<GetAdsAddonAccess200Response> getAdsAddonAccess getAdsAddonAccessWithHttpInfo()
 
-Check Ads add-on access
+Check ads access
 
-Whether the caller can use the Ads endpoints (boosts, campaigns and ad accounts), and what the ads add-on would cost on their plan.  A teammate inherits access from the team or workspace that pays (&#x60;inheritedFromRootUser&#x60;). 
+Whether the caller can use the Ads endpoints (boosts, campaigns and ad accounts), and, on a legacy plan without ads, what ads would cost on that plan.  A teammate inherits access from the team or workspace that pays (&#x60;inheritedFromRootUser&#x60;). 
 
 ### Example
 
