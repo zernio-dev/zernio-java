@@ -50,7 +50,7 @@ import dev.zernio.ApiClient;
   UsageAttributionSliceByProduct.JSON_PROPERTY_CREDITS,
   UsageAttributionSliceByProduct.JSON_PROPERTY_OTHER
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T21:23:43.110900408Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T21:43:19.053599438Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UsageAttributionSliceByProduct {
   public static final String JSON_PROPERTY_ACCOUNTS = "accounts";
   @javax.annotation.Nullable

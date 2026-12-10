@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   BrandedCallingAddress.JSON_PROPERTY_POSTAL_CODE,
   BrandedCallingAddress.JSON_PROPERTY_COUNTRY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T21:23:43.110900408Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T21:43:19.053599438Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class BrandedCallingAddress {
   public static final String JSON_PROPERTY_STREET_ADDRESS = "streetAddress";
   @javax.annotation.Nonnull
