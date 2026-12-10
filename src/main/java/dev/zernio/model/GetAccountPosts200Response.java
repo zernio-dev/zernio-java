@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   GetAccountPosts200Response.JSON_PROPERTY_PAGINATION,
   GetAccountPosts200Response.JSON_PROPERTY_LAST_UPDATED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T16:19:38.203719959Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T16:54:37.631588181Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAccountPosts200Response {
   /**
    * Gets or Sets status

@@ -49,7 +49,7 @@ import dev.zernio.ApiClient;
   StartSmsRegistrationRequest.JSON_PROPERTY_RESUBMIT_REQUEST_ID,
   StartSmsRegistrationRequest.JSON_PROPERTY_TOLL_FREE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T16:19:38.203719959Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T16:54:37.631588181Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class StartSmsRegistrationRequest {
   /**
    * Gets or Sets registrationType

@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   AutomationApprovalChangeTarget.JSON_PROPERTY_TARGET_ROAS,
   AutomationApprovalChangeTarget.JSON_PROPERTY_STATUS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T16:19:38.203719959Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T16:54:37.631588181Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AutomationApprovalChangeTarget {
   public static final String JSON_PROPERTY_DAILY_BUDGET = "dailyBudget";
   @javax.annotation.Nullable

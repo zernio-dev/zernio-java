@@ -47,7 +47,7 @@ import dev.zernio.ApiClient;
   TikTokReviewRejection.JSON_PROPERTY_FORBIDDEN_LOCATIONS,
   TikTokReviewRejection.JSON_PROPERTY_CONTENT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T16:19:38.203719959Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T16:54:37.631588181Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class TikTokReviewRejection {
   public static final String JSON_PROPERTY_REASONS = "reasons";
   @javax.annotation.Nullable

@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   CreateInboxConversationRequestTemplateCardsInner.JSON_PROPERTY_HEADER_MEDIA,
   CreateInboxConversationRequestTemplateCardsInner.JSON_PROPERTY_BUTTONS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T16:19:38.203719959Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T16:54:37.631588181Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateInboxConversationRequestTemplateCardsInner {
   public static final String JSON_PROPERTY_CARD_INDEX = "cardIndex";
   @javax.annotation.Nonnull
