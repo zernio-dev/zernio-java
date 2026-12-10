@@ -35,7 +35,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   ResendManagedAdsVerificationRequest.JSON_PROPERTY_ENROLLMENT_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T13:32:39.707240662Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T13:43:56.750701322Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ResendManagedAdsVerificationRequest {
   public static final String JSON_PROPERTY_ENROLLMENT_ID = "enrollmentId";
   @javax.annotation.Nullable
