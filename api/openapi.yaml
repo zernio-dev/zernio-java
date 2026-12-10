@@ -36,7 +36,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261210.175642
+  version: 1.20261210.182834
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -553,7 +553,7 @@ tags:
     - Engagement and leads: `comment.received`, `mention.received`, `review.new`, `review.updated`, `review.deleted`, `review.restored`, `lead.received`
     - Ads: `ad.status_changed`, `ad.created`, `ad.updated`, `campaign.created`, `campaign.updated`, `ad_set.created`, `ad_set.updated`, `ad.review.approved`, `ad.review.rejected`, `ad.delivery_issue`, `campaign.budget.depleted`, `ad_account.status_changed`, `campaign.status_changed`, `ad.video.processed`, `ad_rule.triggered`, `tracking_site.ready`, `tracking_site.status_changed`
     - Ad accounts by Zernio: `managed_ads.application.submitted`, `managed_ads.application.needs_info`, `managed_ads.application.approved`, `managed_ads.application.rejected`, `managed_ads.account.opened`, `managed_ads.account.ready`, `managed_ads.account.paused`, `managed_ads.account.resumed`, `managed_ads.verification.action_needed`, `managed_ads.verification.verified`, `managed_ads.balance.low`, `managed_ads.ad.review`
-    - WhatsApp: `whatsapp.template.status_updated`, `whatsapp.template.category_updated`, `whatsapp.account.name_status_updated`, `whatsapp.account.quality_updated`, `whatsapp.account.status_updated`, `whatsapp.account.alert_received`, `whatsapp.contact.identity_changed`, `whatsapp.automatic_event`
+    - WhatsApp: `whatsapp.template.status_updated`, `whatsapp.template.category_updated`, `whatsapp.account.name_status_updated`, `whatsapp.account.quality_updated`, `whatsapp.account.health_updated`, `whatsapp.account.status_updated`, `whatsapp.account.alert_received`, `whatsapp.contact.identity_changed`, `whatsapp.automatic_event`
     - WhatsApp numbers: `whatsapp.number.activated`, `whatsapp.number.declined`, `whatsapp.number.action_required`, `whatsapp.number.verification_required`, `whatsapp.number.suspended`, `whatsapp.number.reactivated`, `whatsapp.number.released`, `whatsapp.number.kyc_submitted`
     - Telephony: `phone_number.stock_available`, `verification.approved`, `verification.failed`, `sms.registration.action_required`, `sms.registration.status_updated`, `branded_calling.identity.status_updated`, `branded_calling.identity.action_required`, `branded_calling.number.status_updated`, `rcs.agent.status_updated`
     - Commerce: `commerce.product.created`, `commerce.product.updated`, `commerce.product.deleted`, `commerce.order.created`, `commerce.order.updated`, `commerce.order.refunded`
@@ -138324,6 +138324,7 @@ components:
             - whatsapp.template.category_updated
             - whatsapp.account.name_status_updated
             - whatsapp.account.quality_updated
+            - whatsapp.account.health_updated
             - whatsapp.account.status_updated
             - whatsapp.account.alert_received
             - whatsapp.contact.identity_changed
@@ -149652,6 +149653,90 @@ components:
       - event
       - id
       - quality
+      - timestamp
+    WebhookPayloadWhatsAppAccountHealthUpdated:
+      description: |
+        Webhook payload for `whatsapp.account.health_updated`. Fired when a connected
+        number's health differs from the value Zernio held: Meta's block on new
+        conversations, the number's phone status on Meta, or whether incoming
+        messages reach Zernio.
+      example:
+        test: true
+        profiles:
+        - externalId: tenant_42
+          id: id
+        - externalId: tenant_42
+          id: id
+        truncated: true
+        health:
+          sendBlocked: true
+          previousInboundReachesZernio: true
+          previousPhoneStatus: previousPhoneStatus
+          inboundReachesZernio: true
+          previousSendBlocked: true
+          sendBlockReasons:
+          - sendBlockReasons
+          - sendBlockReasons
+          phoneStatus: phoneStatus
+          source: status_check
+          displayPhoneNumber: displayPhoneNumber
+          changed:
+          - send_block
+          - send_block
+          sendBlockSolution: sendBlockSolution
+        id: id
+        event: whatsapp.account.health_updated
+        account:
+          accountId: accountId
+          profileId: profileId
+          displayName: displayName
+          platform: whatsapp
+          username: username
+        timestamp: 2000-01-23T04:56:07.000+00:00
+      properties:
+        id:
+          description: "Stable webhook event ID: the dedupe key, also sent as the\
+            \ X-Zernio-Event-Id header and identical on every retry and redelivery.\
+            \ It identifies the event only, never an account or other resource."
+          type: string
+        profiles:
+          description: |
+            The profiles this event belongs to, each with the externalId you set on it (null when none is set). Use it to route the event to your tenant without storing Zernio profile ids.
+
+            Present on every event tied to a profile, absent on events that belong to none. Events spanning several profiles (a post published to accounts of different profiles) list each once.
+          items:
+            $ref: "#/components/schemas/WebhookProfiles_inner"
+          type: array
+        test:
+          description: "Always true when present: only a sample sent by POST /v1/webhooks/test\
+            \ with an event carries it. Real deliveries never do."
+          type: boolean
+        truncated:
+          description: "Always true when present: the payload was over the delivery\
+            \ size limit (about 125 KB), so its longest text fields, such as an email\
+            \ body, were cut to fit. Fetch the full resource by its id for the cut\
+            \ text."
+          type: boolean
+        event:
+          enum:
+          - whatsapp.account.health_updated
+          type: string
+        account:
+          $ref: "#/components/schemas/WebhookPayloadWhatsAppAccountQualityUpdated_account"
+        health:
+          $ref: "#/components/schemas/WebhookPayloadWhatsAppAccountHealthUpdated_health"
+        timestamp:
+          description: "UTC time at which Zernio generated this event (set once when\
+            \ the event payload is built, before delivery is queued). Retries and\
+            \ redeliveries keep the original value, so it reflects the event, not\
+            \ the delivery attempt."
+          format: date-time
+          type: string
+      required:
+      - account
+      - event
+      - health
+      - id
       - timestamp
     WebhookPayloadWhatsAppAccountStatusUpdated:
       description: |
@@ -210112,6 +210197,7 @@ components:
             - whatsapp.template.category_updated
             - whatsapp.account.name_status_updated
             - whatsapp.account.quality_updated
+            - whatsapp.account.health_updated
             - whatsapp.account.status_updated
             - whatsapp.account.alert_received
             - whatsapp.contact.identity_changed
@@ -210384,6 +210470,7 @@ components:
             - whatsapp.template.category_updated
             - whatsapp.account.name_status_updated
             - whatsapp.account.quality_updated
+            - whatsapp.account.health_updated
             - whatsapp.account.status_updated
             - whatsapp.account.alert_received
             - whatsapp.contact.identity_changed
@@ -210755,6 +210842,7 @@ components:
           - whatsapp.template.category_updated
           - whatsapp.account.name_status_updated
           - whatsapp.account.quality_updated
+          - whatsapp.account.health_updated
           - whatsapp.account.status_updated
           - whatsapp.account.alert_received
           - whatsapp.contact.identity_changed
@@ -299289,6 +299377,88 @@ components:
       - previousQualityRating
       - qualityRating
       - source
+    WebhookPayloadWhatsAppAccountHealthUpdated_health:
+      example:
+        sendBlocked: true
+        previousInboundReachesZernio: true
+        previousPhoneStatus: previousPhoneStatus
+        inboundReachesZernio: true
+        previousSendBlocked: true
+        sendBlockReasons:
+        - sendBlockReasons
+        - sendBlockReasons
+        phoneStatus: phoneStatus
+        source: status_check
+        displayPhoneNumber: displayPhoneNumber
+        changed:
+        - send_block
+        - send_block
+        sendBlockSolution: sendBlockSolution
+      properties:
+        source:
+          description: '`status_check` is Zernio''s periodic read of every number
+            (each number about every 16 hours). `number_info` is a live read of the
+            number''s info through the API.'
+          enum:
+          - status_check
+          - number_info
+          type: string
+        changed:
+          description: Which parts of the health changed in this event.
+          items:
+            enum:
+            - send_block
+            - phone_status
+            - inbound
+            type: string
+          type: array
+        sendBlocked:
+          description: True when Meta blocks the number from starting new conversations
+            (`health_status.can_send_message` is BLOCKED). A limited number is not
+            blocked.
+          type: boolean
+        previousSendBlocked:
+          type: boolean
+        sendBlockReasons:
+          description: The reasons Meta gives for the block. Empty when the number
+            is not blocked.
+          items:
+            type: string
+          type: array
+        sendBlockSolution:
+          description: Meta's suggested fix for the block. Null when the number is
+            not blocked or Meta gives none.
+          nullable: true
+          type: string
+        phoneStatus:
+          description: "The number's status on Meta, for example CONNECTED, FLAGGED,\
+            \ RESTRICTED, BANNED, DISCONNECTED."
+          nullable: true
+          type: string
+        previousPhoneStatus:
+          nullable: true
+          type: string
+        inboundReachesZernio:
+          description: False when Meta reports that incoming messages for this number
+            no longer reach Zernio's app.
+          type: boolean
+        previousInboundReachesZernio:
+          type: boolean
+        displayPhoneNumber:
+          nullable: true
+          type: string
+      required:
+      - changed
+      - displayPhoneNumber
+      - inboundReachesZernio
+      - phoneStatus
+      - previousInboundReachesZernio
+      - previousPhoneStatus
+      - previousSendBlocked
+      - sendBlockReasons
+      - sendBlockSolution
+      - sendBlocked
+      - source
     WebhookPayloadWhatsAppAccountStatusUpdated_status_restrictions_inner:
       example:
         type: type
@@ -314261,6 +314431,7 @@ x-documentation:
     - `whatsapp.template.category_updated` - Meta reclassified a WhatsApp Business template's category (drives tariff and marketing opt-out applicability). `template.changeType` is `scheduled` (24h advance notice) or `applied`; `template.category` is always the category right now.
     - `whatsapp.account.name_status_updated` - Meta finished reviewing a WhatsApp display-name change. `name.status` carries the outcome (APPROVED, DECLINED, PENDING_REVIEW). Fires only on a review outcome; a name applied without review (`name_status: AVAILABLE_WITHOUT_REVIEW`) produces no event.
     - `whatsapp.account.quality_updated` - A WhatsApp number's quality rating or messaging limit tier changed (Meta `phone_number_quality_update` or `business_capability_update`). Carries the previous and new value of both.
+    - `whatsapp.account.health_updated` - A WhatsApp number's health changed: Meta started or stopped blocking new conversations from it (or changed the reasons), its phone status on Meta changed, or incoming messages stopped or started reaching Zernio. Carries the current and previous value of each.
     - `whatsapp.account.status_updated` - Meta restricted, banned, disabled or reinstated the WhatsApp Business Account (Meta `account_update`). Fires once per connected number on the WABA; `status.restrictions` lists what was restricted and until when.
     - `whatsapp.account.alert_received` - Meta sent an account alert (Meta `account_alerts`), for example a messaging-limit increase deferred or an Official Business Account decision.
     - `whatsapp.contact.identity_changed` - A WhatsApp user's identifier changed (new phone number, a regenerated business-scoped user id, or a username adoption). `previous` and `current` carry the phone number, BSUID, parent BSUID and username so you can re-key your records; Zernio already moved the inbox conversation and contact.

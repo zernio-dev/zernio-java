@@ -4581,6 +4581,8 @@ docs/WebhookPayloadTrackingSite.md
 docs/WebhookPayloadTrackingSiteStatusChanged.md
 docs/WebhookPayloadWhatsAppAccountAlertReceived.md
 docs/WebhookPayloadWhatsAppAccountAlertReceivedAlert.md
+docs/WebhookPayloadWhatsAppAccountHealthUpdated.md
+docs/WebhookPayloadWhatsAppAccountHealthUpdatedHealth.md
 docs/WebhookPayloadWhatsAppAccountNameStatusUpdated.md
 docs/WebhookPayloadWhatsAppAccountNameStatusUpdatedName.md
 docs/WebhookPayloadWhatsAppAccountQualityUpdated.md
@@ -9292,6 +9294,8 @@ src/main/java/dev/zernio/model/WebhookPayloadTrackingSite.java
 src/main/java/dev/zernio/model/WebhookPayloadTrackingSiteStatusChanged.java
 src/main/java/dev/zernio/model/WebhookPayloadWhatsAppAccountAlertReceived.java
 src/main/java/dev/zernio/model/WebhookPayloadWhatsAppAccountAlertReceivedAlert.java
+src/main/java/dev/zernio/model/WebhookPayloadWhatsAppAccountHealthUpdated.java
+src/main/java/dev/zernio/model/WebhookPayloadWhatsAppAccountHealthUpdatedHealth.java
 src/main/java/dev/zernio/model/WebhookPayloadWhatsAppAccountNameStatusUpdated.java
 src/main/java/dev/zernio/model/WebhookPayloadWhatsAppAccountNameStatusUpdatedName.java
 src/main/java/dev/zernio/model/WebhookPayloadWhatsAppAccountQualityUpdated.java
@@ -9389,3 +9393,5 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/WebhookPayloadWhatsAppAccountHealthUpdatedHealthTest.java
+src/test/java/dev/zernio/model/WebhookPayloadWhatsAppAccountHealthUpdatedTest.java

@@ -332,6 +332,8 @@ All URIs are relative to *https://zernio.com/api*
 | [**onWebhookTestWithHttpInfo**](WebhookEventsApi.md#onWebhookTestWithHttpInfo) | **POST** /webhook.test | Webhook test event |
 | [**onWhatsAppAccountAlertReceived**](WebhookEventsApi.md#onWhatsAppAccountAlertReceived) | **POST** /whatsapp.account.alert_received | WhatsApp account alert received |
 | [**onWhatsAppAccountAlertReceivedWithHttpInfo**](WebhookEventsApi.md#onWhatsAppAccountAlertReceivedWithHttpInfo) | **POST** /whatsapp.account.alert_received | WhatsApp account alert received |
+| [**onWhatsAppAccountHealthUpdated**](WebhookEventsApi.md#onWhatsAppAccountHealthUpdated) | **POST** /whatsapp.account.health_updated | WhatsApp number health changed |
+| [**onWhatsAppAccountHealthUpdatedWithHttpInfo**](WebhookEventsApi.md#onWhatsAppAccountHealthUpdatedWithHttpInfo) | **POST** /whatsapp.account.health_updated | WhatsApp number health changed |
 | [**onWhatsAppAccountNameStatusUpdated**](WebhookEventsApi.md#onWhatsAppAccountNameStatusUpdated) | **POST** /whatsapp.account.name_status_updated | WhatsApp display-name review outcome event |
 | [**onWhatsAppAccountNameStatusUpdatedWithHttpInfo**](WebhookEventsApi.md#onWhatsAppAccountNameStatusUpdatedWithHttpInfo) | **POST** /whatsapp.account.name_status_updated | WhatsApp display-name review outcome event |
 | [**onWhatsAppAccountQualityUpdated**](WebhookEventsApi.md#onWhatsAppAccountQualityUpdated) | **POST** /whatsapp.account.quality_updated | WhatsApp quality rating or messaging limit changed |
@@ -23638,6 +23640,148 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **webhookPayloadWhatsAppAccountAlertReceived** | [**WebhookPayloadWhatsAppAccountAlertReceived**](WebhookPayloadWhatsAppAccountAlertReceived.md)|  | |
+
+### Return type
+
+
+ApiResponse<Void>
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+
+## onWhatsAppAccountHealthUpdated
+
+> void onWhatsAppAccountHealthUpdated(webhookPayloadWhatsAppAccountHealthUpdated)
+
+WhatsApp number health changed
+
+A connected number&#39;s health changed: Meta started or stopped blocking new conversations from it, the reasons for the block changed, its phone status on Meta changed, or incoming messages stopped or started reaching Zernio.  ### When it fires  Meta sends no webhook for these changes, so Zernio reads them from the number. Every number is read about every 16 hours, and a live read of the number&#39;s info through the API reads it at once.  The event fires only after the new value is stored, and only when it differs from the value Zernio held. A failed read never fires it.  ### Payload notes  &#x60;health.changed&#x60; lists which parts changed. Each part carries its current and previous value. &#x60;health.sendBlockReasons&#x60; and &#x60;health.sendBlockSolution&#x60; are Meta&#39;s words.  ### Delivery  Delivery is at-least-once; dedupe on the event &#x60;id&#x60;. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.WebhookEventsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        WebhookEventsApi apiInstance = new WebhookEventsApi(defaultClient);
+        WebhookPayloadWhatsAppAccountHealthUpdated webhookPayloadWhatsAppAccountHealthUpdated = new WebhookPayloadWhatsAppAccountHealthUpdated(); // WebhookPayloadWhatsAppAccountHealthUpdated | 
+        try {
+            apiInstance.onWhatsAppAccountHealthUpdated(webhookPayloadWhatsAppAccountHealthUpdated);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling WebhookEventsApi#onWhatsAppAccountHealthUpdated");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **webhookPayloadWhatsAppAccountHealthUpdated** | [**WebhookPayloadWhatsAppAccountHealthUpdated**](WebhookPayloadWhatsAppAccountHealthUpdated.md)|  | |
+
+### Return type
+
+
+null (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+## onWhatsAppAccountHealthUpdatedWithHttpInfo
+
+> ApiResponse<Void> onWhatsAppAccountHealthUpdated onWhatsAppAccountHealthUpdatedWithHttpInfo(webhookPayloadWhatsAppAccountHealthUpdated)
+
+WhatsApp number health changed
+
+A connected number&#39;s health changed: Meta started or stopped blocking new conversations from it, the reasons for the block changed, its phone status on Meta changed, or incoming messages stopped or started reaching Zernio.  ### When it fires  Meta sends no webhook for these changes, so Zernio reads them from the number. Every number is read about every 16 hours, and a live read of the number&#39;s info through the API reads it at once.  The event fires only after the new value is stored, and only when it differs from the value Zernio held. A failed read never fires it.  ### Payload notes  &#x60;health.changed&#x60; lists which parts changed. Each part carries its current and previous value. &#x60;health.sendBlockReasons&#x60; and &#x60;health.sendBlockSolution&#x60; are Meta&#39;s words.  ### Delivery  Delivery is at-least-once; dedupe on the event &#x60;id&#x60;. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.WebhookEventsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        WebhookEventsApi apiInstance = new WebhookEventsApi(defaultClient);
+        WebhookPayloadWhatsAppAccountHealthUpdated webhookPayloadWhatsAppAccountHealthUpdated = new WebhookPayloadWhatsAppAccountHealthUpdated(); // WebhookPayloadWhatsAppAccountHealthUpdated | 
+        try {
+            ApiResponse<Void> response = apiInstance.onWhatsAppAccountHealthUpdatedWithHttpInfo(webhookPayloadWhatsAppAccountHealthUpdated);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling WebhookEventsApi#onWhatsAppAccountHealthUpdated");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **webhookPayloadWhatsAppAccountHealthUpdated** | [**WebhookPayloadWhatsAppAccountHealthUpdated**](WebhookPayloadWhatsAppAccountHealthUpdated.md)|  | |
 
 ### Return type
 
