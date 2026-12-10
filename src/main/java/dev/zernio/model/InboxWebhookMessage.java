@@ -49,7 +49,7 @@ import dev.zernio.ApiClient;
   InboxWebhookMessage.JSON_PROPERTY_SENT_AT,
   InboxWebhookMessage.JSON_PROPERTY_IS_READ
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T11:46:14.046068064Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T11:54:14.285614635Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class InboxWebhookMessage {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull

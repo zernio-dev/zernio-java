@@ -45,7 +45,7 @@ import dev.zernio.ApiClient;
   CreateCrmContactRequest.JSON_PROPERTY_PROPERTIES,
   CreateCrmContactRequest.JSON_PROPERTY_CREATE_AS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T11:46:14.046068064Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T11:54:14.285614635Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateCrmContactRequest {
   public static final String JSON_PROPERTY_FIRST_NAME = "firstName";
   @javax.annotation.Nullable

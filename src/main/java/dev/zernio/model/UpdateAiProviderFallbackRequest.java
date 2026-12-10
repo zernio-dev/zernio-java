@@ -35,7 +35,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   UpdateAiProviderFallbackRequest.JSON_PROPERTY_WORKSPACE_FALLBACK
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T11:46:14.046068064Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T11:54:14.285614635Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateAiProviderFallbackRequest {
   public static final String JSON_PROPERTY_WORKSPACE_FALLBACK = "workspaceFallback";
   @javax.annotation.Nonnull

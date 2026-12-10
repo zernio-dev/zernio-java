@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   BoostPostRequestAttributionSpecInner.JSON_PROPERTY_EVENT_TYPE,
   BoostPostRequestAttributionSpecInner.JSON_PROPERTY_WINDOW_DAYS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T11:46:14.046068064Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T11:54:14.285614635Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class BoostPostRequestAttributionSpecInner {
   /**
    * Gets or Sets eventType
