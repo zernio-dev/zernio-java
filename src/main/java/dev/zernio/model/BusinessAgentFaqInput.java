@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   BusinessAgentFaqInput.JSON_PROPERTY_ANSWER,
   BusinessAgentFaqInput.JSON_PROPERTY_METADATA
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T15:19:22.193180200Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T15:31:43.893672275Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class BusinessAgentFaqInput {
   public static final String JSON_PROPERTY_QUESTION = "question";
   @javax.annotation.Nonnull

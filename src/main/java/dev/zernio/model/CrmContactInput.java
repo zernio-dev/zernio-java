@@ -48,7 +48,7 @@ import dev.zernio.ApiClient;
   CrmContactInput.JSON_PROPERTY_OWNER_ID,
   CrmContactInput.JSON_PROPERTY_PROPERTIES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T15:19:22.193180200Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T15:31:43.893672275Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CrmContactInput {
   public static final String JSON_PROPERTY_FIRST_NAME = "firstName";
   private JsonNullable<String> firstName = JsonNullable.<String>undefined();

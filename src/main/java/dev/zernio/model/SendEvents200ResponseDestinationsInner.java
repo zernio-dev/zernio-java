@@ -56,7 +56,7 @@ import dev.zernio.ApiClient;
   SendEvents200ResponseDestinationsInner.JSON_PROPERTY_TRACE_ID,
   SendEvents200ResponseDestinationsInner.JSON_PROPERTY_PLATFORM_MESSAGES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T15:19:22.193180200Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T15:31:43.893672275Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SendEvents200ResponseDestinationsInner {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nullable
