@@ -48,7 +48,7 @@ import dev.zernio.ApiClient;
   ConversionAuditMonitor.JSON_PROPERTY_NEXT_CHECK_AT,
   ConversionAuditMonitor.JSON_PROPERTY_LAST_ALERTED_AT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T00:06:09.935365289Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T00:22:38.576210288Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ConversionAuditMonitor {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull

@@ -45,7 +45,7 @@ import dev.zernio.ApiClient;
   OrderImessageSenderRequest.JSON_PROPERTY_PURCHASE_INTENT_ID,
   OrderImessageSenderRequest.JSON_PROPERTY_CONTACT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T00:06:09.935365289Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T00:22:38.576210288Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class OrderImessageSenderRequest {
   public static final String JSON_PROPERTY_PROFILE_ID = "profileId";
   @javax.annotation.Nonnull
