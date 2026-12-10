@@ -5383,7 +5383,7 @@ ApiResponse<[**GetSurveyAnswers200Response**](GetSurveyAnswers200Response.md)>
 
 Get a tracking site
 
-One site, with its snippet, its custom subdomain and the latest result of each setup check.
+One site, with its snippet, its custom subdomain and the latest result of each setup check.  To wait for the tag, subscribe to the &#x60;tracking_site.ready&#x60; webhook. If you poll, read the site at most every 10 seconds and stop once &#x60;setup.status&#x60; is &#x60;ready&#x60; or &#x60;failed&#x60;: a pasted tag stays &#x60;pending&#x60; until the first visit.  A 429 carries &#x60;Retry-After&#x60; and &#x60;details.retryAfterSeconds&#x60;: wait that long before the next read. 
 
 ### Example
 
@@ -5459,7 +5459,7 @@ public class Example {
 
 Get a tracking site
 
-One site, with its snippet, its custom subdomain and the latest result of each setup check.
+One site, with its snippet, its custom subdomain and the latest result of each setup check.  To wait for the tag, subscribe to the &#x60;tracking_site.ready&#x60; webhook. If you poll, read the site at most every 10 seconds and stop once &#x60;setup.status&#x60; is &#x60;ready&#x60; or &#x60;failed&#x60;: a pasted tag stays &#x60;pending&#x60; until the first visit.  A 429 carries &#x60;Retry-After&#x60; and &#x60;details.retryAfterSeconds&#x60;: wait that long before the next read. 
 
 ### Example
 
