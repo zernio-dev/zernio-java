@@ -36,7 +36,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261210.202317
+  version: 1.20261210.231133
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -143589,6 +143589,7 @@ components:
           - wordpress
           - wix
           - webflow
+          - webhook
           type: string
         title:
           type: string
@@ -295443,6 +295444,7 @@ components:
           - wordpress
           - wix
           - webflow
+          - webhook
           type: string
         username:
           nullable: true

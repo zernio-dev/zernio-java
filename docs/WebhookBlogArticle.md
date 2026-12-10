@@ -27,6 +27,7 @@ The article a blog.article.* event is about. `GET /v2/blogs/{blogId}/articles/{i
 | WORDPRESS | &quot;wordpress&quot; |
 | WIX | &quot;wix&quot; |
 | WEBFLOW | &quot;webflow&quot; |
+| WEBHOOK | &quot;webhook&quot; |
 
 
 
