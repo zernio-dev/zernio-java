@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   LookupSmsNumber200Response.JSON_PROPERTY_LINE_TYPE,
   LookupSmsNumber200Response.JSON_PROPERTY_SMS_REACHABLE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:26:27.840741477Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:49:32.387956145Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class LookupSmsNumber200Response {
   public static final String JSON_PROPERTY_PHONE_NUMBER = "phoneNumber";
   @javax.annotation.Nullable

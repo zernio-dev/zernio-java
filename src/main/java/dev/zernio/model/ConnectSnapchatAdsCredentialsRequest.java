@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   ConnectSnapchatAdsCredentialsRequest.JSON_PROPERTY_STATE,
   ConnectSnapchatAdsCredentialsRequest.JSON_PROPERTY_REDIRECT_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:26:27.840741477Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:49:32.387956145Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ConnectSnapchatAdsCredentialsRequest {
   public static final String JSON_PROPERTY_ACCESS_TOKEN = "accessToken";
   @javax.annotation.Nonnull

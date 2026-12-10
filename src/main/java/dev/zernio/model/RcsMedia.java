@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   RcsMedia.JSON_PROPERTY_THUMBNAIL_URL,
   RcsMedia.JSON_PROPERTY_HEIGHT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:26:27.840741477Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:49:32.387956145Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class RcsMedia {
   public static final String JSON_PROPERTY_URL = "url";
   @javax.annotation.Nonnull

@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   ConversionEventMessaging.JSON_PROPERTY_PAGE_SCOPED_USER_ID,
   ConversionEventMessaging.JSON_PROPERTY_INSTAGRAM_SCOPED_USER_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:26:27.840741477Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:49:32.387956145Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ConversionEventMessaging {
   /**
    * Gets or Sets channel

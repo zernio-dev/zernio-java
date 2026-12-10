@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   DeleteEmailSendAs200ResponseData.JSON_PROPERTY_EMAIL,
   DeleteEmailSendAs200ResponseData.JSON_PROPERTY_DELETED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:26:27.840741477Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:49:32.387956145Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class DeleteEmailSendAs200ResponseData {
   public static final String JSON_PROPERTY_EMAIL = "email";
   @javax.annotation.Nullable
