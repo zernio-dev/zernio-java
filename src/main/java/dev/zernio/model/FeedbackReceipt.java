@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   FeedbackReceipt.JSON_PROPERTY_STATUS,
   FeedbackReceipt.JSON_PROPERTY_DUPLICATE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T18:10:16.610863365Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T18:22:03.353215396Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class FeedbackReceipt {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable
