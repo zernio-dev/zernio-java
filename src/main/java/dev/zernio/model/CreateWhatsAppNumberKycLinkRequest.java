@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   CreateWhatsAppNumberKycLinkRequest.JSON_PROPERTY_BRANDING,
   CreateWhatsAppNumberKycLinkRequest.JSON_PROPERTY_REDIRECT_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T13:43:56.750701322Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T13:52:11.406316491Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateWhatsAppNumberKycLinkRequest {
   public static final String JSON_PROPERTY_PROFILE_ID = "profileId";
   @javax.annotation.Nonnull
