@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   SendConversions200ResponseWarningsInner.JSON_PROPERTY_CODE,
   SendConversions200ResponseWarningsInner.JSON_PROPERTY_MESSAGE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T11:17:14.305752527Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T11:26:13.620735695Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SendConversions200ResponseWarningsInner {
   /**
    * Gets or Sets code
