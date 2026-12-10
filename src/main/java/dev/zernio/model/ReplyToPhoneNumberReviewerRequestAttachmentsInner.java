@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   ReplyToPhoneNumberReviewerRequestAttachmentsInner.JSON_PROPERTY_FILENAME,
   ReplyToPhoneNumberReviewerRequestAttachmentsInner.JSON_PROPERTY_BASE64
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T23:56:16.108275751Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T00:06:09.935365289Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ReplyToPhoneNumberReviewerRequestAttachmentsInner {
   public static final String JSON_PROPERTY_FILENAME = "filename";
   @javax.annotation.Nonnull

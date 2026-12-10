@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   CreateValueRuleSet201Response.JSON_PROPERTY_AD_ACCOUNT_ID,
   CreateValueRuleSet201Response.JSON_PROPERTY_VALUE_RULE_SET_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-09T23:56:16.108275751Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T00:06:09.935365289Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateValueRuleSet201Response {
   public static final String JSON_PROPERTY_AD_ACCOUNT_ID = "adAccountId";
   @javax.annotation.Nullable
