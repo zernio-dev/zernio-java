@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadCampaignPayoutPayout.JSON_PROPERTY_SETTLEMENT,
   WebhookPayloadCampaignPayoutPayout.JSON_PROPERTY_FAILURE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T19:15:57.147855344Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T20:20:16.096320038Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadCampaignPayoutPayout {
   public static final String JSON_PROPERTY_PAYABLE_CENTS = "payableCents";
   @javax.annotation.Nonnull

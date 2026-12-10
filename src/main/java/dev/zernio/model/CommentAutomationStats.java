@@ -47,7 +47,7 @@ import dev.zernio.ApiClient;
   CommentAutomationStats.JSON_PROPERTY_FOLLOW_GATE_PASSED,
   CommentAutomationStats.JSON_PROPERTY_FOLLOW_GATE_FAILED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T19:15:57.147855344Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T20:20:16.096320038Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CommentAutomationStats {
   public static final String JSON_PROPERTY_TRIGGERED = "triggered";
   @javax.annotation.Nullable

@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   CreateWhatsAppDataset200Response.JSON_PROPERTY_DATASET_ID,
   CreateWhatsAppDataset200Response.JSON_PROPERTY_CREATED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T19:15:57.147855344Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T20:20:16.096320038Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateWhatsAppDataset200Response {
   public static final String JSON_PROPERTY_DATASET_ID = "datasetId";
   @javax.annotation.Nullable
