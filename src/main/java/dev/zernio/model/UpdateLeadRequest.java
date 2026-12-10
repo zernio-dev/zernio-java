@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   UpdateLeadRequest.JSON_PROPERTY_CURRENCY,
   UpdateLeadRequest.JSON_PROPERTY_ACCOUNT_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T15:59:12.396909547Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T16:07:33.376177727Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateLeadRequest {
   /**
    * Gets or Sets status

@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   GetAdAccountHealth200ResponseBlockersInnerFix.JSON_PROPERTY_LABEL,
   GetAdAccountHealth200ResponseBlockersInnerFix.JSON_PROPERTY_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T15:59:12.396909547Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T16:07:33.376177727Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAdAccountHealth200ResponseBlockersInnerFix {
   public static final String JSON_PROPERTY_LABEL = "label";
   @javax.annotation.Nullable
