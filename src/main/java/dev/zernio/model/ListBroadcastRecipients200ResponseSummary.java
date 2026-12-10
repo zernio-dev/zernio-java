@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   ListBroadcastRecipients200ResponseSummary.JSON_PROPERTY_READ,
   ListBroadcastRecipients200ResponseSummary.JSON_PROPERTY_FAILED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T03:37:26.188476942Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T03:48:23.102439169Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListBroadcastRecipients200ResponseSummary {
   public static final String JSON_PROPERTY_TOTAL = "total";
   @javax.annotation.Nullable

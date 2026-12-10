@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   BrandedCallingIdentityAuthorizer.JSON_PROPERTY_NAME,
   BrandedCallingIdentityAuthorizer.JSON_PROPERTY_EMAIL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T03:37:26.188476942Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T03:48:23.102439169Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class BrandedCallingIdentityAuthorizer {
   public static final String JSON_PROPERTY_NAME = "name";
   @javax.annotation.Nullable

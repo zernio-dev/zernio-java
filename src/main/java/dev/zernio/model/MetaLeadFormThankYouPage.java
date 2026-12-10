@@ -46,7 +46,7 @@ import dev.zernio.ApiClient;
   MetaLeadFormThankYouPage.JSON_PROPERTY_BUSINESS_PHONE_NUMBER,
   MetaLeadFormThankYouPage.JSON_PROPERTY_COUNTRY_CODE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T03:37:26.188476942Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T03:48:23.102439169Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class MetaLeadFormThankYouPage {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable

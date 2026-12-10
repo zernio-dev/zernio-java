@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   UnpinDiscordMessage200Response.JSON_PROPERTY_CHANNEL_ID,
   UnpinDiscordMessage200Response.JSON_PROPERTY_MESSAGE_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T03:37:26.188476942Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T03:48:23.102439169Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UnpinDiscordMessage200Response {
   public static final String JSON_PROPERTY_SUCCESS = "success";
   @javax.annotation.Nullable
