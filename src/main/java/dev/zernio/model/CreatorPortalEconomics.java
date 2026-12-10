@@ -61,7 +61,7 @@ import com.fasterxml.jackson.databind.ser.std.StdSerializer;
 import dev.zernio.ApiClient;
 import dev.zernio.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T20:38:38.232945168Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T21:23:43.110900408Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 @JsonDeserialize(using = CreatorPortalEconomics.CreatorPortalEconomicsDeserializer.class)
 @JsonSerialize(using = CreatorPortalEconomics.CreatorPortalEconomicsSerializer.class)
 public class CreatorPortalEconomics extends AbstractOpenApiSchema {
