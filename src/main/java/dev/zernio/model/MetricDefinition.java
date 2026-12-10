@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   MetricDefinition.JSON_PROPERTY_FRESHNESS,
   MetricDefinition.JSON_PROPERTY_GRANULARITIES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T23:28:14.881966831Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T23:41:00.011993738Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class MetricDefinition {
   public static final String JSON_PROPERTY_NAME = "name";
   @javax.annotation.Nonnull
