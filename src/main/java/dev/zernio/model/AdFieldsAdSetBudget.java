@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   AdFieldsAdSetBudget.JSON_PROPERTY_AMOUNT,
   AdFieldsAdSetBudget.JSON_PROPERTY_TYPE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T00:22:38.576210288Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T00:39:56.645475872Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdFieldsAdSetBudget {
   public static final String JSON_PROPERTY_AMOUNT = "amount";
   @javax.annotation.Nullable

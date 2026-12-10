@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   ImapDiscoverySmtp.JSON_PROPERTY_PORT,
   ImapDiscoverySmtp.JSON_PROPERTY_SECURITY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T00:22:38.576210288Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T00:39:56.645475872Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ImapDiscoverySmtp {
   public static final String JSON_PROPERTY_HOST = "host";
   @javax.annotation.Nullable

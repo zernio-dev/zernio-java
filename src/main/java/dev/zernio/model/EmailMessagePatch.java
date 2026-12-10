@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   EmailMessagePatch.JSON_PROPERTY_ADD_LABELS,
   EmailMessagePatch.JSON_PROPERTY_REMOVE_LABELS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T00:22:38.576210288Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T00:39:56.645475872Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class EmailMessagePatch {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nonnull
