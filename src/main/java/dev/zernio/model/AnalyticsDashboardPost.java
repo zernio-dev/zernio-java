@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   AnalyticsDashboardPost.JSON_PROPERTY_PUBLISHED_AT,
   AnalyticsDashboardPost.JSON_PROPERTY_METRICS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T12:05:43.304048991Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T12:18:30.184125900Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AnalyticsDashboardPost {
   public static final String JSON_PROPERTY_POST_ID = "postId";
   @javax.annotation.Nullable
