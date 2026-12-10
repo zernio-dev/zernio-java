@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   DeleteAiProviderKey200Response.JSON_PROPERTY_PROVIDER,
   DeleteAiProviderKey200Response.JSON_PROPERTY_CONFIGURED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T14:22:50.455925015Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T14:31:43.802395128Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class DeleteAiProviderKey200Response {
   public static final String JSON_PROPERTY_PROVIDER = "provider";
   @javax.annotation.Nonnull
