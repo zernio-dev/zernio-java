@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   ReplaceGoogleListingGroupFiltersRequest.JSON_PROPERTY_TREE,
   ReplaceGoogleListingGroupFiltersRequest.JSON_PROPERTY_VALIDATE_ONLY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T12:18:30.184125900Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T12:30:35.790164246Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ReplaceGoogleListingGroupFiltersRequest {
   public static final String JSON_PROPERTY_STAGE = "stage";
   @javax.annotation.Nullable
