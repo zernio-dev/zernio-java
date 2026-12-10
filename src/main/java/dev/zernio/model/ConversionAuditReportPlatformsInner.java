@@ -50,7 +50,7 @@ import dev.zernio.ApiClient;
   ConversionAuditReportPlatformsInner.JSON_PROPERTY_FIX_STEPS,
   ConversionAuditReportPlatformsInner.JSON_PROPERTY_FIRED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T15:31:43.893672275Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T15:40:57.839876869Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ConversionAuditReportPlatformsInner {
   public static final String JSON_PROPERTY_KEY = "key";
   @javax.annotation.Nonnull
