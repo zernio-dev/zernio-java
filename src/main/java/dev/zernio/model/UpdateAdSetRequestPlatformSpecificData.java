@@ -54,7 +54,7 @@ import dev.zernio.ApiClient;
   UpdateAdSetRequestPlatformSpecificData.JSON_PROPERTY_AD_SCHEDULE,
   UpdateAdSetRequestPlatformSpecificData.JSON_PROPERTY_PROMOTED_OBJECT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T13:52:11.406316491Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T14:07:12.304252096Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateAdSetRequestPlatformSpecificData {
   /**
    * Gets or Sets placements
