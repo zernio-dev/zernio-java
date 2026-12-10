@@ -116,7 +116,7 @@ import dev.zernio.ApiClient;
   Ad.JSON_PROPERTY_LAST_ADS_SYNC_ERROR,
   Ad.JSON_PROPERTY_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T03:56:56.572376804Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T08:54:25.779257146Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class Ad {
   public static final String JSON_PROPERTY_NAME = "name";
   @javax.annotation.Nullable

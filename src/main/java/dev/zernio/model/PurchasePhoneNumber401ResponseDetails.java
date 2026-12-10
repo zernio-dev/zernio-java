@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   PurchasePhoneNumber401ResponseDetails.JSON_PROPERTY_CLAIM_ID,
   PurchasePhoneNumber401ResponseDetails.JSON_PROPERTY_CLAIM_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T03:56:56.572376804Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T08:54:25.779257146Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class PurchasePhoneNumber401ResponseDetails {
   public static final String JSON_PROPERTY_CLAIM_ID = "claimId";
   @javax.annotation.Nullable
