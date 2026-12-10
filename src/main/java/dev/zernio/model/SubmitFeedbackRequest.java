@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   SubmitFeedbackRequest.JSON_PROPERTY_ACTUAL,
   SubmitFeedbackRequest.JSON_PROPERTY_AGENT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T09:11:28.084641455Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T10:02:11.033104524Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SubmitFeedbackRequest {
   /**
    * What kind of feedback this is.

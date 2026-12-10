@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   LinkedInAdsPlatformDataDocument.JSON_PROPERTY_URL,
   LinkedInAdsPlatformDataDocument.JSON_PROPERTY_TITLE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T09:11:28.084641455Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T10:02:11.033104524Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class LinkedInAdsPlatformDataDocument {
   public static final String JSON_PROPERTY_URL = "url";
   @javax.annotation.Nonnull

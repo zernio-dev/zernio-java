@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   ListEvents200ResponseEventsInnerAllOfDeliveriesInner.JSON_PROPERTY_STATUS,
   ListEvents200ResponseEventsInnerAllOfDeliveriesInner.JSON_PROPERTY_EVENT_NAME_SENT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T09:11:28.084641455Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T10:02:11.033104524Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListEvents200ResponseEventsInnerAllOfDeliveriesInner {
   public static final String JSON_PROPERTY_PLATFORM = "platform";
   @javax.annotation.Nullable
