@@ -44,7 +44,7 @@ import com.fasterxml.jackson.databind.ser.std.StdSerializer;
 import dev.zernio.ApiClient;
 import dev.zernio.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T16:07:33.376177727Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T16:19:38.203719959Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 @JsonDeserialize(using=LinkedInLeadFormId.LinkedInLeadFormIdDeserializer.class)
 @JsonSerialize(using = LinkedInLeadFormId.LinkedInLeadFormIdSerializer.class)
 public class LinkedInLeadFormId extends AbstractOpenApiSchema {
