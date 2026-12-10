@@ -49,7 +49,7 @@ import dev.zernio.ApiClient;
   GetTikTokSmartPlusMaterialReport200ResponseRowsInnerMetrics.JSON_PROPERTY_PURCHASE_VALUE,
   GetTikTokSmartPlusMaterialReport200ResponseRowsInnerMetrics.JSON_PROPERTY_ROAS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T01:32:54.120847196Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T01:41:36.314359874Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetTikTokSmartPlusMaterialReport200ResponseRowsInnerMetrics {
   public static final String JSON_PROPERTY_SPEND = "spend";
   private JsonNullable<BigDecimal> spend = JsonNullable.<BigDecimal>undefined();

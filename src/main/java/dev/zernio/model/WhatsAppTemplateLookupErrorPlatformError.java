@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   WhatsAppTemplateLookupErrorPlatformError.JSON_PROPERTY_MESSAGE,
   WhatsAppTemplateLookupErrorPlatformError.JSON_PROPERTY_ERROR_DATA
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T01:32:54.120847196Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T01:41:36.314359874Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WhatsAppTemplateLookupErrorPlatformError {
   public static final String JSON_PROPERTY_CODE = "code";
   @javax.annotation.Nullable

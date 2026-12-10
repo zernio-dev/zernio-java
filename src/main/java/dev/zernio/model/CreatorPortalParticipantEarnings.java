@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   CreatorPortalParticipantEarnings.JSON_PROPERTY_PAID_CENTS,
   CreatorPortalParticipantEarnings.JSON_PROPERTY_NEXT_RELEASE_AT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T01:32:54.120847196Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T01:41:36.314359874Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreatorPortalParticipantEarnings {
   public static final String JSON_PROPERTY_ACCRUING_CENTS = "accruingCents";
   @javax.annotation.Nonnull

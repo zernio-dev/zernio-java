@@ -51,7 +51,7 @@ import dev.zernio.ApiClient;
   MediaItem.JSON_PROPERTY_SUBTITLES,
   MediaItem.JSON_PROPERTY_TIKTOK_PROCESSED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T01:32:54.120847196Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T01:41:36.314359874Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class MediaItem {
   /**
    * Optional when the item names a connected file (&#x60;fileId&#x60;): inferred from the file&#39;s MIME type.
