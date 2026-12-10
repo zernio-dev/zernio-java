@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   AutomationTemplateContent.JSON_PROPERTY_FROM,
   AutomationTemplateContent.JSON_PROPERTY_AUTOMATIONS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T10:58:43.783485860Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T11:17:14.305752527Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AutomationTemplateContent {
   public static final String JSON_PROPERTY_FROM = "from";
   @javax.annotation.Nullable

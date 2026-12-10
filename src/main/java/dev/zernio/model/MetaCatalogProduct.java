@@ -66,7 +66,7 @@ import dev.zernio.ApiClient;
   MetaCatalogProduct.JSON_PROPERTY_REVIEW_STATUS,
   MetaCatalogProduct.JSON_PROPERTY_REVIEW_REJECTION_REASONS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T10:58:43.783485860Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T11:17:14.305752527Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class MetaCatalogProduct {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable

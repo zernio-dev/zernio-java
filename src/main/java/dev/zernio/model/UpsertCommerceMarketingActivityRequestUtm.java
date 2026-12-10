@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   UpsertCommerceMarketingActivityRequestUtm.JSON_PROPERTY_SOURCE,
   UpsertCommerceMarketingActivityRequestUtm.JSON_PROPERTY_MEDIUM
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T10:58:43.783485860Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T11:17:14.305752527Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpsertCommerceMarketingActivityRequestUtm {
   public static final String JSON_PROPERTY_CAMPAIGN = "campaign";
   @javax.annotation.Nonnull
