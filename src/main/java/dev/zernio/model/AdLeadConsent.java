@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   AdLeadConsent.JSON_PROPERTY_CHECKBOX_KEY,
   AdLeadConsent.JSON_PROPERTY_IS_CHECKED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T00:39:56.645475872Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T00:53:50.633127446Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdLeadConsent {
   public static final String JSON_PROPERTY_CHECKBOX_KEY = "checkboxKey";
   @javax.annotation.Nonnull
