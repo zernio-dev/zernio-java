@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   GetCampaignManagerFloodlightReport200ResponseDataInner.JSON_PROPERTY_VIEW_THROUGH_CONVERSIONS,
   GetCampaignManagerFloodlightReport200ResponseDataInner.JSON_PROPERTY_REVENUE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T10:12:20.792198798Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T10:58:43.783485860Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetCampaignManagerFloodlightReport200ResponseDataInner {
   public static final String JSON_PROPERTY_DATE = "date";
   @javax.annotation.Nullable

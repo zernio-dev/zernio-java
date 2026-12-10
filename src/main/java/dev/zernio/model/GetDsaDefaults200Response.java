@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   GetDsaDefaults200Response.JSON_PROPERTY_AD_ACCOUNT_ID,
   GetDsaDefaults200Response.JSON_PROPERTY_DSA_DEFAULTS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T10:12:20.792198798Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T10:58:43.783485860Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetDsaDefaults200Response {
   public static final String JSON_PROPERTY_AD_ACCOUNT_ID = "adAccountId";
   @javax.annotation.Nullable

@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   AutomationEventTrigger.JSON_PROPERTY_ACCOUNT_IDS,
   AutomationEventTrigger.JSON_PROPERTY_FILTER
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T10:12:20.792198798Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T10:58:43.783485860Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AutomationEventTrigger {
   /**
    * The Zernio event that starts it.
