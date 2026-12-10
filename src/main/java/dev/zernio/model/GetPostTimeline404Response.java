@@ -35,7 +35,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   GetPostTimeline404Response.JSON_PROPERTY_ERROR
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T15:00:36.954244964Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T15:19:22.193180200Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetPostTimeline404Response {
   public static final String JSON_PROPERTY_ERROR = "error";
   @javax.annotation.Nullable
