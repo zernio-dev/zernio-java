@@ -70,7 +70,7 @@ import com.fasterxml.jackson.databind.ser.std.StdSerializer;
 import dev.zernio.ApiClient;
 import dev.zernio.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T14:31:43.802395128Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T14:39:08.316466196Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 @JsonDeserialize(using = BoostPostRequestPlatformSpecificData.BoostPostRequestPlatformSpecificDataDeserializer.class)
 @JsonSerialize(using = BoostPostRequestPlatformSpecificData.BoostPostRequestPlatformSpecificDataSerializer.class)
 public class BoostPostRequestPlatformSpecificData extends AbstractOpenApiSchema {

@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   ReleasePhoneNumber200ResponsePhoneNumber.JSON_PROPERTY_STATUS,
   ReleasePhoneNumber200ResponsePhoneNumber.JSON_PROPERTY_RELEASED_AT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T14:31:43.802395128Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T14:39:08.316466196Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ReleasePhoneNumber200ResponsePhoneNumber {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable
