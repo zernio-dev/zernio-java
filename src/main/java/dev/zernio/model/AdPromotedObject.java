@@ -46,7 +46,7 @@ import dev.zernio.ApiClient;
   AdPromotedObject.JSON_PROPERTY_OFFLINE_CONVERSION_DATA_SET_ID,
   AdPromotedObject.JSON_PROPERTY_WHATSAPP_PHONE_NUMBER
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T18:57:38.965958682Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T22:39:19.437570049Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdPromotedObject {
   public static final String JSON_PROPERTY_PIXEL_ID = "pixelId";
   @javax.annotation.Nullable

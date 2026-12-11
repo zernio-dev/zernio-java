@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   CampaignSubmissionDetailAllOfSamples.JSON_PROPERTY_SHARES,
   CampaignSubmissionDetailAllOfSamples.JSON_PROPERTY_SAVES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T18:57:38.965958682Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T22:39:19.437570049Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CampaignSubmissionDetailAllOfSamples {
   public static final String JSON_PROPERTY_SYNCED_AT = "syncedAt";
   @javax.annotation.Nonnull

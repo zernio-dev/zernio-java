@@ -56,7 +56,7 @@ import dev.zernio.ApiClient;
   TreasuryTopup.JSON_PROPERTY_HAS_INVOICE,
   TreasuryTopup.JSON_PROPERTY_BONUS_CENTS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T18:57:38.965958682Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T22:39:19.437570049Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class TreasuryTopup {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable

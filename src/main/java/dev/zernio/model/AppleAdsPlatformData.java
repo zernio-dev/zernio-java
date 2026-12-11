@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   AppleAdsPlatformData.JSON_PROPERTY_SEARCH_MATCH,
   AppleAdsPlatformData.JSON_PROPERTY_DEVICES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T18:57:38.965958682Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T22:39:19.437570049Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AppleAdsPlatformData {
   public static final String JSON_PROPERTY_APP_ID = "appId";
   @javax.annotation.Nullable

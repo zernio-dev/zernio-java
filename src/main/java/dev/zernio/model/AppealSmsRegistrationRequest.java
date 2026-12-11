@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   AppealSmsRegistrationRequest.JSON_PROPERTY_SAMPLE1,
   AppealSmsRegistrationRequest.JSON_PROPERTY_SAMPLE2
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T18:57:38.965958682Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T22:39:19.437570049Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AppealSmsRegistrationRequest {
   public static final String JSON_PROPERTY_APPEAL_REASON = "appealReason";
   @javax.annotation.Nonnull
