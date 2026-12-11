@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   AddAccountStructuredSnippets201ResponseStructuredSnippetsInner.JSON_PROPERTY_HEADER,
   AddAccountStructuredSnippets201ResponseStructuredSnippetsInner.JSON_PROPERTY_VALUES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T23:41:00.011993738Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T00:03:39.737000682Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AddAccountStructuredSnippets201ResponseStructuredSnippetsInner {
   public static final String JSON_PROPERTY_ASSET_ID = "assetId";
   @javax.annotation.Nullable

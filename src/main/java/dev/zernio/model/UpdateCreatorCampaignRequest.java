@@ -71,7 +71,7 @@ import dev.zernio.ApiClient;
   UpdateCreatorCampaignRequest.JSON_PROPERTY_HOSTED_JOIN_PAGE,
   UpdateCreatorCampaignRequest.JSON_PROPERTY_CREATOR_PORTAL_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T23:41:00.011993738Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T00:03:39.737000682Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateCreatorCampaignRequest {
   public static final String JSON_PROPERTY_NAME = "name";
   @javax.annotation.Nullable

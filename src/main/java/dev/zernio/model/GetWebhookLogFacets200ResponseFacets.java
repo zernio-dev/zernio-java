@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   GetWebhookLogFacets200ResponseFacets.JSON_PROPERTY_LATENCY_AVG_MS,
   GetWebhookLogFacets200ResponseFacets.JSON_PROPERTY_LATENCY_P95_MS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T23:41:00.011993738Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T00:03:39.737000682Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetWebhookLogFacets200ResponseFacets {
   public static final String JSON_PROPERTY_STATUS = "status";
   @javax.annotation.Nonnull
