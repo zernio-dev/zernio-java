@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadCampaignSubmissionSubmissionFlagsInner.JSON_PROPERTY_CODE,
   WebhookPayloadCampaignSubmissionSubmissionFlagsInner.JSON_PROPERTY_DETAIL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T14:47:16.011741293Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T14:56:19.694787617Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadCampaignSubmissionSubmissionFlagsInner {
   public static final String JSON_PROPERTY_CODE = "code";
   @javax.annotation.Nonnull
