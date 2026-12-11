@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   UnfollowUser200Response.JSON_PROPERTY_FOLLOWING,
   UnfollowUser200Response.JSON_PROPERTY_PLATFORM
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T16:05:40.786342238Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T16:14:21.655984582Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UnfollowUser200Response {
   public static final String JSON_PROPERTY_STATUS = "status";
   @javax.annotation.Nullable
