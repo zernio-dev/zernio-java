@@ -53,7 +53,7 @@ import dev.zernio.ApiClient;
   CreateAdInsightsReportRequest.JSON_PROPERTY_TO_DATE,
   CreateAdInsightsReportRequest.JSON_PROPERTY_TIME_INCREMENT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T17:50:06.576575174Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T17:58:48.719346916Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateAdInsightsReportRequest {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nonnull

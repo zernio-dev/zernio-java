@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   AutomationRunDetailAllOfTrace.JSON_PROPERTY_AT,
   AutomationRunDetailAllOfTrace.JSON_PROPERTY_NOTE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T17:50:06.576575174Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T17:58:48.719346916Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AutomationRunDetailAllOfTrace {
   public static final String JSON_PROPERTY_TYPE = "type";
   @javax.annotation.Nonnull

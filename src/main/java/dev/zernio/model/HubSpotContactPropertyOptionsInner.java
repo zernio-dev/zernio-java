@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   HubSpotContactPropertyOptionsInner.JSON_PROPERTY_LABEL,
   HubSpotContactPropertyOptionsInner.JSON_PROPERTY_VALUE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T17:50:06.576575174Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T17:58:48.719346916Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class HubSpotContactPropertyOptionsInner {
   public static final String JSON_PROPERTY_LABEL = "label";
   @javax.annotation.Nonnull
