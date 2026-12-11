@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   PreviewCampaignPayoutBatchRequest.JSON_PROPERTY_PARTICIPANT_IDS,
   PreviewCampaignPayoutBatchRequest.JSON_PROPERTY_EXCLUDE_PARTICIPANT_IDS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T15:06:09.732570685Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T15:23:56.901112630Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class PreviewCampaignPayoutBatchRequest {
   public static final String JSON_PROPERTY_PARTICIPANT_IDS = "participantIds";
   @javax.annotation.Nullable

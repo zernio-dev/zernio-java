@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   ReplyToInboxReviewRequest.JSON_PROPERTY_ACCOUNT_ID,
   ReplyToInboxReviewRequest.JSON_PROPERTY_MESSAGE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T15:06:09.732570685Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T15:23:56.901112630Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ReplyToInboxReviewRequest {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nonnull

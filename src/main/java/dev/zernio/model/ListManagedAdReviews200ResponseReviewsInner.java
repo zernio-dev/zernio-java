@@ -53,7 +53,7 @@ import dev.zernio.ApiClient;
   ListManagedAdReviews200ResponseReviewsInner.JSON_PROPERTY_REQUESTED_STATUS,
   ListManagedAdReviews200ResponseReviewsInner.JSON_PROPERTY_PENDING_CHANGE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T15:06:09.732570685Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T15:23:56.901112630Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListManagedAdReviews200ResponseReviewsInner {
   public static final String JSON_PROPERTY_AD_ID = "adId";
   @javax.annotation.Nonnull

@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   GetSurveyAnswers200ResponseOther.JSON_PROPERTY_ORDERS,
   GetSurveyAnswers200ResponseOther.JSON_PROPERTY_REVENUE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T15:06:09.732570685Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T15:23:56.901112630Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetSurveyAnswers200ResponseOther {
   public static final String JSON_PROPERTY_ANSWERS = "answers";
   @javax.annotation.Nonnull

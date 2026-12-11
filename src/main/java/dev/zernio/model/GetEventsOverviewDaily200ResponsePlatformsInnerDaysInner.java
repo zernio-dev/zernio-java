@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   GetEventsOverviewDaily200ResponsePlatformsInnerDaysInner.JSON_PROPERTY_SENT,
   GetEventsOverviewDaily200ResponsePlatformsInnerDaysInner.JSON_PROPERTY_ACCEPTED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T15:06:09.732570685Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T15:23:56.901112630Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetEventsOverviewDaily200ResponsePlatformsInnerDaysInner {
   public static final String JSON_PROPERTY_DAY = "day";
   @javax.annotation.Nullable

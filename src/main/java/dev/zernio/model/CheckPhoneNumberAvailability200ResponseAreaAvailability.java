@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   CheckPhoneNumberAvailability200ResponseAreaAvailability.JSON_PROPERTY_PRE_ORDER,
   CheckPhoneNumberAvailability200ResponseAreaAvailability.JSON_PROPERTY_OUT_OF_STOCK
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T15:06:09.732570685Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T15:23:56.901112630Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CheckPhoneNumberAvailability200ResponseAreaAvailability {
   public static final String JSON_PROPERTY_IN_STOCK = "inStock";
   @javax.annotation.Nullable
