@@ -44,7 +44,7 @@ import com.fasterxml.jackson.databind.ser.std.StdSerializer;
 import dev.zernio.ApiClient;
 import dev.zernio.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T12:16:40.687056704Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T12:23:26.807396344Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 @JsonDeserialize(using=GetAnalyticsAddonAccess200ResponseAppSumoTier.GetAnalyticsAddonAccess200ResponseAppSumoTierDeserializer.class)
 @JsonSerialize(using = GetAnalyticsAddonAccess200ResponseAppSumoTier.GetAnalyticsAddonAccess200ResponseAppSumoTierSerializer.class)
 public class GetAnalyticsAddonAccess200ResponseAppSumoTier extends AbstractOpenApiSchema {

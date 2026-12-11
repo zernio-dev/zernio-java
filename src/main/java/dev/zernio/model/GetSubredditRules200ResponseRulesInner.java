@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   GetSubredditRules200ResponseRulesInner.JSON_PROPERTY_CREATED_UTC,
   GetSubredditRules200ResponseRulesInner.JSON_PROPERTY_PRIORITY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T12:16:40.687056704Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T12:23:26.807396344Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetSubredditRules200ResponseRulesInner {
   public static final String JSON_PROPERTY_KIND = "kind";
   @javax.annotation.Nullable

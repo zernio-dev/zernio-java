@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   GoogleRecommendationResult.JSON_PROPERTY_STATUS,
   GoogleRecommendationResult.JSON_PROPERTY_ERROR
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T12:16:40.687056704Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T12:23:26.807396344Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GoogleRecommendationResult {
   public static final String JSON_PROPERTY_RESOURCE_NAME = "resourceName";
   @javax.annotation.Nonnull
