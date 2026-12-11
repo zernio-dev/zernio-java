@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   AnalyticsOff.JSON_PROPERTY_CODE,
   AnalyticsOff.JSON_PROPERTY_MESSAGE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T11:14:06.444808087Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T11:26:20.770545299Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AnalyticsOff {
   /**
    * - X_ANALYTICS_NOT_ENABLED: &#x60;xCapabilities.analytics&#x60; is off on the account. It is opt-in on usage-based billing. Turn it on with &#x60;PUT /v1/accounts/{accountId}&#x60;, or in the account&#39;s X settings in the dashboard. - X_ANALYTICS_PAUSED: it was on, and the monthly X spend cap turned it off. - PAYMENT_REQUIRED: X access is paused because billing on this account failed.  New values may be added. 

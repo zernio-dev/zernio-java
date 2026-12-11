@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   GetInboxConversationAnalytics200ResponseBySourceInner.JSON_PROPERTY_SOURCE,
   GetInboxConversationAnalytics200ResponseBySourceInner.JSON_PROPERTY_COUNT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T11:14:06.444808087Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T11:26:20.770545299Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetInboxConversationAnalytics200ResponseBySourceInner {
   public static final String JSON_PROPERTY_SOURCE = "source";
   @javax.annotation.Nullable

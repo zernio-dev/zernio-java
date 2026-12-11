@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   GetLtvCohorts200ResponseCohortsInnerRevenue.JSON_PROPERTY_M6,
   GetLtvCohorts200ResponseCohortsInnerRevenue.JSON_PROPERTY_M12
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T11:14:06.444808087Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T11:26:20.770545299Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetLtvCohorts200ResponseCohortsInnerRevenue {
   public static final String JSON_PROPERTY_M0 = "m0";
   @javax.annotation.Nullable
