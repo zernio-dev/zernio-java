@@ -56,7 +56,7 @@ import dev.zernio.ApiClient;
   MetricEntity.JSON_PROPERTY_ORIGINS,
   MetricEntity.JSON_PROPERTY_METRICS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T12:52:14.474616066Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T12:58:56.270846161Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class MetricEntity {
   /**
    * Gets or Sets entity

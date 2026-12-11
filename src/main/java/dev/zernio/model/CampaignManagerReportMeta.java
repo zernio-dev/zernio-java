@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   CampaignManagerReportMeta.JSON_PROPERTY_FROM_DATE,
   CampaignManagerReportMeta.JSON_PROPERTY_TO_DATE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T12:52:14.474616066Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T12:58:56.270846161Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CampaignManagerReportMeta {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nullable

@@ -45,7 +45,7 @@ import dev.zernio.ApiClient;
   ListInboxReviews200ResponseMeta.JSON_PROPERTY_ACCOUNTS_SKIPPED,
   ListInboxReviews200ResponseMeta.JSON_PROPERTY_TRUNCATED_ACCOUNTS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T12:52:14.474616066Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T12:58:56.270846161Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListInboxReviews200ResponseMeta {
   public static final String JSON_PROPERTY_ACCOUNTS_QUERIED = "accountsQueried";
   @javax.annotation.Nullable
