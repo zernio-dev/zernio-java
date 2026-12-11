@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   AmazonSponsoredBrandsAdDataAllOfAdOneOfLandingPage.JSON_PROPERTY_PAGE_TYPE,
   AmazonSponsoredBrandsAdDataAllOfAdOneOfLandingPage.JSON_PROPERTY_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T00:03:39.737000682Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T03:19:48.976530707Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AmazonSponsoredBrandsAdDataAllOfAdOneOfLandingPage {
   /**
    * Gets or Sets pageType
