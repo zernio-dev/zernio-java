@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   InstagramAccountInsightsResponseMetricsValueBreakdownsInner.JSON_PROPERTY_DIMENSION,
   InstagramAccountInsightsResponseMetricsValueBreakdownsInner.JSON_PROPERTY_VALUE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T16:36:13.551155449Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T16:50:41.097794979Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class InstagramAccountInsightsResponseMetricsValueBreakdownsInner {
   public static final String JSON_PROPERTY_DIMENSION = "dimension";
   @javax.annotation.Nullable

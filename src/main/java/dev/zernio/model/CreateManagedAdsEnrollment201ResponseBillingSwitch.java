@@ -49,7 +49,7 @@ import dev.zernio.ApiClient;
   CreateManagedAdsEnrollment201ResponseBillingSwitch.JSON_PROPERTY_SWITCH_URL,
   CreateManagedAdsEnrollment201ResponseBillingSwitch.JSON_PROPERTY_PRICING
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T16:36:13.551155449Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T16:50:41.097794979Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateManagedAdsEnrollment201ResponseBillingSwitch {
   /**
    * Gets or Sets status
