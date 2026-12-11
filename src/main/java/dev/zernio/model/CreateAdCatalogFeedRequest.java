@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   CreateAdCatalogFeedRequest.JSON_PROPERTY_NAME,
   CreateAdCatalogFeedRequest.JSON_PROPERTY_SCHEDULE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T17:26:13.651812646Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T17:34:32.383235540Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateAdCatalogFeedRequest {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nonnull

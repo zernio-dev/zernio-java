@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   GetEventsAccuracy200ResponseDestinationsInnerMatch.JSON_PROPERTY_EXTERNAL_ID,
   GetEventsAccuracy200ResponseDestinationsInnerMatch.JSON_PROPERTY_CLICK_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T17:26:13.651812646Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T17:34:32.383235540Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetEventsAccuracy200ResponseDestinationsInnerMatch {
   public static final String JSON_PROPERTY_EVENTS = "events";
   @javax.annotation.Nullable

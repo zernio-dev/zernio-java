@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   GetInboxVolume400Response.JSON_PROPERTY_ERROR,
   GetInboxVolume400Response.JSON_PROPERTY_DETAILS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T17:26:13.651812646Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T17:34:32.383235540Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetInboxVolume400Response {
   public static final String JSON_PROPERTY_ERROR = "error";
   @javax.annotation.Nullable

@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   EnableSmsOnNumber200ResponseReusable.JSON_PROPERTY_REGISTRATION_ID,
   EnableSmsOnNumber200ResponseReusable.JSON_PROPERTY_STATUS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T17:26:13.651812646Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T17:34:32.383235540Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class EnableSmsOnNumber200ResponseReusable {
   public static final String JSON_PROPERTY_REGISTRATION_ID = "registrationId";
   @javax.annotation.Nullable
