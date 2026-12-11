@@ -3361,7 +3361,7 @@ ApiResponse<Void>
 
 Analytics synced event
 
-One connected account&#39;s analytics sync cycle completed successfully.  ### Payload notes  It is a trigger: no metrics and no cursor. On receipt, call &#x60;GET /v1/analytics/delta&#x60; with your own last &#x60;nextCursor&#x60; to read what changed across every account.  ### When it fires  Per account, per successful sync cycle, roughly hourly. It does not fire for a failed or skipped cycle, an inactive or disconnected account, or a platform without analytics sync.  ### Empty page  The feed is a materialized view, so an immediate read can return an empty &#x60;data&#x60; array. Re-poll with the same cursor. Advancing on an empty page can lose changes permanently.  ### Use a dedicated endpoint  Volume is about one event per account per hour. The consecutive-failure count is shared by every event on an endpoint, so an outage here can disable it and silence events like &#x60;post.published&#x60;. 
+One connected account&#39;s analytics sync cycle completed successfully.  ### Payload notes  It is a trigger: no metrics and no cursor. On receipt, call &#x60;GET /v1/analytics/delta&#x60; with your own last &#x60;nextCursor&#x60; to read what changed across every account.  ### When it fires  Per account, per successful sync cycle, about every 90 minutes. It does not fire for a failed or skipped cycle, an inactive or disconnected account, or a platform without analytics sync.  ### Empty page  The feed is a materialized view, so an immediate read can return an empty &#x60;data&#x60; array. Re-poll with the same cursor. Advancing on an empty page can lose changes permanently.  ### Use a dedicated endpoint  Volume is about one event per account per hour. The consecutive-failure count is shared by every event on an endpoint, so an outage here can disable it and silence events like &#x60;post.published&#x60;. 
 
 ### Example
 
@@ -3430,7 +3430,7 @@ null (empty response body)
 
 Analytics synced event
 
-One connected account&#39;s analytics sync cycle completed successfully.  ### Payload notes  It is a trigger: no metrics and no cursor. On receipt, call &#x60;GET /v1/analytics/delta&#x60; with your own last &#x60;nextCursor&#x60; to read what changed across every account.  ### When it fires  Per account, per successful sync cycle, roughly hourly. It does not fire for a failed or skipped cycle, an inactive or disconnected account, or a platform without analytics sync.  ### Empty page  The feed is a materialized view, so an immediate read can return an empty &#x60;data&#x60; array. Re-poll with the same cursor. Advancing on an empty page can lose changes permanently.  ### Use a dedicated endpoint  Volume is about one event per account per hour. The consecutive-failure count is shared by every event on an endpoint, so an outage here can disable it and silence events like &#x60;post.published&#x60;. 
+One connected account&#39;s analytics sync cycle completed successfully.  ### Payload notes  It is a trigger: no metrics and no cursor. On receipt, call &#x60;GET /v1/analytics/delta&#x60; with your own last &#x60;nextCursor&#x60; to read what changed across every account.  ### When it fires  Per account, per successful sync cycle, about every 90 minutes. It does not fire for a failed or skipped cycle, an inactive or disconnected account, or a platform without analytics sync.  ### Empty page  The feed is a materialized view, so an immediate read can return an empty &#x60;data&#x60; array. Re-poll with the same cursor. Advancing on an empty page can lose changes permanently.  ### Use a dedicated endpoint  Volume is about one event per account per hour. The consecutive-failure count is shared by every event on an endpoint, so an outage here can disable it and silence events like &#x60;post.published&#x60;. 
 
 ### Example
 
@@ -18981,7 +18981,7 @@ ApiResponse<Void>
 
 External post created event
 
-A post authored natively on the platform, outside Zernio, was detected for the first time.  ### When it fires  Detected by a background sync roughly hourly, not in real time. Example: a Google Business Profile post created in the Google interface.  ### Payload notes  &#x60;post.source&#x60; is always &#x60;\&quot;external\&quot;&#x60; and &#x60;post.id&#x60; is the platform-native post id.  ### First sync backfill  On a freshly connected account, every existing native post fires it once. Treat it as an idempotent upsert keyed on &#x60;post.id&#x60;. 
+A post authored natively on the platform, outside Zernio, was detected for the first time.  ### When it fires  Detected by a background sync that runs about every 90 minutes per account, not in real time. Example: a Google Business Profile post created in the Google interface.  ### Payload notes  &#x60;post.source&#x60; is always &#x60;\&quot;external\&quot;&#x60; and &#x60;post.id&#x60; is the platform-native post id.  ### First sync backfill  On a freshly connected account, every existing native post fires it once. Treat it as an idempotent upsert keyed on &#x60;post.id&#x60;. 
 
 ### Example
 
@@ -19050,7 +19050,7 @@ null (empty response body)
 
 External post created event
 
-A post authored natively on the platform, outside Zernio, was detected for the first time.  ### When it fires  Detected by a background sync roughly hourly, not in real time. Example: a Google Business Profile post created in the Google interface.  ### Payload notes  &#x60;post.source&#x60; is always &#x60;\&quot;external\&quot;&#x60; and &#x60;post.id&#x60; is the platform-native post id.  ### First sync backfill  On a freshly connected account, every existing native post fires it once. Treat it as an idempotent upsert keyed on &#x60;post.id&#x60;. 
+A post authored natively on the platform, outside Zernio, was detected for the first time.  ### When it fires  Detected by a background sync that runs about every 90 minutes per account, not in real time. Example: a Google Business Profile post created in the Google interface.  ### Payload notes  &#x60;post.source&#x60; is always &#x60;\&quot;external\&quot;&#x60; and &#x60;post.id&#x60; is the platform-native post id.  ### First sync backfill  On a freshly connected account, every existing native post fires it once. Treat it as an idempotent upsert keyed on &#x60;post.id&#x60;. 
 
 ### Example
 
@@ -19833,7 +19833,7 @@ ApiResponse<Void>
 
 Post platform deleted event
 
-A published platform target was deleted on the platform.  ### When it fires  Detected by a background sync roughly hourly, once per platform target. Platforms push no deletion notice, so it can trail the rollup by days.  ### Payload notes  &#x60;platform.status&#x60; is &#x60;deleted&#x60;. &#x60;platform.deletedAt&#x60; is the detection time, not the moment of deletion.  ### Detection limits  Detection is listing-based: coverage is bounded to the posts the listing returns, and rare false positives happen. The event is not retracted when the post reappears. Re-check before deleting.  ### When it does not fire  Detection diffs against posts a prior sync already indexed. An account with no indexed post never emits it. 
+A published platform target was deleted on the platform.  ### When it fires  Detected by a background sync that runs about every 90 minutes per account, once per platform target. Platforms push no deletion notice, so it can trail the rollup by days.  ### Payload notes  &#x60;platform.status&#x60; is &#x60;deleted&#x60;. &#x60;platform.deletedAt&#x60; is the detection time, not the moment of deletion.  ### Detection limits  Detection is listing-based: coverage is bounded to the posts the listing returns, and rare false positives happen. The event is not retracted when the post reappears. Re-check before deleting.  ### When it does not fire  Detection diffs against posts a prior sync already indexed. An account with no indexed post never emits it. 
 
 ### Example
 
@@ -19902,7 +19902,7 @@ null (empty response body)
 
 Post platform deleted event
 
-A published platform target was deleted on the platform.  ### When it fires  Detected by a background sync roughly hourly, once per platform target. Platforms push no deletion notice, so it can trail the rollup by days.  ### Payload notes  &#x60;platform.status&#x60; is &#x60;deleted&#x60;. &#x60;platform.deletedAt&#x60; is the detection time, not the moment of deletion.  ### Detection limits  Detection is listing-based: coverage is bounded to the posts the listing returns, and rare false positives happen. The event is not retracted when the post reappears. Re-check before deleting.  ### When it does not fire  Detection diffs against posts a prior sync already indexed. An account with no indexed post never emits it. 
+A published platform target was deleted on the platform.  ### When it fires  Detected by a background sync that runs about every 90 minutes per account, once per platform target. Platforms push no deletion notice, so it can trail the rollup by days.  ### Payload notes  &#x60;platform.status&#x60; is &#x60;deleted&#x60;. &#x60;platform.deletedAt&#x60; is the detection time, not the moment of deletion.  ### Detection limits  Detection is listing-based: coverage is bounded to the posts the listing returns, and rare false positives happen. The event is not retracted when the post reappears. Re-check before deleting.  ### When it does not fire  Detection diffs against posts a prior sync already indexed. An account with no indexed post never emits it. 
 
 ### Example
 

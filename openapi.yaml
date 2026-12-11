@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261211.161804"
+  version: "1.20261211.171628"
   description: |
     Marketing infrastructure for agents: posting, DMs and comments inbox, ads,
     analytics, SMS/WhatsApp/calls and conversions, through one API and MCP.
@@ -11888,7 +11888,7 @@ components:
     WebhookPayloadAnalyticsSynced:
       type: object
       description: |
-        Webhook payload for `analytics.synced`. Fired once per connected account each time its analytics sync cycle completes successfully. Poll-driven (roughly hourly per account), not real-time, and never fired for a skipped or failed cycle.
+        Webhook payload for `analytics.synced`. Fired once per connected account each time its analytics sync cycle completes successfully. Poll-driven (about every 90 minutes per account), not real-time, and never fired for a skipped or failed cycle.
 
         A TRIGGER, not a transport: it deliberately carries no metrics and no cursor. When it arrives, call `GET /v1/analytics/delta` with YOUR OWN last `nextCursor` to read what changed, across every account, in one paginated stream.
 
@@ -31817,7 +31817,7 @@ webhooks:
 
         ### When it fires
 
-        Detected by a background sync roughly hourly, once per platform target. Platforms push no deletion notice, so it can trail the rollup by days.
+        Detected by a background sync that runs about every 90 minutes per account, once per platform target. Platforms push no deletion notice, so it can trail the rollup by days.
 
         ### Payload notes
 
@@ -33096,7 +33096,7 @@ webhooks:
 
         ### When it fires
 
-        Per account, per successful sync cycle, roughly hourly. It does not fire for a failed or skipped cycle, an inactive or disconnected account, or a platform without analytics sync.
+        Per account, per successful sync cycle, about every 90 minutes. It does not fire for a failed or skipped cycle, an inactive or disconnected account, or a platform without analytics sync.
 
         ### Empty page
 
@@ -34752,7 +34752,7 @@ webhooks:
 
         ### When it fires
 
-        Detected by a background sync roughly hourly, not in real time. Example: a Google Business Profile post created in the Google interface.
+        Detected by a background sync that runs about every 90 minutes per account, not in real time. Example: a Google Business Profile post created in the Google interface.
 
         ### Payload notes
 
