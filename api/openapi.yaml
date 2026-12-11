@@ -36,7 +36,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261211.141714
+  version: 1.20261211.161804
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -9068,9 +9068,11 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
-          description: '`country` is missing on the first call ("Choose the country
-            you live in.") or differs from the one already saved ("Payout country
-            cannot be changed.").'
+          description: "`country` is missing on the first call (`missing_required_field`,\
+            \ `param: country`, \"country is required: ...\"), is not a two-letter\
+            \ code (`invalid_field_value`, \"country must be the two-letter code ...\"\
+            ), or differs from the one already saved (\"Payout country cannot be changed.\"\
+            )."
           x-summary: "The payout country is missing on the first call or differs from\
             \ the saved one: send the correct country."
         "404":

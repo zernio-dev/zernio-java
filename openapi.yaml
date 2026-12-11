@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261211.141714"
+  version: "1.20261211.161804"
   description: |
     Marketing infrastructure for agents: posting, DMs and comments inbox, ads,
     analytics, SMS/WhatsApp/calls and conversions, through one API and MCP.
@@ -47432,7 +47432,7 @@ paths:
                   clientSecret: { type: string, description: "Account session secret for Stripe's embedded onboarding component. Only usable on Zernio's own creator page; integrations use `url`." }
         '400':
           x-summary: "The payout country is missing on the first call or differs from the saved one: send the correct country."
-          description: '`country` is missing on the first call ("Choose the country you live in.") or differs from the one already saved ("Payout country cannot be changed.").'
+          description: '`country` is missing on the first call (`missing_required_field`, `param: country`, "country is required: ..."), is not a two-letter code (`invalid_field_value`, "country must be the two-letter code ..."), or differs from the one already saved ("Payout country cannot be changed.").'
           content:
             application/json:
               schema: { $ref: '#/components/schemas/ErrorResponse' }

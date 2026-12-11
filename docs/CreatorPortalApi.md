@@ -1677,7 +1677,7 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Stripe onboarding link. |  -  |
-| **400** | &#x60;country&#x60; is missing on the first call (\&quot;Choose the country you live in.\&quot;) or differs from the one already saved (\&quot;Payout country cannot be changed.\&quot;). |  -  |
+| **400** | &#x60;country&#x60; is missing on the first call (&#x60;missing_required_field&#x60;, &#x60;param: country&#x60;, \&quot;country is required: ...\&quot;), is not a two-letter code (&#x60;invalid_field_value&#x60;, \&quot;country must be the two-letter code ...\&quot;), or differs from the one already saved (\&quot;Payout country cannot be changed.\&quot;). |  -  |
 | **404** | The token is malformed, unknown or expired. Every case answers the same, so a link can never be probed. |  -  |
 | **409** | The campaign team pays the creator directly, so there is nothing to set up (&#x60;invalid_resource_state&#x60;). |  -  |
 | **429** | Too many attempts from this link or IP address (&#x60;rate_limited&#x60;). Wait a few minutes and try again. |  -  |
@@ -1751,7 +1751,7 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Stripe onboarding link. |  -  |
-| **400** | &#x60;country&#x60; is missing on the first call (\&quot;Choose the country you live in.\&quot;) or differs from the one already saved (\&quot;Payout country cannot be changed.\&quot;). |  -  |
+| **400** | &#x60;country&#x60; is missing on the first call (&#x60;missing_required_field&#x60;, &#x60;param: country&#x60;, \&quot;country is required: ...\&quot;), is not a two-letter code (&#x60;invalid_field_value&#x60;, \&quot;country must be the two-letter code ...\&quot;), or differs from the one already saved (\&quot;Payout country cannot be changed.\&quot;). |  -  |
 | **404** | The token is malformed, unknown or expired. Every case answers the same, so a link can never be probed. |  -  |
 | **409** | The campaign team pays the creator directly, so there is nothing to set up (&#x60;invalid_resource_state&#x60;). |  -  |
 | **429** | Too many attempts from this link or IP address (&#x60;rate_limited&#x60;). Wait a few minutes and try again. |  -  |
