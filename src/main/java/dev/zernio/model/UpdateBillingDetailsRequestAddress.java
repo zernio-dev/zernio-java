@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   UpdateBillingDetailsRequestAddress.JSON_PROPERTY_POSTAL_CODE,
   UpdateBillingDetailsRequestAddress.JSON_PROPERTY_COUNTRY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T15:23:56.901112630Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T15:36:21.997517513Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateBillingDetailsRequestAddress {
   public static final String JSON_PROPERTY_LINE1 = "line1";
   @javax.annotation.Nullable

@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   OAuthTokenResponse.JSON_PROPERTY_REFRESH_TOKEN,
   OAuthTokenResponse.JSON_PROPERTY_SCOPE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T15:23:56.901112630Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T15:36:21.997517513Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class OAuthTokenResponse {
   public static final String JSON_PROPERTY_ACCESS_TOKEN = "access_token";
   @javax.annotation.Nonnull

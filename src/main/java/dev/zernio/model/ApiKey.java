@@ -51,7 +51,7 @@ import dev.zernio.ApiClient;
   ApiKey.JSON_PROPERTY_DISABLED_RESOURCE_GROUPS,
   ApiKey.JSON_PROPERTY_CREATED_BY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T15:23:56.901112630Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T15:36:21.997517513Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ApiKey {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable

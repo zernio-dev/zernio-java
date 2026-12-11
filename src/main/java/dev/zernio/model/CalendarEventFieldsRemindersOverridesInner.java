@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   CalendarEventFieldsRemindersOverridesInner.JSON_PROPERTY_METHOD,
   CalendarEventFieldsRemindersOverridesInner.JSON_PROPERTY_MINUTES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T15:23:56.901112630Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T15:36:21.997517513Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CalendarEventFieldsRemindersOverridesInner {
   /**
    * &#x60;popup&#x60; shows a notification in the calendar app. &#x60;email&#x60; mails the calendar owner (Google only).

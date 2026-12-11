@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   SelectPinterestBoard200ResponseAccount.JSON_PROPERTY_IS_ACTIVE,
   SelectPinterestBoard200ResponseAccount.JSON_PROPERTY_DEFAULT_BOARD_NAME
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T15:23:56.901112630Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T15:36:21.997517513Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SelectPinterestBoard200ResponseAccount {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nullable
