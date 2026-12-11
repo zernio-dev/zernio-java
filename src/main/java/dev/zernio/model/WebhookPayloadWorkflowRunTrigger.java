@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadWorkflowRunTrigger.JSON_PROPERTY_TYPE,
   WebhookPayloadWorkflowRunTrigger.JSON_PROPERTY_TEXT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T12:09:30.847474467Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T12:16:40.687056704Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadWorkflowRunTrigger {
   public static final String JSON_PROPERTY_TYPE = "type";
   private JsonNullable<String> type = JsonNullable.<String>undefined();

@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   GetManagedAdsEnrollment200Response.JSON_PROPERTY_GOOGLE_VERIFICATIONS,
   GetManagedAdsEnrollment200Response.JSON_PROPERTY_PREFILL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T12:09:30.847474467Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T12:16:40.687056704Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetManagedAdsEnrollment200Response {
   public static final String JSON_PROPERTY_ENROLLMENT = "enrollment";
   @javax.annotation.Nullable
