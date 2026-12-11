@@ -48,7 +48,7 @@ import dev.zernio.ApiClient;
   GetAdsSearchTerms200Response.JSON_PROPERTY_CACHED_AT,
   GetAdsSearchTerms200Response.JSON_PROPERTY_STALE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T12:40:24.519968259Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T12:52:14.474616066Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAdsSearchTerms200Response {
   public static final String JSON_PROPERTY_CUSTOMER_ID = "customerId";
   @javax.annotation.Nullable
