@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   UpdateBillingDetailsRequest.JSON_PROPERTY_ADDRESS,
   UpdateBillingDetailsRequest.JSON_PROPERTY_TAX_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T13:20:01.444262336Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T13:28:57.679065760Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateBillingDetailsRequest {
   public static final String JSON_PROPERTY_NAME = "name";
   @javax.annotation.Nullable

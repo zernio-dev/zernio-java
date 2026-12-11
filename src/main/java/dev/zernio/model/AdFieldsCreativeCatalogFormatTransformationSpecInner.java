@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   AdFieldsCreativeCatalogFormatTransformationSpecInner.JSON_PROPERTY_FORMAT,
   AdFieldsCreativeCatalogFormatTransformationSpecInner.JSON_PROPERTY_DATA_SOURCE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T13:20:01.444262336Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T13:28:57.679065760Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdFieldsCreativeCatalogFormatTransformationSpecInner {
   public static final String JSON_PROPERTY_FORMAT = "format";
   @javax.annotation.Nullable
