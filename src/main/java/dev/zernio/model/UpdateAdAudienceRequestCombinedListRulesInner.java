@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   UpdateAdAudienceRequestCombinedListRulesInner.JSON_PROPERTY_OPERATOR,
   UpdateAdAudienceRequestCombinedListRulesInner.JSON_PROPERTY_USER_LIST_IDS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T06:18:30.948248913Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T10:14:26.845484688Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateAdAudienceRequestCombinedListRulesInner {
   /**
    * any: a member of at least one list. all: a member of every list. none: a member of none of them.

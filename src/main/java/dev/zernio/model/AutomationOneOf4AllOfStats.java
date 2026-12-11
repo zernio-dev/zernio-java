@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   AutomationOneOf4AllOfStats.JSON_PROPERTY_DMS_SENT,
   AutomationOneOf4AllOfStats.JSON_PROPERTY_DMS_FAILED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T06:18:30.948248913Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T10:14:26.845484688Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AutomationOneOf4AllOfStats {
   public static final String JSON_PROPERTY_TRIGGERED = "triggered";
   @javax.annotation.Nullable

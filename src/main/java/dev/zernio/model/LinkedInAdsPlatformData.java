@@ -64,7 +64,7 @@ import dev.zernio.ApiClient;
   LinkedInAdsPlatformData.JSON_PROPERTY_EVENT,
   LinkedInAdsPlatformData.JSON_PROPERTY_THOUGHT_LEADER
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T06:18:30.948248913Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T10:14:26.845484688Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class LinkedInAdsPlatformData {
   /**
    * Campaign cost model (billing event). Defaults to &#x60;CPM&#x60;. Required when &#x60;unitCost&#x60; is set so the manual bid applies to an explicit cost model. 

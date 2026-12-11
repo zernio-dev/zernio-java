@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   GetAdBudget200ResponseAdBudgetEnrollment.JSON_PROPERTY_FEE_ACCEPTED_AT,
   GetAdBudget200ResponseAdBudgetEnrollment.JSON_PROPERTY_REVIEW
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T06:18:30.948248913Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T10:14:26.845484688Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAdBudget200ResponseAdBudgetEnrollment {
   /**
    * &#x60;awaiting_email_verification&#x60; until the code emailed to the contact email is confirmed, as &#x60;GET /v1/ads/managed/enrollment&#x60; says.

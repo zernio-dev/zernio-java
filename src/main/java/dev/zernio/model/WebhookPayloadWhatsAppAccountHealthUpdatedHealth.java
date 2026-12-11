@@ -47,7 +47,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadWhatsAppAccountHealthUpdatedHealth.JSON_PROPERTY_PREVIOUS_INBOUND_REACHES_ZERNIO,
   WebhookPayloadWhatsAppAccountHealthUpdatedHealth.JSON_PROPERTY_DISPLAY_PHONE_NUMBER
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T06:18:30.948248913Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T10:14:26.845484688Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadWhatsAppAccountHealthUpdatedHealth {
   /**
    * &#x60;status_check&#x60; is Zernio&#39;s periodic read of every number (each number about every 16 hours). &#x60;number_info&#x60; is a live read of the number&#39;s info through the API.

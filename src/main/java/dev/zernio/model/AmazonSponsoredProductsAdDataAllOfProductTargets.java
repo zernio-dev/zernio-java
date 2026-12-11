@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   AmazonSponsoredProductsAdDataAllOfProductTargets.JSON_PROPERTY_EXPRESSION,
   AmazonSponsoredProductsAdDataAllOfProductTargets.JSON_PROPERTY_BID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T06:18:30.948248913Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T10:14:26.845484688Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AmazonSponsoredProductsAdDataAllOfProductTargets {
   public static final String JSON_PROPERTY_EXPRESSION = "expression";
   @javax.annotation.Nonnull

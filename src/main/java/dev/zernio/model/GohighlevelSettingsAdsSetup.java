@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   GohighlevelSettingsAdsSetup.JSON_PROPERTY_HAS_AD_ACCOUNT,
   GohighlevelSettingsAdsSetup.JSON_PROPERTY_AD_ACCOUNTS_TO_CHOOSE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T06:18:30.948248913Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T10:14:26.845484688Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GohighlevelSettingsAdsSetup {
   public static final String JSON_PROPERTY_RULE_TAKES_GOHIGHLEVEL = "ruleTakesGohighlevel";
   @javax.annotation.Nonnull

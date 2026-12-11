@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   UpdateOAuthAppRequest.JSON_PROPERTY_SCOPE_AREAS,
   UpdateOAuthAppRequest.JSON_PROPERTY_CALLBACK_ON_CONNECT_DOMAIN
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T06:18:30.948248913Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T10:14:26.845484688Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateOAuthAppRequest {
   public static final String JSON_PROPERTY_LABEL = "label";
   @javax.annotation.Nullable

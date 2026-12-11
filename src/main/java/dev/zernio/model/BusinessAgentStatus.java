@@ -47,7 +47,7 @@ import dev.zernio.ApiClient;
   BusinessAgentStatus.JSON_PROPERTY_MANUAL_STEPS,
   BusinessAgentStatus.JSON_PROPERTY_UNVERIFIED_STEPS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T06:18:30.948248913Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T10:14:26.845484688Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class BusinessAgentStatus {
   public static final String JSON_PROPERTY_ELIGIBLE = "eligible";
   @javax.annotation.Nullable

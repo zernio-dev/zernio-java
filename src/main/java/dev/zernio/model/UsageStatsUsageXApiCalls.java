@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   UsageStatsUsageXApiCalls.JSON_PROPERTY_X_API010,
   UsageStatsUsageXApiCalls.JSON_PROPERTY_X_API015
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T06:18:30.948248913Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T10:14:26.845484688Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UsageStatsUsageXApiCalls {
   public static final String JSON_PROPERTY_X_API005 = "x_api_005";
   @javax.annotation.Nullable

@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   ConversionAuditReportConsent.JSON_PROPERTY_DEFAULTS_TO_DENIED,
   ConversionAuditReportConsent.JSON_PROPERTY_EVIDENCE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T06:18:30.948248913Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T10:14:26.845484688Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ConversionAuditReportConsent {
   public static final String JSON_PROPERTY_CMP = "cmp";
   @javax.annotation.Nullable

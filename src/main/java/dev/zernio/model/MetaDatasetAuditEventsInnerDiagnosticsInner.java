@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   MetaDatasetAuditEventsInnerDiagnosticsInner.JSON_PROPERTY_AFFECTED_EVENTS,
   MetaDatasetAuditEventsInnerDiagnosticsInner.JSON_PROPERTY_TOTAL_EVENTS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T06:18:30.948248913Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T10:14:26.845484688Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class MetaDatasetAuditEventsInnerDiagnosticsInner {
   public static final String JSON_PROPERTY_TITLE = "title";
   @javax.annotation.Nonnull
