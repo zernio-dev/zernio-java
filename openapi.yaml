@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261211.180922"
+  version: "1.20261211.184003"
   description: |
     Marketing infrastructure for agents: posting, DMs and comments inbox, ads,
     analytics, SMS/WhatsApp/calls and conversions, through one API and MCP.
@@ -56507,7 +56507,7 @@ paths:
           description: 'Invalid accountId, limit or cursor, platform does not support posts listing, or the account has no access token'
         '401': { $ref: '#/components/responses/Unauthorized' }
         '402': { $ref: '#/components/responses/AccountBillingRequired' }
-        '403': { description: "X analytics capability not enabled for this account (code X_ANALYTICS_NOT_ENABLED)\n\nAlso 403 `insufficient_permissions` when the caller may not perform the operation: a restricted API key or OAuth grant without its resource group (`required_group` names it), or, on a write, read-only access." }
+        '403': { description: "X analytics capability not enabled for this account (code X_ANALYTICS_NOT_ENABLED), or Meta refused to read a Facebook Page feed for a missing permission (pages_read_user_content not granted, or the Page left out of a later Meta authorization) (code reconnect_required): reconnect without scopes, or with comments in scopes, and select the Page.\n\nAlso 403 `insufficient_permissions` when the caller may not perform the operation: a restricted API key or OAuth grant without its resource group (`required_group` names it), or, on a write, read-only access." }
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { $ref: '#/components/responses/AccountParked' }
         '429': { $ref: '#/components/responses/ApiKeyRateLimited' }

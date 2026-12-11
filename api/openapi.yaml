@@ -36,7 +36,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261211.180922
+  version: 1.20261211.184003
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -18863,7 +18863,7 @@ paths:
           $ref: "#/components/responses/AccountBillingRequired"
         "403":
           description: |-
-            X analytics capability not enabled for this account (code X_ANALYTICS_NOT_ENABLED)
+            X analytics capability not enabled for this account (code X_ANALYTICS_NOT_ENABLED), or Meta refused to read a Facebook Page feed for a missing permission (pages_read_user_content not granted, or the Page left out of a later Meta authorization) (code reconnect_required): reconnect without scopes, or with comments in scopes, and select the Page.
 
             Also 403 `insufficient_permissions` when the caller may not perform the operation: a restricted API key or OAuth grant without its resource group (`required_group` names it), or, on a write, read-only access.
         "404":
