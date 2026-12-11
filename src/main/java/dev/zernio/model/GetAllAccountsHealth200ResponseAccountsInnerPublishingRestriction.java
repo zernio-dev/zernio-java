@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   GetAllAccountsHealth200ResponseAccountsInnerPublishingRestriction.JSON_PROPERTY_LAST_FAILED_AT,
   GetAllAccountsHealth200ResponseAccountsInnerPublishingRestriction.JSON_PROPERTY_BLOCKS_PUBLISH_NOW
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T16:50:41.097794979Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T17:00:05.808686777Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAllAccountsHealth200ResponseAccountsInnerPublishingRestriction {
   /**
    * Gets or Sets reason

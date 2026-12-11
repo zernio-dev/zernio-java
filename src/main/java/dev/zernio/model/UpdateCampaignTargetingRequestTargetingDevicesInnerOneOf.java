@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   UpdateCampaignTargetingRequestTargetingDevicesInnerOneOf.JSON_PROPERTY_DEVICE,
   UpdateCampaignTargetingRequestTargetingDevicesInnerOneOf.JSON_PROPERTY_BID_MODIFIER
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T16:50:41.097794979Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T17:00:05.808686777Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateCampaignTargetingRequestTargetingDevicesInnerOneOf {
   /**
    * Gets or Sets device

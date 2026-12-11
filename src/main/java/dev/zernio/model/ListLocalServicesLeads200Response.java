@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   ListLocalServicesLeads200Response.JSON_PROPERTY_DATA,
   ListLocalServicesLeads200Response.JSON_PROPERTY_PAGING
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T16:50:41.097794979Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T17:00:05.808686777Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListLocalServicesLeads200Response {
   public static final String JSON_PROPERTY_CUSTOMER_ID = "customerId";
   @javax.annotation.Nullable

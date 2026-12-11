@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   AnalyticsDashboardFollowersByAccountInner.JSON_PROPERTY_CURRENT,
   AnalyticsDashboardFollowersByAccountInner.JSON_PROPERTY_GAINED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T16:50:41.097794979Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T17:00:05.808686777Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AnalyticsDashboardFollowersByAccountInner {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nullable

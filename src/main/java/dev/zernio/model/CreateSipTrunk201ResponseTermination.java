@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   CreateSipTrunk201ResponseTermination.JSON_PROPERTY_URI,
   CreateSipTrunk201ResponseTermination.JSON_PROPERTY_USERNAME
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T16:50:41.097794979Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T17:00:05.808686777Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateSipTrunk201ResponseTermination {
   public static final String JSON_PROPERTY_URI = "uri";
   @javax.annotation.Nullable
