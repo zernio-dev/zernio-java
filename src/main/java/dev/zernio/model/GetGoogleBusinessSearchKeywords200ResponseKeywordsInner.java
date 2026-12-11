@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   GetGoogleBusinessSearchKeywords200ResponseKeywordsInner.JSON_PROPERTY_IMPRESSIONS,
   GetGoogleBusinessSearchKeywords200ResponseKeywordsInner.JSON_PROPERTY_IMPRESSIONS_THRESHOLD
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T16:27:06.968389213Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T16:36:13.551155449Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetGoogleBusinessSearchKeywords200ResponseKeywordsInner {
   public static final String JSON_PROPERTY_KEYWORD = "keyword";
   @javax.annotation.Nullable

@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   GoogleCustomerConversionGoal.JSON_PROPERTY_RESOURCE_NAME,
   GoogleCustomerConversionGoal.JSON_PROPERTY_CONVERSION_ACTIONS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T16:27:06.968389213Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T16:36:13.551155449Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GoogleCustomerConversionGoal {
   public static final String JSON_PROPERTY_CATEGORY = "category";
   @javax.annotation.Nullable
