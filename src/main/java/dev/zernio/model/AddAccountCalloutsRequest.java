@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   AddAccountCalloutsRequest.JSON_PROPERTY_CUSTOMER_ID,
   AddAccountCalloutsRequest.JSON_PROPERTY_CALLOUTS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T13:55:45.367395049Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T14:06:55.437886254Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AddAccountCalloutsRequest {
   public static final String JSON_PROPERTY_STAGE = "stage";
   @javax.annotation.Nullable
