@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   BoostPost200Response.JSON_PROPERTY_RESULTS,
   BoostPost200Response.JSON_PROPERTY_MESSAGE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T14:56:19.694787617Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T15:06:09.732570685Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class BoostPost200Response {
   public static final String JSON_PROPERTY_VALIDATE_ONLY = "validateOnly";
   @javax.annotation.Nullable
