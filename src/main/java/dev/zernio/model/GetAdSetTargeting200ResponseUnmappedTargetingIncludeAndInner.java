@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   GetAdSetTargeting200ResponseUnmappedTargetingIncludeAndInner.JSON_PROPERTY_OR
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T14:33:17.376529734Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T14:47:16.011741293Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAdSetTargeting200ResponseUnmappedTargetingIncludeAndInner {
   public static final String JSON_PROPERTY_OR = "or";
   @javax.annotation.Nullable
