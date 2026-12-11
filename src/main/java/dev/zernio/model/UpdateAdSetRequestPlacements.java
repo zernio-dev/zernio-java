@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   UpdateAdSetRequestPlacements.JSON_PROPERTY_WHATSAPP_POSITIONS,
   UpdateAdSetRequestPlacements.JSON_PROPERTY_DEVICE_PLATFORMS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T11:03:43.986937143Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T11:14:06.444808087Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateAdSetRequestPlacements {
   /**
    * Gets or Sets publisherPlatforms
