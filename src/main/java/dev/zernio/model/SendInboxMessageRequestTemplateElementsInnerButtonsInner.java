@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   SendInboxMessageRequestTemplateElementsInnerButtonsInner.JSON_PROPERTY_URL,
   SendInboxMessageRequestTemplateElementsInnerButtonsInner.JSON_PROPERTY_PAYLOAD
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T15:47:05.543285204Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T15:57:21.209805256Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SendInboxMessageRequestTemplateElementsInnerButtonsInner {
   /**
    * Gets or Sets type
