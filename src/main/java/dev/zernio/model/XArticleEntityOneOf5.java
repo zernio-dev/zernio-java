@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   XArticleEntityOneOf5.JSON_PROPERTY_KEY,
   XArticleEntityOneOf5.JSON_PROPERTY_VALUE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T17:00:05.808686777Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T17:10:26.902805415Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class XArticleEntityOneOf5 {
   public static final String JSON_PROPERTY_KEY = "key";
   @javax.annotation.Nonnull
