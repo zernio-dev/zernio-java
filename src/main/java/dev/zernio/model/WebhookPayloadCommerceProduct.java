@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadCommerceProduct.JSON_PROPERTY_STORE,
   WebhookPayloadCommerceProduct.JSON_PROPERTY_RESOURCE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T18:17:20.528982051Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T18:27:27.831454799Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadCommerceProduct {
   public static final String JSON_PROPERTY_TEST = "test";
   @javax.annotation.Nullable

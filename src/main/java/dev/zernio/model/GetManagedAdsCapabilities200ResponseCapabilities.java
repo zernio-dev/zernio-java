@@ -48,7 +48,7 @@ import dev.zernio.ApiClient;
   GetManagedAdsCapabilities200ResponseCapabilities.JSON_PROPERTY_RESERVED_BUYING,
   GetManagedAdsCapabilities200ResponseCapabilities.JSON_PROPERTY_CHECKED_CHANGES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T18:17:20.528982051Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T18:27:27.831454799Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetManagedAdsCapabilities200ResponseCapabilities {
   public static final String JSON_PROPERTY_UNAVAILABLE_SPECIAL_AD_CATEGORIES = "unavailableSpecialAdCategories";
   @javax.annotation.Nullable
