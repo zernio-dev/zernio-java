@@ -36,7 +36,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261211.105017
+  version: 1.20261211.115805
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -32264,7 +32264,7 @@ paths:
           format: date
           type: string
         style: form
-      - description: "End date (YYYY-MM-DD, exclusive). Defaults to today if omitted."
+      - description: "End date (YYYY-MM-DD, inclusive). Defaults to today if omitted."
         example: 2024-01-31
         explode: true
         in: query

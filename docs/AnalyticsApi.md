@@ -4325,7 +4325,7 @@ public class Example {
         String accountId = "accountId_example"; // String | The ID of the LinkedIn personal account
         String aggregation = "TOTAL"; // String | TOTAL (default, lifetime totals) or DAILY (time series). MEMBERS_REACHED not available with DAILY.
         LocalDate fromDate = LocalDate.parse("2024-01-01"); // LocalDate | Start date (YYYY-MM-DD). If omitted, returns lifetime analytics.
-        LocalDate toDate = LocalDate.parse("2024-01-31"); // LocalDate | End date (YYYY-MM-DD, exclusive). Defaults to today if omitted.
+        LocalDate toDate = LocalDate.parse("2024-01-31"); // LocalDate | End date (YYYY-MM-DD, inclusive). Defaults to today if omitted.
         LocalDate startDate = LocalDate.now(); // LocalDate | Alias of fromDate, kept for existing callers
         LocalDate endDate = LocalDate.now(); // LocalDate | Alias of toDate, kept for existing callers
         String metrics = "IMPRESSION,REACTION,COMMENT,POST_SAVE,POST_SEND"; // String | Comma-separated metrics: IMPRESSION, MEMBERS_REACHED, REACTION, COMMENT, RESHARE, POST_SAVE, POST_SEND. Omit for all.
@@ -4351,7 +4351,7 @@ public class Example {
 | **accountId** | **String**| The ID of the LinkedIn personal account | |
 | **aggregation** | **String**| TOTAL (default, lifetime totals) or DAILY (time series). MEMBERS_REACHED not available with DAILY. | [optional] [default to TOTAL] [enum: TOTAL, DAILY] |
 | **fromDate** | **LocalDate**| Start date (YYYY-MM-DD). If omitted, returns lifetime analytics. | [optional] |
-| **toDate** | **LocalDate**| End date (YYYY-MM-DD, exclusive). Defaults to today if omitted. | [optional] |
+| **toDate** | **LocalDate**| End date (YYYY-MM-DD, inclusive). Defaults to today if omitted. | [optional] |
 | **startDate** | **LocalDate**| Alias of fromDate, kept for existing callers | [optional] |
 | **endDate** | **LocalDate**| Alias of toDate, kept for existing callers | [optional] |
 | **metrics** | **String**| Comma-separated metrics: IMPRESSION, MEMBERS_REACHED, REACTION, COMMENT, RESHARE, POST_SAVE, POST_SEND. Omit for all. | [optional] |
@@ -4416,7 +4416,7 @@ public class Example {
         String accountId = "accountId_example"; // String | The ID of the LinkedIn personal account
         String aggregation = "TOTAL"; // String | TOTAL (default, lifetime totals) or DAILY (time series). MEMBERS_REACHED not available with DAILY.
         LocalDate fromDate = LocalDate.parse("2024-01-01"); // LocalDate | Start date (YYYY-MM-DD). If omitted, returns lifetime analytics.
-        LocalDate toDate = LocalDate.parse("2024-01-31"); // LocalDate | End date (YYYY-MM-DD, exclusive). Defaults to today if omitted.
+        LocalDate toDate = LocalDate.parse("2024-01-31"); // LocalDate | End date (YYYY-MM-DD, inclusive). Defaults to today if omitted.
         LocalDate startDate = LocalDate.now(); // LocalDate | Alias of fromDate, kept for existing callers
         LocalDate endDate = LocalDate.now(); // LocalDate | Alias of toDate, kept for existing callers
         String metrics = "IMPRESSION,REACTION,COMMENT,POST_SAVE,POST_SEND"; // String | Comma-separated metrics: IMPRESSION, MEMBERS_REACHED, REACTION, COMMENT, RESHARE, POST_SAVE, POST_SEND. Omit for all.
@@ -4444,7 +4444,7 @@ public class Example {
 | **accountId** | **String**| The ID of the LinkedIn personal account | |
 | **aggregation** | **String**| TOTAL (default, lifetime totals) or DAILY (time series). MEMBERS_REACHED not available with DAILY. | [optional] [default to TOTAL] [enum: TOTAL, DAILY] |
 | **fromDate** | **LocalDate**| Start date (YYYY-MM-DD). If omitted, returns lifetime analytics. | [optional] |
-| **toDate** | **LocalDate**| End date (YYYY-MM-DD, exclusive). Defaults to today if omitted. | [optional] |
+| **toDate** | **LocalDate**| End date (YYYY-MM-DD, inclusive). Defaults to today if omitted. | [optional] |
 | **startDate** | **LocalDate**| Alias of fromDate, kept for existing callers | [optional] |
 | **endDate** | **LocalDate**| Alias of toDate, kept for existing callers | [optional] |
 | **metrics** | **String**| Comma-separated metrics: IMPRESSION, MEMBERS_REACHED, REACTION, COMMENT, RESHARE, POST_SAVE, POST_SEND. Omit for all. | [optional] |
