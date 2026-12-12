@@ -18,7 +18,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      actions: write
 
     steps:
       - name: Checkout repository
@@ -78,7 +77,7 @@ jobs:
           rm -f .github/workflows/maven.yml || true
           git checkout .github/workflows/generate.yml
 
-      - name: Add v2 section to README
+      - name: Update README installation and v2 sections
         run: python3 scripts/insert-readme-v2.py
 
       - name: Fetch v2 SDK spec
@@ -150,8 +149,11 @@ jobs:
 
       - name: Update pom version
         if: steps.version.outputs.release == 'true'
+        env:
+          SDK_VERSION: ${{ steps.version.outputs.mvn_version }}
         run: |
           mvn versions:set -DnewVersion=${{ steps.version.outputs.mvn_version }} -DgenerateBackupPoms=false || true
+          python3 scripts/insert-readme-v2.py
 
       - name: Commit and push
         if: steps.version.outputs.release == 'true'
@@ -217,12 +219,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Trigger Maven Central publish
-        # Releases created with GITHUB_TOKEN do not fire `release: published`
-        # workflows (GitHub anti-recursion rule), so publish.yml never ran on
-        # auto-releases and Maven Central sat at 0.0.307 (2026-06-01) while
-        # GitHub releases advanced. workflow_dispatch is exempt from that rule.
+      - name: Summarize release availability
         if: steps.version.outputs.release == 'true'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh workflow run publish.yml --ref main
+        run: |
+          {
+            echo "### Release ${{ steps.version.outputs.new_version }} published"
+            echo ""
+            echo "- GitHub Release and JitPack tag \`${{ steps.version.outputs.new_version }}\` are live (\`com.github.zernio-dev:zernio-java:${{ steps.version.outputs.new_version }}\`)."
+            echo "- Maven Central publication runs on \`publish.yml\`'s daily schedule (03:23 UTC; paused until the \`2027-01-01\` UTC Sonatype monthly quota reset)."
+          } >> "$GITHUB_STEP_SUMMARY"

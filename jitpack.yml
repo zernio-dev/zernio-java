@@ -1,0 +1,6 @@
+jdk:
+  - openjdk17
+env:
+  MAVEN_OPTS: "-Xmx2g"
+install:
+  - MAVEN_OPTS="-Xmx2g" mvn -B --no-transfer-progress -Dmaven.test.skip=true -Dmaven.javadoc.skip=true install
