@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   GetInboxConversationMessages200ResponseMessagesInnerStoryReply.JSON_PROPERTY_STORY_ID,
   GetInboxConversationMessages200ResponseMessagesInnerStoryReply.JSON_PROPERTY_STORY_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-12T12:14:23.260971364Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-12T12:22:42.462491587Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetInboxConversationMessages200ResponseMessagesInnerStoryReply {
   public static final String JSON_PROPERTY_STORY_ID = "storyId";
   @javax.annotation.Nullable

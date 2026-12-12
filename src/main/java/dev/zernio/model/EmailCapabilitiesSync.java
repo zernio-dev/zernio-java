@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   EmailCapabilitiesSync.JSON_PROPERTY_MODE,
   EmailCapabilitiesSync.JSON_PROPERTY_TYPICAL_DELAY_SECONDS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-12T12:14:23.260971364Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-12T12:22:42.462491587Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class EmailCapabilitiesSync {
   /**
    * Gets or Sets mode

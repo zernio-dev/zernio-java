@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   SearchGoogleBusinessLocationsRequest.JSON_PROPERTY_LOCATION,
   SearchGoogleBusinessLocationsRequest.JSON_PROPERTY_PAGE_SIZE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-12T12:14:23.260971364Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-12T12:22:42.462491587Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SearchGoogleBusinessLocationsRequest {
   public static final String JSON_PROPERTY_QUERY = "query";
   @javax.annotation.Nullable

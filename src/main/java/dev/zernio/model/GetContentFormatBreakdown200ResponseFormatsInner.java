@@ -45,7 +45,7 @@ import dev.zernio.ApiClient;
   GetContentFormatBreakdown200ResponseFormatsInner.JSON_PROPERTY_TOTAL_SAVES,
   GetContentFormatBreakdown200ResponseFormatsInner.JSON_PROPERTY_AVG_ENGAGEMENT_RATE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-12T12:14:23.260971364Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-12T12:22:42.462491587Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetContentFormatBreakdown200ResponseFormatsInner {
   /**
    * Gets or Sets mediaType

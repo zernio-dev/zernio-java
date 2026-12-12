@@ -49,7 +49,7 @@ import dev.zernio.ApiClient;
   GetAdsAddonAccess200Response.JSON_PROPERTY_ADS,
   GetAdsAddonAccess200Response.JSON_PROPERTY_INHERITED_FROM_ROOT_USER
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-12T12:14:23.260971364Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-12T12:22:42.462491587Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAdsAddonAccess200Response {
   public static final String JSON_PROPERTY_HAS_ACCESS = "hasAccess";
   @javax.annotation.Nonnull

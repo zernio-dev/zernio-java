@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   CheckPartnershipApprovedCreators200ResponseCreatorsInner.JSON_PROPERTY_ID,
   CheckPartnershipApprovedCreators200ResponseCreatorsInner.JSON_PROPERTY_APPROVED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-12T12:14:23.260971364Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-12T12:22:42.462491587Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CheckPartnershipApprovedCreators200ResponseCreatorsInner {
   public static final String JSON_PROPERTY_USERNAME = "username";
   @javax.annotation.Nullable
