@@ -3334,7 +3334,7 @@ public class Example {
 | **404** | Ad not found |  -  |
 | **405** | Platform has no click-URL tracking surface |  -  |
 | **422** | Meta creative cannot be rebuilt (e.g. placement-customized/asset-feed/dark creative) |  -  |
-| **502** | Meta accepted the request then failed to produce the media (upload session, chunk transfer, processing timeout, or a response with no image hash). Inspect &#x60;platformError.reason&#x60;. |  -  |
+| **502** | Meta failed to produce the media (upload, chunk transfer, processing timeout, or no image hash): read &#x60;platformError.reason&#x60;. Or the ad&#39;s creative, read back after the update, lacks the requested url_tags: the tags were not applied, and the message names the url_tags it carries. Retry, or send &#x60;creative&#x60;. |  -  |
 
 ## updateAdTrackingTagsWithHttpInfo
 
@@ -3420,7 +3420,7 @@ ApiResponse<[**UpdateAdTrackingTags200Response**](UpdateAdTrackingTags200Respons
 | **404** | Ad not found |  -  |
 | **405** | Platform has no click-URL tracking surface |  -  |
 | **422** | Meta creative cannot be rebuilt (e.g. placement-customized/asset-feed/dark creative) |  -  |
-| **502** | Meta accepted the request then failed to produce the media (upload session, chunk transfer, processing timeout, or a response with no image hash). Inspect &#x60;platformError.reason&#x60;. |  -  |
+| **502** | Meta failed to produce the media (upload, chunk transfer, processing timeout, or no image hash): read &#x60;platformError.reason&#x60;. Or the ad&#39;s creative, read back after the update, lacks the requested url_tags: the tags were not applied, and the message names the url_tags it carries. Retry, or send &#x60;creative&#x60;. |  -  |
 
 
 ## updateTrackingTag
