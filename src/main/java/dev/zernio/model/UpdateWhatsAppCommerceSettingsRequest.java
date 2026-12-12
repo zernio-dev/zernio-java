@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   UpdateWhatsAppCommerceSettingsRequest.JSON_PROPERTY_IS_CART_ENABLED,
   UpdateWhatsAppCommerceSettingsRequest.JSON_PROPERTY_IS_CATALOG_VISIBLE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-12T12:54:10.518313763Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-12T14:27:47.587619131Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateWhatsAppCommerceSettingsRequest {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nonnull

@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   ConversionAuditReportServerSide.JSON_PROPERTY_NOTE,
   ConversionAuditReportServerSide.JSON_PROPERTY_FIRST_PARTY_COLLECTION
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-12T12:54:10.518313763Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-12T14:27:47.587619131Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ConversionAuditReportServerSide {
   /**
    * Gets or Sets status

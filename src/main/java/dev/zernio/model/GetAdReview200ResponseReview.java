@@ -58,7 +58,7 @@ import dev.zernio.ApiClient;
   GetAdReview200ResponseReview.JSON_PROPERTY_ISSUES,
   GetAdReview200ResponseReview.JSON_PROPERTY_READ_AT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-12T12:54:10.518313763Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-12T14:27:47.587619131Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAdReview200ResponseReview {
   public static final String JSON_PROPERTY_APPROVED = "approved";
   private JsonNullable<Boolean> approved = JsonNullable.<Boolean>undefined();

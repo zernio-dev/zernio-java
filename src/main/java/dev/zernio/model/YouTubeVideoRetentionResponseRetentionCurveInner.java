@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   YouTubeVideoRetentionResponseRetentionCurveInner.JSON_PROPERTY_STOPPED_WATCHING,
   YouTubeVideoRetentionResponseRetentionCurveInner.JSON_PROPERTY_TOTAL_SEGMENT_IMPRESSIONS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-12T12:54:10.518313763Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-12T14:27:47.587619131Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class YouTubeVideoRetentionResponseRetentionCurveInner {
   public static final String JSON_PROPERTY_ELAPSED_VIDEO_TIME_RATIO = "elapsedVideoTimeRatio";
   @javax.annotation.Nullable
