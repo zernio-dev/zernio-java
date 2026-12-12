@@ -1,33 +1,108 @@
 name: Publish to Maven Central
 
 # Publishes the signed SDK to Maven Central via the Sonatype Central Portal.
-# Fires automatically whenever generate.yml cuts a new GitHub Release, and can
-# be run manually (workflow_dispatch) to (re)publish the current version on a
-# branch — useful for the very first publish before any new release is cut.
+# Runs on a 1x/day schedule (coalescing OpenAPI spec dispatches to stay well
+# within Sonatype's monthly quota) and supports manual workflow_dispatch for
+# hotfixes or resuming an existing Central deployment.
 on:
-  release:
-    types: [published]
+  schedule:
+    - cron: '23 3 * * *'
   workflow_dispatch:
     inputs:
       deployment_id:
         description: Existing Central deployment to resume without uploading again
         required: false
         type: string
+      force:
+        description: Run even before 2027-01-01 quota reset or if tag already on Central
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: publish-maven-central
+  cancel-in-progress: false
 
 jobs:
   publish:
     name: Build, sign & deploy
     runs-on: ubuntu-latest
     timeout-minutes: 200
+    permissions:
+      contents: read
     steps:
+      - name: Check publish guards and resolve release
+        id: guard
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          EVENT_NAME: ${{ github.event_name }}
+          GITHUB_REF_NAME_OR_REF: ${{ github.ref }}
+          INPUT_FORCE: ${{ inputs.force }}
+          INPUT_DEPLOYMENT_ID: ${{ inputs.deployment_id }}
+        run: |
+          set -euo pipefail
+
+          today=$(date -u +%Y-%m-%d)
+          if [[ -z "$INPUT_DEPLOYMENT_ID" && "$INPUT_FORCE" != "true" && "$today" < "2027-01-01" ]]; then
+            echo "Skipping Maven Central publish until 2027-01-01 UTC Sonatype monthly quota reset; latest releases are available via JitPack." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "should_publish=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if [[ "$EVENT_NAME" == "schedule" ]]; then
+            latest_tag=$(gh release list -R "$GH_REPO" --exclude-drafts --exclude-pre-releases --limit 1 --json tagName -q '.[0].tagName // ""')
+            if [[ -z "$latest_tag" ]]; then
+              echo "No GitHub release found; skipping Maven Central publish." | tee -a "$GITHUB_STEP_SUMMARY"
+              echo "should_publish=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            pom_version="${latest_tag#v}"
+            if curl -fsSI --max-time 30 "https://repo1.maven.org/maven2/com/zernio/zernio-sdk/${pom_version}/zernio-sdk-${pom_version}.pom" >/dev/null 2>&1; then
+              echo "com.zernio:zernio-sdk:${pom_version} is already published on Maven Central; nothing to do." | tee -a "$GITHUB_STEP_SUMMARY"
+              echo "should_publish=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            checkout_ref="$latest_tag"
+          else
+            checkout_ref="$GITHUB_REF_NAME_OR_REF"
+          fi
+
+          echo "checkout_ref=${checkout_ref}" >> "$GITHUB_OUTPUT"
+          echo "should_publish=true" >> "$GITHUB_OUTPUT"
+
       - name: Checkout
+        if: steps.guard.outputs.should_publish == 'true'
         uses: actions/checkout@v4
         with:
-          # On a release event, build the exact tagged commit (its pom version
-          # matches the tag). On manual dispatch, build whatever ref was chosen.
-          ref: ${{ github.event.release.tag_name || github.ref }}
+          # On a scheduled run, build the exact latest tagged release (its pom
+          # version matches the tag). On manual dispatch, build the chosen ref.
+          ref: ${{ steps.guard.outputs.checkout_ref }}
+
+      - name: Check dispatched ref version on Maven Central
+        id: dispatch_guard
+        if: steps.guard.outputs.should_publish == 'true' && github.event_name != 'schedule' && inputs.deployment_id == '' && inputs.force != true
+        run: |
+          set -euo pipefail
+          pom_version=$(python3 -c '
+          import xml.etree.ElementTree as ET
+          root = ET.parse("pom.xml").getroot()
+          el = root.find("{http://maven.apache.org/POM/4.0.0}version")
+          if el is None:
+              el = root.find("version")
+          if el is None or not (el.text and el.text.strip()):
+              raise SystemExit("Could not find project <version> in pom.xml")
+          print(el.text.strip())
+          ')
+          if curl -fsSI --max-time 30 "https://repo1.maven.org/maven2/com/zernio/zernio-sdk/${pom_version}/zernio-sdk-${pom_version}.pom" >/dev/null 2>&1; then
+            echo "com.zernio:zernio-sdk:${pom_version} is already published on Maven Central; nothing to do." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "already_published=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "already_published=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Setup Java + Central credentials + GPG
+        if: steps.guard.outputs.should_publish == 'true' && steps.dispatch_guard.outputs.already_published != 'true'
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
@@ -43,6 +118,7 @@ jobs:
           gpg-passphrase: MAVEN_GPG_PASSPHRASE
 
       - name: Publish
+        if: steps.guard.outputs.should_publish == 'true' && steps.dispatch_guard.outputs.already_published != 'true'
         # maven.test.skip (not skipTests) so the auto-generated, never-built test
         # stubs are not even compiled — they lag the regenerated API signatures
         # and generate.yml only ever runs `mvn compile`, so they have never built.

@@ -52,53 +52,52 @@ Building the API client library requires:
 
 ## Installation
 
-To install the API client library to your local Maven repository, simply execute:
+Latest releases publish immediately via [JitPack](https://jitpack.io/#zernio-dev/zernio-java); [Maven Central](https://central.sonatype.com/artifact/com.zernio/zernio-sdk) (`com.zernio:zernio-sdk`, currently `0.1.24`) resumes daily publishing on `2027-01-01`.
 
-```shell
-mvn clean install
-```
+### Maven
 
-To deploy it to a remote Maven repository instead, configure the settings of the repository and execute:
-
-```shell
-mvn clean deploy
-```
-
-Refer to the [OSSRH Guide](http://central.sonatype.org/pages/ossrh-guide.html) for more information.
-
-### Maven users
-
-Add this dependency to your project's POM:
+Add the JitPack repository and dependency to your `pom.xml`:
 
 ```xml
+<repositories>
+  <repository>
+    <id>jitpack.io</id>
+    <url>https://jitpack.io</url>
+  </repository>
+</repositories>
+
 <dependency>
-  <groupId>dev.zernio</groupId>
-  <artifactId>zernio-sdk</artifactId>
-  <version>1.20261212.63233</version>
-  <scope>compile</scope>
+  <groupId>com.github.zernio-dev</groupId>
+  <artifactId>zernio-java</artifactId>
+  <version>v0.1.234</version>
 </dependency>
 ```
 
-### Gradle users
+### Gradle
 
-Add this dependency to your project's build file:
+Add the JitPack repository and dependency to your `build.gradle`:
 
 ```groovy
-compile "dev.zernio:zernio-sdk:1.20261212.63233"
+repositories {
+  maven { url 'https://jitpack.io' }
+}
+
+dependencies {
+  implementation 'com.github.zernio-dev:zernio-java:v0.1.234'
+}
 ```
 
-### Others
+### Maven Central
 
-At first generate the JAR by executing:
+For the `0.1.24` release (or daily releases once publishing resumes on `2027-01-01`):
 
-```shell
-mvn clean package
+```xml
+<dependency>
+  <groupId>com.zernio</groupId>
+  <artifactId>zernio-sdk</artifactId>
+  <version>0.1.24</version>
+</dependency>
 ```
-
-Then manually install the following JARs:
-
-- `target/zernio-sdk-1.20261212.63233.jar`
-- `target/lib/*.jar`
 
 ## v2
 

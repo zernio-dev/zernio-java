@@ -25,3 +25,7 @@
 # Zernio: hand-maintained for Maven Central publishing (groupId com.zernio,
 # central-publishing-maven-plugin, real project metadata). Do not regenerate.
 pom.xml
+
+# Zernio: hand-maintained so JitPack builds with Maven on JDK 17 instead of
+# Gradle on JDK 11 (which OOMs compiling v1 + v2). Do not regenerate.
+jitpack.yml
