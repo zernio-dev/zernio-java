@@ -13,6 +13,7 @@
 |**trigger** | [**TriggerEnum**](#TriggerEnum) |  |  [optional] |
 |**accountId** | **String** |  |  [optional] |
 |**platformPostId** | **String** |  |  [optional] |
+|**targetType** | [**TargetTypeEnum**](#TargetTypeEnum) | ad: platformPostId is the Meta ad id the automation answers every post of. |  [optional] |
 |**keywords** | **List&lt;String&gt;** |  |  [optional] |
 |**matchMode** | [**MatchModeEnum**](#MatchModeEnum) | How a keyword is compared with the comment. &#39;contains&#39; (default) matches anywhere, even inside another word (keyword &#39;app&#39; fires on &#39;happy&#39;). &#39;word&#39; matches the keyword only as a standalone word. &#39;exact&#39; requires the whole comment to be exactly the keyword. |  [optional] |
 |**excludeKeywords** | **List&lt;String&gt;** | Comments containing one of these never trigger the automation, even when a trigger keyword also matches. Compared using the same matchMode. |  [optional] |
@@ -61,6 +62,15 @@
 | LIVE_COMMENT | &quot;live_comment&quot; |
 | STORY_REPLY | &quot;story_reply&quot; |
 | STORY_MENTION | &quot;story_mention&quot; |
+
+
+
+## Enum: TargetTypeEnum
+
+| Name | Value |
+|---- | -----|
+| POST | &quot;post&quot; |
+| AD | &quot;ad&quot; |
 
 
 

@@ -36,7 +36,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261211.184003
+  version: 1.20261211.234059
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -236211,6 +236211,7 @@ components:
           url: https://openapi-generator.tech
         commentReply: commentReply
         typoTolerance: true
+        targetType: post
         trigger: comment
         linkTracking: true
         accountId: accountId
@@ -236249,6 +236250,13 @@ components:
         accountId:
           type: string
         platformPostId:
+          type: string
+        targetType:
+          description: "ad: platformPostId is the Meta ad id the automation answers\
+            \ every post of."
+          enum:
+          - post
+          - ad
           type: string
         keywords:
           items:
@@ -236411,6 +236419,7 @@ components:
             url: https://openapi-generator.tech
           commentReply: commentReply
           typoTolerance: true
+          targetType: post
           trigger: comment
           linkTracking: true
           accountId: accountId
