@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   CommentAutomationDefinitionOrTriggersInner.JSON_PROPERTY_FILTER,
   CommentAutomationDefinitionOrTriggersInner.JSON_PROPERTY_ENTRY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-12T00:06:59.297751158Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-12T00:34:19.007964798Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CommentAutomationDefinitionOrTriggersInner {
   /**
    * Gets or Sets type
