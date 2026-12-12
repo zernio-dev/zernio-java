@@ -36,7 +36,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261212.63233
+  version: 1.20261212.120858
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -77906,8 +77906,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
-          description: "bidStrategy not supported on the platform (Meta, TikTok, OpenAI\
-            \ and Reddit only)"
+          description: "bidStrategy not supported on the platform (Meta, TikTok, OpenAI,\
+            \ Reddit and Apple Ads only)"
       security:
       - bearerAuth: []
       summary: Update an ad set
@@ -77937,14 +77937,14 @@ paths:
       description: |
         Shows a Reddit ad group's live targeting and schedule in the same shape PUT /v1/ads/ad-sets/{adSetId} takes, so you can prefill an editor.
 
-        It is read live from the platform on every call. Reddit, Amazon, Snapchat and LinkedIn; every other platform returns 501.
+        It is read live from the platform on every call. Reddit, Amazon, Snapchat, LinkedIn and Apple Ads; every other platform returns 501.
 
         ### How fields come back
 
         - Location and interest names are resolved with Reddit's targeting taxonomy. When Reddit cannot resolve them the ids stand in as names, and a location that is not a two-letter country is listed under `regions`.
         - Excluded DMAs are listed under `excludedLocations.regions`, since excluded locations have no metro list.
         - Languages come back as lowercase ISO 639-1 codes.
-        - Targeting Zernio cannot edit (devices, platforms, carriers, automated expansion) is left out and kept on every edit.
+        - On Reddit, targeting Zernio cannot edit (devices, platforms, carriers, automated expansion) is left out and kept on every edit.
 
         ### Amazon
 
@@ -77962,9 +77962,14 @@ paths:
         `creatives` lists the ad set's ads, each with `platformAdId` (usable as `{adId}`), its LinkedIn `status`, and `creative` in the shape `PUT /v1/ads/{adId}` takes.
 
         `creative` is null for formats the creative update cannot rebuild (carousel, document, event, text, lead-gen and other ads). `imageUrl` and `videoUrl` are LinkedIn's signed download links, which expire: download the media before sending it back.
+
+        ### Apple Ads
+
+        On Apple Ads `targeting` is the ad group's `ageMin`, `ageMax`, `gender`, `devices` and `searchMatch`, in the shape `PUT /v1/ads/ad-sets/{adSetId}` takes them (`ageMin`, `ageMax` and `gender` in `targeting`, `devices` and `searchMatch` in `platformSpecificData`). An ad group with no age bound reads 18 and 65. Its countries are the campaign's.
       operationId: getAdSetTargeting
       parameters:
-      - description: "Reddit ad group ID, or the LinkedIn campaign ID"
+      - description: "Reddit ad group ID, the LinkedIn campaign ID, or the Apple Ads\
+          \ ad group ID"
         explode: false
         in: path
         name: adSetId
@@ -77984,6 +77989,7 @@ paths:
           - amazon
           - snapchat
           - linkedin
+          - apple
           type: string
         style: form
       responses:
@@ -78015,7 +78021,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: "The platform has no ad set targeting read (every platform\
-            \ but Reddit, Amazon, Snapchat and LinkedIn)"
+            \ but Reddit, Amazon, Snapchat, LinkedIn and Apple Ads)"
       security:
       - bearerAuth: []
       summary: Read an ad group's targeting and schedule
@@ -133163,8 +133169,8 @@ components:
         countries:
           description: "Sent when the request sent no countries and the ad gets the\
             \ long-standing United States default. Not sent on attach, Google Performance\
-            \ Max or Demand Gen, or a Google ad group joining `existingCampaignId`,\
-            \ which keep their own geo."
+            \ Max or Demand Gen, or a Google, Microsoft or Apple Ads ad group joining\
+            \ `existingCampaignId`, which keep their own geo."
           items:
             type: string
           type: array
@@ -246122,8 +246128,21 @@ components:
     updateAdSet_request_platformSpecificData:
       description: |
         Platform-specific post-launch delivery settings. The platform is implied by the
-        `platform` body param. Meta and TikTok (`placements` only); other platforms return 400. Unknown keys are rejected.
+        `platform` body param. Meta, TikTok (`placements` only) and Apple Ads (`searchMatch` and `devices` only); other platforms return 400. Unknown keys are rejected.
       properties:
+        searchMatch:
+          description: "Apple Ads only. Turns Search Match on or off: Apple then also\
+            \ matches the ad group to searches from the app's metadata."
+          type: boolean
+        devices:
+          description: Apple Ads only. The devices the ad group shows on.
+          items:
+            enum:
+            - IPHONE
+            - IPAD
+            type: string
+          minItems: 1
+          type: array
         placements:
           description: |
             TikTok only. Changes the ad group's placements with TikTok's `/adgroup/update/`.
@@ -246245,6 +246264,7 @@ components:
           - openai
           - reddit
           - snapchat
+          - apple
           type: string
         budget:
           $ref: "#/components/schemas/updateAdSet_request_budget"
@@ -246277,6 +246297,7 @@ components:
             - **X:** writes the line item's `bid_strategy`: LOWEST_COST_WITHOUT_CAP = AUTO, LOWEST_COST_WITH_BID_CAP = MAX, COST_CAP = TARGET, with `bidAmount` as `bid_amount_local_micro`. LOWEST_COST_WITH_MIN_ROAS is rejected with 422.
             - **X objectives:** X decides which strategy the objective allows (TARGET only on REACH, FOLLOWERS and WEBSITE_CLICKS; MAX not on REACH or FOLLOWERS).
             - **Reddit:** see the mapping in the description above (LOWEST_COST_WITH_MIN_ROAS returns 422).
+            - **Apple Ads:** `LOWEST_COST_WITH_BID_CAP` with `bidAmount`, the ad group's max cost per tap in the ad account's currency. Any other strategy returns 422.
             - **Others** (linkedin, pinterest, google): 501 Not Implemented when bidStrategy is set.
         dsaBeneficiary:
           description: |
@@ -246324,15 +246345,15 @@ components:
           $ref: "#/components/schemas/updateAdSet_request_placements"
         startDate:
           description: |
-            Reddit only: the ad group's new start_time, ISO 8601. A value without an offset (`YYYY-MM-DD` or `YYYY-MM-DDTHH:MM:SS`) is read in the ad account timezone.
+            Reddit and Apple Ads: the ad group's new start_time, ISO 8601. A value without an offset (`YYYY-MM-DD` or `YYYY-MM-DDTHH:MM:SS`) is read in the ad account timezone.
 
-            It cannot be earlier than the start of a campaign that starts in the future, nor at or after the ad group's end (400, `param: startDate`).
+            On Reddit it cannot be earlier than the start of a campaign that starts in the future, nor at or after the ad group's end (400, `param: startDate`). On Apple Ads a start Apple refuses, such as one already past, returns 400 with Apple's reason.
 
             Every other platform ignores it (nothing is written and no error is returned, so a body that also sends `status` still applies it). Meta takes it in `platformSpecificData.startDate`.
           type: string
         endDate:
           description: |
-            Reddit only. The ad group's new end_time, ISO 8601, read in the ad account timezone when it has no offset; a date alone means the end of that day. `null` removes the end date so the ad group runs continuously.
+            Reddit and Apple Ads. The ad group's new end_time, ISO 8601, read in the ad account timezone when it has no offset; a date alone means the end of that day. `null` removes the end date so the ad group runs continuously.
 
             Every other platform ignores it: nothing is written and no error is returned, so a body that also sends `status` still applies it. Meta takes it in `platformSpecificData.endDate`.
 
