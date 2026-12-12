@@ -49,7 +49,7 @@ import dev.zernio.ApiClient;
   AutomationTemplateInput.JSON_PROPERTY_INTEGER,
   AutomationTemplateInput.JSON_PROPERTY_OPTIONS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-12T10:20:04.773156362Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-12T11:17:17.964773601Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AutomationTemplateInput {
   public static final String JSON_PROPERTY_KEY = "key";
   @javax.annotation.Nonnull

@@ -35,7 +35,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   GetWhatsAppCall200Response.JSON_PROPERTY_CALL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-12T10:20:04.773156362Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-12T11:17:17.964773601Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetWhatsAppCall200Response {
   public static final String JSON_PROPERTY_CALL = "call";
   @javax.annotation.Nullable
