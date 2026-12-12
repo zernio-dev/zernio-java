@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   ConnectWhatsAppEmbeddedSignup200Response.JSON_PROPERTY_REDIRECT_URL,
   ConnectWhatsAppEmbeddedSignup200Response.JSON_PROPERTY_WARNING
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-12T09:57:25.865447391Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-12T10:20:04.773156362Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ConnectWhatsAppEmbeddedSignup200Response {
   public static final String JSON_PROPERTY_MESSAGE = "message";
   @javax.annotation.Nullable

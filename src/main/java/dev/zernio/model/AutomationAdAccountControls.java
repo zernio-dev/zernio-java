@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   AutomationAdAccountControls.JSON_PROPERTY_PAUSED_AT,
   AutomationAdAccountControls.JSON_PROPERTY_DAILY_RAISE_LIMIT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-12T09:57:25.865447391Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-12T10:20:04.773156362Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AutomationAdAccountControls {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nullable

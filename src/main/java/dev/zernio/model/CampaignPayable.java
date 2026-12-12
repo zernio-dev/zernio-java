@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   CampaignPayable.JSON_PROPERTY_PAYABLE_CENTS,
   CampaignPayable.JSON_PROPERTY_ENTRIES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-12T09:57:25.865447391Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-12T10:20:04.773156362Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CampaignPayable {
   public static final String JSON_PROPERTY_PARTICIPANT_ID = "participantId";
   @javax.annotation.Nonnull
