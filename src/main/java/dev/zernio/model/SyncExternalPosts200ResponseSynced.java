@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   SyncExternalPosts200ResponseSynced.JSON_PROPERTY_POSTS_SYNCED,
   SyncExternalPosts200ResponseSynced.JSON_PROPERTY_SKIPPED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-12T06:46:17.125114882Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-12T09:57:25.865447391Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SyncExternalPosts200ResponseSynced {
   public static final String JSON_PROPERTY_POSTS_FOUND = "postsFound";
   @javax.annotation.Nullable

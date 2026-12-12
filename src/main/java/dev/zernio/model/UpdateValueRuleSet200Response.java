@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   UpdateValueRuleSet200Response.JSON_PROPERTY_RULES,
   UpdateValueRuleSet200Response.JSON_PROPERTY_MESSAGE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-12T06:46:17.125114882Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-12T09:57:25.865447391Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateValueRuleSet200Response {
   public static final String JSON_PROPERTY_VALUE_RULE_SET_ID = "valueRuleSetId";
   @javax.annotation.Nullable
