@@ -10,6 +10,8 @@
 |**enabled** | **Boolean** |  |  [optional] |
 |**phoneNumber** | **String** |  |  [optional] |
 |**pstnForwardTo** | **String** |  |  [optional] |
+|**sipAuthUsername** | **String** | SIP digest auth username for a sip: forward destination, or null if not set. |  [optional] |
+|**sipAuthPasswordConfigured** | **Boolean** | True when a SIP digest password is stored. The password itself is never returned. |  [optional] |
 |**ringInBrowser** | **Boolean** |  |  [optional] |
 |**recordingEnabled** | **Boolean** |  |  [optional] |
 |**transcriptionEnabled** | **Boolean** |  |  [optional] |

@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261212.10919"
+  version: "1.20261212.63233"
   description: |
     Marketing infrastructure for agents: posting, DMs and comments inbox, ads,
     analytics, SMS/WhatsApp/calls and conversions, through one API and MCP.
@@ -96492,6 +96492,7 @@ paths:
 
         - Omitting `forwardTo` preserves the current destination.
         - Sending an empty string clears it.
+        - For `sip:` forwards that require digest authentication, pass `sipAuthUsername` and `sipAuthPassword` as separate fields (never inline in `forwardTo`). `sipAuthPassword` is stored encrypted and never returned; `sipAuthPasswordConfigured` indicates whether one is set. Omitting either preserves it; `null` or `""` clears it.
       security:
         - bearerAuth: []
       parameters:
@@ -96504,6 +96505,8 @@ paths:
               type: object
               properties:
                 forwardTo: { type: string, description: "tel:+E164, sip:..., or wss://... destination for inbound calls. Empty string clears the forward (outbound-only); omitted preserves the current one." }
+                sipAuthUsername: { type: [string, "null"], maxLength: 128, description: "Optional SIP digest auth username for a sip: forward destination. Send null or an empty string to clear; omit to preserve the stored value." }
+                sipAuthPassword: { type: [string, "null"], maxLength: 256, writeOnly: true, description: "Optional SIP digest auth password for a sip: forward destination. Stored encrypted and never returned by any endpoint. Send null or an empty string to clear; omit to preserve the stored value." }
                 ringInBrowser: { type: boolean, description: "Ring the browsers registered via POST /v1/voice/calls/web/inbound first: the number's own (registered with its phoneNumberId) and the owner's open Zernio dashboard tabs. Unanswered after 20 seconds, declined, or with no tab open, the call takes the forward destination, else voicemail. Superseded by an active IVR." }
                 recordingEnabled: { type: boolean }
                 transcriptionEnabled: { type: boolean }
@@ -96551,6 +96554,8 @@ paths:
                   enabled: { type: boolean }
                   phoneNumber: { type: string }
                   pstnForwardTo: { type: [string, "null"] }
+                  sipAuthUsername: { type: [string, "null"], description: "SIP digest auth username for a sip: forward destination, or null if not set." }
+                  sipAuthPasswordConfigured: { type: boolean, description: "True when a SIP digest password is stored. The password itself is never returned." }
                   ringInBrowser: { type: boolean }
                   recordingEnabled: { type: boolean }
                   transcriptionEnabled: { type: boolean }
