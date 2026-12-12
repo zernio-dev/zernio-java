@@ -36,7 +36,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261211.234059
+  version: 1.20261212.10919
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -92137,6 +92137,8 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
           description: "Code `invalid_resource_state`: the application is not waiting\
             \ for a detail from you."
+        "429":
+          $ref: "#/components/responses/ApiKeyRateLimited"
       summary: Answer the review's request for a detail
       tags:
       - Ad Accounts
