@@ -101,7 +101,7 @@ All URIs are relative to *https://zernio.com/api*
 
 Activate creator campaign
 
-Moves a &#x60;draft&#x60; or &#x60;paused&#x60; campaign to &#x60;active&#x60;, where creators can join and submit posts and tracked views accrue earnings. Needs at least one platform and a budget above zero; any other starting state answers 409.  On &#x60;per_post&#x60; and &#x60;retainer&#x60; campaigns the budget must cover at least one payout (&#x60;perApprovedPostCents&#x60; or &#x60;amountCents&#x60;), otherwise 409. 
+Moves a &#x60;draft&#x60; or &#x60;paused&#x60; campaign to &#x60;active&#x60;, where creators can join and submit posts and tracked views accrue earnings. Needs at least one platform and a budget above zero; any other starting state answers 409.  On &#x60;per_post&#x60; and &#x60;retainer&#x60; campaigns the budget must cover at least one payout (&#x60;perApprovedPostCents&#x60;, or the first &#x60;viewBonuses&#x60; tier when &#x60;perApprovedPostCents&#x60; is &#x60;0&#x60;, or &#x60;amountCents&#x60;), otherwise 409. 
 
 ### Example
 
@@ -178,7 +178,7 @@ public class Example {
 
 Activate creator campaign
 
-Moves a &#x60;draft&#x60; or &#x60;paused&#x60; campaign to &#x60;active&#x60;, where creators can join and submit posts and tracked views accrue earnings. Needs at least one platform and a budget above zero; any other starting state answers 409.  On &#x60;per_post&#x60; and &#x60;retainer&#x60; campaigns the budget must cover at least one payout (&#x60;perApprovedPostCents&#x60; or &#x60;amountCents&#x60;), otherwise 409. 
+Moves a &#x60;draft&#x60; or &#x60;paused&#x60; campaign to &#x60;active&#x60;, where creators can join and submit posts and tracked views accrue earnings. Needs at least one platform and a budget above zero; any other starting state answers 409.  On &#x60;per_post&#x60; and &#x60;retainer&#x60; campaigns the budget must cover at least one payout (&#x60;perApprovedPostCents&#x60;, or the first &#x60;viewBonuses&#x60; tier when &#x60;perApprovedPostCents&#x60; is &#x60;0&#x60;, or &#x60;amountCents&#x60;), otherwise 409. 
 
 ### Example
 
@@ -763,7 +763,7 @@ ApiResponse<[**ApproveCampaignSample200Response**](ApproveCampaignSample200Respo
 
 Approve campaign submission
 
-Approves a &#x60;tracking&#x60; or &#x60;pending_review&#x60; submission of an active campaign and fires &#x60;campaign_submission.approved&#x60;.  The Zernio dashboard offers Approve only on &#x60;pending_review&#x60; (a post that needs a decision) and waits for &#x60;tracking&#x60; posts to get there. The API accepts &#x60;tracking&#x60; so an integration can approve early.  ### Earnings  - What the post earned so far moves to owed and is held for the campaign&#39;s &#x60;holdDays&#x60;. - Later earnings post straight to owed. - A per-post campaign pays &#x60;perApprovedPostCents&#x60; here.  ### Errors  - 409: the submission is in any other state. - 409 (&#x60;invalid_resource_state&#x60;, \&quot;This post is already approved in another campaign of yours.\&quot;): the same post was approved in another of your campaigns, so one post never earns twice. 
+Approves a &#x60;tracking&#x60; or &#x60;pending_review&#x60; submission of an active campaign and fires &#x60;campaign_submission.approved&#x60;.  The Zernio dashboard offers Approve only on &#x60;pending_review&#x60; (a post that needs a decision) and waits for &#x60;tracking&#x60; posts to get there. The API accepts &#x60;tracking&#x60; so an integration can approve early.  ### Earnings  - What the post earned so far moves to owed and is held for the campaign&#39;s &#x60;holdDays&#x60;. - Later earnings post straight to owed. - A per-post campaign pays &#x60;perApprovedPostCents&#x60; here when above zero.  ### Errors  - 409: the submission is in any other state. - 409 (&#x60;invalid_resource_state&#x60;, \&quot;This post is already approved in another campaign of yours.\&quot;): the same post was approved in another of your campaigns, so one post never earns twice. 
 
 ### Example
 
@@ -845,7 +845,7 @@ public class Example {
 
 Approve campaign submission
 
-Approves a &#x60;tracking&#x60; or &#x60;pending_review&#x60; submission of an active campaign and fires &#x60;campaign_submission.approved&#x60;.  The Zernio dashboard offers Approve only on &#x60;pending_review&#x60; (a post that needs a decision) and waits for &#x60;tracking&#x60; posts to get there. The API accepts &#x60;tracking&#x60; so an integration can approve early.  ### Earnings  - What the post earned so far moves to owed and is held for the campaign&#39;s &#x60;holdDays&#x60;. - Later earnings post straight to owed. - A per-post campaign pays &#x60;perApprovedPostCents&#x60; here.  ### Errors  - 409: the submission is in any other state. - 409 (&#x60;invalid_resource_state&#x60;, \&quot;This post is already approved in another campaign of yours.\&quot;): the same post was approved in another of your campaigns, so one post never earns twice. 
+Approves a &#x60;tracking&#x60; or &#x60;pending_review&#x60; submission of an active campaign and fires &#x60;campaign_submission.approved&#x60;.  The Zernio dashboard offers Approve only on &#x60;pending_review&#x60; (a post that needs a decision) and waits for &#x60;tracking&#x60; posts to get there. The API accepts &#x60;tracking&#x60; so an integration can approve early.  ### Earnings  - What the post earned so far moves to owed and is held for the campaign&#39;s &#x60;holdDays&#x60;. - Later earnings post straight to owed. - A per-post campaign pays &#x60;perApprovedPostCents&#x60; here when above zero.  ### Errors  - 409: the submission is in any other state. - 409 (&#x60;invalid_resource_state&#x60;, \&quot;This post is already approved in another campaign of yours.\&quot;): the same post was approved in another of your campaigns, so one post never earns twice. 
 
 ### Example
 
@@ -1749,7 +1749,7 @@ ApiResponse<[**CreateCampaignPayoutBatch201Response**](CreateCampaignPayoutBatch
 
 Create creator campaign
 
-Creates a campaign in &#x60;draft&#x60;. Creators are paid for verified performance of the posts they submit: Zernio tracks each post through a tracking window, scores its authenticity and records every earning in a ledger. Activate the campaign to start accepting submissions.  On &#x60;per_post&#x60; and &#x60;retainer&#x60; economics a budget above zero must cover at least one payout (&#x60;perApprovedPostCents&#x60; or &#x60;amountCents&#x60;), otherwise 400 &#x60;invalid_field_value&#x60;.  Creator campaigns run on usage-based billing; a workspace not on it gets 403 &#x60;feature_not_available&#x60;. &#x60;profileId&#x60; must be a profile this key can reach, otherwise 404. 
+Creates a campaign in &#x60;draft&#x60;. Creators are paid for verified performance of the posts they submit: Zernio tracks each post through a tracking window, scores its authenticity and records every earning in a ledger. Activate the campaign to start accepting submissions.  On &#x60;per_post&#x60; and &#x60;retainer&#x60; economics a budget above zero must cover at least one payout (&#x60;perApprovedPostCents&#x60;, or the first &#x60;viewBonuses&#x60; tier when &#x60;perApprovedPostCents&#x60; is &#x60;0&#x60;, or &#x60;amountCents&#x60;), otherwise 400 &#x60;invalid_field_value&#x60;.  Creator campaigns run on usage-based billing; a workspace not on it gets 403 &#x60;feature_not_available&#x60;. &#x60;profileId&#x60; must be a profile this key can reach, otherwise 404. 
 
 ### Example
 
@@ -1829,7 +1829,7 @@ public class Example {
 
 Create creator campaign
 
-Creates a campaign in &#x60;draft&#x60;. Creators are paid for verified performance of the posts they submit: Zernio tracks each post through a tracking window, scores its authenticity and records every earning in a ledger. Activate the campaign to start accepting submissions.  On &#x60;per_post&#x60; and &#x60;retainer&#x60; economics a budget above zero must cover at least one payout (&#x60;perApprovedPostCents&#x60; or &#x60;amountCents&#x60;), otherwise 400 &#x60;invalid_field_value&#x60;.  Creator campaigns run on usage-based billing; a workspace not on it gets 403 &#x60;feature_not_available&#x60;. &#x60;profileId&#x60; must be a profile this key can reach, otherwise 404. 
+Creates a campaign in &#x60;draft&#x60;. Creators are paid for verified performance of the posts they submit: Zernio tracks each post through a tracking window, scores its authenticity and records every earning in a ledger. Activate the campaign to start accepting submissions.  On &#x60;per_post&#x60; and &#x60;retainer&#x60; economics a budget above zero must cover at least one payout (&#x60;perApprovedPostCents&#x60;, or the first &#x60;viewBonuses&#x60; tier when &#x60;perApprovedPostCents&#x60; is &#x60;0&#x60;, or &#x60;amountCents&#x60;), otherwise 400 &#x60;invalid_field_value&#x60;.  Creator campaigns run on usage-based billing; a workspace not on it gets 403 &#x60;feature_not_available&#x60;. &#x60;profileId&#x60; must be a profile this key can reach, otherwise 404. 
 
 ### Example
 
