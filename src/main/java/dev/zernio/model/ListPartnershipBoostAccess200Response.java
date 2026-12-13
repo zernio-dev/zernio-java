@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   ListPartnershipBoostAccess200Response.JSON_PROPERTY_MEDIA_ID,
   ListPartnershipBoostAccess200Response.JSON_PROPERTY_SPONSOR_IDS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-13T18:22:23.911790570Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-13T18:31:13.282279368Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListPartnershipBoostAccess200Response {
   public static final String JSON_PROPERTY_MEDIA_ID = "mediaId";
   @javax.annotation.Nullable

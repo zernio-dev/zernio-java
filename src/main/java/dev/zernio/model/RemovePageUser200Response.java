@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   RemovePageUser200Response.JSON_PROPERTY_USER_ID,
   RemovePageUser200Response.JSON_PROPERTY_REMOVED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-13T18:22:23.911790570Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-13T18:31:13.282279368Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class RemovePageUser200Response {
   public static final String JSON_PROPERTY_PAGE_ID = "pageId";
   @javax.annotation.Nullable

@@ -45,7 +45,7 @@ import dev.zernio.ApiClient;
   GoogleAnalyticsReportFields.JSON_PROPERTY_ORDER_BYS,
   GoogleAnalyticsReportFields.JSON_PROPERTY_LIMIT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-13T18:22:23.911790570Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-13T18:31:13.282279368Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GoogleAnalyticsReportFields {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nonnull
