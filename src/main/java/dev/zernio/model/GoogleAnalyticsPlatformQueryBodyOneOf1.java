@@ -48,7 +48,7 @@ import dev.zernio.ApiClient;
   GoogleAnalyticsPlatformQueryBodyOneOf1.JSON_PROPERTY_LIMIT,
   GoogleAnalyticsPlatformQueryBodyOneOf1.JSON_PROPERTY_MINUTE_RANGES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-13T16:14:08.307861958Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-13T18:22:23.911790570Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GoogleAnalyticsPlatformQueryBodyOneOf1 {
   /**
    * A GA4 realtime report on the last 30 minutes, one page.
