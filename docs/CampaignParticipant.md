@@ -11,6 +11,7 @@
 |**campaignId** | **String** |  |  |
 |**creator** | [**CampaignParticipantCreator**](CampaignParticipantCreator.md) |  |  |
 |**status** | [**StatusEnum**](#StatusEnum) |  |  |
+|**paidOutside** | **Boolean** | True when the brand pays this creator directly outside Zernio on a treasury campaign. |  |
 |**joinedAt** | **OffsetDateTime** |  |  |
 |**accounts** | [**List&lt;CampaignParticipantAccountsInner&gt;**](CampaignParticipantAccountsInner.md) | Social accounts the creator connected, verified once Zernio confirmed the creator owns them. |  |
 |**balances** | [**CampaignParticipantBalances**](CampaignParticipantBalances.md) |  |  |

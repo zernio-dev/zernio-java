@@ -36,7 +36,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261212.225925
+  version: 1.20261213.930
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -141786,6 +141786,7 @@ components:
           verifiedAt: 2000-01-23T04:56:07.000+00:00
           platform: platform
           username: username
+        paidOutside: true
         status: invited
         submissionCounts:
           approved: 4
@@ -141811,6 +141812,10 @@ components:
           - removed
           - denied
           type: string
+        paidOutside:
+          description: True when the brand pays this creator directly outside Zernio
+            on a treasury campaign.
+          type: boolean
         joinedAt:
           format: date-time
           nullable: true
@@ -141839,6 +141844,7 @@ components:
       - flags
       - id
       - joinedAt
+      - paidOutside
       - payout
       - status
       - submissionCounts
@@ -285277,6 +285283,7 @@ components:
             verifiedAt: 2000-01-23T04:56:07.000+00:00
             platform: platform
             username: username
+          paidOutside: true
           status: invited
           submissionCounts:
             approved: 4
@@ -285319,6 +285326,7 @@ components:
             verifiedAt: 2000-01-23T04:56:07.000+00:00
             platform: platform
             username: username
+          paidOutside: true
           status: invited
           submissionCounts:
             approved: 4
@@ -285386,6 +285394,7 @@ components:
             verifiedAt: 2000-01-23T04:56:07.000+00:00
             platform: platform
             username: username
+          paidOutside: true
           status: invited
           submissionCounts:
             approved: 4
@@ -285441,6 +285450,7 @@ components:
             verifiedAt: 2000-01-23T04:56:07.000+00:00
             platform: platform
             username: username
+          paidOutside: true
           status: invited
           submissionCounts:
             approved: 4
@@ -285516,6 +285526,7 @@ components:
             verifiedAt: 2000-01-23T04:56:07.000+00:00
             platform: platform
             username: username
+          paidOutside: true
           status: invited
           submissionCounts:
             approved: 4
