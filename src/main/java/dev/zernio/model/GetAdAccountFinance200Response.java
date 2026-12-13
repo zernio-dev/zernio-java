@@ -46,7 +46,7 @@ import dev.zernio.ApiClient;
   GetAdAccountFinance200Response.JSON_PROPERTY_SPEND_CAP,
   GetAdAccountFinance200Response.JSON_PROPERTY_FUNDING_SOURCE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-13T10:48:02.455322357Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-13T11:29:09.140839568Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAdAccountFinance200Response {
   public static final String JSON_PROPERTY_AD_ACCOUNT_ID = "adAccountId";
   @javax.annotation.Nullable
