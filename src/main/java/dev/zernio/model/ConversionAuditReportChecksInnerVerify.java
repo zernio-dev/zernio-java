@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   ConversionAuditReportChecksInnerVerify.JSON_PROPERTY_HOW,
   ConversionAuditReportChecksInnerVerify.JSON_PROPERTY_COPY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-13T12:33:30.944705262Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-13T16:14:08.307861958Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ConversionAuditReportChecksInnerVerify {
   public static final String JSON_PROPERTY_HOW = "how";
   @javax.annotation.Nonnull

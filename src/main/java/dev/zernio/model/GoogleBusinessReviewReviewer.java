@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   GoogleBusinessReviewReviewer.JSON_PROPERTY_PROFILE_PHOTO_URL,
   GoogleBusinessReviewReviewer.JSON_PROPERTY_IS_ANONYMOUS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-13T12:33:30.944705262Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-13T16:14:08.307861958Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GoogleBusinessReviewReviewer {
   public static final String JSON_PROPERTY_DISPLAY_NAME = "displayName";
   @javax.annotation.Nullable
