@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   CreateSequence200Response.JSON_PROPERTY_SUCCESS,
   CreateSequence200Response.JSON_PROPERTY_SEQUENCE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T15:05:31.800069419Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T15:48:51.564086484Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateSequence200Response {
   public static final String JSON_PROPERTY_SUCCESS = "success";
   @javax.annotation.Nullable

@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   GetCampaignManagerFloodlightReport200Response.JSON_PROPERTY_DATA,
   GetCampaignManagerFloodlightReport200Response.JSON_PROPERTY_META
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T15:05:31.800069419Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T15:48:51.564086484Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetCampaignManagerFloodlightReport200Response {
   /**
    * Gets or Sets status
