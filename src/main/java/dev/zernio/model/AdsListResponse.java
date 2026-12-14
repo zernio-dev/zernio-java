@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   AdsListResponse.JSON_PROPERTY_PAGINATION,
   AdsListResponse.JSON_PROPERTY_BACKFILL_PENDING
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T11:17:20.404586535Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T11:25:24.789252909Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdsListResponse {
   public static final String JSON_PROPERTY_ADS = "ads";
   @javax.annotation.Nullable
