@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   GetInstagramPublishingLimit200Response.JSON_PROPERTY_QUOTA_TOTAL,
   GetInstagramPublishingLimit200Response.JSON_PROPERTY_QUOTA_DURATION_SECONDS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T15:57:20.460388816Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T16:06:53.388472851Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetInstagramPublishingLimit200Response {
   public static final String JSON_PROPERTY_QUOTA_USAGE = "quotaUsage";
   @javax.annotation.Nullable

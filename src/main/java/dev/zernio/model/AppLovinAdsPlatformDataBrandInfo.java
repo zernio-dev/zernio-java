@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   AppLovinAdsPlatformDataBrandInfo.JSON_PROPERTY_BUTTON_COLOR,
   AppLovinAdsPlatformDataBrandInfo.JSON_PROPERTY_ICON_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T15:57:20.460388816Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T16:06:53.388472851Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AppLovinAdsPlatformDataBrandInfo {
   public static final String JSON_PROPERTY_TITLE = "title";
   @javax.annotation.Nonnull

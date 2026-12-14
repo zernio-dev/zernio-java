@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadBillingPublishingUnblockedBilling.JSON_PROPERTY_BLOCKED_AT,
   WebhookPayloadBillingPublishingUnblockedBilling.JSON_PROPERTY_UNBLOCKED_AT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T15:57:20.460388816Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T16:06:53.388472851Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadBillingPublishingUnblockedBilling {
   public static final String JSON_PROPERTY_BLOCKED_AT = "blockedAt";
   @javax.annotation.Nullable
