@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   FacebookVisitorPostMediaMediaItemsInner.JSON_PROPERTY_URL,
   FacebookVisitorPostMediaMediaItemsInner.JSON_PROPERTY_THUMBNAIL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T23:18:29.257325662Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T23:31:27.764993875Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class FacebookVisitorPostMediaMediaItemsInner {
   /**
    * Gets or Sets type

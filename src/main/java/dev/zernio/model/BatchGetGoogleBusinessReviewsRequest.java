@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   BatchGetGoogleBusinessReviewsRequest.JSON_PROPERTY_PAGE_TOKEN,
   BatchGetGoogleBusinessReviewsRequest.JSON_PROPERTY_ORDER_BY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T23:18:29.257325662Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T23:31:27.764993875Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class BatchGetGoogleBusinessReviewsRequest {
   public static final String JSON_PROPERTY_LOCATION_NAMES = "locationNames";
   @javax.annotation.Nonnull

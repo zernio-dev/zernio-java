@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   CreatorPortalInvite.JSON_PROPERTY_KIND,
   CreatorPortalInvite.JSON_PROPERTY_CAMPAIGN
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T23:18:29.257325662Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T23:31:27.764993875Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreatorPortalInvite {
   /**
    * Gets or Sets kind

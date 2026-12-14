@@ -48,7 +48,7 @@ import dev.zernio.ApiClient;
   ListWhatsAppConversions200ResponseEventsInner.JSON_PROPERTY_TRACE_ID,
   ListWhatsAppConversions200ResponseEventsInner.JSON_PROPERTY_DURATION_MS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T23:18:29.257325662Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T23:31:27.764993875Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListWhatsAppConversions200ResponseEventsInner {
   public static final String JSON_PROPERTY_TIMESTAMP = "timestamp";
   @javax.annotation.Nullable
