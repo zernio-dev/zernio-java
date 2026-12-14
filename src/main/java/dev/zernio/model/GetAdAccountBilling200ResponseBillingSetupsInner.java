@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   GetAdAccountBilling200ResponseBillingSetupsInner.JSON_PROPERTY_START_DATE_TIME,
   GetAdAccountBilling200ResponseBillingSetupsInner.JSON_PROPERTY_END_DATE_TIME
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T21:14:49.729528810Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T21:24:18.489980438Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAdAccountBilling200ResponseBillingSetupsInner {
   public static final String JSON_PROPERTY_BILLING_SETUP_ID = "billingSetupId";
   @javax.annotation.Nullable

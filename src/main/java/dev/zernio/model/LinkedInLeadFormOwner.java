@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   LinkedInLeadFormOwner.JSON_PROPERTY_SPONSORED_ACCOUNT,
   LinkedInLeadFormOwner.JSON_PROPERTY_ORGANIZATION
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T21:14:49.729528810Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T21:24:18.489980438Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class LinkedInLeadFormOwner {
   public static final String JSON_PROPERTY_SPONSORED_ACCOUNT = "sponsoredAccount";
   @javax.annotation.Nullable

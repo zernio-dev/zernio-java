@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   GetWhatsAppSdkConfig200ResponseBranding.JSON_PROPERTY_PRIMARY_COLOR,
   GetWhatsAppSdkConfig200ResponseBranding.JSON_PROPERTY_LANGUAGE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T21:14:49.729528810Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T21:24:18.489980438Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetWhatsAppSdkConfig200ResponseBranding {
   public static final String JSON_PROPERTY_BRAND_NAME = "brandName";
   private JsonNullable<String> brandName = JsonNullable.<String>undefined();

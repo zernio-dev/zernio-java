@@ -48,7 +48,7 @@ import com.fasterxml.jackson.databind.ser.std.StdSerializer;
 import dev.zernio.ApiClient;
 import dev.zernio.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T21:14:49.729528810Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T21:24:18.489980438Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 @JsonDeserialize(using = CreateCommerceProductRequestVariantsInnerPrice.CreateCommerceProductRequestVariantsInnerPriceDeserializer.class)
 @JsonSerialize(using = CreateCommerceProductRequestVariantsInnerPrice.CreateCommerceProductRequestVariantsInnerPriceSerializer.class)
 public class CreateCommerceProductRequestVariantsInnerPrice extends AbstractOpenApiSchema {
