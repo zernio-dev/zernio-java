@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   GetPhoneNumberClaim200ResponseCountry.JSON_PROPERTY_MONTHLY_CENTS,
   GetPhoneNumberClaim200ResponseCountry.JSON_PROPERTY_TYPES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T22:28:14.872264997Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T22:37:01.640717504Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetPhoneNumberClaim200ResponseCountry {
   public static final String JSON_PROPERTY_CODE = "code";
   @javax.annotation.Nullable
