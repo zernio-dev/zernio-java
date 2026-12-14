@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   SendInboxMessage400ResponsePlatformError.JSON_PROPERTY_MESSAGE,
   SendInboxMessage400ResponsePlatformError.JSON_PROPERTY_REQUEST_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T18:27:50.693067445Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T18:36:27.666321203Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SendInboxMessage400ResponsePlatformError {
   public static final String JSON_PROPERTY_CODE = "code";
   @javax.annotation.Nullable

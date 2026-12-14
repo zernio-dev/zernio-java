@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   GetEventsAccuracy200ResponseDestinationsInnerDeliveries.JSON_PROPERTY_FAILED,
   GetEventsAccuracy200ResponseDestinationsInnerDeliveries.JSON_PROPERTY_RETRYING
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T18:27:50.693067445Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T18:36:27.666321203Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetEventsAccuracy200ResponseDestinationsInnerDeliveries {
   public static final String JSON_PROPERTY_EVENTS = "events";
   @javax.annotation.Nullable
