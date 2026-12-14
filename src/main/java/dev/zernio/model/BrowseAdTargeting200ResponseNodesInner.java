@@ -46,7 +46,7 @@ import dev.zernio.ApiClient;
   BrowseAdTargeting200ResponseNodesInner.JSON_PROPERTY_AUDIENCE_SIZE_LOWER_BOUND,
   BrowseAdTargeting200ResponseNodesInner.JSON_PROPERTY_AUDIENCE_SIZE_UPPER_BOUND
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T21:32:50.347450098Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T21:40:48.155110963Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class BrowseAdTargeting200ResponseNodesInner {
   public static final String JSON_PROPERTY_NODE_ID = "nodeId";
   @javax.annotation.Nonnull
