@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadEmailLinkClickedClick.JSON_PROPERTY_CLICKED_AT,
   WebhookPayloadEmailLinkClickedClick.JSON_PROPERTY_COUNT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T12:41:29.944475722Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T12:56:23.347903442Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadEmailLinkClickedClick {
   public static final String JSON_PROPERTY_URL = "url";
   @javax.annotation.Nullable
