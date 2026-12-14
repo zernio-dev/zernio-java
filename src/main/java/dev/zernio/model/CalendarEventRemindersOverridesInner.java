@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   CalendarEventRemindersOverridesInner.JSON_PROPERTY_METHOD,
   CalendarEventRemindersOverridesInner.JSON_PROPERTY_MINUTES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T12:21:38.042793375Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T12:30:22.460981875Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CalendarEventRemindersOverridesInner {
   /**
    * Outlook reminders always read as &#x60;popup&#x60;.

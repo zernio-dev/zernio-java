@@ -46,7 +46,7 @@ import dev.zernio.ApiClient;
   GetTikTokSmartPlusMaterialReport200ResponseRowsInner.JSON_PROPERTY_AD_GROUP_ID,
   GetTikTokSmartPlusMaterialReport200ResponseRowsInner.JSON_PROPERTY_METRICS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T12:21:38.042793375Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T12:30:22.460981875Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetTikTokSmartPlusMaterialReport200ResponseRowsInner {
   public static final String JSON_PROPERTY_MATERIAL_ID = "materialId";
   @javax.annotation.Nullable

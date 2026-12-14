@@ -65,7 +65,7 @@ import dev.zernio.ApiClient;
   RcsAgent.JSON_PROPERTY_LIVE_AT,
   RcsAgent.JSON_PROPERTY_CREATED_AT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T12:21:38.042793375Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T12:30:22.460981875Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class RcsAgent {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable
