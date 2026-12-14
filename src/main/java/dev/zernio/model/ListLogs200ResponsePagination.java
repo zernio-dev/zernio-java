@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   ListLogs200ResponsePagination.JSON_PROPERTY_PAGES,
   ListLogs200ResponsePagination.JSON_PROPERTY_HAS_MORE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T22:53:42.322646419Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T23:04:12.729732699Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListLogs200ResponsePagination {
   public static final String JSON_PROPERTY_TOTAL = "total";
   @javax.annotation.Nullable
