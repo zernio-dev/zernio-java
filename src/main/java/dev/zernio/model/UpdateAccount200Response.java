@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   UpdateAccount200Response.JSON_PROPERTY_X_CAPABILITIES,
   UpdateAccount200Response.JSON_PROPERTY_META_ADS_SYNC_ENABLED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T21:24:18.489980438Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T21:32:50.347450098Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateAccount200Response {
   public static final String JSON_PROPERTY_MESSAGE = "message";
   @javax.annotation.Nullable

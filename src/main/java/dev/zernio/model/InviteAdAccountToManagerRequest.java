@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   InviteAdAccountToManagerRequest.JSON_PROPERTY_CLIENT_CUSTOMER_ID,
   InviteAdAccountToManagerRequest.JSON_PROPERTY_VALIDATE_ONLY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T21:24:18.489980438Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T21:32:50.347450098Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class InviteAdAccountToManagerRequest {
   public static final String JSON_PROPERTY_STAGE = "stage";
   @javax.annotation.Nullable

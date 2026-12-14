@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   GetInboxAddonAccess200ResponseSubscription.JSON_PROPERTY_CANCEL_AT_PERIOD_END,
   GetInboxAddonAccess200ResponseSubscription.JSON_PROPERTY_CANCEL_AT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T21:24:18.489980438Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T21:32:50.347450098Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetInboxAddonAccess200ResponseSubscription {
   public static final String JSON_PROPERTY_SUBSCRIPTION_ID = "subscriptionId";
   @javax.annotation.Nullable

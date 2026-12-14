@@ -51,7 +51,7 @@ import dev.zernio.ApiClient;
   GetAnalyticsDashboard200Response.JSON_PROPERTY_RECENT_POSTS,
   GetAnalyticsDashboard200Response.JSON_PROPERTY_DATA_AS_OF
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T21:24:18.489980438Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T21:32:50.347450098Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAnalyticsDashboard200Response {
   public static final String JSON_PROPERTY_DATE_RANGE = "dateRange";
   @javax.annotation.Nonnull
