@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   AskSupportQuestionRequest.JSON_PROPERTY_CONTEXT,
   AskSupportQuestionRequest.JSON_PROPERTY_MAX_COST_USD
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T10:32:34.860586993Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T10:43:01.585069272Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AskSupportQuestionRequest {
   public static final String JSON_PROPERTY_MESSAGE = "message";
   @javax.annotation.Nonnull

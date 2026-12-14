@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   GetProduct200Response.JSON_PROPERTY_PLATFORM,
   GetProduct200Response.JSON_PROPERTY_PRODUCT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T10:32:34.860586993Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T10:43:01.585069272Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetProduct200Response {
   /**
    * Gets or Sets platform
