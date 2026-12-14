@@ -50,7 +50,7 @@ import dev.zernio.ApiClient;
   AdRuleAutomationDefinition.JSON_PROPERTY_STEPS,
   AdRuleAutomationDefinition.JSON_PROPERTY_LIMITS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T16:29:46.690585949Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T16:39:13.021960417Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdRuleAutomationDefinition {
   public static final String JSON_PROPERTY_NAME = "name";
   @javax.annotation.Nonnull
