@@ -47,7 +47,7 @@ import dev.zernio.ApiClient;
   AnalyticsListResponse.JSON_PROPERTY_HAS_ANALYTICS_ACCESS,
   AnalyticsListResponse.JSON_PROPERTY_ANALYTICS_OFF
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T17:50:39.328863062Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T18:00:30.814729367Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AnalyticsListResponse {
   public static final String JSON_PROPERTY_OVERVIEW = "overview";
   @javax.annotation.Nullable
