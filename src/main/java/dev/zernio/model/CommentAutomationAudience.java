@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   CommentAutomationAudience.JSON_PROPERTY_TAP_TO_UNLOCK,
   CommentAutomationAudience.JSON_PROPERTY_GATE_EVERYONE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T22:45:04.296710187Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T22:53:42.322646419Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CommentAutomationAudience {
   /**
    * Gets or Sets followerStatus

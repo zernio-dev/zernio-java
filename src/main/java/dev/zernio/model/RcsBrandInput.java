@@ -46,7 +46,7 @@ import dev.zernio.ApiClient;
   RcsBrandInput.JSON_PROPERTY_ADDRESS,
   RcsBrandInput.JSON_PROPERTY_CONTACT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T22:45:04.296710187Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T22:53:42.322646419Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class RcsBrandInput {
   public static final String JSON_PROPERTY_DISPLAY_NAME = "displayName";
   @javax.annotation.Nonnull
