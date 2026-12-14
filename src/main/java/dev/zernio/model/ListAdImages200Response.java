@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   ListAdImages200Response.JSON_PROPERTY_DATA,
   ListAdImages200Response.JSON_PROPERTY_PAGING
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T09:46:14.680044269Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T09:55:18.445942478Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListAdImages200Response {
   public static final String JSON_PROPERTY_AD_ACCOUNT_ID = "adAccountId";
   @javax.annotation.Nullable
