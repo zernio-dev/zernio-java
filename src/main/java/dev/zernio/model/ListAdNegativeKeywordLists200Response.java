@@ -46,7 +46,7 @@ import dev.zernio.ApiClient;
   ListAdNegativeKeywordLists200Response.JSON_PROPERTY_CACHED_AT,
   ListAdNegativeKeywordLists200Response.JSON_PROPERTY_STALE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T14:57:22.188429824Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T15:05:31.800069419Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListAdNegativeKeywordLists200Response {
   public static final String JSON_PROPERTY_LISTS = "lists";
   @javax.annotation.Nullable

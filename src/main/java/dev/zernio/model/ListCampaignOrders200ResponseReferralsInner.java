@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   ListCampaignOrders200ResponseReferralsInner.JSON_PROPERTY_CODE_FAILURE_REASON,
   ListCampaignOrders200ResponseReferralsInner.JSON_PROPERTY_TRACKING_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T14:57:22.188429824Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T15:05:31.800069419Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListCampaignOrders200ResponseReferralsInner {
   public static final String JSON_PROPERTY_PARTICIPANT_ID = "participantId";
   @javax.annotation.Nonnull
