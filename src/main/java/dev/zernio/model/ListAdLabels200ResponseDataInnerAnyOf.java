@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   ListAdLabels200ResponseDataInnerAnyOf.JSON_PROPERTY_CREATED_TIME,
   ListAdLabels200ResponseDataInnerAnyOf.JSON_PROPERTY_UPDATED_TIME
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T18:09:15.405635556Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T18:19:37.521739356Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListAdLabels200ResponseDataInnerAnyOf {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull

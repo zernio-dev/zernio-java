@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   FacebookBlockedUserRef.JSON_PROPERTY_PSID,
   FacebookBlockedUserRef.JSON_PROPERTY_USER_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T18:09:15.405635556Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T18:19:37.521739356Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class FacebookBlockedUserRef {
   public static final String JSON_PROPERTY_PSID = "psid";
   @javax.annotation.Nullable
