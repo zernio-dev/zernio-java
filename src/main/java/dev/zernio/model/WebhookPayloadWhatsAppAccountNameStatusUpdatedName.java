@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadWhatsAppAccountNameStatusUpdatedName.JSON_PROPERTY_REJECTION_REASON,
   WebhookPayloadWhatsAppAccountNameStatusUpdatedName.JSON_PROPERTY_DISPLAY_PHONE_NUMBER
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T18:56:36.532681733Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T19:08:19.709549339Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadWhatsAppAccountNameStatusUpdatedName {
   /**
    * Normalized from Meta&#39;s &#x60;decision&#x60; (REJECTED -&gt; DECLINED, DEFERRED -&gt; PENDING_REVIEW; the review is still open on DEFERRED, not a rejection).

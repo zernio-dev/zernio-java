@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   RemoveUsersFromAdAudience200Response.JSON_PROPERTY_NUM_INVALID,
   RemoveUsersFromAdAudience200Response.JSON_PROPERTY_INVALID_ENTRY_SAMPLES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T18:56:36.532681733Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T19:08:19.709549339Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class RemoveUsersFromAdAudience200Response {
   public static final String JSON_PROPERTY_MESSAGE = "message";
   @javax.annotation.Nullable
