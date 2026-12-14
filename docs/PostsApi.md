@@ -861,7 +861,7 @@ ApiResponse<[**EditPost200Response**](EditPost200Response.md)>
 
 Get post
 
-Fetch a single post by ID. For published posts, this returns platformPostUrl for each platform.  To wait for a post to publish, subscribe to the &#x60;post.published&#x60;, &#x60;post.failed&#x60; and &#x60;post.partial&#x60; webhooks instead of polling this endpoint. Each event carries the post, so no follow-up read is needed. 
+Fetch a single post created through Zernio by ID. For published posts, this returns platformPostUrl for each platform.  Passing a synced external post &#x60;_id&#x60; (from &#x60;GET /v1/external-posts&#x60; or &#x60;GET /v1/posts?source&#x3D;external&#x60;) returns &#x60;404&#x60; &#x60;post_not_found&#x60;. To look up or import a single external post, call &#x60;POST /v1/posts/sync-external&#x60; with &#x60;accountId&#x60; and the platform &#x60;postId&#x60; or post &#x60;url&#x60; (requires &#x60;posts:write&#x60;). To read metrics for a stored external post ID, call &#x60;GET /v1/analytics?postId&#x3D;&#x60;.  To wait for a post to publish, subscribe to the &#x60;post.published&#x60;, &#x60;post.failed&#x60; and &#x60;post.partial&#x60; webhooks instead of polling this endpoint. Each event carries the post, so no follow-up read is needed. 
 
 ### Example
 
@@ -937,7 +937,7 @@ public class Example {
 
 Get post
 
-Fetch a single post by ID. For published posts, this returns platformPostUrl for each platform.  To wait for a post to publish, subscribe to the &#x60;post.published&#x60;, &#x60;post.failed&#x60; and &#x60;post.partial&#x60; webhooks instead of polling this endpoint. Each event carries the post, so no follow-up read is needed. 
+Fetch a single post created through Zernio by ID. For published posts, this returns platformPostUrl for each platform.  Passing a synced external post &#x60;_id&#x60; (from &#x60;GET /v1/external-posts&#x60; or &#x60;GET /v1/posts?source&#x3D;external&#x60;) returns &#x60;404&#x60; &#x60;post_not_found&#x60;. To look up or import a single external post, call &#x60;POST /v1/posts/sync-external&#x60; with &#x60;accountId&#x60; and the platform &#x60;postId&#x60; or post &#x60;url&#x60; (requires &#x60;posts:write&#x60;). To read metrics for a stored external post ID, call &#x60;GET /v1/analytics?postId&#x3D;&#x60;.  To wait for a post to publish, subscribe to the &#x60;post.published&#x60;, &#x60;post.failed&#x60; and &#x60;post.partial&#x60; webhooks instead of polling this endpoint. Each event carries the post, so no follow-up read is needed. 
 
 ### Example
 

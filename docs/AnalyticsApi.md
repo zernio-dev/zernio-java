@@ -7397,7 +7397,7 @@ ApiResponse<[**InspectGoogleSearchConsoleUrl200Response**](InspectGoogleSearchCo
 
 List an account&#39;s synced posts
 
-Lists the posts Zernio synced from one connected account, newest first, with each post&#39;s platform ids. Deleted posts are left out. About the last 12 months are kept per account.  Use &#x60;platformPostId&#x60; wherever an endpoint asks for the platform&#39;s post id, such as &#x60;platformPostId&#x60; on POST /v1/comment-automations. On Instagram it is the media id, not the code in an instagram.com link.  A post published a moment ago may not be listed yet: call POST /v1/posts/sync-external to fetch it on demand. 
+Lists the posts Zernio synced from one connected account, newest first, with each post&#39;s platform ids. Deleted posts are left out. About the last 12 months are kept per account.  Returned &#x60;_id&#x60; values are external-post record IDs (accepted by &#x60;GET /v1/analytics?postId&#x3D;&#x60;, not by &#x60;GET /v1/posts/{postId}&#x60;, which returns &#x60;404&#x60; &#x60;post_not_found&#x60;). Use &#x60;POST /v1/posts/sync-external&#x60; to confirm or import a single post by &#x60;postId&#x60; or &#x60;url&#x60;.  Use &#x60;platformPostId&#x60; wherever an endpoint asks for the platform&#39;s post id, such as &#x60;platformPostId&#x60; on POST /v1/comment-automations. On Instagram it is the media id, not the code in an instagram.com link.  A post published a moment ago may not be listed yet: call POST /v1/posts/sync-external to fetch it on demand. 
 
 ### Example
 
@@ -7476,7 +7476,7 @@ public class Example {
 
 List an account&#39;s synced posts
 
-Lists the posts Zernio synced from one connected account, newest first, with each post&#39;s platform ids. Deleted posts are left out. About the last 12 months are kept per account.  Use &#x60;platformPostId&#x60; wherever an endpoint asks for the platform&#39;s post id, such as &#x60;platformPostId&#x60; on POST /v1/comment-automations. On Instagram it is the media id, not the code in an instagram.com link.  A post published a moment ago may not be listed yet: call POST /v1/posts/sync-external to fetch it on demand. 
+Lists the posts Zernio synced from one connected account, newest first, with each post&#39;s platform ids. Deleted posts are left out. About the last 12 months are kept per account.  Returned &#x60;_id&#x60; values are external-post record IDs (accepted by &#x60;GET /v1/analytics?postId&#x3D;&#x60;, not by &#x60;GET /v1/posts/{postId}&#x60;, which returns &#x60;404&#x60; &#x60;post_not_found&#x60;). Use &#x60;POST /v1/posts/sync-external&#x60; to confirm or import a single post by &#x60;postId&#x60; or &#x60;url&#x60;.  Use &#x60;platformPostId&#x60; wherever an endpoint asks for the platform&#39;s post id, such as &#x60;platformPostId&#x60; on POST /v1/comment-automations. On Instagram it is the media id, not the code in an instagram.com link.  A post published a moment ago may not be listed yet: call POST /v1/posts/sync-external to fetch it on demand. 
 
 ### Example
 
