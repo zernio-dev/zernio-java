@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   EditGoogleAssetGroupAssetsRequest.JSON_PROPERTY_UNLINK,
   EditGoogleAssetGroupAssetsRequest.JSON_PROPERTY_VALIDATE_ONLY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T20:34:06.599342080Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T20:45:16.434185867Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class EditGoogleAssetGroupAssetsRequest {
   public static final String JSON_PROPERTY_STAGE = "stage";
   @javax.annotation.Nullable
