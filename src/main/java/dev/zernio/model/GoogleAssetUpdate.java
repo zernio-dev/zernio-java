@@ -47,7 +47,7 @@ import dev.zernio.ApiClient;
   GoogleAssetUpdate.JSON_PROPERTY_STRUCTURED_SNIPPET_ASSET,
   GoogleAssetUpdate.JSON_PROPERTY_CALL_ASSET
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T17:14:58.447133567Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T17:37:48.095907797Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GoogleAssetUpdate {
   public static final String JSON_PROPERTY_ASSET_RESOURCE_NAME = "assetResourceName";
   @javax.annotation.Nonnull

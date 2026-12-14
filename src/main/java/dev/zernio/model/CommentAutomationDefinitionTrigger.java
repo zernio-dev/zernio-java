@@ -50,7 +50,7 @@ import dev.zernio.ApiClient;
   CommentAutomationDefinitionTrigger.JSON_PROPERTY_FILTER,
   CommentAutomationDefinitionTrigger.JSON_PROPERTY_ENTRY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T17:14:58.447133567Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T17:37:48.095907797Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CommentAutomationDefinitionTrigger {
   /**
    * &#x60;comment.keyword&#x60; for a comment on a post or reel. The &#x60;comment.received&#x60; event starts an event automation, not comment to DM.
