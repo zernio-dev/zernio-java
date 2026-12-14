@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261214.142632
+- API version: 1.20261214.195739
 
-- Build date: 2026-12-14T20:01:27.337213130Z[Etc/UTC]
+- Build date: 2026-12-14T20:12:43.401902982Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -69,7 +69,7 @@ Add the JitPack repository and dependency to your `pom.xml`:
 <dependency>
   <groupId>com.github.zernio-dev</groupId>
   <artifactId>zernio-java</artifactId>
-  <version>v0.1.308</version>
+  <version>v0.1.309</version>
 </dependency>
 ```
 
@@ -83,7 +83,7 @@ repositories {
 }
 
 dependencies {
-  implementation 'com.github.zernio-dev:zernio-java:v0.1.308'
+  implementation 'com.github.zernio-dev:zernio-java:v0.1.309'
 }
 ```
 
@@ -3327,6 +3327,8 @@ Class | Method | HTTP request | Description
  - [AdIssues](docs/AdIssues.md)
  - [AdIssuesIssuesInfoInner](docs/AdIssuesIssuesInfoInner.md)
  - [AdKeyword](docs/AdKeyword.md)
+ - [AdKeywordListItem](docs/AdKeywordListItem.md)
+ - [AdKeywordListItemAllOfMetrics](docs/AdKeywordListItemAllOfMetrics.md)
  - [AdKeywordMetrics](docs/AdKeywordMetrics.md)
  - [AdKeywordQuality](docs/AdKeywordQuality.md)
  - [AdLead](docs/AdLead.md)

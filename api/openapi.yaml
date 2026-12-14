@@ -36,7 +36,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261214.142632
+  version: 1.20261214.195739
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -182520,6 +182520,42 @@ components:
           type: string
         metrics:
           $ref: "#/components/schemas/AdKeyword_metrics"
+    AdKeywordListItem:
+      allOf:
+      - $ref: "#/components/schemas/AdKeyword"
+      - properties:
+          metrics:
+            $ref: "#/components/schemas/AdKeywordListItem_allOf_metrics"
+      description: "A keyword as the listing returns it: an AdKeyword whose metrics\
+        \ also carry revenue on Apple Ads bidding keywords."
+      example:
+        adSetName: adSetName
+        adAccountId: adAccountId
+        campaignId: campaignId
+        matchType: exact
+        platformCriterionId: platformCriterionId
+        resourceName: resourceName
+        platform: google
+        cpcBid: 0.8008281904610115
+        quality:
+          score: 1
+          adRelevance: BELOW_AVERAGE
+          expectedCtr: BELOW_AVERAGE
+          landingPageExperience: BELOW_AVERAGE
+        accountId: accountId
+        negative: true
+        adSetStatus: adSetStatus
+        profileId: profileId
+        campaignStatus: campaignStatus
+        adSetId: adSetId
+        qualityScore: 6
+        id: id
+        metrics:
+          revenue: 4.145608029883936
+        keyword: keyword
+        campaignName: campaignName
+        syncedAt: 2000-01-23T04:56:07.000+00:00
+        status: active
     AdScheduleWindow:
       description: "One ad schedule window as Google stores it. Half-open: it is exclusive\
         \ of the end minute, so 09:00-12:00 and 12:00-17:00 are adjacent, not overlapping."
@@ -238028,13 +238064,7 @@ components:
           qualityScore: 6
           id: id
           metrics:
-            conversions: 9.301444243932576
-            cost: 7.061401241503109
-            firstPageCpc: 3.616076749251911
-            clicks: 5
-            windowDays: 5
-            impressions: 2
-            firstPositionCpc: 2.027123023002322
+            revenue: 4.145608029883936
           keyword: keyword
           campaignName: campaignName
           syncedAt: 2000-01-23T04:56:07.000+00:00
@@ -238061,13 +238091,7 @@ components:
           qualityScore: 6
           id: id
           metrics:
-            conversions: 9.301444243932576
-            cost: 7.061401241503109
-            firstPageCpc: 3.616076749251911
-            clicks: 5
-            windowDays: 5
-            impressions: 2
-            firstPositionCpc: 2.027123023002322
+            revenue: 4.145608029883936
           keyword: keyword
           campaignName: campaignName
           syncedAt: 2000-01-23T04:56:07.000+00:00
@@ -238075,7 +238099,7 @@ components:
       properties:
         keywords:
           items:
-            $ref: "#/components/schemas/AdKeyword"
+            $ref: "#/components/schemas/AdKeywordListItem"
           type: array
         pagination:
           $ref: "#/components/schemas/Pagination"
@@ -312220,6 +312244,16 @@ components:
           type: number
         firstPositionCpc:
           description: Account currency
+          nullable: true
+          type: number
+    AdKeywordListItem_allOf_metrics:
+      example:
+        revenue: 4.145608029883936
+      properties:
+        revenue:
+          description: "Apple Ads bidding keywords only: the revenue RevenueCat attributes\
+            \ to the keyword over the same window, in the account currency; null without\
+            \ a RevenueCat row."
           nullable: true
           type: number
     KeywordEntry_oneOf:

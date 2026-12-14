@@ -7,7 +7,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**keywords** | [**List&lt;AdKeyword&gt;**](AdKeyword.md) |  |  [optional] |
+|**keywords** | [**List&lt;AdKeywordListItem&gt;**](AdKeywordListItem.md) |  |  [optional] |
 |**pagination** | [**Pagination**](Pagination.md) |  |  [optional] |
 
 

@@ -69,6 +69,8 @@ docs/AdInsightsApi.md
 docs/AdIssues.md
 docs/AdIssuesIssuesInfoInner.md
 docs/AdKeyword.md
+docs/AdKeywordListItem.md
+docs/AdKeywordListItemAllOfMetrics.md
 docs/AdKeywordMetrics.md
 docs/AdKeywordQuality.md
 docs/AdLead.md
@@ -4859,6 +4861,8 @@ src/main/java/dev/zernio/model/AdFunnelCounts.java
 src/main/java/dev/zernio/model/AdIssues.java
 src/main/java/dev/zernio/model/AdIssuesIssuesInfoInner.java
 src/main/java/dev/zernio/model/AdKeyword.java
+src/main/java/dev/zernio/model/AdKeywordListItem.java
+src/main/java/dev/zernio/model/AdKeywordListItemAllOfMetrics.java
 src/main/java/dev/zernio/model/AdKeywordMetrics.java
 src/main/java/dev/zernio/model/AdKeywordQuality.java
 src/main/java/dev/zernio/model/AdLead.java
@@ -9395,3 +9399,5 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/AdKeywordListItemAllOfMetricsTest.java
+src/test/java/dev/zernio/model/AdKeywordListItemTest.java
