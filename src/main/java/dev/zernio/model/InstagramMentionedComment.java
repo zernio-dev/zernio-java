@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   InstagramMentionedComment.JSON_PROPERTY_LIKE_COUNT,
   InstagramMentionedComment.JSON_PROPERTY_MEDIA
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T10:43:01.585069272Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T10:50:18.866292318Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class InstagramMentionedComment {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull
