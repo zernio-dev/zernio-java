@@ -2,7 +2,7 @@
 
 # WebhookPayloadComment
 
-Webhook payload for comment received events (Instagram, Facebook, Threads, YouTube, LinkedIn, Bluesky, Reddit, TikTok). X/Twitter does NOT fire this event. TikTok events carry only the author id: the comment.update webhook has no username, picture or owner flag.
+Webhook payload for comment received events (Instagram, Facebook, Threads, YouTube, LinkedIn, Bluesky, Reddit, TikTok). X/Twitter does NOT fire this event. TikTok events add author username, name and picture when TikTok's comment list already has the comment (best-effort, read right after the event); otherwise they carry only the author id.
 
 ## Properties
 
