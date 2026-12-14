@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadNotificationSentNotificationRefs.JSON_PROPERTY_ACCOUNT,
   WebhookPayloadNotificationSentNotificationRefs.JSON_PROPERTY_API_KEY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T10:04:40.952425756Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T10:13:22.640769560Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadNotificationSentNotificationRefs {
   public static final String JSON_PROPERTY_POST = "post";
   @javax.annotation.Nullable

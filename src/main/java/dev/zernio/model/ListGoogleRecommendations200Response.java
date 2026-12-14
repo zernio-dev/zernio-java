@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   ListGoogleRecommendations200Response.JSON_PROPERTY_CACHED_AT,
   ListGoogleRecommendations200Response.JSON_PROPERTY_STALE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T10:04:40.952425756Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T10:13:22.640769560Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListGoogleRecommendations200Response {
   public static final String JSON_PROPERTY_AD_ACCOUNT_ID = "adAccountId";
   @javax.annotation.Nonnull

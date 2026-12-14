@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   DiscordPlatformDataThreadFromMessage.JSON_PROPERTY_AUTO_ARCHIVE_DURATION,
   DiscordPlatformDataThreadFromMessage.JSON_PROPERTY_RATE_LIMIT_PER_USER
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T10:04:40.952425756Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T10:13:22.640769560Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class DiscordPlatformDataThreadFromMessage {
   public static final String JSON_PROPERTY_NAME = "name";
   @javax.annotation.Nullable

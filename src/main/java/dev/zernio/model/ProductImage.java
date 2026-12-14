@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   ProductImage.JSON_PROPERTY_URL,
   ProductImage.JSON_PROPERTY_ALT_TEXT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T10:04:40.952425756Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T10:13:22.640769560Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ProductImage {
   public static final String JSON_PROPERTY_URL = "url";
   @javax.annotation.Nullable
