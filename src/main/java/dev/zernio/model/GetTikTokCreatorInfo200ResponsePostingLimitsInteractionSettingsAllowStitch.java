@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   GetTikTokCreatorInfo200ResponsePostingLimitsInteractionSettingsAllowStitch.JSON_PROPERTY_DEFAULT,
   GetTikTokCreatorInfo200ResponsePostingLimitsInteractionSettingsAllowStitch.JSON_PROPERTY_LABEL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T15:48:51.564086484Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T15:57:20.460388816Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetTikTokCreatorInfo200ResponsePostingLimitsInteractionSettingsAllowStitch {
   public static final String JSON_PROPERTY_ENABLED = "enabled";
   @javax.annotation.Nullable

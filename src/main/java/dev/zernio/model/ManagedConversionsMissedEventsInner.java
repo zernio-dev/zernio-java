@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   ManagedConversionsMissedEventsInner.JSON_PROPERTY_EVENT_NAME,
   ManagedConversionsMissedEventsInner.JSON_PROPERTY_REASON
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T15:48:51.564086484Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T15:57:20.460388816Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ManagedConversionsMissedEventsInner {
   public static final String JSON_PROPERTY_EVENT_NAME = "eventName";
   @javax.annotation.Nonnull

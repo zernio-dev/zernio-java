@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   GoogleSitelink.JSON_PROPERTY_DESCRIPTION1,
   GoogleSitelink.JSON_PROPERTY_DESCRIPTION2
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T15:48:51.564086484Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T15:57:20.460388816Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GoogleSitelink {
   public static final String JSON_PROPERTY_TEXT = "text";
   @javax.annotation.Nonnull

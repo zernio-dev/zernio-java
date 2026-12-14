@@ -45,7 +45,7 @@ import dev.zernio.ApiClient;
   SetUpAdAccountBilling200Response.JSON_PROPERTY_ACCOUNT_BUDGET_PROPOSAL_ID,
   SetUpAdAccountBilling200Response.JSON_PROPERTY_VALIDATE_ONLY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T15:48:51.564086484Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T15:57:20.460388816Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SetUpAdAccountBilling200Response {
   public static final String JSON_PROPERTY_CUSTOMER_ID = "customerId";
   @javax.annotation.Nullable
