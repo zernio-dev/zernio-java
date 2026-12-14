@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   CreateImapAccountRequestSmtp.JSON_PROPERTY_USERNAME,
   CreateImapAccountRequestSmtp.JSON_PROPERTY_PASSWORD
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T22:37:01.640717504Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T22:45:04.296710187Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateImapAccountRequestSmtp {
   public static final String JSON_PROPERTY_HOST = "host";
   @javax.annotation.Nullable
