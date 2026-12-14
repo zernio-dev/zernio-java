@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   SelectGoogleBusinessLocation200Response.JSON_PROPERTY_ACCOUNTS,
   SelectGoogleBusinessLocation200Response.JSON_PROPERTY_FAILED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T19:08:19.709549339Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T19:19:17.249804076Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SelectGoogleBusinessLocation200Response {
   public static final String JSON_PROPERTY_MESSAGE = "message";
   @javax.annotation.Nullable
