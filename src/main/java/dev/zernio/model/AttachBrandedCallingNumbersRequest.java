@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   AttachBrandedCallingNumbersRequest.JSON_PROPERTY_PHONE_NUMBER_IDS,
   AttachBrandedCallingNumbersRequest.JSON_PROPERTY_SIGNATURE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T10:13:22.640769560Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T10:21:43.600579356Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AttachBrandedCallingNumbersRequest {
   public static final String JSON_PROPERTY_PHONE_NUMBER_IDS = "phoneNumberIds";
   @javax.annotation.Nonnull

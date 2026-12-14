@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   CreateManagedAdAccountPagePortfolioRequest.JSON_PROPERTY_CONSENT,
   CreateManagedAdAccountPagePortfolioRequest.JSON_PROPERTY_NAME
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T10:13:22.640769560Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T10:21:43.600579356Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateManagedAdAccountPagePortfolioRequest {
   public static final String JSON_PROPERTY_CONSENT = "consent";
   @javax.annotation.Nonnull
