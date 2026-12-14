@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   SelectFacebookPageRequestOneOfUserProfile.JSON_PROPERTY_NAME,
   SelectFacebookPageRequestOneOfUserProfile.JSON_PROPERTY_PROFILE_PICTURE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T16:16:19.873161173Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T16:29:46.690585949Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SelectFacebookPageRequestOneOfUserProfile {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable
