@@ -58,7 +58,7 @@ import com.fasterxml.jackson.databind.ser.std.StdSerializer;
 import dev.zernio.ApiClient;
 import dev.zernio.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T18:00:30.814729367Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T18:09:15.405635556Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 @JsonDeserialize(using = SelectFacebookPageRequest.SelectFacebookPageRequestDeserializer.class)
 @JsonSerialize(using = SelectFacebookPageRequest.SelectFacebookPageRequestSerializer.class)
 public class SelectFacebookPageRequest extends AbstractOpenApiSchema {
