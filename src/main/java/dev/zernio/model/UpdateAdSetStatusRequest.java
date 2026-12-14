@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   UpdateAdSetStatusRequest.JSON_PROPERTY_ACCOUNT_ID,
   UpdateAdSetStatusRequest.JSON_PROPERTY_STAGE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T19:37:15.532954667Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T20:01:27.337213130Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateAdSetStatusRequest {
   /**
    * Gets or Sets status

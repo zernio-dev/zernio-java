@@ -45,7 +45,7 @@ import dev.zernio.ApiClient;
   CreateTopup201Response.JSON_PROPERTY_STATUS,
   CreateTopup201Response.JSON_PROPERTY_CLIENT_SECRET
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T19:37:15.532954667Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T20:01:27.337213130Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateTopup201Response {
   public static final String JSON_PROPERTY_TOPUP_ID = "topupId";
   @javax.annotation.Nonnull
