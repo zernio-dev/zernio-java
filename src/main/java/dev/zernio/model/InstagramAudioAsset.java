@@ -49,7 +49,7 @@ import dev.zernio.ApiClient;
   InstagramAudioAsset.JSON_PROPERTY_IS_ADS_ELIGIBLE,
   InstagramAudioAsset.JSON_PROPERTY_ON_PLATFORM_AUDIO_PREVIEW_LINK
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T18:19:37.521739356Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T18:27:50.693067445Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class InstagramAudioAsset {
   public static final String JSON_PROPERTY_AUDIO_ID = "audioId";
   @javax.annotation.Nullable
