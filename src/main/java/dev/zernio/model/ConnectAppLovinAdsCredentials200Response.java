@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   ConnectAppLovinAdsCredentials200Response.JSON_PROPERTY_ACCOUNT_NAME,
   ConnectAppLovinAdsCredentials200Response.JSON_PROPERTY_REDIRECT_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T10:50:18.866292318Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T11:00:06.999119534Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ConnectAppLovinAdsCredentials200Response {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nullable

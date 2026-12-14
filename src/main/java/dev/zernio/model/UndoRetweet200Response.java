@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   UndoRetweet200Response.JSON_PROPERTY_RETWEETED,
   UndoRetweet200Response.JSON_PROPERTY_PLATFORM
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T10:50:18.866292318Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T11:00:06.999119534Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UndoRetweet200Response {
   public static final String JSON_PROPERTY_STATUS = "status";
   @javax.annotation.Nullable
