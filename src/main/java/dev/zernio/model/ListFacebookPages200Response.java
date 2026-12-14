@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   ListFacebookPages200Response.JSON_PROPERTY_PAGES,
   ListFacebookPages200Response.JSON_PROPERTY_TRUNCATED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T13:42:35.510986059Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T13:52:18.460685685Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListFacebookPages200Response {
   public static final String JSON_PROPERTY_PAGES = "pages";
   @javax.annotation.Nullable

@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   CreateCommerceDraftOrderRequestShipping.JSON_PROPERTY_TITLE,
   CreateCommerceDraftOrderRequestShipping.JSON_PROPERTY_PRICE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T13:42:35.510986059Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T13:52:18.460685685Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateCommerceDraftOrderRequestShipping {
   public static final String JSON_PROPERTY_TITLE = "title";
   @javax.annotation.Nonnull
