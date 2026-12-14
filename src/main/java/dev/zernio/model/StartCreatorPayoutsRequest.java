@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   StartCreatorPayoutsRequest.JSON_PROPERTY_COUNTRY,
   StartCreatorPayoutsRequest.JSON_PROPERTY_RETURN_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T16:48:17.359725600Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T17:14:58.447133567Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class StartCreatorPayoutsRequest {
   /**
    * Gets or Sets action

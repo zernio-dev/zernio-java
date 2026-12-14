@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadAdRuleTriggeredObjectsInner.JSON_PROPERTY_CONDITIONS,
   WebhookPayloadAdRuleTriggeredObjectsInner.JSON_PROPERTY_ACTIONS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T16:48:17.359725600Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T17:14:58.447133567Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadAdRuleTriggeredObjectsInner {
   public static final String JSON_PROPERTY_PLATFORM_ID = "platformId";
   @javax.annotation.Nonnull
