@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   GetFacebookDemographics200ResponseDemographics.JSON_PROPERTY_COUNTRY,
   GetFacebookDemographics200ResponseDemographics.JSON_PROPERTY_CITY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T11:00:06.999119534Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T11:08:26.263409961Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetFacebookDemographics200ResponseDemographics {
   public static final String JSON_PROPERTY_COUNTRY = "country";
   @javax.annotation.Nullable
