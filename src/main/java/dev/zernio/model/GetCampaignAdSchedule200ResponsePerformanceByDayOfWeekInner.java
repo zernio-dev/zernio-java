@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   GetCampaignAdSchedule200ResponsePerformanceByDayOfWeekInner.JSON_PROPERTY_COST,
   GetCampaignAdSchedule200ResponsePerformanceByDayOfWeekInner.JSON_PROPERTY_CONVERSIONS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T12:56:23.347903442Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T13:06:41.433743541Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetCampaignAdSchedule200ResponsePerformanceByDayOfWeekInner {
   /**
    * Gets or Sets dayOfWeek
