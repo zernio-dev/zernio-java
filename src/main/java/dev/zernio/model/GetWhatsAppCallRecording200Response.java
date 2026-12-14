@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   GetWhatsAppCallRecording200Response.JSON_PROPERTY_URL,
   GetWhatsAppCallRecording200Response.JSON_PROPERTY_CONTENT_NOT_RETAINED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T19:19:17.249804076Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T19:28:08.171888037Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetWhatsAppCallRecording200Response {
   public static final String JSON_PROPERTY_URL = "url";
   private JsonNullable<String> url = JsonNullable.<String>undefined();
