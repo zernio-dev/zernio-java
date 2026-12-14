@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   PostRetryResponse.JSON_PROPERTY_PLATFORM_RESULTS,
   PostRetryResponse.JSON_PROPERTY_POST
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T17:37:48.095907797Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T17:50:39.328863062Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class PostRetryResponse {
   public static final String JSON_PROPERTY_MESSAGE = "message";
   @javax.annotation.Nullable

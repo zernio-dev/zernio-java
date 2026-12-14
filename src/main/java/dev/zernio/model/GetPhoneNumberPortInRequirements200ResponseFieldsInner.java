@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   GetPhoneNumberPortInRequirements200ResponseFieldsInner.JSON_PROPERTY_EXAMPLE,
   GetPhoneNumberPortInRequirements200ResponseFieldsInner.JSON_PROPERTY_ACCEPTABLE_VALUES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T17:37:48.095907797Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T17:50:39.328863062Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetPhoneNumberPortInRequirements200ResponseFieldsInner {
   public static final String JSON_PROPERTY_REQUIREMENT_ID = "requirementId";
   @javax.annotation.Nullable
