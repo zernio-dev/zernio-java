@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   RemoveUser403Response.JSON_PROPERTY_ERROR,
   RemoveUser403Response.JSON_PROPERTY_CODE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T14:20:11.373816441Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T14:30:14.670679736Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class RemoveUser403Response {
   public static final String JSON_PROPERTY_ERROR = "error";
   @javax.annotation.Nullable

@@ -59,7 +59,7 @@ import com.fasterxml.jackson.databind.ser.std.StdSerializer;
 import dev.zernio.ApiClient;
 import dev.zernio.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T14:20:11.373816441Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T14:30:14.670679736Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 @JsonDeserialize(using = ListSlackChannels200Response.ListSlackChannels200ResponseDeserializer.class)
 @JsonSerialize(using = ListSlackChannels200Response.ListSlackChannels200ResponseSerializer.class)
 public class ListSlackChannels200Response extends AbstractOpenApiSchema {
