@@ -52,7 +52,7 @@ import dev.zernio.ApiClient;
   MetaDatasetAudit.JSON_PROPERTY_UNAVAILABLE,
   MetaDatasetAudit.JSON_PROPERTY_CHECKED_AT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T11:25:24.789252909Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T11:32:22.476011214Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class MetaDatasetAudit {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nonnull

@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   CreateHostedTopup200Response.JSON_PROPERTY_STATUS,
   CreateHostedTopup200Response.JSON_PROPERTY_PAGE_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T11:25:24.789252909Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T11:32:22.476011214Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateHostedTopup200Response {
   public static final String JSON_PROPERTY_TOPUP_ID = "topupId";
   @javax.annotation.Nonnull
