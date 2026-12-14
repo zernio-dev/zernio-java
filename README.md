@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261214.120800
+- API version: 1.20261214.130658
 
-- Build date: 2026-12-14T13:06:41.433743541Z[Etc/UTC]
+- Build date: 2026-12-14T13:21:56.255830417Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -69,7 +69,7 @@ Add the JitPack repository and dependency to your `pom.xml`:
 <dependency>
   <groupId>com.github.zernio-dev</groupId>
   <artifactId>zernio-java</artifactId>
-  <version>v0.1.275</version>
+  <version>v0.1.276</version>
 </dependency>
 ```
 
@@ -83,7 +83,7 @@ repositories {
 }
 
 dependencies {
-  implementation 'com.github.zernio-dev:zernio-java:v0.1.275'
+  implementation 'com.github.zernio-dev:zernio-java:v0.1.276'
 }
 ```
 
@@ -5706,6 +5706,7 @@ Class | Method | HTTP request | Description
  - [InstagramPlatformData](docs/InstagramPlatformData.md)
  - [InstagramPlatformDataAudioConfiguration](docs/InstagramPlatformDataAudioConfiguration.md)
  - [InstagramPlatformDataDroppedCollaboratorsInner](docs/InstagramPlatformDataDroppedCollaboratorsInner.md)
+ - [InstagramPlatformDataPoll](docs/InstagramPlatformDataPoll.md)
  - [InstagramPlatformDataTrialParams](docs/InstagramPlatformDataTrialParams.md)
  - [InstagramPlatformDataUserTagsInner](docs/InstagramPlatformDataUserTagsInner.md)
  - [InstagramTaggedMedia](docs/InstagramTaggedMedia.md)

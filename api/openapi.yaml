@@ -36,7 +36,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261214.120800
+  version: 1.20261214.130658
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -152244,6 +152244,13 @@ components:
           example: "105890561436614"
           pattern: "^[0-9]+$"
           type: string
+        poll:
+          $ref: "#/components/schemas/InstagramPlatformData_poll"
+        pollNotAttached:
+          description: Output only. Set to true by Zernio when Instagram published
+            the post without the poll it was sent.
+          readOnly: true
+          type: boolean
     InstagramMediaCollaborator:
       example:
         inviteStatus: accepted
@@ -300628,6 +300635,24 @@ components:
           type: integer
       required:
       - audioId
+    InstagramPlatformData_poll:
+      additionalProperties: false
+      description: "Output only. The poll a post created through API v2 sends under\
+        \ its caption. Create polls with `POST /v2/posts` and read the votes with\
+        \ `GET /v2/posts/{postId}/poll`."
+      properties:
+        options:
+          items:
+            minLength: 1
+            type: string
+          maxItems: 4
+          minItems: 2
+          type: array
+        extendedDuration:
+          type: boolean
+      readOnly: true
+      required:
+      - options
     FacebookVisitorPost_from:
       description: The person or Page that published the post. Null when Meta omits
         the author.
