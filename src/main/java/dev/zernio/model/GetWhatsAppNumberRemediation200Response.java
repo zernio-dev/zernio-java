@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   GetWhatsAppNumberRemediation200Response.JSON_PROPERTY_DECLINE_REASON,
   GetWhatsAppNumberRemediation200Response.JSON_PROPERTY_FIELDS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T16:39:13.021960417Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T16:48:17.359725600Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetWhatsAppNumberRemediation200Response {
   public static final String JSON_PROPERTY_COUNTRY = "country";
   @javax.annotation.Nullable
