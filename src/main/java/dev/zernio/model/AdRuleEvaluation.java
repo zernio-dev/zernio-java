@@ -53,7 +53,7 @@ import dev.zernio.ApiClient;
   AdRuleEvaluation.JSON_PROPERTY_OBJECTS,
   AdRuleEvaluation.JSON_PROPERTY_GROUPS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T18:46:00.440167766Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T18:56:36.532681733Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdRuleEvaluation {
   public static final String JSON_PROPERTY_EVALUATED_AT = "evaluatedAt";
   @javax.annotation.Nonnull
