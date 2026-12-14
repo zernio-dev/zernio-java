@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   BusinessAgentOAuthClientCredentials.JSON_PROPERTY_CLIENT_ID,
   BusinessAgentOAuthClientCredentials.JSON_PROPERTY_CLIENT_SECRET
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T21:40:48.155110963Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T21:48:22.400911535Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class BusinessAgentOAuthClientCredentials {
   public static final String JSON_PROPERTY_TOKEN_URL = "token_url";
   @javax.annotation.Nonnull

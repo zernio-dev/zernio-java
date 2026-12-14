@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   BatchAdCatalogProductsRequestRequestsInner.JSON_PROPERTY_METHOD,
   BatchAdCatalogProductsRequestRequestsInner.JSON_PROPERTY_PRODUCT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T21:40:48.155110963Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T21:48:22.400911535Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class BatchAdCatalogProductsRequestRequestsInner {
   /**
    * Gets or Sets method
