@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   MetaPlacementAssetsRulesInnerPlacements.JSON_PROPERTY_WHATSAPP_POSITIONS,
   MetaPlacementAssetsRulesInnerPlacements.JSON_PROPERTY_DEVICE_PLATFORMS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T18:36:27.666321203Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T18:46:00.440167766Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class MetaPlacementAssetsRulesInnerPlacements {
   /**
    * Gets or Sets publisherPlatforms

@@ -46,7 +46,7 @@ import dev.zernio.ApiClient;
   OnWhatsAppNumberReactivatedRequest.JSON_PROPERTY_TIMESTAMP,
   OnWhatsAppNumberReactivatedRequest.JSON_PROPERTY_NUMBER
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T18:36:27.666321203Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T18:46:00.440167766Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class OnWhatsAppNumberReactivatedRequest {
   public static final String JSON_PROPERTY_TEST = "test";
   @javax.annotation.Nullable
