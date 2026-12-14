@@ -52,7 +52,7 @@ import dev.zernio.ApiClient;
   CtwaAdRequestBodyCreativesInner.JSON_PROPERTY_WELCOME_MESSAGE,
   CtwaAdRequestBodyCreativesInner.JSON_PROPERTY_CAROUSEL_CARDS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T19:28:08.171888037Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T19:37:15.532954667Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CtwaAdRequestBodyCreativesInner {
   public static final String JSON_PROPERTY_PLATFORM_POST_ID = "platformPostId";
   @javax.annotation.Nullable

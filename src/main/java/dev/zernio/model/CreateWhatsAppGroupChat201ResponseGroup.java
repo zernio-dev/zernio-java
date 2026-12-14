@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   CreateWhatsAppGroupChat201ResponseGroup.JSON_PROPERTY_GROUP_ID,
   CreateWhatsAppGroupChat201ResponseGroup.JSON_PROPERTY_INVITE_LINK
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T19:28:08.171888037Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T19:37:15.532954667Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateWhatsAppGroupChat201ResponseGroup {
   public static final String JSON_PROPERTY_GROUP_ID = "groupId";
   @javax.annotation.Nullable

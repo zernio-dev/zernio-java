@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadBalanceLowBalance.JSON_PROPERTY_SPENDABLE_CENTS,
   WebhookPayloadBalanceLowBalance.JSON_PROPERTY_ALERT_BELOW_CENTS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T19:28:08.171888037Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T19:37:15.532954667Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadBalanceLowBalance {
   public static final String JSON_PROPERTY_SPENDABLE_CENTS = "spendableCents";
   @javax.annotation.Nonnull

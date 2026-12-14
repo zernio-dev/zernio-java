@@ -48,7 +48,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadCallFailed.JSON_PROPERTY_ACCOUNT,
   WebhookPayloadCallFailed.JSON_PROPERTY_TIMESTAMP
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T19:28:08.171888037Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T19:37:15.532954667Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadCallFailed {
   public static final String JSON_PROPERTY_TEST = "test";
   @javax.annotation.Nullable
