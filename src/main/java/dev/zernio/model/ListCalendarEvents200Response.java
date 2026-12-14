@@ -46,7 +46,7 @@ import dev.zernio.ApiClient;
   ListCalendarEvents200Response.JSON_PROPERTY_COVERED_FROM,
   ListCalendarEvents200Response.JSON_PROPERTY_COVERED_TO
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T14:11:49.358336301Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T14:20:11.373816441Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListCalendarEvents200Response {
   public static final String JSON_PROPERTY_DATA = "data";
   @javax.annotation.Nullable
