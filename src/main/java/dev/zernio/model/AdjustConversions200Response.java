@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   AdjustConversions200Response.JSON_PROPERTY_FAILURES,
   AdjustConversions200Response.JSON_PROPERTY_TRACE_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T01:51:33.117193561Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T02:01:22.809822206Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdjustConversions200Response {
   /**
    * Gets or Sets platform
