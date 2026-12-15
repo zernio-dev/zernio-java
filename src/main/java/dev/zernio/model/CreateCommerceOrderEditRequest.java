@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   CreateCommerceOrderEditRequest.JSON_PROPERTY_STAFF_NOTE,
   CreateCommerceOrderEditRequest.JSON_PROPERTY_VALIDATE_ONLY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T04:05:44.233781495Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T04:14:20.616003703Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateCommerceOrderEditRequest {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nonnull

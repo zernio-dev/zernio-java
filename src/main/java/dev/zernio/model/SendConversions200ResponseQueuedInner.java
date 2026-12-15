@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   SendConversions200ResponseQueuedInner.JSON_PROPERTY_MESSAGE,
   SendConversions200ResponseQueuedInner.JSON_PROPERTY_CODE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T04:05:44.233781495Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T04:14:20.616003703Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SendConversions200ResponseQueuedInner {
   public static final String JSON_PROPERTY_EVENT_INDEX = "eventIndex";
   @javax.annotation.Nullable
