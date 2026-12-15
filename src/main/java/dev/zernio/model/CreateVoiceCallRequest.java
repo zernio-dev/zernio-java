@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   CreateVoiceCallRequest.JSON_PROPERTY_VOICEMAIL_DROP_MESSAGE,
   CreateVoiceCallRequest.JSON_PROPERTY_RING_TIMEOUT_SECONDS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T14:00:52.009182804Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T14:20:01.123055442Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateVoiceCallRequest {
   public static final String JSON_PROPERTY_TO = "to";
   @javax.annotation.Nonnull
