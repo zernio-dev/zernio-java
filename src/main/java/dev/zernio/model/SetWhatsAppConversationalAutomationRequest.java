@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   SetWhatsAppConversationalAutomationRequest.JSON_PROPERTY_COMMANDS,
   SetWhatsAppConversationalAutomationRequest.JSON_PROPERTY_ACCOUNT_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T11:11:50.874299494Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T11:22:33.801657360Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SetWhatsAppConversationalAutomationRequest {
   public static final String JSON_PROPERTY_ENABLE_WELCOME_MESSAGE = "enable_welcome_message";
   @javax.annotation.Nullable
