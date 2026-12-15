@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   UpdateCommercePageRequest.JSON_PROPERTY_BODY_HTML,
   UpdateCommercePageRequest.JSON_PROPERTY_IS_PUBLISHED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T02:10:02.996057701Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T02:19:23.122672357Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateCommercePageRequest {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nonnull
