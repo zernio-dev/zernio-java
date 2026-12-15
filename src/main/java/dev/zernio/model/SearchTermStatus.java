@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   SearchTermStatus.JSON_PROPERTY_OP,
   SearchTermStatus.JSON_PROPERTY_VALUES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T12:03:20.009525791Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T12:27:40.476320933Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SearchTermStatus {
   /**
    * Gets or Sets field

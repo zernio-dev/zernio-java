@@ -60,7 +60,7 @@ import com.fasterxml.jackson.databind.ser.std.StdSerializer;
 import dev.zernio.ApiClient;
 import dev.zernio.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T12:03:20.009525791Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T12:27:40.476320933Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 @JsonDeserialize(using = GoogleAnalyticsPlatformQueryBody.GoogleAnalyticsPlatformQueryBodyDeserializer.class)
 @JsonSerialize(using = GoogleAnalyticsPlatformQueryBody.GoogleAnalyticsPlatformQueryBodySerializer.class)
 public class GoogleAnalyticsPlatformQueryBody extends AbstractOpenApiSchema {

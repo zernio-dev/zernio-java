@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   BoostPostRequestSmartTargeting.JSON_PROPERTY_AUDIENCE,
   BoostPostRequestSmartTargeting.JSON_PROPERTY_INTERESTS_BEHAVIORS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T12:03:20.009525791Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T12:27:40.476320933Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class BoostPostRequestSmartTargeting {
   public static final String JSON_PROPERTY_AUDIENCE = "audience";
   @javax.annotation.Nullable

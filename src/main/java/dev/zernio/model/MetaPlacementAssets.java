@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   MetaPlacementAssets.JSON_PROPERTY_DEFAULT_THUMBNAIL_URL,
   MetaPlacementAssets.JSON_PROPERTY_RULES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T12:03:20.009525791Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T12:27:40.476320933Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class MetaPlacementAssets {
   public static final String JSON_PROPERTY_DEFAULT_IMAGE_URL = "defaultImageUrl";
   @javax.annotation.Nullable
