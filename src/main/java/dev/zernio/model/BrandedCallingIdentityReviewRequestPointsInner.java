@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   BrandedCallingIdentityReviewRequestPointsInner.JSON_PROPERTY_DETAIL,
   BrandedCallingIdentityReviewRequestPointsInner.JSON_PROPERTY_ANSWER
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T00:01:20.322850994Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T00:10:14.242677844Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class BrandedCallingIdentityReviewRequestPointsInner {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable
