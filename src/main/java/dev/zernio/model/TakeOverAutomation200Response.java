@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   TakeOverAutomation200Response.JSON_PROPERTY_AUTOMATION
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T03:45:27.404982002Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T04:05:44.233781495Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class TakeOverAutomation200Response {
   public static final String JSON_PROPERTY_AUTOMATION = "automation";
   @javax.annotation.Nonnull

@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   GetTikTokDemographics200ResponseDemographicsValueInner.JSON_PROPERTY_DIMENSION,
   GetTikTokDemographics200ResponseDemographicsValueInner.JSON_PROPERTY_VALUE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T03:45:27.404982002Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T04:05:44.233781495Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetTikTokDemographics200ResponseDemographicsValueInner {
   public static final String JSON_PROPERTY_DIMENSION = "dimension";
   @javax.annotation.Nullable
