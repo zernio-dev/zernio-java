@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   RcsSuggestionOneOf4.JSON_PROPERTY_TEXT,
   RcsSuggestionOneOf4.JSON_PROPERTY_POSTBACK_DATA
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T02:56:07.160246901Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T03:25:12.077104815Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class RcsSuggestionOneOf4 {
   /**
    * Gets or Sets type
