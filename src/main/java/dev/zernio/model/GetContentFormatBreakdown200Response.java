@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   GetContentFormatBreakdown200Response.JSON_PROPERTY_FORMATS,
   GetContentFormatBreakdown200Response.JSON_PROPERTY_OVERALL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T00:46:31.339455744Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T00:56:07.431618495Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetContentFormatBreakdown200Response {
   public static final String JSON_PROPERTY_SUCCESS = "success";
   @javax.annotation.Nonnull

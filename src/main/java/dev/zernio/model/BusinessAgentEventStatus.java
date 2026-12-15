@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   BusinessAgentEventStatus.JSON_PROPERTY_CREATED_AT,
   BusinessAgentEventStatus.JSON_PROPERTY_UPDATED_AT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T00:46:31.339455744Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T00:56:07.431618495Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class BusinessAgentEventStatus {
   /**
    * Gets or Sets status

@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   CreatePost422ResponseDetails.JSON_PROPERTY_SINCE,
   CreatePost422ResponseDetails.JSON_PROPERTY_LAST_FAILED_AT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T00:46:31.339455744Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T00:56:07.431618495Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreatePost422ResponseDetails {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nullable

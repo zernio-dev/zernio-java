@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   BlockFacebookUser200Response.JSON_PROPERTY_ID,
   BlockFacebookUser200Response.JSON_PROPERTY_BLOCKED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T00:46:31.339455744Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T00:56:07.431618495Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class BlockFacebookUser200Response {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull
