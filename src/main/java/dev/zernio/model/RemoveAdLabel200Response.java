@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   RemoveAdLabel200Response.JSON_PROPERTY_LABEL_ID,
   RemoveAdLabel200Response.JSON_PROPERTY_REMOVED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T14:51:34.594851517Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T16:00:26.830204235Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class RemoveAdLabel200Response {
   public static final String JSON_PROPERTY_CUSTOMER_ID = "customerId";
   @javax.annotation.Nullable
