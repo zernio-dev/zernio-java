@@ -2,7 +2,7 @@
 
 # CreateAdCampaignRequestPlatformSpecificData
 
-Amazon Ads, AppLovin and Apple Ads only, 400 elsewhere.  - Amazon Ads (required): the ad product and its campaign settings. - AppLovin: the campaign type, app or website, goal, bidding and tracking; its creative set fields do not apply here. - Apple Ads (required): `appId`, the App Store id of the app (`AppleAdsCampaignPlatformData`); the ad group fields do not apply here.
+Amazon Ads, AppLovin and Apple Ads only, 400 elsewhere.  - Amazon Ads (required): the ad product and its campaign settings. - AppLovin: the campaign type, app or website, goal, bidding and tracking; its creative set fields do not apply here. - Apple Ads (required): `appId`, the App Store id of the app, plus the optional Sapin Law answer `frenchBusiness` and invoice contacts `invoiceDetail` (`AppleAdsCampaignPlatformData`); the ad group fields do not apply here.
 
 ## oneOf schemas
 * [AmazonAdsCampaignPlatformData](AmazonAdsCampaignPlatformData.md)

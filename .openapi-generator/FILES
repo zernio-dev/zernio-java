@@ -298,6 +298,7 @@ docs/AppLovinAdsPlatformDataTracking.md
 docs/AppealSmsRegistration200Response.md
 docs/AppealSmsRegistrationRequest.md
 docs/AppleAdsCampaignPlatformData.md
+docs/AppleAdsInvoiceDetail.md
 docs/AppleAdsPlatformData.md
 docs/ApplyGoogleRecommendations200Response.md
 docs/ApplyGoogleRecommendationsRequest.md
@@ -5085,6 +5086,7 @@ src/main/java/dev/zernio/model/AppLovinAdsPlatformDataTracking.java
 src/main/java/dev/zernio/model/AppealSmsRegistration200Response.java
 src/main/java/dev/zernio/model/AppealSmsRegistrationRequest.java
 src/main/java/dev/zernio/model/AppleAdsCampaignPlatformData.java
+src/main/java/dev/zernio/model/AppleAdsInvoiceDetail.java
 src/main/java/dev/zernio/model/AppleAdsPlatformData.java
 src/main/java/dev/zernio/model/ApplyGoogleRecommendations200Response.java
 src/main/java/dev/zernio/model/ApplyGoogleRecommendationsRequest.java
@@ -9399,3 +9401,4 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/AppleAdsInvoiceDetailTest.java

@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261215.114450
+- API version: 1.20261215.155804
 
-- Build date: 2026-12-15T16:00:26.830204235Z[Etc/UTC]
+- Build date: 2026-12-15T16:12:54.652912432Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -69,7 +69,7 @@ Add the JitPack repository and dependency to your `pom.xml`:
 <dependency>
   <groupId>com.github.zernio-dev</groupId>
   <artifactId>zernio-java</artifactId>
-  <version>v0.1.372</version>
+  <version>v0.1.373</version>
 </dependency>
 ```
 
@@ -83,7 +83,7 @@ repositories {
 }
 
 dependencies {
-  implementation 'com.github.zernio-dev:zernio-java:v0.1.372'
+  implementation 'com.github.zernio-dev:zernio-java:v0.1.373'
 }
 ```
 
@@ -3551,6 +3551,7 @@ Class | Method | HTTP request | Description
  - [AppealSmsRegistration200Response](docs/AppealSmsRegistration200Response.md)
  - [AppealSmsRegistrationRequest](docs/AppealSmsRegistrationRequest.md)
  - [AppleAdsCampaignPlatformData](docs/AppleAdsCampaignPlatformData.md)
+ - [AppleAdsInvoiceDetail](docs/AppleAdsInvoiceDetail.md)
  - [AppleAdsPlatformData](docs/AppleAdsPlatformData.md)
  - [ApplyGoogleRecommendations200Response](docs/ApplyGoogleRecommendations200Response.md)
  - [ApplyGoogleRecommendationsRequest](docs/ApplyGoogleRecommendationsRequest.md)
