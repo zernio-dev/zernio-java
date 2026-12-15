@@ -36,7 +36,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261214.195739
+  version: 1.20261215.12451
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -154363,8 +154363,8 @@ components:
           - none
           type: string
         effectiveContentRetention:
-          description: "The mode that applies to this profile: `none` when the profile\
-            \ or the whole team uses zero content retention."
+          description: "The mode that applies to this profile: `none` when the profile,\
+            \ its workspace or the whole team uses zero content retention."
           enum:
           - standard
           - none
