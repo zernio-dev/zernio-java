@@ -36,7 +36,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261215.110017
+  version: 1.20261215.112430
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -78009,7 +78009,7 @@ paths:
 
         ### Apple Ads
 
-        On Apple Ads `targeting` is the ad group's `ageMin`, `ageMax`, `gender`, `devices`, `customerType` and `searchMatch`, in the shape `PUT /v1/ads/ad-sets/{adSetId}` takes them (`ageMin`, `ageMax` and `gender` in `targeting`, `devices`, `customerType` and `searchMatch` in `platformSpecificData`).
+        On Apple Ads `targeting` is the ad group's `ageMin`, `ageMax`, `gender`, `regions`, `cities`, `devices`, `customerType` and `searchMatch`, in the shape `PUT /v1/ads/ad-sets/{adSetId}` takes them (`ageMin`, `ageMax`, `gender`, `regions` and `cities` in `targeting`, the rest in `platformSpecificData`).
 
         `customerType` reads `custom` for a set Zernio cannot map to the campaign's app, such as the users of another app made in Apple Ads. `custom` cannot be sent back: leave `customerType` out of the update to keep it.
 
@@ -96979,6 +96979,12 @@ paths:
 
         `interest` matches Reddit's interest catalog in Zernio, with the category as `path`.
 
+        ### Apple Ads
+
+        Apple Ads (`appleads` connection) searches `geo` only, for the states and cities an ad group narrows its campaign's countries to. `geoType` is `region` (states and provinces) or `city`; other values return 400.
+
+        `countryCode` scopes the search (the US when omitted) and `adAccountId` is required. A one-letter `q` returns no results. Each result's id is Apple's location id, usable as a `regions`/`cities` `key` on the ad group. Apple has no targetable cities in some countries, such as Brazil.
+
         ### Meta language
 
         Meta matches `q` against names in one language and returns names and `path` in that language. Pass `locale` (e.g. `pl_PL`) to choose it.
@@ -97085,10 +97091,10 @@ paths:
           minLength: 2
           type: string
         style: form
-      - description: "TikTok only: the advertiser to search as, when the connection\
-          \ holds several. Each TikTok advertiser has its own targetable regions and\
-          \ catalogs. Defaults to the connection's first advertiser; an advertiser\
-          \ the connection does not hold returns 400."
+      - description: "TikTok: the advertiser to search as, when the connection holds\
+          \ several, each with its own regions and catalogs; defaults to the first,\
+          \ and one the connection does not hold returns 400. Apple Ads: required,\
+          \ the Apple ad account id as `platformAdAccountId` shows it."
         explode: true
         in: query
         name: adAccountId
@@ -97176,6 +97182,7 @@ paths:
       - pinterest
       - reddit
       - snapchat
+      - apple
       x-accepts:
       - application/json
   /v1/ads/targeting/browse:
