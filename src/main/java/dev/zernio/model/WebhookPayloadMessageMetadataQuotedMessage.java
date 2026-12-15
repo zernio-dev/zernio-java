@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadMessageMetadataQuotedMessage.JSON_PROPERTY_MESSAGE_ID,
   WebhookPayloadMessageMetadataQuotedMessage.JSON_PROPERTY_PLATFORM_MESSAGE_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T11:22:33.801657360Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T11:30:51.002574693Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadMessageMetadataQuotedMessage {
   public static final String JSON_PROPERTY_MESSAGE_ID = "messageId";
   @javax.annotation.Nullable
