@@ -59,7 +59,7 @@ import com.fasterxml.jackson.databind.ser.std.StdSerializer;
 import dev.zernio.ApiClient;
 import dev.zernio.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T01:32:40.895793110Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T01:43:00.750769522Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 @JsonDeserialize(using = EventAutomationDefinitionStepsInner.EventAutomationDefinitionStepsInnerDeserializer.class)
 @JsonSerialize(using = EventAutomationDefinitionStepsInner.EventAutomationDefinitionStepsInnerSerializer.class)
 public class EventAutomationDefinitionStepsInner extends AbstractOpenApiSchema {

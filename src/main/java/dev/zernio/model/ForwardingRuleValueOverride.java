@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   ForwardingRuleValueOverride.JSON_PROPERTY_MODE,
   ForwardingRuleValueOverride.JSON_PROPERTY_AMOUNT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T01:32:40.895793110Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T01:43:00.750769522Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ForwardingRuleValueOverride {
   /**
    * Gets or Sets mode
