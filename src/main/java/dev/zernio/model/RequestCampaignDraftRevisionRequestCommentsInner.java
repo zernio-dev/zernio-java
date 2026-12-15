@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   RequestCampaignDraftRevisionRequestCommentsInner.JSON_PROPERTY_AT_MS,
   RequestCampaignDraftRevisionRequestCommentsInner.JSON_PROPERTY_BODY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T03:25:12.077104815Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T03:36:11.490132774Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class RequestCampaignDraftRevisionRequestCommentsInner {
   public static final String JSON_PROPERTY_AT_MS = "atMs";
   private JsonNullable<Integer> atMs = JsonNullable.<Integer>undefined();

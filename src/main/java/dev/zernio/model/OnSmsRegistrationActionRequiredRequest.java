@@ -48,7 +48,7 @@ import dev.zernio.ApiClient;
   OnSmsRegistrationActionRequiredRequest.JSON_PROPERTY_REASON,
   OnSmsRegistrationActionRequiredRequest.JSON_PROPERTY_MESSAGE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T03:25:12.077104815Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T03:36:11.490132774Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class OnSmsRegistrationActionRequiredRequest {
   public static final String JSON_PROPERTY_TEST = "test";
   @javax.annotation.Nullable
