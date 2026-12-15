@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   ListCommentAutomationLogs200ResponseMisses.JSON_PROPERTY_RETENTION_DAYS,
   ListCommentAutomationLogs200ResponseMisses.JSON_PROPERTY_SAMPLES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T11:38:24.540009871Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T11:50:34.881644241Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListCommentAutomationLogs200ResponseMisses {
   public static final String JSON_PROPERTY_TOTAL = "total";
   @javax.annotation.Nullable

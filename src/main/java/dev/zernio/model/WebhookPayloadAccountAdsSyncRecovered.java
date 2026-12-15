@@ -50,7 +50,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadAccountAdsSyncRecovered.JSON_PROPERTY_SYNC,
   WebhookPayloadAccountAdsSyncRecovered.JSON_PROPERTY_TIMESTAMP
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T11:38:24.540009871Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T11:50:34.881644241Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadAccountAdsSyncRecovered {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull

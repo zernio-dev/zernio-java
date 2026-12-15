@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   ListAdsTikTokIdentities200ResponseIdentitiesInner.JSON_PROPERTY_PROFILE_IMAGE,
   ListAdsTikTokIdentities200ResponseIdentitiesInner.JSON_PROPERTY_IDENTITY_AUTHORIZED_BC_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T11:38:24.540009871Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T11:50:34.881644241Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListAdsTikTokIdentities200ResponseIdentitiesInner {
   public static final String JSON_PROPERTY_IDENTITY_ID = "identityId";
   @javax.annotation.Nullable
