@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   ManagedAdReview.JSON_PROPERTY_STATUS,
   ManagedAdReview.JSON_PROPERTY_REASON
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T16:12:54.652912432Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T17:07:48.195743799Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ManagedAdReview {
   /**
    * Always &#x60;pending&#x60; here: the decision arrives as &#x60;ad.review.approved&#x60; or &#x60;ad.review.rejected&#x60; and in GET /v1/ads/managed/reviews.

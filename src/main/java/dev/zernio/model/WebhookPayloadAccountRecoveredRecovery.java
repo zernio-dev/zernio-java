@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadAccountRecoveredRecovery.JSON_PROPERTY_RECOVERED_AT,
   WebhookPayloadAccountRecoveredRecovery.JSON_PROPERTY_POST_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T16:12:54.652912432Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T17:07:48.195743799Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadAccountRecoveredRecovery {
   /**
    * &#x60;suspended&#x60;: banned or suspended by the platform. &#x60;restricted&#x60;: locked, restricted or blocked from posting. &#x60;verification_required&#x60;: the platform asks for an identity or security check. &#x60;auth_expired&#x60;: the login stopped working; reconnect.

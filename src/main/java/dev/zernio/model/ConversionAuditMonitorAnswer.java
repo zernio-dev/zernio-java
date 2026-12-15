@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   ConversionAuditMonitorAnswer.JSON_PROPERTY_MONITOR,
   ConversionAuditMonitorAnswer.JSON_PROPERTY_CREATED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T16:12:54.652912432Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T17:07:48.195743799Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ConversionAuditMonitorAnswer {
   public static final String JSON_PROPERTY_MONITOR = "monitor";
   @javax.annotation.Nonnull
