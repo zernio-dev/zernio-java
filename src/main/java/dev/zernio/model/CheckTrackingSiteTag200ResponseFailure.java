@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   CheckTrackingSiteTag200ResponseFailure.JSON_PROPERTY_STATUS,
   CheckTrackingSiteTag200ResponseFailure.JSON_PROPERTY_REDIRECT_HOST
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T03:36:11.490132774Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T03:45:27.404982002Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CheckTrackingSiteTag200ResponseFailure {
   /**
    * &#x60;status&#x60;: the page answered with an error status. &#x60;timeout&#x60;: no answer within 8 seconds. &#x60;off-site-redirect&#x60;: the page redirects to another domain. &#x60;unreachable&#x60;: no answer at all.

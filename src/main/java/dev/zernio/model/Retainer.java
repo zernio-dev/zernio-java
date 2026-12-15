@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   Retainer.JSON_PROPERTY_REQUIRED_APPROVED_POSTS,
   Retainer.JSON_PROPERTY_COMMISSION
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T03:36:11.490132774Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T03:45:27.404982002Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class Retainer {
   /**
    * Gets or Sets type

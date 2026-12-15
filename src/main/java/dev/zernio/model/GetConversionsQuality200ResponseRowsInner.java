@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   GetConversionsQuality200ResponseRowsInner.JSON_PROPERTY_MATCH_KEYS,
   GetConversionsQuality200ResponseRowsInner.JSON_PROPERTY_EVENT_COVERAGE_PERCENTAGE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T03:36:11.490132774Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T03:45:27.404982002Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetConversionsQuality200ResponseRowsInner {
   public static final String JSON_PROPERTY_EVENT_NAME = "eventName";
   @javax.annotation.Nullable
