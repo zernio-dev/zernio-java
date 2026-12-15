@@ -50,7 +50,7 @@ import dev.zernio.ApiClient;
   ApiChangelogEntry.JSON_PROPERTY_URL,
   ApiChangelogEntry.JSON_PROPERTY_CHANGES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T23:53:23.549583390Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T00:01:20.322850994Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ApiChangelogEntry {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull

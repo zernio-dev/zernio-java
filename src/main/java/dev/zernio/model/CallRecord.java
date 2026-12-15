@@ -78,7 +78,7 @@ import dev.zernio.ApiClient;
   CallRecord.JSON_PROPERTY_CREATED_AT,
   CallRecord.JSON_PROPERTY_UPDATED_AT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T23:53:23.549583390Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T00:01:20.322850994Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CallRecord {
   public static final String JSON_PROPERTY_ID = "_id";
   @javax.annotation.Nullable
