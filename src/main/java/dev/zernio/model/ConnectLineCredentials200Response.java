@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   ConnectLineCredentials200Response.JSON_PROPERTY_NEXT_STEPS,
   ConnectLineCredentials200Response.JSON_PROPERTY_REDIRECT_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T14:20:01.123055442Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T14:51:34.594851517Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ConnectLineCredentials200Response {
   public static final String JSON_PROPERTY_MESSAGE = "message";
   @javax.annotation.Nullable
