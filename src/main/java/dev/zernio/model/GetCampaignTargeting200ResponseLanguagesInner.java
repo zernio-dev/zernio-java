@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   GetCampaignTargeting200ResponseLanguagesInner.JSON_PROPERTY_ID,
   GetCampaignTargeting200ResponseLanguagesInner.JSON_PROPERTY_NAME
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T17:19:27.371172648Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T17:29:45.334047023Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetCampaignTargeting200ResponseLanguagesInner {
   public static final String JSON_PROPERTY_CODE = "code";
   @javax.annotation.Nullable
