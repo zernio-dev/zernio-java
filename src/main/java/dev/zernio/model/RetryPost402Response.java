@@ -56,7 +56,7 @@ import com.fasterxml.jackson.databind.ser.std.StdSerializer;
 import dev.zernio.ApiClient;
 import dev.zernio.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T09:56:41.925627870Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T10:05:17.372104864Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 @JsonDeserialize(using=RetryPost402Response.RetryPost402ResponseDeserializer.class)
 @JsonSerialize(using = RetryPost402Response.RetryPost402ResponseSerializer.class)
 public class RetryPost402Response extends AbstractOpenApiSchema {
