@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   Fixed.JSON_PROPERTY_AMOUNT,
   Fixed.JSON_PROPERTY_CURRENCY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T00:37:07.160695592Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T00:46:31.339455744Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class Fixed {
   /**
    * Gets or Sets mode

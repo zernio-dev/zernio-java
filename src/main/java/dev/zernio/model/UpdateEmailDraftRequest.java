@@ -52,7 +52,7 @@ import dev.zernio.ApiClient;
   UpdateEmailDraftRequest.JSON_PROPERTY_ATTACHMENTS,
   UpdateEmailDraftRequest.JSON_PROPERTY_SIGNATURE_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T00:37:07.160695592Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T00:46:31.339455744Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateEmailDraftRequest {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nonnull
