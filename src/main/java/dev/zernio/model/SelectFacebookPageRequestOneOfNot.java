@@ -35,7 +35,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   SelectFacebookPageRequestOneOfNot.JSON_PROPERTY_SELECTION_TOKEN
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T13:11:20.447813902Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T13:21:08.314223811Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SelectFacebookPageRequestOneOfNot {
   public static final String JSON_PROPERTY_SELECTION_TOKEN = "selectionToken";
   @javax.annotation.Nullable

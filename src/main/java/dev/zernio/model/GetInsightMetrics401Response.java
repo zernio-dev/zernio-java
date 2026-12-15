@@ -52,7 +52,7 @@ import dev.zernio.ApiClient;
   GetInsightMetrics401Response.JSON_PROPERTY_DETAILS,
   GetInsightMetrics401Response.JSON_PROPERTY_ACTION
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T13:11:20.447813902Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T13:21:08.314223811Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetInsightMetrics401Response {
   public static final String JSON_PROPERTY_ERROR = "error";
   @javax.annotation.Nullable
