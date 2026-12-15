@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   PostAuthenticityReasonsInner.JSON_PROPERTY_CODE,
   PostAuthenticityReasonsInner.JSON_PROPERTY_WEIGHT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T00:56:07.431618495Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T01:06:35.775794331Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class PostAuthenticityReasonsInner {
   /**
    * Gets or Sets code

@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   AdRuleActionOneOf2.JSON_PROPERTY_MAX_CHANGES_PER_DAY,
   AdRuleActionOneOf2.JSON_PROPERTY_MAX_CHANGES_PER_OBJECT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T00:56:07.431618495Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T01:06:35.775794331Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdRuleActionOneOf2 {
   /**
    * Reactivate a campaign, ad set or ad a rule paused, once &#x60;cooldownMinutes&#x60; has passed since the pause. A rule on set times (&#x60;schedule.times&#x60;) does not wait: it restarts only what a rule on set times paused. Objects you paused yourself are left alone unless &#x60;includeManuallyPaused&#x60; is true.

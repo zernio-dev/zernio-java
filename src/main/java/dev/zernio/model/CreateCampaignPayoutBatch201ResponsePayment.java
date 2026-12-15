@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   CreateCampaignPayoutBatch201ResponsePayment.JSON_PROPERTY_STATUS,
   CreateCampaignPayoutBatch201ResponsePayment.JSON_PROPERTY_CLIENT_SECRET
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T00:56:07.431618495Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T01:06:35.775794331Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateCampaignPayoutBatch201ResponsePayment {
   /**
    * Gets or Sets status

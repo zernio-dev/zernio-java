@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   GetInboxPostComments200ResponseMetaAdComments.JSON_PROPERTY_AD_ID,
   GetInboxPostComments200ResponseMetaAdComments.JSON_PROPERTY_AD_COMMENTS_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T00:56:07.431618495Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T01:06:35.775794331Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetInboxPostComments200ResponseMetaAdComments {
   public static final String JSON_PROPERTY_AD_ID = "adId";
   @javax.annotation.Nullable
