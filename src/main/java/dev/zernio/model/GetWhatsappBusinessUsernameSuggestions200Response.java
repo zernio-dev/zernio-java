@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   GetWhatsappBusinessUsernameSuggestions200Response.JSON_PROPERTY_SUCCESS,
   GetWhatsappBusinessUsernameSuggestions200Response.JSON_PROPERTY_SUGGESTIONS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T18:47:58.076512890Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T19:13:37.084883304Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetWhatsappBusinessUsernameSuggestions200Response {
   public static final String JSON_PROPERTY_SUCCESS = "success";
   @javax.annotation.Nullable

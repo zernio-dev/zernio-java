@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   SelectGoogleSearchConsoleSiteRequest.JSON_PROPERTY_PENDING_DATA_TOKEN,
   SelectGoogleSearchConsoleSiteRequest.JSON_PROPERTY_SITE_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T18:47:58.076512890Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T19:13:37.084883304Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SelectGoogleSearchConsoleSiteRequest {
   public static final String JSON_PROPERTY_PENDING_DATA_TOKEN = "pendingDataToken";
   @javax.annotation.Nonnull

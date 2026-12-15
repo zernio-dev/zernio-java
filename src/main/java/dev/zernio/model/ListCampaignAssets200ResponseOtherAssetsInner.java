@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   ListCampaignAssets200ResponseOtherAssetsInner.JSON_PROPERTY_IMAGE_URL,
   ListCampaignAssets200ResponseOtherAssetsInner.JSON_PROPERTY_CAMPAIGN_ASSET_RESOURCE_NAME
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T18:47:58.076512890Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T19:13:37.084883304Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListCampaignAssets200ResponseOtherAssetsInner {
   public static final String JSON_PROPERTY_ASSET_RESOURCE_NAME = "assetResourceName";
   @javax.annotation.Nullable
