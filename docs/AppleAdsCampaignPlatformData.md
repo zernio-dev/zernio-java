@@ -2,7 +2,7 @@
 
 # AppleAdsCampaignPlatformData
 
-Apple Ads options in platformSpecificData on POST /v1/ads/campaigns: the app the campaign promotes. The ad group fields (`defaultBid`, `searchMatch`, `devices`) belong to POST /v1/ads/create.
+Apple Ads options in platformSpecificData on POST /v1/ads/campaigns: the app the campaign promotes. The ad group fields (`defaultBid`, `searchMatch`, `devices`, `customerType`) belong to POST /v1/ads/create.
 
 ## Properties
 

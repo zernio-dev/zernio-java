@@ -12,6 +12,7 @@ Apple Ads options in platformSpecificData on POST /v1/ads/create. `appId` names 
 |**defaultBid** | **BigDecimal** | The ad group&#39;s max cost per tap (CPT), in the ad account currency. |  |
 |**searchMatch** | **Boolean** | Lets Apple match the ad group to searches from the app&#39;s metadata. Off when omitted. |  [optional] |
 |**devices** | [**List&lt;DevicesEnum&gt;**](#List&lt;DevicesEnum&gt;) | The devices the ad group shows on. |  [optional] |
+|**customerType** | [**CustomerTypeEnum**](#CustomerTypeEnum) | Who the new ad group reaches: &#x60;all&#x60; (the default), &#x60;new&#x60; (people who never downloaded the campaign&#39;s app) or &#x60;returning&#x60; (people who already did). |  [optional] |
 
 
 
@@ -21,6 +22,16 @@ Apple Ads options in platformSpecificData on POST /v1/ads/create. `appId` names 
 |---- | -----|
 | IPHONE | &quot;IPHONE&quot; |
 | IPAD | &quot;IPAD&quot; |
+
+
+
+## Enum: CustomerTypeEnum
+
+| Name | Value |
+|---- | -----|
+| ALL | &quot;all&quot; |
+| NEW | &quot;new&quot; |
+| RETURNING | &quot;returning&quot; |
 
 
 
