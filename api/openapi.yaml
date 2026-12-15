@@ -36,7 +36,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261215.103005
+  version: 1.20261215.110017
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -81854,8 +81854,11 @@ paths:
             Also 403 `ads_addon_required` when the account has no ads access (usage-based plans include it; on a legacy plan, switch to usage-based billing).
 
             Also 403 `insufficient_permissions` when the caller may not perform the operation: a restricted API key or OAuth grant without its resource group (`required_group` names it), or, on a write, read-only access.
-          x-summary: "The TikTok connection cannot read that advertiser, or the ad\
-            \ account is not selected: use a connection with access or select it."
+
+            Meta: also 403 `insufficient_permissions` when the Facebook login behind the Meta Ads connection has not granted the ads_read permission on the ad account (Meta error code 200). Reconnect the Meta Ads account and grant ads_read, then retry.
+          x-summary: "The TikTok connection cannot read that advertiser, the ad account\
+            \ is not selected, or the Meta login has not granted ads_read: use a connection\
+            \ with access, select it, or reconnect Meta Ads."
         "429":
           content:
             application/json:
@@ -102520,7 +102523,9 @@ paths:
       - application/json
     post:
       description: |
-        Creates a tracking site. With `storeAccountId`, Zernio installs its tag on the connected Shopify, WordPress (WooCommerce), Wix or Webflow store. With only `url`, paste the returned `install.snippet` into the site. Adding a `url` the profile already tracks returns that site and its snippet instead of creating a second one.
+        Creates a tracking site. With `storeAccountId`, Zernio installs its tag on the connected Shopify, WordPress, Wix or Webflow site. A WordPress site needs no WooCommerce.
+
+        With only `url`, paste the returned `install.snippet` into the site. Adding a `url` the profile already tracks returns that site and its snippet instead of creating a second one.
 
         Without `adAccounts`, the ad accounts you picked for each connection get a forwarding rule, so website conversions reach them at once. With `adAccounts`, the site sends its conversions to those ad accounts only:
 
