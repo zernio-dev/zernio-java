@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   CreateTrackingTagRequest.JSON_PROPERTY_DEFAULT_EVENT_TYPE,
   CreateTrackingTagRequest.JSON_PROPERTY_AUTOMATIC_MATCHING_FIELDS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T02:36:24.695088448Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T02:46:51.958933322Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateTrackingTagRequest {
   public static final String JSON_PROPERTY_AD_ACCOUNT_ID = "adAccountId";
   @javax.annotation.Nonnull

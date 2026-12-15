@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   PostRetryRequestPlatformsInner.JSON_PROPERTY_PLATFORM,
   PostRetryRequestPlatformsInner.JSON_PROPERTY_ACCOUNT_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T02:36:24.695088448Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T02:46:51.958933322Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class PostRetryRequestPlatformsInner {
   public static final String JSON_PROPERTY_PLATFORM = "platform";
   @javax.annotation.Nonnull
