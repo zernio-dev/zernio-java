@@ -2,7 +2,7 @@
 
 # AdKeywordListItem
 
-A keyword as the listing returns it: an AdKeyword whose metrics also carry revenue on Apple Ads bidding keywords.
+A keyword as the listing returns it: an AdKeyword whose metrics also carry RevenueCat revenue, trials and paid subscriptions on Apple Ads bidding keywords.
 
 ## Properties
 

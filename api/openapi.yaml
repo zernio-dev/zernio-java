@@ -36,7 +36,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261215.14100
+  version: 1.20261215.91250
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -182523,7 +182523,8 @@ components:
           metrics:
             $ref: "#/components/schemas/AdKeywordListItem_allOf_metrics"
       description: "A keyword as the listing returns it: an AdKeyword whose metrics\
-        \ also carry revenue on Apple Ads bidding keywords."
+        \ also carry RevenueCat revenue, trials and paid subscriptions on Apple Ads\
+        \ bidding keywords."
       example:
         adSetName: adSetName
         adAccountId: adAccountId
@@ -182547,7 +182548,9 @@ components:
         qualityScore: 6
         id: id
         metrics:
+          paidSubscriptions: 1.2315135367772556
           revenue: 4.145608029883936
+          trials: 7.386281948385884
         keyword: keyword
         campaignName: campaignName
         syncedAt: 2000-01-23T04:56:07.000+00:00
@@ -238060,7 +238063,9 @@ components:
           qualityScore: 6
           id: id
           metrics:
+            paidSubscriptions: 1.2315135367772556
             revenue: 4.145608029883936
+            trials: 7.386281948385884
           keyword: keyword
           campaignName: campaignName
           syncedAt: 2000-01-23T04:56:07.000+00:00
@@ -238087,7 +238092,9 @@ components:
           qualityScore: 6
           id: id
           metrics:
+            paidSubscriptions: 1.2315135367772556
             revenue: 4.145608029883936
+            trials: 7.386281948385884
           keyword: keyword
           campaignName: campaignName
           syncedAt: 2000-01-23T04:56:07.000+00:00
@@ -312244,12 +312251,25 @@ components:
           type: number
     AdKeywordListItem_allOf_metrics:
       example:
+        paidSubscriptions: 1.2315135367772556
         revenue: 4.145608029883936
+        trials: 7.386281948385884
       properties:
         revenue:
           description: "Apple Ads bidding keywords only: the revenue RevenueCat attributes\
             \ to the keyword over the same window, in the account currency; null without\
             \ a RevenueCat row."
+          nullable: true
+          type: number
+        trials:
+          description: "Apple Ads bidding keywords only: new trials RevenueCat attributes\
+            \ to the keyword over the same window; null without a RevenueCat row."
+          nullable: true
+          type: number
+        paidSubscriptions:
+          description: "Apple Ads bidding keywords only: new paid subscriptions (trial\
+            \ conversions, direct subscriptions and intro offers) RevenueCat attributes\
+            \ to the keyword over the same window; null without a RevenueCat row."
           nullable: true
           type: number
     KeywordEntry_oneOf:
