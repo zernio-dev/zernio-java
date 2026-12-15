@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   CreatePost400ResponseDetails.JSON_PROPERTY_MENTIONS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T12:27:40.476320933Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T12:34:36.359619541Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreatePost400ResponseDetails {
   public static final String JSON_PROPERTY_MENTIONS = "mentions";
   @javax.annotation.Nullable
