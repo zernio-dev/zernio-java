@@ -550,7 +550,7 @@ public class Example {
         WhatsAppFlowsApi apiInstance = new WhatsAppFlowsApi(defaultClient);
         String flowId = "flowId_example"; // String | Flow ID
         String accountId = "accountId_example"; // String | WhatsApp account ID
-        String fields = "fields_example"; // String | Comma-separated fields to return (default: id,name,status,categories,validation_errors,json_version,preview,data_api_version,endpoint_uri)
+        String fields = "fields_example"; // String | Comma-separated fields of the flow to return (default: id,name,status,categories,validation_errors,json_version,preview,data_api_version,endpoint_uri). Subfields can be one level deep, such as preview{preview_url}; deeper nesting answers 400.
         try {
             GetWhatsAppFlow200Response result = apiInstance.getWhatsAppFlow(flowId, accountId, fields);
             System.out.println(result);
@@ -572,7 +572,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **flowId** | **String**| Flow ID | |
 | **accountId** | **String**| WhatsApp account ID | |
-| **fields** | **String**| Comma-separated fields to return (default: id,name,status,categories,validation_errors,json_version,preview,data_api_version,endpoint_uri) | [optional] |
+| **fields** | **String**| Comma-separated fields of the flow to return (default: id,name,status,categories,validation_errors,json_version,preview,data_api_version,endpoint_uri). Subfields can be one level deep, such as preview{preview_url}; deeper nesting answers 400. | [optional] |
 
 ### Return type
 
@@ -631,7 +631,7 @@ public class Example {
         WhatsAppFlowsApi apiInstance = new WhatsAppFlowsApi(defaultClient);
         String flowId = "flowId_example"; // String | Flow ID
         String accountId = "accountId_example"; // String | WhatsApp account ID
-        String fields = "fields_example"; // String | Comma-separated fields to return (default: id,name,status,categories,validation_errors,json_version,preview,data_api_version,endpoint_uri)
+        String fields = "fields_example"; // String | Comma-separated fields of the flow to return (default: id,name,status,categories,validation_errors,json_version,preview,data_api_version,endpoint_uri). Subfields can be one level deep, such as preview{preview_url}; deeper nesting answers 400.
         try {
             ApiResponse<GetWhatsAppFlow200Response> response = apiInstance.getWhatsAppFlowWithHttpInfo(flowId, accountId, fields);
             System.out.println("Status code: " + response.getStatusCode());
@@ -655,7 +655,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **flowId** | **String**| Flow ID | |
 | **accountId** | **String**| WhatsApp account ID | |
-| **fields** | **String**| Comma-separated fields to return (default: id,name,status,categories,validation_errors,json_version,preview,data_api_version,endpoint_uri) | [optional] |
+| **fields** | **String**| Comma-separated fields of the flow to return (default: id,name,status,categories,validation_errors,json_version,preview,data_api_version,endpoint_uri). Subfields can be one level deep, such as preview{preview_url}; deeper nesting answers 400. | [optional] |
 
 ### Return type
 

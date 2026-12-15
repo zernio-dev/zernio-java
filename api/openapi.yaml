@@ -36,7 +36,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261215.91250
+  version: 1.20261215.94018
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -64016,7 +64016,9 @@ paths:
         schema:
           type: string
         style: form
-      - description: "Comma-separated fields to return (default: id,name,status,categories,validation_errors,json_version,preview,data_api_version,endpoint_uri)"
+      - description: "Comma-separated fields of the flow to return (default: id,name,status,categories,validation_errors,json_version,preview,data_api_version,endpoint_uri).\
+          \ Subfields can be one level deep, such as preview{preview_url}; deeper\
+          \ nesting answers 400."
         explode: true
         in: query
         name: fields
@@ -230489,7 +230491,8 @@ components:
           minItems: 1
           type: array
         cloneFlowId:
-          description: "Optional: ID of an existing flow to clone the Flow JSON from"
+          description: "Optional: ID of an existing flow to clone the Flow JSON from.\
+            \ The flow must be in the same WhatsApp Business Account as accountId."
           type: string
         asVersion:
           description: "When cloning, true keeps the clone in cloneFlowId's version\
