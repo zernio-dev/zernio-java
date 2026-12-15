@@ -45,7 +45,7 @@ import dev.zernio.ApiClient;
   CreateBroadcastRequest.JSON_PROPERTY_TEMPLATE,
   CreateBroadcastRequest.JSON_PROPERTY_SEGMENT_FILTERS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T00:28:58.825868384Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T00:37:07.160695592Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateBroadcastRequest {
   public static final String JSON_PROPERTY_PROFILE_ID = "profileId";
   @javax.annotation.Nonnull
