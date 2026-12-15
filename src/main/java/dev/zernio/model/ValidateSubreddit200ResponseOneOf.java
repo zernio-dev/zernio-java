@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   ValidateSubreddit200ResponseOneOf.JSON_PROPERTY_EXISTS,
   ValidateSubreddit200ResponseOneOf.JSON_PROPERTY_SUBREDDIT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T18:20:50.003286018Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T18:47:58.076512890Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ValidateSubreddit200ResponseOneOf {
   public static final String JSON_PROPERTY_EXISTS = "exists";
   @javax.annotation.Nullable

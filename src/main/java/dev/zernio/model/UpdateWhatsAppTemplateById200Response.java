@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   UpdateWhatsAppTemplateById200Response.JSON_PROPERTY_SUCCESS,
   UpdateWhatsAppTemplateById200Response.JSON_PROPERTY_TEMPLATE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T18:20:50.003286018Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T18:47:58.076512890Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateWhatsAppTemplateById200Response {
   public static final String JSON_PROPERTY_SUCCESS = "success";
   @javax.annotation.Nullable

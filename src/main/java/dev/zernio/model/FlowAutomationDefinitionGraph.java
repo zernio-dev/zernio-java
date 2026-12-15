@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   FlowAutomationDefinitionGraph.JSON_PROPERTY_NODES,
   FlowAutomationDefinitionGraph.JSON_PROPERTY_EDGES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T18:20:50.003286018Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-15T18:47:58.076512890Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class FlowAutomationDefinitionGraph {
   public static final String JSON_PROPERTY_ENTRY_NODE_ID = "entryNodeId";
   @javax.annotation.Nullable
