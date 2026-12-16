@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261216.80058"
+  version: "1.20261216.103128"
   description: |
     Marketing infrastructure for agents: posting, DMs and comments inbox, ads,
     analytics, SMS/WhatsApp/calls and conversions, through one API and MCP.
@@ -82889,7 +82889,10 @@ paths:
                     properties:
                       messageId:
                         type: string
-                        description: 'Platform id of the sent message (not returned for Reddit). For WhatsApp this is the raw Meta wamid, the same id delivered as message.platformMessageId on webhooks and delivery-status updates, and the value to pass as replyTo to quote-reply.'
+                        description: |
+                          Platform id of the sent message (not returned for Reddit). On Facebook, Instagram and WhatsApp it is the same id as message.platformMessageId on webhooks and delivery-status updates, and as id on each entry of the list-messages endpoint.
+
+                          It is the mid on Facebook and Instagram, and the raw Meta wamid on WhatsApp, where it is also the value to pass as replyTo to quote-reply.
                       conversationId:
                         type: string
                         description: |
@@ -101614,7 +101617,8 @@ paths:
         How fast the reply follows the comment:
 
         - TikTok (business accounts only) and Threads: within seconds, since their comments arrive by webhook.
-        - LinkedIn and YouTube: up to the comment poll interval, 10 minutes on posts from the last 24 hours and longer on older posts.
+        - A LinkedIn Page connected by a Page administrator: within seconds, by webhook.
+        - Other LinkedIn accounts and YouTube: about 20 minutes on a post under 24 hours old, up to a few hours on a quiet account. Full schedule: https://docs.zernio.com/products/comments#how-often-youtube-and-linkedin-are-polled
 
         `repeatPolicy` applies there too: with the default `once`, a person gets one public reply per automation, and their later comments get none.
 
