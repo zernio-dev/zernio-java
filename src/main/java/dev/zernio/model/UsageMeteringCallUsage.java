@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   UsageMeteringCallUsage.JSON_PROPERTY_WHATSAPP,
   UsageMeteringCallUsage.JSON_PROPERTY_PSTN
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T14:55:03.755143397Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T15:07:39.434324266Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UsageMeteringCallUsage {
   public static final String JSON_PROPERTY_WHATSAPP = "whatsapp";
   @javax.annotation.Nullable

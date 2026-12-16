@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   WhatsAppLimitedTimeOfferComponent.JSON_PROPERTY_TYPE,
   WhatsAppLimitedTimeOfferComponent.JSON_PROPERTY_LIMITED_TIME_OFFER
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T14:55:03.755143397Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T15:07:39.434324266Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WhatsAppLimitedTimeOfferComponent {
   /**
    * Gets or Sets type

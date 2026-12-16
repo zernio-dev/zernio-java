@@ -46,7 +46,7 @@ import dev.zernio.ApiClient;
   CommerceOrderVisit.JSON_PROPERTY_SOURCE_TYPE,
   CommerceOrderVisit.JSON_PROPERTY_UTM
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T14:55:03.755143397Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T15:07:39.434324266Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CommerceOrderVisit {
   public static final String JSON_PROPERTY_OCCURRED_AT = "occurredAt";
   private JsonNullable<OffsetDateTime> occurredAt = JsonNullable.<OffsetDateTime>undefined();

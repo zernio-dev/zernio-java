@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   GoogleRecommendationImpact.JSON_PROPERTY_BASE,
   GoogleRecommendationImpact.JSON_PROPERTY_POTENTIAL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T14:55:03.755143397Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T15:07:39.434324266Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GoogleRecommendationImpact {
   public static final String JSON_PROPERTY_BASE = "base";
   @javax.annotation.Nullable

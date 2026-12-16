@@ -54,7 +54,7 @@ import dev.zernio.ApiClient;
   GetAdSpendStatement200Response.JSON_PROPERTY_OWED_CENTS,
   GetAdSpendStatement200Response.JSON_PROPERTY_OWED_EXPLANATION
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T14:55:03.755143397Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T15:07:39.434324266Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAdSpendStatement200Response {
   /**
    * Gets or Sets currency

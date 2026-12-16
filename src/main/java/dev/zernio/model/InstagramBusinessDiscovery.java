@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   InstagramBusinessDiscovery.JSON_PROPERTY_PROFILE,
   InstagramBusinessDiscovery.JSON_PROPERTY_MEDIA
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T14:55:03.755143397Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T15:07:39.434324266Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class InstagramBusinessDiscovery {
   public static final String JSON_PROPERTY_PROFILE = "profile";
   @javax.annotation.Nonnull

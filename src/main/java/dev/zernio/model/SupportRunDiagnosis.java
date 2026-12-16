@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   SupportRunDiagnosis.JSON_PROPERTY_DOCS_LINKS,
   SupportRunDiagnosis.JSON_PROPERTY_WHO_MUST_ACT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T14:55:03.755143397Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T15:07:39.434324266Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SupportRunDiagnosis {
   /**
    * What kind of problem the answer describes. New values may be added: treat any value you do not recognize as &#x60;other&#x60;.

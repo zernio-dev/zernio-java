@@ -52,7 +52,7 @@ import dev.zernio.ApiClient;
   ConversionAction.JSON_PROPERTY_VIEW_THROUGH_LOOKBACK_WINDOW_DAYS,
   ConversionAction.JSON_PROPERTY_TAG_SNIPPETS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T14:55:03.755143397Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T15:07:39.434324266Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ConversionAction {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull
