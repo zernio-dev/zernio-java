@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   StorePixelInstallTagsInner.JSON_PROPERTY_SIDEBAR_ID,
   StorePixelInstallTagsInner.JSON_PROPERTY_ACTIVE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T16:39:43.396591276Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T16:48:22.071388678Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class StorePixelInstallTagsInner {
   public static final String JSON_PROPERTY_PLATFORM = "platform";
   @javax.annotation.Nullable

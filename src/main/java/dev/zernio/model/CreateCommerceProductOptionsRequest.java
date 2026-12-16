@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   CreateCommerceProductOptionsRequest.JSON_PROPERTY_OPTIONS,
   CreateCommerceProductOptionsRequest.JSON_PROPERTY_CREATE_VARIANTS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T16:39:43.396591276Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T16:48:22.071388678Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateCommerceProductOptionsRequest {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nonnull
