@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   CreateSequenceRequestStepsInnerTemplate.JSON_PROPERTY_LANGUAGE,
   CreateSequenceRequestStepsInnerTemplate.JSON_PROPERTY_VARIABLE_MAPPING
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T16:28:30.302025775Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T16:39:43.396591276Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateSequenceRequestStepsInnerTemplate {
   public static final String JSON_PROPERTY_NAME = "name";
   @javax.annotation.Nullable

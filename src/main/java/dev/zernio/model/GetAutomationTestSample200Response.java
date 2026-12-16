@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   GetAutomationTestSample200Response.JSON_PROPERTY_KIND,
   GetAutomationTestSample200Response.JSON_PROPERTY_SAMPLE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T16:28:30.302025775Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T16:39:43.396591276Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAutomationTestSample200Response {
   /**
    * Gets or Sets kind
