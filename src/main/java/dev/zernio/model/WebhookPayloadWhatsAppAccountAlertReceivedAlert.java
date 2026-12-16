@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadWhatsAppAccountAlertReceivedAlert.JSON_PROPERTY_TYPE,
   WebhookPayloadWhatsAppAccountAlertReceivedAlert.JSON_PROPERTY_DESCRIPTION
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T15:19:51.055465504Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T16:19:03.153536979Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadWhatsAppAccountAlertReceivedAlert {
   public static final String JSON_PROPERTY_ENTITY_TYPE = "entityType";
   @javax.annotation.Nullable
