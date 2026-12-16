@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   GetDailyMetrics200ResponseDailyDataInnerMetrics.JSON_PROPERTY_CLICKS,
   GetDailyMetrics200ResponseDailyDataInnerMetrics.JSON_PROPERTY_VIEWS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T13:27:31.772341290Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T13:57:29.494345567Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetDailyMetrics200ResponseDailyDataInnerMetrics {
   public static final String JSON_PROPERTY_IMPRESSIONS = "impressions";
   @javax.annotation.Nullable

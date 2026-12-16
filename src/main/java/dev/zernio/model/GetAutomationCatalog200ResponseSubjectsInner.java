@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   GetAutomationCatalog200ResponseSubjectsInner.JSON_PROPERTY_METRICS,
   GetAutomationCatalog200ResponseSubjectsInner.JSON_PROPERTY_STEPS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T13:27:31.772341290Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T13:57:29.494345567Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAutomationCatalog200ResponseSubjectsInner {
   /**
    * Gets or Sets each

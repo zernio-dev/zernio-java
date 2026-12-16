@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   EditDiscordGuildRoleRequest.JSON_PROPERTY_MENTIONABLE,
   EditDiscordGuildRoleRequest.JSON_PROPERTY_PERMISSIONS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T13:27:31.772341290Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T13:57:29.494345567Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class EditDiscordGuildRoleRequest {
   public static final String JSON_PROPERTY_NAME = "name";
   @javax.annotation.Nullable
