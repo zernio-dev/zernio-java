@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   AddAccountSitelinks201ResponseSitelinksInner.JSON_PROPERTY_DESCRIPTION1,
   AddAccountSitelinks201ResponseSitelinksInner.JSON_PROPERTY_DESCRIPTION2
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T16:19:03.153536979Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T16:28:30.302025775Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AddAccountSitelinks201ResponseSitelinksInner {
   public static final String JSON_PROPERTY_ASSET_ID = "assetId";
   @javax.annotation.Nullable

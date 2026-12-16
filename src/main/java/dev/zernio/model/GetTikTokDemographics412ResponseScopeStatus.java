@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   GetTikTokDemographics412ResponseScopeStatus.JSON_PROPERTY_REQUIRES_REAUTHORIZATION,
   GetTikTokDemographics412ResponseScopeStatus.JSON_PROPERTY_HAS_INSIGHTS_SCOPE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T16:19:03.153536979Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T16:28:30.302025775Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetTikTokDemographics412ResponseScopeStatus {
   public static final String JSON_PROPERTY_REQUIRES_REAUTHORIZATION = "requiresReauthorization";
   @javax.annotation.Nullable

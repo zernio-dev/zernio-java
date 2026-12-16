@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   UpdateBusinessAgentSettingsRequest.JSON_PROPERTY_AI_AUDIENCE,
   UpdateBusinessAgentSettingsRequest.JSON_PROPERTY_NEVER_SAY_PHRASES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T16:19:03.153536979Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T16:28:30.302025775Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateBusinessAgentSettingsRequest {
   public static final String JSON_PROPERTY_ROLLOUT = "rollout";
   @javax.annotation.Nullable

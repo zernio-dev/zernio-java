@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   RecheckManagedAdReview200Response.JSON_PROPERTY_REVIEW,
   RecheckManagedAdReview200Response.JSON_PROPERTY_PASSED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T16:19:03.153536979Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T16:28:30.302025775Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class RecheckManagedAdReview200Response {
   public static final String JSON_PROPERTY_REVIEW = "review";
   @javax.annotation.Nonnull
