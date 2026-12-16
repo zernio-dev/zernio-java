@@ -35,7 +35,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   CreateVoiceWebInboundSessionRequest.JSON_PROPERTY_PHONE_NUMBER_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T11:24:15.886445728Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T11:34:03.351748Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateVoiceWebInboundSessionRequest {
   public static final String JSON_PROPERTY_PHONE_NUMBER_ID = "phoneNumberId";
   @javax.annotation.Nullable

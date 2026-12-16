@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   InstallTrackingTagOnStore422Response.JSON_PROPERTY_CODE,
   InstallTrackingTagOnStore422Response.JSON_PROPERTY_DETAILS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T11:24:15.886445728Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T11:34:03.351748Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class InstallTrackingTagOnStore422Response {
   public static final String JSON_PROPERTY_ERROR = "error";
   @javax.annotation.Nullable
