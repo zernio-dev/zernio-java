@@ -35,7 +35,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   XArticleEntityOneOf3ValueData.JSON_PROPERTY_ENTITY_KEY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T11:34:03.351748Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T11:51:50.144779545Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class XArticleEntityOneOf3ValueData {
   public static final String JSON_PROPERTY_ENTITY_KEY = "entity_key";
   @javax.annotation.Nonnull
