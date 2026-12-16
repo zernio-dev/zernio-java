@@ -36,7 +36,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261215.174652
+  version: 1.20261215.234515
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -17214,6 +17214,10 @@ paths:
       description: |
         Creates a new profile with a name, optional description, and color.
 
+        A key limited to selected profiles needs write access and the Accounts permission group. During the [transition](https://docs.zernio.com/changelog/profile-creation-permission), a request can succeed with `canCreateProfiles: false`. A successful create returns 201, sets `canCreateProfiles` to `true` and grants access to the new profile.
+
+        After the transition, a key limited to selected profiles must have `canCreateProfiles: true` or the API returns 403 `insufficient_permissions`, even if the workspace owner issued the key. See [Profile creation permissions](https://docs.zernio.com/guides/profiles#create-a-profile).
+
         ### Uniqueness
 
         - Names are unique per team: a duplicate returns a 409 whose details.existingProfileId carries the id of the existing profile.
@@ -17265,7 +17269,7 @@ paths:
           $ref: "#/components/responses/PaymentRequired"
         "403":
           description: |-
-            Profile limit exceeded.
+            A legacy plan’s profile limit returns 403 with `details.resource` set to `profiles` and no `code`. After the transition, a profile-scoped key without `canCreateProfiles` receives 403 `insufficient_permissions`. For this permission denial, `message` and `error` contain the same explanation, `code` is `insufficient_permissions`, and `docUrl` links to the profile creation guide.
 
             Also 403 `insufficient_permissions` when the caller may not perform the operation: a restricted API key or OAuth grant without its resource group (`required_group` names it), or, on a write, read-only access.
         "409":
@@ -158929,15 +158933,6 @@ components:
     ApiKey:
       example:
         deletedProfileCount: 0
-        createdAt: 2000-01-23T04:56:07.000+00:00
-        createdBy:
-          id: id
-          email: email
-        scope: full
-        disabledResourceGroups:
-        - publishing
-        - publishing
-        name: name
         keyPreview: keyPreview
         profileIds:
         - color: color
@@ -158947,8 +158942,18 @@ components:
           name: name
           _id: _id
         permission: read-write
-        id: id
         expiresAt: 2000-01-23T04:56:07.000+00:00
+        createdAt: 2000-01-23T04:56:07.000+00:00
+        canCreateProfiles: true
+        createdBy:
+          id: id
+          email: email
+        scope: full
+        disabledResourceGroups:
+        - publishing
+        - publishing
+        name: name
+        id: id
         key: key
       properties:
         id:
@@ -158980,6 +158985,10 @@ components:
           items:
             $ref: "#/components/schemas/ApiKey_profileIds_inner"
           type: array
+        canCreateProfiles:
+          description: Additional creation permission for keys limited to selected
+            profiles. Full-access keys do not need this permission.
+          type: boolean
         deletedProfileCount:
           description: "Listed keys only. How many of the profiles this key is limited\
             \ to were deleted: they are left out of profileIds but still limit the\
@@ -197778,15 +197787,6 @@ components:
       example:
         apiKeys:
         - deletedProfileCount: 0
-          createdAt: 2000-01-23T04:56:07.000+00:00
-          createdBy:
-            id: id
-            email: email
-          scope: full
-          disabledResourceGroups:
-          - publishing
-          - publishing
-          name: name
           keyPreview: keyPreview
           profileIds:
           - color: color
@@ -197796,19 +197796,20 @@ components:
             name: name
             _id: _id
           permission: read-write
-          id: id
           expiresAt: 2000-01-23T04:56:07.000+00:00
+          createdAt: 2000-01-23T04:56:07.000+00:00
+          canCreateProfiles: true
+          createdBy:
+            id: id
+            email: email
+          scope: full
+          disabledResourceGroups:
+          - publishing
+          - publishing
+          name: name
+          id: id
           key: key
         - deletedProfileCount: 0
-          createdAt: 2000-01-23T04:56:07.000+00:00
-          createdBy:
-            id: id
-            email: email
-          scope: full
-          disabledResourceGroups:
-          - publishing
-          - publishing
-          name: name
           keyPreview: keyPreview
           profileIds:
           - color: color
@@ -197818,8 +197819,18 @@ components:
             name: name
             _id: _id
           permission: read-write
-          id: id
           expiresAt: 2000-01-23T04:56:07.000+00:00
+          createdAt: 2000-01-23T04:56:07.000+00:00
+          canCreateProfiles: true
+          createdBy:
+            id: id
+            email: email
+          scope: full
+          disabledResourceGroups:
+          - publishing
+          - publishing
+          name: name
+          id: id
           key: key
       properties:
         apiKeys:
@@ -197846,6 +197857,11 @@ components:
           items:
             type: string
           type: array
+        canCreateProfiles:
+          default: false
+          description: Allow a profile-scoped write key with the accounts group to
+            create profiles and access the profiles it creates.
+          type: boolean
         permission:
           default: read-write
           description: "'read-write' allows all operations (default), 'read' restricts\
