@@ -46,7 +46,7 @@ import dev.zernio.ApiClient;
   CreateWorkflowRequest.JSON_PROPERTY_EDGES,
   CreateWorkflowRequest.JSON_PROPERTY_ENTRY_NODE_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T22:02:03.100742632Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T22:32:19.511820410Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateWorkflowRequest {
   public static final String JSON_PROPERTY_PROFILE_ID = "profileId";
   @javax.annotation.Nonnull
