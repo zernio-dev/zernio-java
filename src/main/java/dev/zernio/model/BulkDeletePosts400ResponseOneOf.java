@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   BulkDeletePosts400ResponseOneOf.JSON_PROPERTY_PUBLISHED_POSTS,
   BulkDeletePosts400ResponseOneOf.JSON_PROPERTY_VALID_POSTS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T18:28:13.583284237Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T18:51:52.136519419Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class BulkDeletePosts400ResponseOneOf {
   public static final String JSON_PROPERTY_ERROR = "error";
   @javax.annotation.Nonnull

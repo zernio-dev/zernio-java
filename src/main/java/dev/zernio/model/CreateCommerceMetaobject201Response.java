@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   CreateCommerceMetaobject201Response.JSON_PROPERTY_METAOBJECT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T18:28:13.583284237Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T18:51:52.136519419Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateCommerceMetaobject201Response {
   public static final String JSON_PROPERTY_METAOBJECT = "metaobject";
   @javax.annotation.Nullable

@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   UpdateHubSpotSettingsRequest.JSON_PROPERTY_USE_DEALS_AS_RESULTS,
   UpdateHubSpotSettingsRequest.JSON_PROPERTY_QUALIFIED_LEADS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T18:28:13.583284237Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T18:51:52.136519419Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateHubSpotSettingsRequest {
   public static final String JSON_PROPERTY_SYNC_CONTACTS = "syncContacts";
   @javax.annotation.Nullable
