@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   GetAdComments200Response.JSON_PROPERTY_PAGINATION,
   GetAdComments200Response.JSON_PROPERTY_META
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T21:50:52.871215812Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T22:02:03.100742632Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAdComments200Response {
   /**
    * Gets or Sets status

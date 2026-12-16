@@ -45,7 +45,7 @@ import dev.zernio.ApiClient;
   WhatsAppSandboxSession.JSON_PROPERTY_ACTIVATED_AT,
   WhatsAppSandboxSession.JSON_PROPERTY_CREATED_AT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T21:50:52.871215812Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T22:02:03.100742632Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WhatsAppSandboxSession {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull

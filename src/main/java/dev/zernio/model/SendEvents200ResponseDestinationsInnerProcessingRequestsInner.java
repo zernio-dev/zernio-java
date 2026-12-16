@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   SendEvents200ResponseDestinationsInnerProcessingRequestsInner.JSON_PROPERTY_REQUEST_ID,
   SendEvents200ResponseDestinationsInnerProcessingRequestsInner.JSON_PROPERTY_EVENT_IDS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T21:50:52.871215812Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T22:02:03.100742632Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SendEvents200ResponseDestinationsInnerProcessingRequestsInner {
   public static final String JSON_PROPERTY_REQUEST_ID = "requestId";
   @javax.annotation.Nullable
