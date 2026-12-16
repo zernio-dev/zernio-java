@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   CreateEmailLabelRequestColor.JSON_PROPERTY_BACKGROUND_COLOR,
   CreateEmailLabelRequestColor.JSON_PROPERTY_TEXT_COLOR
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T12:54:34.619586578Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T13:05:12.613646411Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateEmailLabelRequestColor {
   public static final String JSON_PROPERTY_BACKGROUND_COLOR = "backgroundColor";
   @javax.annotation.Nonnull
