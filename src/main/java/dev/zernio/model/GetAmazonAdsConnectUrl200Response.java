@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   GetAmazonAdsConnectUrl200Response.JSON_PROPERTY_AUTH_URL,
   GetAmazonAdsConnectUrl200Response.JSON_PROPERTY_STATE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T13:15:30.867310103Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T13:27:31.772341290Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAmazonAdsConnectUrl200Response {
   public static final String JSON_PROPERTY_AUTH_URL = "authUrl";
   @javax.annotation.Nonnull
