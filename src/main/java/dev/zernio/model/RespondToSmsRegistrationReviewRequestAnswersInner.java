@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   RespondToSmsRegistrationReviewRequestAnswersInner.JSON_PROPERTY_URL,
   RespondToSmsRegistrationReviewRequestAnswersInner.JSON_PROPERTY_FILES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T18:02:54.741099072Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T18:28:13.583284237Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class RespondToSmsRegistrationReviewRequestAnswersInner {
   public static final String JSON_PROPERTY_POINT_ID = "pointId";
   @javax.annotation.Nonnull

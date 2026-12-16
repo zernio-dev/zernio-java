@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   ConnectCustomDomainRecordsInner.JSON_PROPERTY_HOST,
   ConnectCustomDomainRecordsInner.JSON_PROPERTY_VALUE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T18:02:54.741099072Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T18:28:13.583284237Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ConnectCustomDomainRecordsInner {
   /**
    * Gets or Sets type
