@@ -56,7 +56,7 @@ import dev.zernio.ApiClient;
   GetEventsOverviewDaily200Response.JSON_PROPERTY_PREVIOUS,
   GetEventsOverviewDaily200Response.JSON_PROPERTY_DUPLICATES_REMOVED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T11:03:31.072601482Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T11:14:12.555286352Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetEventsOverviewDaily200Response {
   /**
    * Gets or Sets period

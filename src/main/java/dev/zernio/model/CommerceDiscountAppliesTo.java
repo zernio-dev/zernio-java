@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   CommerceDiscountAppliesTo.JSON_PROPERTY_VARIANT_IDS,
   CommerceDiscountAppliesTo.JSON_PROPERTY_COLLECTION_IDS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T11:03:31.072601482Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T11:14:12.555286352Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CommerceDiscountAppliesTo {
   /**
    * Gets or Sets type

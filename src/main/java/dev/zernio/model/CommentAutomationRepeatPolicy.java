@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   CommentAutomationRepeatPolicy.JSON_PROPERTY_MODE,
   CommentAutomationRepeatPolicy.JSON_PROPERTY_COOLDOWN_HOURS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T11:03:31.072601482Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T11:14:12.555286352Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CommentAutomationRepeatPolicy {
   /**
    * Gets or Sets mode
