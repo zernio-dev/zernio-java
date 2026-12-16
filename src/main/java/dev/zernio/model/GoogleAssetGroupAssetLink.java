@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   GoogleAssetGroupAssetLink.JSON_PROPERTY_IMAGE_URL,
   GoogleAssetGroupAssetLink.JSON_PROPERTY_YOUTUBE_VIDEO_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T08:13:56.862957156Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T10:14:27.684468599Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GoogleAssetGroupAssetLink {
   public static final String JSON_PROPERTY_FIELD_TYPE = "fieldType";
   @javax.annotation.Nonnull

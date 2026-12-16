@@ -59,7 +59,7 @@ import dev.zernio.ApiClient;
   InstallTrackingTagOnStore200ResponseInstall.JSON_PROPERTY_CREATED,
   InstallTrackingTagOnStore200ResponseInstall.JSON_PROPERTY_HOMEPAGE_CHECK
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T08:13:56.862957156Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T10:14:27.684468599Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class InstallTrackingTagOnStore200ResponseInstall {
   public static final String JSON_PROPERTY_STORE_ACCOUNT_ID = "storeAccountId";
   @javax.annotation.Nullable

@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   GetEventsOverview200ResponseEventNamesInner.JSON_PROPERTY_WEBSITE_TODAY,
   GetEventsOverview200ResponseEventNamesInner.JSON_PROPERTY_SERVER_TODAY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T08:13:56.862957156Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T10:14:27.684468599Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetEventsOverview200ResponseEventNamesInner {
   public static final String JSON_PROPERTY_EVENT_NAME = "eventName";
   @javax.annotation.Nullable
