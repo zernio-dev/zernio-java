@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   CommentAutomationDmMedia.JSON_PROPERTY_TYPE,
   CommentAutomationDmMedia.JSON_PROPERTY_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T17:37:57.586722257Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T18:02:54.741099072Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CommentAutomationDmMedia {
   /**
    * Gets or Sets type

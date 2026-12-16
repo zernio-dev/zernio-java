@@ -35,7 +35,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   GetYouTubeDailyViews403Response.JSON_PROPERTY_ERROR
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T17:37:57.586722257Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T18:02:54.741099072Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetYouTubeDailyViews403Response {
   public static final String JSON_PROPERTY_ERROR = "error";
   @javax.annotation.Nullable

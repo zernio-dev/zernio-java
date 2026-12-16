@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   QueryGoogleSearchConsoleSearchAnalyticsRequestDimensionFilterGroupsInner.JSON_PROPERTY_FILTERS,
   QueryGoogleSearchConsoleSearchAnalyticsRequestDimensionFilterGroupsInner.JSON_PROPERTY_FILTER_LISTS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T17:37:57.586722257Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T18:02:54.741099072Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class QueryGoogleSearchConsoleSearchAnalyticsRequestDimensionFilterGroupsInner {
   /**
    * Gets or Sets groupType

@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   UpdateAdCampaignRequestPlatformSpecificData.JSON_PROPERTY_SPEND_CAP
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T17:37:57.586722257Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T18:02:54.741099072Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateAdCampaignRequestPlatformSpecificData {
   public static final String JSON_PROPERTY_SPEND_CAP = "spendCap";
   private JsonNullable<BigDecimal> spendCap = JsonNullable.<BigDecimal>undefined();

@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   SelectLinkedInOrganizationRequestSelectionsInner.JSON_PROPERTY_ACCOUNT_TYPE,
   SelectLinkedInOrganizationRequestSelectionsInner.JSON_PROPERTY_SELECTED_ORGANIZATION
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T17:37:57.586722257Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T18:02:54.741099072Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SelectLinkedInOrganizationRequestSelectionsInner {
   /**
    * Gets or Sets accountType
