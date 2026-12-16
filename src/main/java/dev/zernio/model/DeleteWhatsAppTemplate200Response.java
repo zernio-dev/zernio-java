@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   DeleteWhatsAppTemplate200Response.JSON_PROPERTY_LANGUAGE,
   DeleteWhatsAppTemplate200Response.JSON_PROPERTY_MESSAGE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T15:07:39.434324266Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T15:19:51.055465504Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class DeleteWhatsAppTemplate200Response {
   public static final String JSON_PROPERTY_SUCCESS = "success";
   @javax.annotation.Nullable

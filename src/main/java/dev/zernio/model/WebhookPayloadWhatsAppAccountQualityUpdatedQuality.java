@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadWhatsAppAccountQualityUpdatedQuality.JSON_PROPERTY_PREVIOUS_MESSAGING_LIMIT_TIER,
   WebhookPayloadWhatsAppAccountQualityUpdatedQuality.JSON_PROPERTY_DISPLAY_PHONE_NUMBER
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T15:07:39.434324266Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T15:19:51.055465504Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadWhatsAppAccountQualityUpdatedQuality {
   /**
    * The Meta webhook field that reported the change.

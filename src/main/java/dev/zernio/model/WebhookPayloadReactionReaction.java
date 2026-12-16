@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadReactionReaction.JSON_PROPERTY_SENDER,
   WebhookPayloadReactionReaction.JSON_PROPERTY_REACTED_AT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T15:07:39.434324266Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T15:19:51.055465504Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadReactionReaction {
   public static final String JSON_PROPERTY_EMOJI = "emoji";
   @javax.annotation.Nonnull

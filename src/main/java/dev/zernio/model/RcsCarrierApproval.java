@@ -45,7 +45,7 @@ import dev.zernio.ApiClient;
   RcsCarrierApproval.JSON_PROPERTY_APPROVED_AT,
   RcsCarrierApproval.JSON_PROPERTY_REJECTED_REASON
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T15:07:39.434324266Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T15:19:51.055465504Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class RcsCarrierApproval {
   public static final String JSON_PROPERTY_APPROVAL_ID = "approvalId";
   @javax.annotation.Nullable
