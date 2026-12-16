@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadAdCreatedAdObject.JSON_PROPERTY_CAMPAIGN,
   WebhookPayloadAdCreatedAdObject.JSON_PROPERTY_AD_SET
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T12:01:37.411155556Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T12:12:12.269232512Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadAdCreatedAdObject {
   /**
    * Always &#x60;AD&#x60;.

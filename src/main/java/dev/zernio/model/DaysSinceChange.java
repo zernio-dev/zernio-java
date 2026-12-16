@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   DaysSinceChange.JSON_PROPERTY_OP,
   DaysSinceChange.JSON_PROPERTY_VALUE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T12:01:37.411155556Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T12:12:12.269232512Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class DaysSinceChange {
   /**
    * Gets or Sets field

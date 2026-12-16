@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   ListExternalPosts200Response.JSON_PROPERTY_POSTS,
   ListExternalPosts200Response.JSON_PROPERTY_PAGINATION
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T12:01:37.411155556Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T12:12:12.269232512Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListExternalPosts200Response {
   public static final String JSON_PROPERTY_POSTS = "posts";
   @javax.annotation.Nullable

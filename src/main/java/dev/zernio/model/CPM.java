@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   CPM.JSON_PROPERTY_MIN_VIEWS_TO_EARN,
   CPM.JSON_PROPERTY_MAX_PAYOUT_PER_CLIP_CENTS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T12:01:37.411155556Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T12:12:12.269232512Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CPM {
   /**
    * Gets or Sets type
