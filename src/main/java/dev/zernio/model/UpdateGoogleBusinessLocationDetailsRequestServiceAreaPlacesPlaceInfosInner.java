@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   UpdateGoogleBusinessLocationDetailsRequestServiceAreaPlacesPlaceInfosInner.JSON_PROPERTY_PLACE_NAME,
   UpdateGoogleBusinessLocationDetailsRequestServiceAreaPlacesPlaceInfosInner.JSON_PROPERTY_PLACE_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T19:02:20.009199432Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T19:12:08.688004762Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateGoogleBusinessLocationDetailsRequestServiceAreaPlacesPlaceInfosInner {
   public static final String JSON_PROPERTY_PLACE_NAME = "placeName";
   @javax.annotation.Nullable
