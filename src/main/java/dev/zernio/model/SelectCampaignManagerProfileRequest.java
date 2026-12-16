@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   SelectCampaignManagerProfileRequest.JSON_PROPERTY_PENDING_DATA_TOKEN,
   SelectCampaignManagerProfileRequest.JSON_PROPERTY_CM_PROFILE_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T10:43:13.572284059Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T10:52:21.598445682Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SelectCampaignManagerProfileRequest {
   public static final String JSON_PROPERTY_PENDING_DATA_TOKEN = "pendingDataToken";
   @javax.annotation.Nonnull

@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   MetaPagePartner.JSON_PROPERTY_NAME,
   MetaPagePartner.JSON_PROPERTY_PERMITTED_TASKS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T10:43:13.572284059Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T10:52:21.598445682Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class MetaPagePartner {
   public static final String JSON_PROPERTY_BUSINESS_ID = "businessId";
   @javax.annotation.Nullable

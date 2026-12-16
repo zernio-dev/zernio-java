@@ -50,7 +50,7 @@ import dev.zernio.ApiClient;
   OAuthClientRegistration.JSON_PROPERTY_REGISTRATION_ACCESS_TOKEN,
   OAuthClientRegistration.JSON_PROPERTY_REGISTRATION_CLIENT_URI
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T10:43:13.572284059Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T10:52:21.598445682Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class OAuthClientRegistration {
   public static final String JSON_PROPERTY_CLIENT_ID = "client_id";
   @javax.annotation.Nonnull
