@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   CreateSipTrunkRequest.JSON_PROPERTY_SIP_PORT,
   CreateSipTrunkRequest.JSON_PROPERTY_TRANSPORT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T20:01:43.392540857Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T20:15:18.563073298Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateSipTrunkRequest {
   public static final String JSON_PROPERTY_LABEL = "label";
   @javax.annotation.Nonnull

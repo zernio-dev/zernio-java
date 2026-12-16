@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   GetAdConversionDestination200Response.JSON_PROPERTY_PLATFORM,
   GetAdConversionDestination200Response.JSON_PROPERTY_DESTINATION
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T20:01:43.392540857Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T20:15:18.563073298Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAdConversionDestination200Response {
   /**
    * Gets or Sets platform
