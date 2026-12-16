@@ -57,7 +57,7 @@ import dev.zernio.ApiClient;
   UpdateTrackingSiteRequest.JSON_PROPERTY_PROXY_PATH,
   UpdateTrackingSiteRequest.JSON_PROPERTY_GOOGLE_TAG_IDS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T21:42:20.616716199Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T21:50:52.871215812Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateTrackingSiteRequest {
   public static final String JSON_PROPERTY_NAME = "name";
   @javax.annotation.Nullable
