@@ -56,7 +56,7 @@ import dev.zernio.ApiClient;
   ListAdGroupAssets200Response.JSON_PROPERTY_CACHED_AT,
   ListAdGroupAssets200Response.JSON_PROPERTY_STALE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T12:12:12.269232512Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T12:28:35.510013695Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListAdGroupAssets200Response {
   public static final String JSON_PROPERTY_AD_GROUP_ID = "adGroupId";
   @javax.annotation.Nullable

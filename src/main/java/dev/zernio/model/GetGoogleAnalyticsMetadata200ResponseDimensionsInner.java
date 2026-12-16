@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   GetGoogleAnalyticsMetadata200ResponseDimensionsInner.JSON_PROPERTY_CATEGORY,
   GetGoogleAnalyticsMetadata200ResponseDimensionsInner.JSON_PROPERTY_CUSTOM_DEFINITION
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T12:12:12.269232512Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T12:28:35.510013695Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetGoogleAnalyticsMetadata200ResponseDimensionsInner {
   public static final String JSON_PROPERTY_API_NAME = "apiName";
   @javax.annotation.Nullable
