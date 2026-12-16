@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   AdRuleActionOneOf8.JSON_PROPERTY_MAX_CHANGES_PER_DAY,
   AdRuleActionOneOf8.JSON_PROPERTY_MAX_CHANGES_PER_OBJECT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T11:51:50.144779545Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T12:01:37.411155556Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdRuleActionOneOf8 {
   /**
    * Set the daily budget to an exact amount, such as a reset every midnight. Same level rules as the percent change.
