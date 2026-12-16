@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   MetaPlacementAssetsRulesInner.JSON_PROPERTY_DESCRIPTION,
   MetaPlacementAssetsRulesInner.JSON_PROPERTY_PLACEMENTS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T20:15:18.563073298Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T21:42:20.616716199Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class MetaPlacementAssetsRulesInner {
   public static final String JSON_PROPERTY_IMAGE_URL = "imageUrl";
   @javax.annotation.Nullable

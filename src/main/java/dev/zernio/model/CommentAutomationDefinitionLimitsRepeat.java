@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   CommentAutomationDefinitionLimitsRepeat.JSON_PROPERTY_MODE,
   CommentAutomationDefinitionLimitsRepeat.JSON_PROPERTY_COOLDOWN_HOURS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T20:15:18.563073298Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T21:42:20.616716199Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CommentAutomationDefinitionLimitsRepeat {
   /**
    * Once per person, or on every comment.

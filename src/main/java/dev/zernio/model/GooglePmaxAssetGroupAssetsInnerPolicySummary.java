@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   GooglePmaxAssetGroupAssetsInnerPolicySummary.JSON_PROPERTY_REVIEW_STATUS,
   GooglePmaxAssetGroupAssetsInnerPolicySummary.JSON_PROPERTY_POLICY_TOPICS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T20:15:18.563073298Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T21:42:20.616716199Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GooglePmaxAssetGroupAssetsInnerPolicySummary {
   public static final String JSON_PROPERTY_APPROVAL_STATUS = "approvalStatus";
   @javax.annotation.Nullable

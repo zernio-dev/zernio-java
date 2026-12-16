@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   BusinessAgentTestMessageResponse.JSON_PROPERTY_QUICK_REPLIES,
   BusinessAgentTestMessageResponse.JSON_PROPERTY_PRODUCT_VARIANT_IDS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T20:15:18.563073298Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T21:42:20.616716199Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class BusinessAgentTestMessageResponse {
   public static final String JSON_PROPERTY_MESSAGE_ID = "message_id";
   @javax.annotation.Nonnull
