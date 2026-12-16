@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   CreateGoogleBusinessLocationRequestStorefrontAddress.JSON_PROPERTY_LOCALITY,
   CreateGoogleBusinessLocationRequestStorefrontAddress.JSON_PROPERTY_ADDRESS_LINES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T12:44:13.478539642Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T12:54:34.619586578Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateGoogleBusinessLocationRequestStorefrontAddress {
   public static final String JSON_PROPERTY_REGION_CODE = "regionCode";
   @javax.annotation.Nonnull
