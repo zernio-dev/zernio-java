@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   CreateYoutubePlaylistRequest.JSON_PROPERTY_DESCRIPTION,
   CreateYoutubePlaylistRequest.JSON_PROPERTY_PRIVACY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T14:46:22.329511241Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T14:55:03.755143397Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateYoutubePlaylistRequest {
   public static final String JSON_PROPERTY_TITLE = "title";
   @javax.annotation.Nonnull

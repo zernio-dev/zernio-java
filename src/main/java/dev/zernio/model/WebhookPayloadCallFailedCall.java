@@ -49,7 +49,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadCallFailedCall.JSON_PROPERTY_FAILED_AT,
   WebhookPayloadCallFailedCall.JSON_PROPERTY_ERROR
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T14:46:22.329511241Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T14:55:03.755143397Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadCallFailedCall {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable

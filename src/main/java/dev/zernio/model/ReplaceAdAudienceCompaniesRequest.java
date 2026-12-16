@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   ReplaceAdAudienceCompaniesRequest.JSON_PROPERTY_STAGE,
   ReplaceAdAudienceCompaniesRequest.JSON_PROPERTY_COMPANIES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T14:46:22.329511241Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T14:55:03.755143397Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ReplaceAdAudienceCompaniesRequest {
   public static final String JSON_PROPERTY_STAGE = "stage";
   @javax.annotation.Nullable

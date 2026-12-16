@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   GetEventsAccuracy200Response.JSON_PROPERTY_PERIOD,
   GetEventsAccuracy200Response.JSON_PROPERTY_DESTINATIONS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T14:46:22.329511241Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T14:55:03.755143397Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetEventsAccuracy200Response {
   /**
    * Gets or Sets period

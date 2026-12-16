@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   PreflightBrandedCallingIdentity200Response.JSON_PROPERTY_OK,
   PreflightBrandedCallingIdentity200Response.JSON_PROPERTY_FINDINGS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T14:46:22.329511241Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T14:55:03.755143397Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class PreflightBrandedCallingIdentity200Response {
   public static final String JSON_PROPERTY_OK = "ok";
   @javax.annotation.Nullable
