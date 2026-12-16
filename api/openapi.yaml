@@ -36,7 +36,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261216.105303
+  version: 1.20261216.125818
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -40779,10 +40779,14 @@ paths:
             application/json:
               example:
                 success: false
-                message: Test webhook failed
+                message: "Test webhook failed: Webhook endpoint returned 403"
               schema:
                 $ref: "#/components/schemas/unpublishPost_200_response"
-          description: Test webhook failed to deliver
+          description: "Test webhook failed to deliver. `message` says why, after\
+            \ `Test webhook failed: `: the status your endpoint returned, a timeout,\
+            \ an HTML page answering instead of your handler, or `The test could not\
+            \ be sent because of an error on our side` when the failure was on Zernio's\
+            \ side."
       security:
       - bearerAuth: []
       summary: Send test webhook
