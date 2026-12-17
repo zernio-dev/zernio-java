@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   GetYouTubeDemographics412Response.JSON_PROPERTY_CODE,
   GetYouTubeDemographics412Response.JSON_PROPERTY_SCOPE_STATUS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T11:37:32.419168750Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T12:14:17.756877119Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetYouTubeDemographics412Response {
   public static final String JSON_PROPERTY_SUCCESS = "success";
   @javax.annotation.Nullable

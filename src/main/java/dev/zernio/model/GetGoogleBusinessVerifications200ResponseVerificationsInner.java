@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   GetGoogleBusinessVerifications200ResponseVerificationsInner.JSON_PROPERTY_STATE,
   GetGoogleBusinessVerifications200ResponseVerificationsInner.JSON_PROPERTY_CREATE_TIME
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T11:37:32.419168750Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T12:14:17.756877119Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetGoogleBusinessVerifications200ResponseVerificationsInner {
   public static final String JSON_PROPERTY_NAME = "name";
   @javax.annotation.Nullable
