@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   SelectSnapchatProfile200ResponseAccount.JSON_PROPERTY_IS_ACTIVE,
   SelectSnapchatProfile200ResponseAccount.JSON_PROPERTY_PUBLIC_PROFILE_NAME
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T12:14:17.756877119Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T12:41:17.501373398Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SelectSnapchatProfile200ResponseAccount {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nullable

@@ -51,7 +51,7 @@ import dev.zernio.ApiClient;
   OrgConnectionSetup.JSON_PROPERTY_APPLICATION_PERMISSIONS,
   OrgConnectionSetup.JSON_PROPERTY_STEPS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T12:14:17.756877119Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T12:41:17.501373398Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class OrgConnectionSetup {
   /**
    * Gets or Sets type

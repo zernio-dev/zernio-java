@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   ConnectWelcomeScreen.JSON_PROPERTY_LOGO_URL,
   ConnectWelcomeScreen.JSON_PROPERTY_THEME
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T12:14:17.756877119Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T12:41:17.501373398Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ConnectWelcomeScreen {
   public static final String JSON_PROPERTY_SHOW_BY_DEFAULT = "showByDefault";
   @javax.annotation.Nullable

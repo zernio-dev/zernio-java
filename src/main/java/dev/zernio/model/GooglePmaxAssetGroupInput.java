@@ -47,7 +47,7 @@ import dev.zernio.ApiClient;
   GooglePmaxAssetGroupInput.JSON_PROPERTY_IMAGES,
   GooglePmaxAssetGroupInput.JSON_PROPERTY_YOUTUBE_VIDEO_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T12:14:17.756877119Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T12:41:17.501373398Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GooglePmaxAssetGroupInput {
   public static final String JSON_PROPERTY_NAME = "name";
   @javax.annotation.Nullable
