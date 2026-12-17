@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   ImapConnectResultStages.JSON_PROPERTY_SMTP_CONNECT,
   ImapConnectResultStages.JSON_PROPERTY_SMTP_AUTH
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T22:32:19.511820410Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T11:37:32.419168750Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ImapConnectResultStages {
   /**
    * Gets or Sets imapConnect

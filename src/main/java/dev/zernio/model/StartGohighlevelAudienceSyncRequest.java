@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   StartGohighlevelAudienceSyncRequest.JSON_PROPERTY_TARGETS,
   StartGohighlevelAudienceSyncRequest.JSON_PROPERTY_AUDIENCE_NAME
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-16T22:32:19.511820410Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T11:37:32.419168750Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class StartGohighlevelAudienceSyncRequest {
   public static final String JSON_PROPERTY_TAG = "tag";
   @javax.annotation.Nonnull
