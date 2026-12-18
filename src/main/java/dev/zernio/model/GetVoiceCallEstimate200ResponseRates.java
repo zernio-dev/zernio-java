@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   GetVoiceCallEstimate200ResponseRates.JSON_PROPERTY_MOBILE,
   GetVoiceCallEstimate200ResponseRates.JSON_PROPERTY_LANDLINE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T12:41:17.501373398Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T12:42:35.631508852Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetVoiceCallEstimate200ResponseRates {
   public static final String JSON_PROPERTY_MOBILE = "mobile";
   @javax.annotation.Nullable
