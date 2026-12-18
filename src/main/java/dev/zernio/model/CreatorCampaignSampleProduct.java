@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   CreatorCampaignSampleProduct.JSON_PROPERTY_IMAGE_URL,
   CreatorCampaignSampleProduct.JSON_PROPERTY_VARIANTS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T19:14:20.524562261Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T19:23:18.060220685Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreatorCampaignSampleProduct {
   public static final String JSON_PROPERTY_PRODUCT_ID = "productId";
   @javax.annotation.Nonnull

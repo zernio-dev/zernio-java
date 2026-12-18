@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   GooglePolicyTopicEntry.JSON_PROPERTY_EVIDENCES,
   GooglePolicyTopicEntry.JSON_PROPERTY_CONSTRAINTS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T19:14:20.524562261Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T19:23:18.060220685Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GooglePolicyTopicEntry {
   public static final String JSON_PROPERTY_TOPIC = "topic";
   private JsonNullable<String> topic = JsonNullable.<String>undefined();

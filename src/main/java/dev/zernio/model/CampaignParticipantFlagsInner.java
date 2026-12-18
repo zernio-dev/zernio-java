@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   CampaignParticipantFlagsInner.JSON_PROPERTY_DETAIL,
   CampaignParticipantFlagsInner.JSON_PROPERTY_RAISED_AT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T19:14:20.524562261Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T19:23:18.060220685Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CampaignParticipantFlagsInner {
   /**
    * Gets or Sets code
