@@ -74,6 +74,8 @@ Individual webhook configuration for receiving real-time notifications
 | REACTION_RECEIVED | &quot;reaction.received&quot; |
 | REFERRAL_RECEIVED | &quot;referral.received&quot; |
 | COMMENT_RECEIVED | &quot;comment.received&quot; |
+| COMMENT_UPDATED | &quot;comment.updated&quot; |
+| COMMENT_DELETED | &quot;comment.deleted&quot; |
 | MENTION_RECEIVED | &quot;mention.received&quot; |
 | REVIEW_NEW | &quot;review.new&quot; |
 | REVIEW_UPDATED | &quot;review.updated&quot; |

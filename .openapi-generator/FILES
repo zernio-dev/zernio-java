@@ -4450,7 +4450,12 @@ docs/WebhookPayloadCommentComment.md
 docs/WebhookPayloadCommentCommentAd.md
 docs/WebhookPayloadCommentCommentAuthor.md
 docs/WebhookPayloadCommentCommentAuthorInstagramProfile.md
+docs/WebhookPayloadCommentDeleted.md
+docs/WebhookPayloadCommentDeletedComment.md
 docs/WebhookPayloadCommentPost.md
+docs/WebhookPayloadCommentUpdated.md
+docs/WebhookPayloadCommentUpdatedComment.md
+docs/WebhookPayloadCommentUpdatedCommentAuthor.md
 docs/WebhookPayloadCommerceOrder.md
 docs/WebhookPayloadCommerceOrderResource.md
 docs/WebhookPayloadCommerceProduct.md
@@ -9167,7 +9172,12 @@ src/main/java/dev/zernio/model/WebhookPayloadCommentComment.java
 src/main/java/dev/zernio/model/WebhookPayloadCommentCommentAd.java
 src/main/java/dev/zernio/model/WebhookPayloadCommentCommentAuthor.java
 src/main/java/dev/zernio/model/WebhookPayloadCommentCommentAuthorInstagramProfile.java
+src/main/java/dev/zernio/model/WebhookPayloadCommentDeleted.java
+src/main/java/dev/zernio/model/WebhookPayloadCommentDeletedComment.java
 src/main/java/dev/zernio/model/WebhookPayloadCommentPost.java
+src/main/java/dev/zernio/model/WebhookPayloadCommentUpdated.java
+src/main/java/dev/zernio/model/WebhookPayloadCommentUpdatedComment.java
+src/main/java/dev/zernio/model/WebhookPayloadCommentUpdatedCommentAuthor.java
 src/main/java/dev/zernio/model/WebhookPayloadCommerceOrder.java
 src/main/java/dev/zernio/model/WebhookPayloadCommerceOrderResource.java
 src/main/java/dev/zernio/model/WebhookPayloadCommerceProduct.java
@@ -9401,3 +9411,8 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/WebhookPayloadCommentDeletedCommentTest.java
+src/test/java/dev/zernio/model/WebhookPayloadCommentDeletedTest.java
+src/test/java/dev/zernio/model/WebhookPayloadCommentUpdatedCommentAuthorTest.java
+src/test/java/dev/zernio/model/WebhookPayloadCommentUpdatedCommentTest.java
+src/test/java/dev/zernio/model/WebhookPayloadCommentUpdatedTest.java

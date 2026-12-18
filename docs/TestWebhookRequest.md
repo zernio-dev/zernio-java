@@ -116,6 +116,8 @@
 | CALL_TRANSCRIPT_SEGMENT | &quot;call.transcript_segment&quot; |
 | CALL_RECORDING_READY | &quot;call.recording_ready&quot; |
 | COMMENT_RECEIVED | &quot;comment.received&quot; |
+| COMMENT_UPDATED | &quot;comment.updated&quot; |
+| COMMENT_DELETED | &quot;comment.deleted&quot; |
 | MENTION_RECEIVED | &quot;mention.received&quot; |
 | REVIEW_NEW | &quot;review.new&quot; |
 | REVIEW_UPDATED | &quot;review.updated&quot; |

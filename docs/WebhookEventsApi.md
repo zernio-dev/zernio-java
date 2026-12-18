@@ -154,8 +154,12 @@ All URIs are relative to *https://zernio.com/api*
 | [**onCampaignSubmissionRejectedWithHttpInfo**](WebhookEventsApi.md#onCampaignSubmissionRejectedWithHttpInfo) | **POST** /campaign_submission.rejected | Campaign submission rejected event |
 | [**onCampaignUpdated**](WebhookEventsApi.md#onCampaignUpdated) | **POST** /campaign.updated | Campaign updated event |
 | [**onCampaignUpdatedWithHttpInfo**](WebhookEventsApi.md#onCampaignUpdatedWithHttpInfo) | **POST** /campaign.updated | Campaign updated event |
+| [**onCommentDeleted**](WebhookEventsApi.md#onCommentDeleted) | **POST** /comment.deleted | Comment deleted event |
+| [**onCommentDeletedWithHttpInfo**](WebhookEventsApi.md#onCommentDeletedWithHttpInfo) | **POST** /comment.deleted | Comment deleted event |
 | [**onCommentReceived**](WebhookEventsApi.md#onCommentReceived) | **POST** /comment.received | Comment received event |
 | [**onCommentReceivedWithHttpInfo**](WebhookEventsApi.md#onCommentReceivedWithHttpInfo) | **POST** /comment.received | Comment received event |
+| [**onCommentUpdated**](WebhookEventsApi.md#onCommentUpdated) | **POST** /comment.updated | Comment updated event |
+| [**onCommentUpdatedWithHttpInfo**](WebhookEventsApi.md#onCommentUpdatedWithHttpInfo) | **POST** /comment.updated | Comment updated event |
 | [**onCommerceOrderCreated**](WebhookEventsApi.md#onCommerceOrderCreated) | **POST** /commerce.order.created | Commerce order created event |
 | [**onCommerceOrderCreatedWithHttpInfo**](WebhookEventsApi.md#onCommerceOrderCreatedWithHttpInfo) | **POST** /commerce.order.created | Commerce order created event |
 | [**onCommerceOrderRefunded**](WebhookEventsApi.md#onCommerceOrderRefunded) | **POST** /commerce.order.refunded | Commerce order refunded event |
@@ -11023,6 +11027,148 @@ ApiResponse<Void>
 | **200** | Webhook received successfully |  -  |
 
 
+## onCommentDeleted
+
+> void onCommentDeleted(webhookPayloadCommentDeleted)
+
+Comment deleted event
+
+A comment on a tracked post was deleted on the platform.  ### Platform notes  Delivered for Facebook and TikTok. &#x60;comment&#x60; identifies the comment and its post; it carries no text or author. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.WebhookEventsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        WebhookEventsApi apiInstance = new WebhookEventsApi(defaultClient);
+        WebhookPayloadCommentDeleted webhookPayloadCommentDeleted = new WebhookPayloadCommentDeleted(); // WebhookPayloadCommentDeleted | 
+        try {
+            apiInstance.onCommentDeleted(webhookPayloadCommentDeleted);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling WebhookEventsApi#onCommentDeleted");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **webhookPayloadCommentDeleted** | [**WebhookPayloadCommentDeleted**](WebhookPayloadCommentDeleted.md)|  | |
+
+### Return type
+
+
+null (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+## onCommentDeletedWithHttpInfo
+
+> ApiResponse<Void> onCommentDeleted onCommentDeletedWithHttpInfo(webhookPayloadCommentDeleted)
+
+Comment deleted event
+
+A comment on a tracked post was deleted on the platform.  ### Platform notes  Delivered for Facebook and TikTok. &#x60;comment&#x60; identifies the comment and its post; it carries no text or author. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.WebhookEventsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        WebhookEventsApi apiInstance = new WebhookEventsApi(defaultClient);
+        WebhookPayloadCommentDeleted webhookPayloadCommentDeleted = new WebhookPayloadCommentDeleted(); // WebhookPayloadCommentDeleted | 
+        try {
+            ApiResponse<Void> response = apiInstance.onCommentDeletedWithHttpInfo(webhookPayloadCommentDeleted);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling WebhookEventsApi#onCommentDeleted");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **webhookPayloadCommentDeleted** | [**WebhookPayloadCommentDeleted**](WebhookPayloadCommentDeleted.md)|  | |
+
+### Return type
+
+
+ApiResponse<Void>
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+
 ## onCommentReceived
 
 > void onCommentReceived(webhookPayloadComment)
@@ -11144,6 +11290,148 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **webhookPayloadComment** | [**WebhookPayloadComment**](WebhookPayloadComment.md)|  | |
+
+### Return type
+
+
+ApiResponse<Void>
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+
+## onCommentUpdated
+
+> void onCommentUpdated(webhookPayloadCommentUpdated)
+
+Comment updated event
+
+A comment on a tracked post was edited, hidden or unhidden.  ### Platform notes  Delivered for Facebook (edits, hides and unhides) and TikTok (hides and unhides only: TikTok comments cannot be edited). Instagram, YouTube, Threads and LinkedIn send no such signal.  ### Payload notes  &#x60;comment&#x60; has the shape of a &#x60;comment.received&#x60; comment, as the comment is after the change, plus &#x60;change&#x60; (&#x60;edited&#x60;, &#x60;hidden&#x60; or &#x60;unhidden&#x60;) and &#x60;isHidden&#x60;. After an edit &#x60;comment.text&#x60; is the new text. A hide or unhide event can arrive without text or author.  Comment automations never run on this event. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.WebhookEventsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        WebhookEventsApi apiInstance = new WebhookEventsApi(defaultClient);
+        WebhookPayloadCommentUpdated webhookPayloadCommentUpdated = new WebhookPayloadCommentUpdated(); // WebhookPayloadCommentUpdated | 
+        try {
+            apiInstance.onCommentUpdated(webhookPayloadCommentUpdated);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling WebhookEventsApi#onCommentUpdated");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **webhookPayloadCommentUpdated** | [**WebhookPayloadCommentUpdated**](WebhookPayloadCommentUpdated.md)|  | |
+
+### Return type
+
+
+null (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+## onCommentUpdatedWithHttpInfo
+
+> ApiResponse<Void> onCommentUpdated onCommentUpdatedWithHttpInfo(webhookPayloadCommentUpdated)
+
+Comment updated event
+
+A comment on a tracked post was edited, hidden or unhidden.  ### Platform notes  Delivered for Facebook (edits, hides and unhides) and TikTok (hides and unhides only: TikTok comments cannot be edited). Instagram, YouTube, Threads and LinkedIn send no such signal.  ### Payload notes  &#x60;comment&#x60; has the shape of a &#x60;comment.received&#x60; comment, as the comment is after the change, plus &#x60;change&#x60; (&#x60;edited&#x60;, &#x60;hidden&#x60; or &#x60;unhidden&#x60;) and &#x60;isHidden&#x60;. After an edit &#x60;comment.text&#x60; is the new text. A hide or unhide event can arrive without text or author.  Comment automations never run on this event. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.WebhookEventsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        WebhookEventsApi apiInstance = new WebhookEventsApi(defaultClient);
+        WebhookPayloadCommentUpdated webhookPayloadCommentUpdated = new WebhookPayloadCommentUpdated(); // WebhookPayloadCommentUpdated | 
+        try {
+            ApiResponse<Void> response = apiInstance.onCommentUpdatedWithHttpInfo(webhookPayloadCommentUpdated);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling WebhookEventsApi#onCommentUpdated");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **webhookPayloadCommentUpdated** | [**WebhookPayloadCommentUpdated**](WebhookPayloadCommentUpdated.md)|  | |
 
 ### Return type
 

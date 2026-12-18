@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261216.194558
+- API version: 1.20261218.171446
 
-- Build date: 2026-12-18T15:15:13.759523127Z[Etc/UTC]
+- Build date: 2026-12-18T17:32:40.384206134Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -69,7 +69,7 @@ Add the JitPack repository and dependency to your `pom.xml`:
 <dependency>
   <groupId>com.github.zernio-dev</groupId>
   <artifactId>zernio-java</artifactId>
-  <version>v0.1.433</version>
+  <version>v0.1.434</version>
 </dependency>
 ```
 
@@ -83,7 +83,7 @@ repositories {
 }
 
 dependencies {
-  implementation 'com.github.zernio-dev:zernio-java:v0.1.433'
+  implementation 'com.github.zernio-dev:zernio-java:v0.1.434'
 }
 ```
 
@@ -7632,7 +7632,12 @@ Class | Method | HTTP request | Description
  - [WebhookPayloadCommentCommentAd](docs/WebhookPayloadCommentCommentAd.md)
  - [WebhookPayloadCommentCommentAuthor](docs/WebhookPayloadCommentCommentAuthor.md)
  - [WebhookPayloadCommentCommentAuthorInstagramProfile](docs/WebhookPayloadCommentCommentAuthorInstagramProfile.md)
+ - [WebhookPayloadCommentDeleted](docs/WebhookPayloadCommentDeleted.md)
+ - [WebhookPayloadCommentDeletedComment](docs/WebhookPayloadCommentDeletedComment.md)
  - [WebhookPayloadCommentPost](docs/WebhookPayloadCommentPost.md)
+ - [WebhookPayloadCommentUpdated](docs/WebhookPayloadCommentUpdated.md)
+ - [WebhookPayloadCommentUpdatedComment](docs/WebhookPayloadCommentUpdatedComment.md)
+ - [WebhookPayloadCommentUpdatedCommentAuthor](docs/WebhookPayloadCommentUpdatedCommentAuthor.md)
  - [WebhookPayloadCommerceOrder](docs/WebhookPayloadCommerceOrder.md)
  - [WebhookPayloadCommerceOrderResource](docs/WebhookPayloadCommerceOrderResource.md)
  - [WebhookPayloadCommerceProduct](docs/WebhookPayloadCommerceProduct.md)

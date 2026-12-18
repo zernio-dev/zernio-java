@@ -36,7 +36,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261216.194558
+  version: 1.20261218.171446
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -550,7 +550,7 @@ tags:
     - Accounts and analytics: `account.connected`, `account.disconnected`, `account.permissions_changed`, `account.ads.initial_sync_completed`, `account.ads.sync_failed`, `account.ads.sync_recovered`, `account.rate_limited`, `account.restricted`, `account.recovered`, `account.privacy_request`, `analytics.synced`
     - Messages: `message.received`, `message.sent`, `message.edited`, `message.deleted`, `message.delivered`, `message.read`, `message.played`, `message.held`, `message.failed`, `reaction.received`, `referral.received`, `conversation.started`, `conversation.control_changed`
     - Calls: `call.received`, `call.ended`, `call.failed`, `call.permission_request`, `call.transcript_segment`, `call.recording_ready`
-    - Engagement and leads: `comment.received`, `mention.received`, `review.new`, `review.updated`, `review.deleted`, `review.restored`, `lead.received`
+    - Engagement and leads: `comment.received`, `comment.updated`, `comment.deleted`, `mention.received`, `review.new`, `review.updated`, `review.deleted`, `review.restored`, `lead.received`
     - Ads: `ad.status_changed`, `ad.created`, `ad.updated`, `campaign.created`, `campaign.updated`, `ad_set.created`, `ad_set.updated`, `ad.review.approved`, `ad.review.rejected`, `ad.delivery_issue`, `campaign.budget.depleted`, `ad_account.status_changed`, `campaign.status_changed`, `ad.video.processed`, `ad_rule.triggered`, `tracking_site.ready`, `tracking_site.status_changed`
     - Ad accounts by Zernio: `managed_ads.application.submitted`, `managed_ads.application.needs_info`, `managed_ads.application.approved`, `managed_ads.application.rejected`, `managed_ads.account.opened`, `managed_ads.account.ready`, `managed_ads.account.paused`, `managed_ads.account.resumed`, `managed_ads.verification.action_needed`, `managed_ads.verification.verified`, `managed_ads.balance.low`, `managed_ads.ad.review`
     - WhatsApp: `whatsapp.template.status_updated`, `whatsapp.template.category_updated`, `whatsapp.account.name_status_updated`, `whatsapp.account.quality_updated`, `whatsapp.account.health_updated`, `whatsapp.account.status_updated`, `whatsapp.account.alert_received`, `whatsapp.contact.identity_changed`, `whatsapp.automatic_event`
@@ -138401,6 +138401,8 @@ components:
             - reaction.received
             - referral.received
             - comment.received
+            - comment.updated
+            - comment.deleted
             - mention.received
             - review.new
             - review.updated
@@ -143547,6 +143549,174 @@ components:
           type: string
         comment:
           $ref: "#/components/schemas/WebhookPayloadComment_comment"
+        post:
+          $ref: "#/components/schemas/WebhookPayloadComment_post"
+        account:
+          $ref: "#/components/schemas/WebhookPayloadComment_account"
+        timestamp:
+          description: "UTC time at which Zernio generated this event (set once when\
+            \ the event payload is built, before delivery is queued). Retries and\
+            \ redeliveries keep the original value, so it reflects the event, not\
+            \ the delivery attempt."
+          format: date-time
+          type: string
+      required:
+      - account
+      - comment
+      - event
+      - id
+      - post
+      - timestamp
+    WebhookPayloadCommentUpdated:
+      description: "Webhook payload for comment.updated events: a comment was edited,\
+        \ hidden or unhidden (Facebook and TikTok)."
+      example:
+        test: true
+        post:
+          imageUrl: imageUrl
+          id: id
+          permalink: permalink
+          content: content
+          platformPostId: platformPostId
+        profiles:
+        - externalId: tenant_42
+          id: id
+        - externalId: tenant_42
+          id: id
+        truncated: true
+        comment:
+          createdAt: 2000-01-23T04:56:07.000+00:00
+          author:
+            isOwnAccount: true
+            name: name
+            id: id
+            picture: picture
+            username: username
+          change: edited
+          parentCommentId: parentCommentId
+          id: id
+          postId: postId
+          text: text
+          platform: platform
+          isReply: true
+          platformPostId: platformPostId
+          isHidden: true
+        id: id
+        event: comment.updated
+        account:
+          accountId: accountId
+          id: id
+          platform: platform
+          username: username
+        timestamp: 2000-01-23T04:56:07.000+00:00
+      properties:
+        id:
+          description: "Stable webhook event ID: the dedupe key, also sent as the\
+            \ X-Zernio-Event-Id header and identical on every retry and redelivery.\
+            \ It identifies the event only, never an account or other resource."
+          type: string
+        profiles:
+          description: |
+            The profiles this event belongs to, each with the externalId you set on it (null when none is set). Use it to route the event to your tenant without storing Zernio profile ids.
+
+            Present on every event tied to a profile, absent on events that belong to none. Events spanning several profiles (a post published to accounts of different profiles) list each once.
+          items:
+            $ref: "#/components/schemas/WebhookProfiles_inner"
+          type: array
+        test:
+          description: "Always true when present: only a sample sent by POST /v1/webhooks/test\
+            \ with an event carries it. Real deliveries never do."
+          type: boolean
+        truncated:
+          description: "Always true when present: the payload was over the delivery\
+            \ size limit (about 125 KB), so its longest text fields, such as an email\
+            \ body, were cut to fit. Fetch the full resource by its id for the cut\
+            \ text."
+          type: boolean
+        event:
+          enum:
+          - comment.updated
+          type: string
+        comment:
+          $ref: "#/components/schemas/WebhookPayloadCommentUpdated_comment"
+        post:
+          $ref: "#/components/schemas/WebhookPayloadComment_post"
+        account:
+          $ref: "#/components/schemas/WebhookPayloadComment_account"
+        timestamp:
+          description: "UTC time at which Zernio generated this event (set once when\
+            \ the event payload is built, before delivery is queued). Retries and\
+            \ redeliveries keep the original value, so it reflects the event, not\
+            \ the delivery attempt."
+          format: date-time
+          type: string
+      required:
+      - account
+      - comment
+      - event
+      - id
+      - post
+      - timestamp
+    WebhookPayloadCommentDeleted:
+      description: "Webhook payload for comment.deleted events: a comment was deleted\
+        \ (Facebook and TikTok). Carries no text or author."
+      example:
+        test: true
+        post:
+          imageUrl: imageUrl
+          id: id
+          permalink: permalink
+          content: content
+          platformPostId: platformPostId
+        profiles:
+        - externalId: tenant_42
+          id: id
+        - externalId: tenant_42
+          id: id
+        truncated: true
+        comment:
+          id: id
+          postId: postId
+          platform: platform
+          platformPostId: platformPostId
+        id: id
+        event: comment.deleted
+        account:
+          accountId: accountId
+          id: id
+          platform: platform
+          username: username
+        timestamp: 2000-01-23T04:56:07.000+00:00
+      properties:
+        id:
+          description: "Stable webhook event ID: the dedupe key, also sent as the\
+            \ X-Zernio-Event-Id header and identical on every retry and redelivery.\
+            \ It identifies the event only, never an account or other resource."
+          type: string
+        profiles:
+          description: |
+            The profiles this event belongs to, each with the externalId you set on it (null when none is set). Use it to route the event to your tenant without storing Zernio profile ids.
+
+            Present on every event tied to a profile, absent on events that belong to none. Events spanning several profiles (a post published to accounts of different profiles) list each once.
+          items:
+            $ref: "#/components/schemas/WebhookProfiles_inner"
+          type: array
+        test:
+          description: "Always true when present: only a sample sent by POST /v1/webhooks/test\
+            \ with an event carries it. Real deliveries never do."
+          type: boolean
+        truncated:
+          description: "Always true when present: the payload was over the delivery\
+            \ size limit (about 125 KB), so its longest text fields, such as an email\
+            \ body, were cut to fit. Fetch the full resource by its id for the cut\
+            \ text."
+          type: boolean
+        event:
+          enum:
+          - comment.deleted
+          type: string
+        comment:
+          $ref: "#/components/schemas/WebhookPayloadCommentDeleted_comment"
         post:
           $ref: "#/components/schemas/WebhookPayloadComment_post"
         account:
@@ -210406,6 +210576,8 @@ components:
             - reaction.received
             - referral.received
             - comment.received
+            - comment.updated
+            - comment.deleted
             - mention.received
             - review.new
             - review.updated
@@ -210679,6 +210851,8 @@ components:
             - reaction.received
             - referral.received
             - comment.received
+            - comment.updated
+            - comment.deleted
             - mention.received
             - review.new
             - review.updated
@@ -211051,6 +211225,8 @@ components:
           - call.transcript_segment
           - call.recording_ready
           - comment.received
+          - comment.updated
+          - comment.deleted
           - mention.received
           - review.new
           - review.updated
@@ -295746,6 +295922,124 @@ components:
       - id
       - platform
       - username
+    WebhookPayloadCommentUpdated_comment_author:
+      example:
+        isOwnAccount: true
+        name: name
+        id: id
+        picture: picture
+        username: username
+      properties:
+        id:
+          description: Author's platform ID. Empty when the platform's event names
+            no author.
+          type: string
+        username:
+          type: string
+        name:
+          type: string
+        picture:
+          nullable: true
+          type: string
+        isOwnAccount:
+          type: boolean
+      required:
+      - id
+    WebhookPayloadCommentUpdated_comment:
+      description: "The comment as it is after the change, in the shape of a `comment.received`\
+        \ comment (the same optional keys apply), plus `change` and `isHidden`."
+      example:
+        createdAt: 2000-01-23T04:56:07.000+00:00
+        author:
+          isOwnAccount: true
+          name: name
+          id: id
+          picture: picture
+          username: username
+        change: edited
+        parentCommentId: parentCommentId
+        id: id
+        postId: postId
+        text: text
+        platform: platform
+        isReply: true
+        platformPostId: platformPostId
+        isHidden: true
+      properties:
+        id:
+          description: Platform comment ID
+          type: string
+        postId:
+          description: Internal post ID (null for posts not published through Zernio)
+          nullable: true
+          type: string
+        platformPostId:
+          description: Platform's post ID
+          type: string
+        platform:
+          description: '`facebook` or `tiktok`.'
+          type: string
+        text:
+          description: "Comment text. After an edit it is the new text. A hide or\
+            \ unhide event can carry no text, and then it is empty."
+          type: string
+        author:
+          $ref: "#/components/schemas/WebhookPayloadCommentUpdated_comment_author"
+        createdAt:
+          description: Absent when the platform's event carries no creation time.
+          format: date-time
+          type: string
+        isReply:
+          description: Absent when the platform's event does not say.
+          type: boolean
+        parentCommentId:
+          nullable: true
+          type: string
+        change:
+          description: "`edited` on Facebook only: TikTok comments cannot be edited."
+          enum:
+          - edited
+          - hidden
+          - unhidden
+          type: string
+        isHidden:
+          description: Whether the comment is hidden after this change.
+          type: boolean
+      required:
+      - author
+      - change
+      - id
+      - isHidden
+      - parentCommentId
+      - platform
+      - platformPostId
+      - postId
+      - text
+    WebhookPayloadCommentDeleted_comment:
+      example:
+        id: id
+        postId: postId
+        platform: platform
+        platformPostId: platformPostId
+      properties:
+        id:
+          description: Platform comment ID
+          type: string
+        postId:
+          description: Internal post ID (null for posts not published through Zernio)
+          nullable: true
+          type: string
+        platformPostId:
+          description: Platform's post ID
+          type: string
+        platform:
+          description: '`facebook` or `tiktok`.'
+          type: string
+      required:
+      - id
+      - platform
+      - platformPostId
+      - postId
     WebhookPayloadBlogArticlePublished_account:
       example:
         id: id
@@ -314754,6 +315048,8 @@ x-documentation:
     - `reaction.received` - A participant added or removed an emoji reaction on a message (WhatsApp, Telegram, Slack, Instagram, Facebook Messenger, TikTok)
     - `referral.received` - Someone opened an existing Instagram/Messenger thread through an ig.me/m.me `ref` link or a returning Messenger ad click; carries Meta's referral object (a referral that rides an inbound message arrives on `message.received` under `metadata.referral` instead)
     - `comment.received` - New comment received on a post (Instagram, Facebook, Threads, YouTube, LinkedIn, Bluesky, Reddit, TikTok). X/Twitter does NOT fire this event
+    - `comment.updated` - A comment was edited, hidden or unhidden (Facebook, TikTok Business). `comment.change` is `edited` (Facebook only), `hidden` or `unhidden`, and `comment.isHidden` says whether it is hidden. After an edit `comment.text` is the new text.
+    - `comment.deleted` - A comment was deleted (Facebook, TikTok Business). Carries the comment and post ids, no text.
     - `mention.received` - Your account was mentioned in a post, caption or comment (Instagram, Facebook, LinkedIn)
     - `review.new` - New review posted on a connected account (Google Business Profile, Facebook Pages)
     - `review.updated` - A Google Business Profile reviewer edited their review text or rating, or a reply was added, edited or removed. A reply posted through `POST /v1/inbox/reviews/{reviewId}/reply` fires immediately, and the periodic check reports it again with the full review payload, so expect a second delivery. A reply removed through the API, or written or removed in Google's own interface, is reported by the periodic check: for replies written in Google, usually within 6 hours for reviews updated in the last 30 days and usually within about 7 days for older ones. Only teams with a webhook subscribed to `review.updated` are checked. A removed reply fires with `hasReply: false`. On Facebook Pages it fires when the reviewer edits their review and when anyone adds, edits or removes a comment on it, with the review read live from the Page and the whole thread in `replies`; a reply sent through the API may be followed by a second delivery.
@@ -314884,7 +315180,7 @@ x-documentation:
     | --- | --- |
     | `account.*`, `analytics.synced` | `account.accountId` |
     | `post.tracking_completed`, `post.authenticity_changed` | `post.accountId` |
-    | `message.*`, `reaction.received`, `referral.received`, `conversation.*`, `comment.received`, `mention.received`, `review.*`, `lead.received`, `call.*` | `account.accountId` (`account.id` carries the same value, kept for compatibility; `call.received`, `call.ended` and `call.failed` also carry `call.accountId`) |
+    | `message.*`, `reaction.received`, `referral.received`, `conversation.*`, `comment.*`, `mention.received`, `review.*`, `lead.received`, `call.*` | `account.accountId` (`account.id` carries the same value, kept for compatibility; `call.received`, `call.ended` and `call.failed` also carry `call.accountId`) |
     | `post.platform.*`, `post.tiktok.url_resolved` | `account.accountId` (the target this event is about; `post.platforms[].accountId` lists every target) |
     | `post.scheduled`, `post.pending_approval`, `post.published`, `post.failed`, `post.partial`, `post.cancelled`, `post.recycled` | `post.platforms[].accountId`, one per target; there is no top-level account |
     | `post.external.*` | `account.accountId` (also `post.accountId`) |
