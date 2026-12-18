@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   InboxWebhookMessageSenderInstagramProfile.JSON_PROPERTY_FOLLOWER_COUNT,
   InboxWebhookMessageSenderInstagramProfile.JSON_PROPERTY_IS_VERIFIED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T13:47:32.105961418Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T14:07:00.264199222Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class InboxWebhookMessageSenderInstagramProfile {
   public static final String JSON_PROPERTY_IS_FOLLOWER = "isFollower";
   private JsonNullable<Boolean> isFollower = JsonNullable.<Boolean>undefined();
