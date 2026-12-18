@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   SetMessengerGreetingRequest.JSON_PROPERTY_GREETING
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T17:42:53.920501874Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T18:51:42.774781726Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SetMessengerGreetingRequest {
   public static final String JSON_PROPERTY_GREETING = "greeting";
   @javax.annotation.Nonnull

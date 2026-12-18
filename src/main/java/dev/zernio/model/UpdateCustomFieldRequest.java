@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   UpdateCustomFieldRequest.JSON_PROPERTY_NAME,
   UpdateCustomFieldRequest.JSON_PROPERTY_OPTIONS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T17:42:53.920501874Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T18:51:42.774781726Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateCustomFieldRequest {
   public static final String JSON_PROPERTY_NAME = "name";
   @javax.annotation.Nullable
