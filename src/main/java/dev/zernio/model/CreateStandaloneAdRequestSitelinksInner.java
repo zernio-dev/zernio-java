@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   CreateStandaloneAdRequestSitelinksInner.JSON_PROPERTY_DESCRIPTION1,
   CreateStandaloneAdRequestSitelinksInner.JSON_PROPERTY_DESCRIPTION2
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T14:36:48.516285363Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T15:15:13.759523127Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateStandaloneAdRequestSitelinksInner {
   public static final String JSON_PROPERTY_TEXT = "text";
   @javax.annotation.Nonnull

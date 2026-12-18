@@ -48,7 +48,7 @@ import dev.zernio.ApiClient;
   GetEventsOverviewDaily200ResponseTotals.JSON_PROPERTY_COUNTED,
   GetEventsOverviewDaily200ResponseTotals.JSON_PROPERTY_FROM_ADS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T14:36:48.516285363Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T15:15:13.759523127Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetEventsOverviewDaily200ResponseTotals {
   public static final String JSON_PROPERTY_CONVERSIONS = "conversions";
   @javax.annotation.Nullable

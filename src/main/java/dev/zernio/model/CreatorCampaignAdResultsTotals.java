@@ -45,7 +45,7 @@ import dev.zernio.ApiClient;
   CreatorCampaignAdResultsTotals.JSON_PROPERTY_POSTS,
   CreatorCampaignAdResultsTotals.JSON_PROPERTY_ADS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T14:36:48.516285363Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T15:15:13.759523127Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreatorCampaignAdResultsTotals {
   public static final String JSON_PROPERTY_SPEND_CENTS = "spendCents";
   @javax.annotation.Nonnull

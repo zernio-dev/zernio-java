@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   ShareBrandedCallingIdentityFormRequest.JSON_PROPERTY_ENTERPRISE_ID,
   ShareBrandedCallingIdentityFormRequest.JSON_PROPERTY_IDENTITY_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T14:36:48.516285363Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T15:15:13.759523127Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ShareBrandedCallingIdentityFormRequest {
   public static final String JSON_PROPERTY_ENTERPRISE_ID = "enterpriseId";
   @javax.annotation.Nullable

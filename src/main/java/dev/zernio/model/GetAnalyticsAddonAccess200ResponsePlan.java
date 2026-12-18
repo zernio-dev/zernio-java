@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   GetAnalyticsAddonAccess200ResponsePlan.JSON_PROPERTY_BILLING_PERIOD,
   GetAnalyticsAddonAccess200ResponsePlan.JSON_PROPERTY_QUANTITY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T14:36:48.516285363Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T15:15:13.759523127Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAnalyticsAddonAccess200ResponsePlan {
   public static final String JSON_PROPERTY_NAME = "name";
   @javax.annotation.Nullable

@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   CreatorCampaignAdResultFigures.JSON_PROPERTY_CPA_CENTS,
   CreatorCampaignAdResultFigures.JSON_PROPERTY_CTR
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T14:36:48.516285363Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T15:15:13.759523127Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreatorCampaignAdResultFigures {
   public static final String JSON_PROPERTY_SPEND_CENTS = "spendCents";
   @javax.annotation.Nonnull

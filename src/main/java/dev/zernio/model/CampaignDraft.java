@@ -56,7 +56,7 @@ import dev.zernio.ApiClient;
   CampaignDraft.JSON_PROPERTY_COMMENTS,
   CampaignDraft.JSON_PROPERTY_SUBMISSION_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T14:36:48.516285363Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T15:15:13.759523127Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CampaignDraft {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull
