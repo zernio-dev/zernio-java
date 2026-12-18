@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   WhatsAppTemplateLookupErrorDetailsProviderHeaders.JSON_PROPERTY_X_APP_USAGE,
   WhatsAppTemplateLookupErrorDetailsProviderHeaders.JSON_PROPERTY_X_BUSINESS_USE_CASE_USAGE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T13:21:10.632349569Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T13:47:32.105961418Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WhatsAppTemplateLookupErrorDetailsProviderHeaders {
   public static final String JSON_PROPERTY_RETRY_AFTER = "retry-after";
   @javax.annotation.Nullable

@@ -52,7 +52,7 @@ import dev.zernio.ApiClient;
   CampaignAnalyticsResponseAnalytics.JSON_PROPERTY_BREAKDOWN_DROPPED_METRICS,
   CampaignAnalyticsResponseAnalytics.JSON_PROPERTY_BREAKDOWNS_RANGE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T13:21:10.632349569Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T13:47:32.105961418Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CampaignAnalyticsResponseAnalytics {
   public static final String JSON_PROPERTY_SUMMARY = "summary";
   @javax.annotation.Nullable

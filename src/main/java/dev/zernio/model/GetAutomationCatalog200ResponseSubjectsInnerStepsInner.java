@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   GetAutomationCatalog200ResponseSubjectsInnerStepsInner.JSON_PROPERTY_TYPE,
   GetAutomationCatalog200ResponseSubjectsInnerStepsInner.JSON_PROPERTY_PLATFORMS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T13:21:10.632349569Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T13:47:32.105961418Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAutomationCatalog200ResponseSubjectsInnerStepsInner {
   public static final String JSON_PROPERTY_TYPE = "type";
   @javax.annotation.Nullable
