@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   ListAdsAlerts200ResponseCounts.JSON_PROPERTY_WARNING,
   ListAdsAlerts200ResponseCounts.JSON_PROPERTY_INFO
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T14:07:00.264199222Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T14:36:48.516285363Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListAdsAlerts200ResponseCounts {
   public static final String JSON_PROPERTY_ERROR = "error";
   @javax.annotation.Nullable
