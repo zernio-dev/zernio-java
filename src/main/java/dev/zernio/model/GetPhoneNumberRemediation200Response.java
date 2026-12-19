@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   GetPhoneNumberRemediation200Response.JSON_PROPERTY_DECLINE_REASON,
   GetPhoneNumberRemediation200Response.JSON_PROPERTY_FIELDS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T14:03:52.055902672Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T15:04:03.416236116Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetPhoneNumberRemediation200Response {
   public static final String JSON_PROPERTY_COUNTRY = "country";
   @javax.annotation.Nullable
