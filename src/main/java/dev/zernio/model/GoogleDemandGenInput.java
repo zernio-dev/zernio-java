@@ -53,7 +53,7 @@ import dev.zernio.ApiClient;
   GoogleDemandGenInput.JSON_PROPERTY_AUDIENCE,
   GoogleDemandGenInput.JSON_PROPERTY_AUDIENCE_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T16:23:45.863168394Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T16:32:39.885196318Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GoogleDemandGenInput {
   public static final String JSON_PROPERTY_AD_GROUP_NAME = "adGroupName";
   @javax.annotation.Nullable
