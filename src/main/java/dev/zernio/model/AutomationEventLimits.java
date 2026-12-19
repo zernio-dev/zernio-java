@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   AutomationEventLimits.JSON_PROPERTY_COOLDOWN,
   AutomationEventLimits.JSON_PROPERTY_MAX_CHANGES_PER_DAY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T13:34:48.146282008Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T13:45:17.288794169Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AutomationEventLimits {
   public static final String JSON_PROPERTY_COOLDOWN = "cooldown";
   @javax.annotation.Nullable
