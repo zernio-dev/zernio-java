@@ -47,7 +47,7 @@ import dev.zernio.ApiClient;
   GetInstagramFollowStatus200Response.JSON_PROPERTY_NAME,
   GetInstagramFollowStatus200Response.JSON_PROPERTY_UNAVAILABLE_REASON
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T13:45:17.288794169Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T14:03:52.055902672Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetInstagramFollowStatus200Response {
   public static final String JSON_PROPERTY_USER_ID = "userId";
   @javax.annotation.Nonnull

@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   CreateImessageOptInLinkRequest.JSON_PROPERTY_PARAMETERS,
   CreateImessageOptInLinkRequest.JSON_PROPERTY_OPT_IN_CODE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T13:45:17.288794169Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T14:03:52.055902672Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateImessageOptInLinkRequest {
   public static final String JSON_PROPERTY_BODY = "body";
   @javax.annotation.Nonnull
