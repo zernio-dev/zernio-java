@@ -45,7 +45,7 @@ import dev.zernio.ApiClient;
   SequenceAutomationDefinition.JSON_PROPERTY_STEPS,
   SequenceAutomationDefinition.JSON_PROPERTY_LIMITS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-20T18:09:48.270442180Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-20T18:42:02.270990372Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SequenceAutomationDefinition {
   public static final String JSON_PROPERTY_NAME = "name";
   @javax.annotation.Nonnull
