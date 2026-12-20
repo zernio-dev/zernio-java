@@ -1396,7 +1396,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **entity** | **String**| Only this entity. | [optional] [enum: posts, accounts, inbox, insights, ads, campaigns, ad-accounts] |
-| **platform** | **String**| Only the metrics, sorts, includes and groupBy values this platform has. Every entity is still listed. | [optional] [enum: tiktok, instagram, facebook, youtube, linkedin, twitter, threads, pinterest, reddit, bluesky, googlebusiness, telegram, snapchat, whatsapp, discord, slack, google, microsoft, openai] |
+| **platform** | **String**| Only the metrics, sorts, includes and groupBy values this platform has. Every entity is still listed. | [optional] [enum: tiktok, instagram, facebook, youtube, linkedin, twitter, threads, pinterest, reddit, bluesky, googlebusiness, telegram, snapchat, whatsapp, discord, slack, google, microsoft, openai, applovin] |
 
 ### Return type
 
@@ -1476,7 +1476,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **entity** | **String**| Only this entity. | [optional] [enum: posts, accounts, inbox, insights, ads, campaigns, ad-accounts] |
-| **platform** | **String**| Only the metrics, sorts, includes and groupBy values this platform has. Every entity is still listed. | [optional] [enum: tiktok, instagram, facebook, youtube, linkedin, twitter, threads, pinterest, reddit, bluesky, googlebusiness, telegram, snapchat, whatsapp, discord, slack, google, microsoft, openai] |
+| **platform** | **String**| Only the metrics, sorts, includes and groupBy values this platform has. Every entity is still listed. | [optional] [enum: tiktok, instagram, facebook, youtube, linkedin, twitter, threads, pinterest, reddit, bluesky, googlebusiness, telegram, snapchat, whatsapp, discord, slack, google, microsoft, openai, applovin] |
 
 ### Return type
 

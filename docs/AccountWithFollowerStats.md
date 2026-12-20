@@ -69,6 +69,7 @@
 | GOOGLEADS | &quot;googleads&quot; |
 | OPENAIADS | &quot;openaiads&quot; |
 | REDDITADS | &quot;redditads&quot; |
+| DV360ADS | &quot;dv360ads&quot; |
 | SMS | &quot;sms&quot; |
 | PHONE | &quot;phone&quot; |
 | RCS | &quot;rcs&quot; |
@@ -85,6 +86,7 @@
 | KLAVIYO | &quot;klaviyo&quot; |
 | ATTENTIVE | &quot;attentive&quot; |
 | MAILCHIMP | &quot;mailchimp&quot; |
+| KIT | &quot;kit&quot; |
 | CUSTOMENDPOINT | &quot;customendpoint&quot; |
 | IMPACT | &quot;impact&quot; |
 | AWIN | &quot;awin&quot; |
@@ -94,6 +96,7 @@
 | HUBSPOT | &quot;hubspot&quot; |
 | SALESFORCE | &quot;salesforce&quot; |
 | WEBFLOW | &quot;webflow&quot; |
+| WEBHOOK | &quot;webhook&quot; |
 | GOOGLEANALYTICS | &quot;googleanalytics&quot; |
 | IMESSAGE | &quot;imessage&quot; |
 | TIKTOKSHOP | &quot;tiktokshop&quot; |
@@ -104,6 +107,7 @@
 | STRIPE | &quot;stripe&quot; |
 | PADDLE | &quot;paddle&quot; |
 | CHARGEBEE | &quot;chargebee&quot; |
+| REVENUECAT | &quot;revenuecat&quot; |
 | GOOGLESEARCHCONSOLE | &quot;googlesearchconsole&quot; |
 | CAMPAIGNMANAGER360 | &quot;campaignmanager360&quot; |
 | TRADEDESKADS | &quot;tradedeskads&quot; |

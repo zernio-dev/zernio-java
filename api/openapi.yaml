@@ -36,7 +36,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261219.172856
+  version: 1.20261220.142416
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -993,6 +993,7 @@ paths:
           - google
           - microsoft
           - openai
+          - applovin
           type: string
         style: form
       responses:
@@ -18340,6 +18341,11 @@ paths:
           - openaiads
           - redditads
           - microsoftads
+          - dv360ads
+          - sms
+          - phone
+          - rcs
+          - imessage
           - whopads
           - applovinads
           - snapchatads
@@ -18353,6 +18359,7 @@ paths:
           - klaviyo
           - attentive
           - mailchimp
+          - kit
           - customendpoint
           - impact
           - awin
@@ -18360,6 +18367,7 @@ paths:
           - salesforce
           - gohighlevel
           - webflow
+          - webhook
           - googleanalytics
           - line
           - wechat
@@ -18368,11 +18376,15 @@ paths:
           - stripe
           - paddle
           - chargebee
+          - revenuecat
           - campaignmanager360
           - tradedeskads
           - tradedeskdsp
           - appleads
           - amazonads
+          - google
+          - microsoft
+          - imap
           type: string
         style: form
       - description: Filter by health status
@@ -41508,6 +41520,64 @@ paths:
           - googlebusiness
           - telegram
           - snapchat
+          - discord
+          - slack
+          - shopify
+          - wordpress
+          - wix
+          - webflow
+          - webhook
+          - linkedinads
+          - metaads
+          - pinterestads
+          - tiktokads
+          - xads
+          - googleads
+          - openaiads
+          - redditads
+          - microsoftads
+          - dv360ads
+          - sms
+          - phone
+          - rcs
+          - imessage
+          - whopads
+          - applovinads
+          - snapchatads
+          - taboolaads
+          - outbrainads
+          - criteoads
+          - spotifyads
+          - quoraads
+          - nextdoorads
+          - adrollads
+          - klaviyo
+          - attentive
+          - mailchimp
+          - kit
+          - customendpoint
+          - impact
+          - awin
+          - hubspot
+          - salesforce
+          - gohighlevel
+          - googleanalytics
+          - line
+          - wechat
+          - googletagmanager
+          - googlesearchconsole
+          - stripe
+          - paddle
+          - chargebee
+          - revenuecat
+          - campaignmanager360
+          - tradedeskads
+          - tradedeskdsp
+          - appleads
+          - amazonads
+          - google
+          - microsoft
+          - imap
           - all
           type: string
         style: form
@@ -158767,6 +158837,7 @@ components:
           - googleads
           - openaiads
           - redditads
+          - dv360ads
           - sms
           - phone
           - rcs
@@ -158783,6 +158854,7 @@ components:
           - klaviyo
           - attentive
           - mailchimp
+          - kit
           - customendpoint
           - impact
           - awin
@@ -158792,6 +158864,7 @@ components:
           - hubspot
           - salesforce
           - webflow
+          - webhook
           - googleanalytics
           - imessage
           - tiktokshop
@@ -158802,6 +158875,7 @@ components:
           - stripe
           - paddle
           - chargebee
+          - revenuecat
           - googlesearchconsole
           - campaignmanager360
           - tradedeskads
