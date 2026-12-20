@@ -2,7 +2,7 @@
 
 # TikTokPlatformDataMusicSoundInfo
 
-Commercial Music Library track to attach. Accounts connected through the TikTok for Business app only: a developer-app account rejects the post at publish time with a message that says so. Pick musicSoundId from GET /v1/accounts/{accountId}/tiktok/commercial-music. Ignored on drafts, where TikTok ignores every post_info field.
+Commercial Music Library track to attach. Business app accounts only; developer-app accounts fail at publish time. Pick musicSoundId from GET /v1/accounts/{accountId}/tiktok/commercial-music. Ignored on video drafts; used on photo drafts if TikTok requires music.
 
 ## Properties
 
