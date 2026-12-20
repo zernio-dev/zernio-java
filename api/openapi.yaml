@@ -36,7 +36,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261220.142416
+  version: 1.20261220.175437
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -154251,8 +154251,9 @@ components:
           type: integer
         autoAddMusic:
           description: "When true, TikTok may add recommended music (photos only).\
-            \ With the brand-organic or branded-content toggle on, TikTok allows Commercial\
-            \ Music Library tracks only, so this attaches nothing there; use musicSoundInfo\
+            \ On non-draft posts without musicSoundInfo, if TikTok rejects missing\
+            \ music, Zernio retries with a trending Commercial Music Library clip\
+            \ and auto_add_music false. With commercial disclosures on, use musicSoundInfo\
             \ instead."
           type: boolean
         musicSoundInfo:
