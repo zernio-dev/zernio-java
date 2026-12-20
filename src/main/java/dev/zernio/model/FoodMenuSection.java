@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   FoodMenuSection.JSON_PROPERTY_LABELS,
   FoodMenuSection.JSON_PROPERTY_ITEMS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T20:37:09.337714635Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-20T03:45:21.142120754Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class FoodMenuSection {
   public static final String JSON_PROPERTY_LABELS = "labels";
   @javax.annotation.Nonnull

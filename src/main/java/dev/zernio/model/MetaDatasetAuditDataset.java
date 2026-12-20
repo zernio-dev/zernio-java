@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   MetaDatasetAuditDataset.JSON_PROPERTY_AUTOMATIC_MATCHING_KEYS,
   MetaDatasetAuditDataset.JSON_PROPERTY_FIRST_PARTY_COOKIES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-19T20:37:09.337714635Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-20T03:45:21.142120754Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class MetaDatasetAuditDataset {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull
