@@ -20,6 +20,10 @@
 |**permission** | [**PermissionEnum**](#PermissionEnum) | &#39;read-write&#39; allows all operations, &#39;read&#39; restricts to GET requests only |  [optional] |
 |**disabledResourceGroups** | [**List&lt;DisabledResourceGroupsEnum&gt;**](#List&lt;DisabledResourceGroupsEnum&gt;) | Resource groups this key can NOT access (opt-out denylist). Absent or empty means legacy full access. Each operation&#39;s group is published as x-resource-group.  A key with any group disabled is a restricted key (zrk_ prefix) and can never manage API keys, invites, or member identity.  With &#39;messages&#39; disabled, the key cannot read or send direct messages through any API surface. It also cannot create or edit a webhook subscription broader than itself: no subscribing to, test-firing, redelivering, or reading delivery logs for message events.  Subscriptions created earlier, from the dashboard, or with a full-access key keep delivering whatever their own &#x60;disabledResourceGroups&#x60; allows. To restrict an existing integration end to end, restrict the subscription too.  OAuth connector tokens (AI assistants and MCP clients) resolve against the same registry, but their groups are not settable yet: treat an authorized connector as full access.  |  [optional] |
 |**createdBy** | [**ApiKeyCreatedBy**](ApiKeyCreatedBy.md) |  |  [optional] |
+|**isActive** | **Boolean** | Whether the key can currently authenticate requests. |  [optional] |
+|**revokedReason** | [**RevokedReasonEnum**](#RevokedReasonEnum) | Why the key was revoked, or null if not revoked. |  [optional] |
+|**revokedAt** | **OffsetDateTime** | Timestamp when the key was revoked, or null if not revoked. |  [optional] |
+|**revokedBy** | [**ApiKeyRevokedBy**](ApiKeyRevokedBy.md) |  |  [optional] |
 
 
 
@@ -60,6 +64,18 @@
 | MONEY | &quot;money&quot; |
 | CALENDAR | &quot;calendar&quot; |
 | FILES | &quot;files&quot; |
+
+
+
+## Enum: RevokedReasonEnum
+
+| Name | Value |
+|---- | -----|
+| USER | &quot;user&quot; |
+| LEFT | &quot;left&quot; |
+| REMOVED | &quot;removed&quot; |
+| ADMIN | &quot;admin&quot; |
+| SECURITY | &quot;security&quot; |
 
 
 

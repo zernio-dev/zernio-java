@@ -289,6 +289,7 @@ docs/ApiKeyCreatedBy.md
 docs/ApiKeyProfileIdsInner.md
 docs/ApiKeyRateLimitError.md
 docs/ApiKeyRateLimitErrorDetails.md
+docs/ApiKeyRevokedBy.md
 docs/ApiKeysApi.md
 docs/AppLovinAdsPlatformData.md
 docs/AppLovinAdsPlatformDataAssetsInner.md
@@ -1423,6 +1424,7 @@ docs/DeleteAdNegativeKeywordList200Response.md
 docs/DeleteAdSet200Response.md
 docs/DeleteAdVideo200Response.md
 docs/DeleteAiProviderKey200Response.md
+docs/DeleteApiKey200Response.md
 docs/DeleteAutomationTemplate200Response.md
 docs/DeleteBrandedCallingEnterprise200Response.md
 docs/DeleteCommerceCatalogSync200Response.md
@@ -5083,6 +5085,7 @@ src/main/java/dev/zernio/model/ApiKeyCreatedBy.java
 src/main/java/dev/zernio/model/ApiKeyProfileIdsInner.java
 src/main/java/dev/zernio/model/ApiKeyRateLimitError.java
 src/main/java/dev/zernio/model/ApiKeyRateLimitErrorDetails.java
+src/main/java/dev/zernio/model/ApiKeyRevokedBy.java
 src/main/java/dev/zernio/model/AppLovinAdsPlatformData.java
 src/main/java/dev/zernio/model/AppLovinAdsPlatformDataAssetsInner.java
 src/main/java/dev/zernio/model/AppLovinAdsPlatformDataAssetsInnerOneOf.java
@@ -6195,6 +6198,7 @@ src/main/java/dev/zernio/model/DeleteAdNegativeKeywordList200Response.java
 src/main/java/dev/zernio/model/DeleteAdSet200Response.java
 src/main/java/dev/zernio/model/DeleteAdVideo200Response.java
 src/main/java/dev/zernio/model/DeleteAiProviderKey200Response.java
+src/main/java/dev/zernio/model/DeleteApiKey200Response.java
 src/main/java/dev/zernio/model/DeleteAutomationTemplate200Response.java
 src/main/java/dev/zernio/model/DeleteBrandedCallingEnterprise200Response.java
 src/main/java/dev/zernio/model/DeleteCommerceCatalogSync200Response.java
@@ -9411,3 +9415,5 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/ApiKeyRevokedByTest.java
+src/test/java/dev/zernio/model/DeleteApiKey200ResponseTest.java

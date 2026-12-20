@@ -10,6 +10,7 @@ The team member who created this key. For the team owner's listing this can be a
 |------------ | ------------- | ------------- | -------------|
 |**id** | **String** |  |  [optional] |
 |**email** | **String** |  |  [optional] |
+|**name** | **String** |  |  [optional] |
 
 
 

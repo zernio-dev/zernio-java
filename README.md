@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261220.175437
+- API version: 1.20261220.191351
 
-- Build date: 2026-12-20T18:42:02.270990372Z[Etc/UTC]
+- Build date: 2026-12-20T19:27:02.086350446Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -69,7 +69,7 @@ Add the JitPack repository and dependency to your `pom.xml`:
 <dependency>
   <groupId>com.github.zernio-dev</groupId>
   <artifactId>zernio-java</artifactId>
-  <version>v0.1.453</version>
+  <version>v0.1.454</version>
 </dependency>
 ```
 
@@ -83,7 +83,7 @@ repositories {
 }
 
 dependencies {
-  implementation 'com.github.zernio-dev:zernio-java:v0.1.453'
+  implementation 'com.github.zernio-dev:zernio-java:v0.1.454'
 }
 ```
 
@@ -3543,6 +3543,7 @@ Class | Method | HTTP request | Description
  - [ApiKeyProfileIdsInner](docs/ApiKeyProfileIdsInner.md)
  - [ApiKeyRateLimitError](docs/ApiKeyRateLimitError.md)
  - [ApiKeyRateLimitErrorDetails](docs/ApiKeyRateLimitErrorDetails.md)
+ - [ApiKeyRevokedBy](docs/ApiKeyRevokedBy.md)
  - [AppLovinAdsPlatformData](docs/AppLovinAdsPlatformData.md)
  - [AppLovinAdsPlatformDataAssetsInner](docs/AppLovinAdsPlatformDataAssetsInner.md)
  - [AppLovinAdsPlatformDataAssetsInnerOneOf](docs/AppLovinAdsPlatformDataAssetsInnerOneOf.md)
@@ -4655,6 +4656,7 @@ Class | Method | HTTP request | Description
  - [DeleteAdSet200Response](docs/DeleteAdSet200Response.md)
  - [DeleteAdVideo200Response](docs/DeleteAdVideo200Response.md)
  - [DeleteAiProviderKey200Response](docs/DeleteAiProviderKey200Response.md)
+ - [DeleteApiKey200Response](docs/DeleteApiKey200Response.md)
  - [DeleteAutomationTemplate200Response](docs/DeleteAutomationTemplate200Response.md)
  - [DeleteBrandedCallingEnterprise200Response](docs/DeleteBrandedCallingEnterprise200Response.md)
  - [DeleteCommerceCatalogSync200Response](docs/DeleteCommerceCatalogSync200Response.md)

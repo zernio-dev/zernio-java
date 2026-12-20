@@ -36,7 +36,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261220.175437
+  version: 1.20261220.191351
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -19375,10 +19375,35 @@ paths:
       - application/json
   /v1/api-keys:
     get:
-      description: "Returns API keys with a preview only, not the full key value.\
-        \ For a regular team member this is their own keys; for the team owner this\
-        \ is every team member's keys, each carrying a `createdBy` field."
+      description: |
+        Returns API keys with a preview only, not the full key value. By default revoked keys are omitted; pass `includeRevoked=true`, `status=revoked`, or `status=all` to include them.
+
+        For a regular team member this is their own keys; for the team owner this is every team member's keys, each carrying a `createdBy` field.
       operationId: listApiKeys
+      parameters:
+      - description: "Filter keys by status. When omitted, returns all non-revoked\
+          \ keys unless includeRevoked is true. Takes precedence over includeRevoked."
+        explode: true
+        in: query
+        name: status
+        required: false
+        schema:
+          enum:
+          - active
+          - revoked
+          - all
+          type: string
+        style: form
+      - description: "When true, includes revoked keys alongside active keys. Ignored\
+          \ when status is set."
+        explode: true
+        in: query
+        name: includeRevoked
+        required: false
+        schema:
+          default: false
+          type: boolean
+        style: form
       responses:
         "200":
           content:
@@ -19413,6 +19438,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/listApiKeys_200_response"
           description: API keys
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
         "402":
@@ -19486,8 +19513,10 @@ paths:
       - application/json
   /v1/api-keys/{keyId}:
     delete:
-      description: Permanently revokes and deletes an API key. The team owner can
-        revoke any team member's key; a non-owner member can only revoke their own.
+      description: |
+        Permanently deletes an API key (active or already revoked). Deleting an active key revokes it immediately before removing it. Pass `revokeOnly=true` to revoke an active key while keeping its revocation record.
+
+        The team owner can delete any team member's key; a non-owner member can only delete their own. Keys outside the caller's team return 404.
       operationId: deleteApiKey
       parameters:
       - explode: false
@@ -19497,15 +19526,34 @@ paths:
         schema:
           type: string
         style: simple
+      - description: "When true, revokes an active key and keeps its revocation record\
+          \ instead of deleting the key permanently."
+        explode: true
+        in: query
+        name: revokeOnly
+        required: false
+        schema:
+          default: false
+          type: boolean
+        style: form
       responses:
         "200":
           content:
             application/json:
-              example:
-                message: API key deleted successfully
+              examples:
+                deleted:
+                  summary: Permanently deleted
+                  value:
+                    message: API key deleted successfully
+                revoked:
+                  summary: Soft-revoked with revokeOnly=true
+                  value:
+                    message: API key revoked successfully
               schema:
-                $ref: "#/components/schemas/deleteAccountGroup_200_response"
-          description: Deleted
+                $ref: "#/components/schemas/deleteApiKey_200_response"
+          description: "Deleted permanently, or revoked when `revokeOnly=true`"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
         "402":
@@ -159199,10 +159247,12 @@ components:
           name: name
           _id: _id
         permission: read-write
+        isActive: true
         expiresAt: 2000-01-23T04:56:07.000+00:00
         createdAt: 2000-01-23T04:56:07.000+00:00
         canCreateProfiles: true
         createdBy:
+          name: name
           id: id
           email: email
         scope: full
@@ -159210,8 +159260,13 @@ components:
         - publishing
         - publishing
         name: name
+        revokedBy:
+          name: name
+          id: id
         id: id
+        revokedAt: 2000-01-23T04:56:07.000+00:00
         key: key
+        revokedReason: user
       properties:
         id:
           type: string
@@ -159292,6 +159347,27 @@ components:
           type: array
         createdBy:
           $ref: "#/components/schemas/ApiKey_createdBy"
+        isActive:
+          description: Whether the key can currently authenticate requests.
+          type: boolean
+        revokedReason:
+          description: "Why the key was revoked, or null if not revoked."
+          enum:
+          - user
+          - left
+          - removed
+          - admin
+          - security
+          - null
+          nullable: true
+          type: string
+        revokedAt:
+          description: "Timestamp when the key was revoked, or null if not revoked."
+          format: date-time
+          nullable: true
+          type: string
+        revokedBy:
+          $ref: "#/components/schemas/ApiKey_revokedBy"
     ConnectedApp:
       description: |
         An OAuth client (a third-party app, AI assistant or MCP connector) authorized by the user and still
@@ -198054,10 +198130,12 @@ components:
             name: name
             _id: _id
           permission: read-write
+          isActive: true
           expiresAt: 2000-01-23T04:56:07.000+00:00
           createdAt: 2000-01-23T04:56:07.000+00:00
           canCreateProfiles: true
           createdBy:
+            name: name
             id: id
             email: email
           scope: full
@@ -198065,8 +198143,13 @@ components:
           - publishing
           - publishing
           name: name
+          revokedBy:
+            name: name
+            id: id
           id: id
+          revokedAt: 2000-01-23T04:56:07.000+00:00
           key: key
+          revokedReason: user
         - deletedProfileCount: 0
           keyPreview: keyPreview
           profileIds:
@@ -198077,10 +198160,12 @@ components:
             name: name
             _id: _id
           permission: read-write
+          isActive: true
           expiresAt: 2000-01-23T04:56:07.000+00:00
           createdAt: 2000-01-23T04:56:07.000+00:00
           canCreateProfiles: true
           createdBy:
+            name: name
             id: id
             email: email
           scope: full
@@ -198088,8 +198173,13 @@ components:
           - publishing
           - publishing
           name: name
+          revokedBy:
+            name: name
+            id: id
           id: id
+          revokedAt: 2000-01-23T04:56:07.000+00:00
           key: key
+          revokedReason: user
       properties:
         apiKeys:
           items:
@@ -198173,6 +198263,14 @@ components:
           allOf:
           - $ref: "#/components/schemas/ApiKey"
           nullable: true
+    deleteApiKey_200_response:
+      example:
+        message: message
+      properties:
+        message:
+          description: "\"API key deleted successfully\" by default, or \"API key\
+            \ revoked successfully\" when `revokeOnly=true`."
+          type: string
     listWorkspaces_200_response_pagination:
       example:
         total: 0
@@ -304002,12 +304100,27 @@ components:
         \ this can be any team member; for a non-owner it is always themselves, since\
         \ a non-owner only ever sees their own keys."
       example:
+        name: name
         id: id
         email: email
       properties:
         id:
           type: string
         email:
+          type: string
+        name:
+          nullable: true
+          type: string
+    ApiKey_revokedBy:
+      description: "User who revoked the key when revoked manually, or null."
+      example:
+        name: name
+        id: id
+      properties:
+        id:
+          type: string
+        name:
+          nullable: true
           type: string
     BillingDetails_address:
       description: Null when no address is on file.
