@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   GetManagedAdAccountPage200ResponseCandidatesInner.JSON_PROPERTY_NAME,
   GetManagedAdAccountPage200ResponseCandidatesInner.JSON_PROPERTY_ACCOUNT_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-20T22:02:29.357149811Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-20T22:14:04.999840525Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetManagedAdAccountPage200ResponseCandidatesInner {
   public static final String JSON_PROPERTY_PAGE_ID = "pageId";
   @javax.annotation.Nonnull

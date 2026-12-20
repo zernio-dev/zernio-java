@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   LinkedInPlatformDataPoll.JSON_PROPERTY_OPTIONS,
   LinkedInPlatformDataPoll.JSON_PROPERTY_DURATION
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-20T22:02:29.357149811Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-20T22:14:04.999840525Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class LinkedInPlatformDataPoll {
   public static final String JSON_PROPERTY_QUESTION = "question";
   @javax.annotation.Nonnull

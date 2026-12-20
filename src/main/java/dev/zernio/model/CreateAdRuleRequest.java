@@ -60,7 +60,7 @@ import dev.zernio.ApiClient;
   CreateAdRuleRequest.JSON_PROPERTY_COOLDOWN_MINUTES,
   CreateAdRuleRequest.JSON_PROPERTY_ENABLED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-20T22:02:29.357149811Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-20T22:14:04.999840525Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateAdRuleRequest {
   public static final String JSON_PROPERTY_NAME = "name";
   @javax.annotation.Nonnull

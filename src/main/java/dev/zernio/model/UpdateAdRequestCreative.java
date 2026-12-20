@@ -68,7 +68,7 @@ import dev.zernio.ApiClient;
   UpdateAdRequestCreative.JSON_PROPERTY_PLACEMENT_ASSETS,
   UpdateAdRequestCreative.JSON_PROPERTY_CALL_TO_ACTION_LINK
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-20T22:02:29.357149811Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-20T22:14:04.999840525Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateAdRequestCreative {
   public static final String JSON_PROPERTY_PROMOTION = "promotion";
   private JsonNullable<Object> promotion = JsonNullable.<Object>undefined();

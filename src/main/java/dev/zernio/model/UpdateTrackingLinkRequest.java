@@ -46,7 +46,7 @@ import dev.zernio.ApiClient;
   UpdateTrackingLinkRequest.JSON_PROPERTY_CAMPAIGN,
   UpdateTrackingLinkRequest.JSON_PROPERTY_STATUS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-20T22:02:29.357149811Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-20T22:14:04.999840525Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateTrackingLinkRequest {
   public static final String JSON_PROPERTY_NAME = "name";
   @javax.annotation.Nullable

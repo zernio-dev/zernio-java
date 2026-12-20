@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   MessengerIceBreakerLocaleCallToActionsInner.JSON_PROPERTY_QUESTION,
   MessengerIceBreakerLocaleCallToActionsInner.JSON_PROPERTY_PAYLOAD
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-20T22:02:29.357149811Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-20T22:14:04.999840525Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class MessengerIceBreakerLocaleCallToActionsInner {
   public static final String JSON_PROPERTY_QUESTION = "question";
   @javax.annotation.Nonnull
