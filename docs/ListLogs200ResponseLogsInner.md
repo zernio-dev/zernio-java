@@ -17,7 +17,7 @@
 |**status** | [**StatusEnum**](#StatusEnum) |  |  [optional] |
 |**statusCode** | **Integer** |  |  [optional] |
 |**errorMessage** | **String** |  |  [optional] |
-|**errorCode** | **String** |  |  [optional] |
+|**errorCode** | **String** | Stable machine-readable error code. On failed publishing logs, carries the platform error code or fail_reason (for example TikTok spam_risk or file_format_check_failed) when the platform returned one. |  [optional] |
 |**durationMs** | **Integer** |  |  [optional] |
 |**endpoint** | **String** | The API endpoint that triggered this log |  [optional] |
 |**requestBody** | **String** | Request JSON (truncated to 5KB) |  [optional] |
