@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   AutomationTemplateInstallRequestTargetsInner.JSON_PROPERTY_INPUTS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T18:26:35.459425284Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T19:24:38.967188723Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AutomationTemplateInstallRequestTargetsInner {
   public static final String JSON_PROPERTY_INPUTS = "inputs";
   @javax.annotation.Nonnull

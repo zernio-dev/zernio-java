@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadBillingPublishingBlockedBilling.JSON_PROPERTY_REASON,
   WebhookPayloadBillingPublishingBlockedBilling.JSON_PROPERTY_BLOCKED_AT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T18:26:35.459425284Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T19:24:38.967188723Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadBillingPublishingBlockedBilling {
   /**
    * Gets or Sets reason
