@@ -30,7 +30,12 @@ def upload():
             timed_out_id = timed_out.group(1)
     code = process.wait()
     if code == 0:
-        return None
+        if not deployment_id:
+            raise RuntimeError(
+                'Maven deploy exited successfully without reporting a Sonatype deployment ID; '
+                'publication status cannot be verified'
+            )
+        return deployment_id
     # A polling timeout does not cancel Central's already accepted upload.
     if deployment_id and timed_out_id == deployment_id:
         print(f'Resuming publication status for existing deployment {deployment_id}', flush=True)
