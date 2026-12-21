@@ -17,7 +17,7 @@
 |**internalBilling** | **Boolean** | True for a Zernio internal-testing workspace, whose ads are not paid from the balance. |  [optional] |
 |**adsEverSpent** | **Boolean** | Whether these ad accounts by Zernio have spent anything yet. False for new accounts with no spend. |  [optional] |
 |**negativeBreakdown** | [**GetAdBudget200ResponseAdBudgetNegativeBreakdown**](GetAdBudget200ResponseAdBudgetNegativeBreakdown.md) |  |  [optional] |
-|**feeBps** | **Integer** | The Zernio fee on media spend, in basis points (500 &#x3D; 5%). |  |
+|**feeBps** | **Integer** | The Zernio fee on media spend, in basis points. Current managed ad spend has no platform fee. |  |
 |**spendTodayCents** | **Integer** |  |  |
 |**feeTodayCents** | **Integer** |  |  |
 |**spendMonthCents** | **Integer** |  |  |

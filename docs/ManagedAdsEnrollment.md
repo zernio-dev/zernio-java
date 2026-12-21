@@ -32,7 +32,7 @@ One business's application for ad accounts by Zernio (Zernio-managed ad accounts
 |**applyingFor** | [**ApplyingForEnum**](#ApplyingForEnum) | &#x60;own&#x60;: the applicant&#39;s own business; &#x60;client&#x60;: an agency or freelancer applying for a client&#39;s business. Null on applications made before it was asked. |  [optional] |
 |**clientNote** | **String** | With &#x60;applyingFor: client&#x60;: how the applicant works with that client. |  [optional] |
 |**infoRequest** | [**ManagedAdsEnrollmentInfoRequest**](ManagedAdsEnrollmentInfoRequest.md) |  |  [optional] |
-|**feeBps** | **Integer** | The Zernio fee on media spend the applicant accepted, in basis points (500 &#x3D; 5%). |  |
+|**feeBps** | **Integer** | The Zernio fee on media spend the applicant accepted, in basis points. Current managed ad spend has no platform fee. |  |
 |**feeAcceptedAt** | **OffsetDateTime** |  |  |
 |**decisionReason** | **String** | Why the application was rejected. Null otherwise. |  |
 |**decidedAt** | **OffsetDateTime** |  |  |

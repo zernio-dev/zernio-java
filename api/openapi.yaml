@@ -36,7 +36,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261221.192314
+  version: 1.20261221.194819
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -92007,7 +92007,7 @@ paths:
       - application/json
     post:
       description: |
-        Applies for ad accounts by Zernio: Meta and Google ad accounts Zernio opens and pays for, funded from your balance, with a fee on media spend (`feeBps`).
+        Applies for ad accounts by Zernio: Meta and Google ad accounts Zernio opens and pays for, funded from your balance. Media spend is passed through at the amount the platforms bill, with no Zernio spend fee.
 
         One application per business: an agency, or a platform for its customers, applies once for each business it advertises for. Each is verified on its own; one Zernio approved opens more ad accounts without applying again.
 
@@ -153881,9 +153881,9 @@ components:
     AppleAdsPlatformData:
       additionalProperties: {}
       description: "Apple Ads options in platformSpecificData on POST /v1/ads/create.\
-        \ `appId`, `frenchBusiness` and `invoiceDetail` belong to a new campaign and\
-        \ are refused with `existingCampaignId`, whose campaign keeps its own; the\
-        \ other fields set the new ad group."
+        \ `appId`, `targetCostPerInstall`, `frenchBusiness` and `invoiceDetail` belong\
+        \ to a new campaign and are refused with `existingCampaignId`, whose campaign\
+        \ keeps its own; the other fields set the new ad group."
       properties:
         appId:
           description: "The App Store id of the app: the digits after `id` in its\
@@ -153892,8 +153892,17 @@ components:
           pattern: "^[0-9]+$"
           type: string
         defaultBid:
-          description: "The ad group's max cost per tap (CPT), in the ad account currency."
+          description: "The ad group's max cost per tap (CPT), in the ad account currency.\
+            \ Required, except in a campaign that bids automatically, which refuses\
+            \ it."
           example: 1.5
+          type: number
+        targetCostPerInstall:
+          description: |-
+            Makes a new campaign bid automatically (Apple's Maximize Conversions): the average cost per install Apple aims for, in the ad account currency. A goal, not a cap.
+
+            The campaign starts with one ad group whose searches Apple picks, so `defaultBid`, `searchMatch`, `devices`, `customerType`, `keywords` and targeting are refused with it; add your own keywords in another ad group with `existingCampaignId`.
+          example: 3
           type: number
         searchMatch:
           description: Lets Apple match the ad group to searches from the app's metadata.
@@ -153925,8 +153934,6 @@ components:
           type: boolean
         invoiceDetail:
           $ref: "#/components/schemas/AppleAdsInvoiceDetail"
-      required:
-      - defaultBid
     AppleAdsCampaignPlatformData:
       additionalProperties: false
       description: "Apple Ads options in platformSpecificData on POST /v1/ads/campaigns:\
@@ -188588,7 +188595,7 @@ components:
           $ref: "#/components/schemas/ManagedAdsEnrollment_infoRequest"
         feeBps:
           description: "The Zernio fee on media spend the applicant accepted, in basis\
-            \ points (500 = 5%)."
+            \ points. Current managed ad spend has no platform fee."
           type: integer
         feeAcceptedAt:
           format: date-time
@@ -262215,7 +262222,8 @@ components:
           minLength: 10
           type: string
         acceptFee:
-          description: "Must be true: accepts the Zernio fee on media spend."
+          description: Must be true to confirm that ad spend is charged to your balance
+            at the amount the ad platforms bill.
           type: boolean
         switchBilling:
           description: True to switch a per-seat workspace to usage-based billing
@@ -263310,7 +263318,8 @@ components:
         negativeBreakdown:
           $ref: "#/components/schemas/getAdBudget_200_response_adBudget_negativeBreakdown"
         feeBps:
-          description: "The Zernio fee on media spend, in basis points (500 = 5%)."
+          description: "The Zernio fee on media spend, in basis points. Current managed\
+            \ ad spend has no platform fee."
           type: integer
         spendTodayCents:
           type: integer
@@ -314651,7 +314660,8 @@ components:
         timeZone:
           type: string
         feeBps:
-          description: "The Zernio fee on media spend, in basis points (500 = 5%)."
+          description: "The Zernio fee on media spend, in basis points. Current managed\
+            \ ad spend has no platform fee."
           type: integer
         createdAt:
           format: date-time
