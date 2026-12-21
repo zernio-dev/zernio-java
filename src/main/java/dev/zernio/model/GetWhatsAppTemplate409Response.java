@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   GetWhatsAppTemplate409Response.JSON_PROPERTY_PARAM,
   GetWhatsAppTemplate409Response.JSON_PROPERTY_DETAILS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T19:56:37.823714031Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T20:05:25.438262690Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetWhatsAppTemplate409Response {
   public static final String JSON_PROPERTY_ERROR = "error";
   @javax.annotation.Nullable

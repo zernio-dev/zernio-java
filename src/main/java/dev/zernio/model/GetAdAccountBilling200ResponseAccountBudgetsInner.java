@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   GetAdAccountBilling200ResponseAccountBudgetsInner.JSON_PROPERTY_APPROVED_SPENDING_LIMIT_TYPE,
   GetAdAccountBilling200ResponseAccountBudgetsInner.JSON_PROPERTY_PENDING_PROPOSAL_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T19:56:37.823714031Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T20:05:25.438262690Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAdAccountBilling200ResponseAccountBudgetsInner {
   public static final String JSON_PROPERTY_ACCOUNT_BUDGET_ID = "accountBudgetId";
   @javax.annotation.Nullable
