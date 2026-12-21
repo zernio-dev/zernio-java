@@ -1,12 +1,12 @@
 name: Publish to Maven Central
 
 # Publishes the signed SDK to Maven Central via the Sonatype Central Portal.
-# Runs on a 1x/day schedule (coalescing OpenAPI spec dispatches to stay well
-# within Sonatype's monthly quota) and supports manual workflow_dispatch for
+# Runs once a week, publishing the latest generated tag to stay within
+# Sonatype's monthly quota, and supports manual workflow_dispatch for
 # hotfixes or resuming an existing Central deployment.
 on:
   schedule:
-    - cron: '23 3 * * *'
+    - cron: '23 3 * * 1'
   workflow_dispatch:
     inputs:
       deployment_id:

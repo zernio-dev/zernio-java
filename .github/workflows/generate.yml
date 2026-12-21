@@ -226,5 +226,5 @@ jobs:
             echo "### Release ${{ steps.version.outputs.new_version }} published"
             echo ""
             echo "- GitHub Release and JitPack tag \`${{ steps.version.outputs.new_version }}\` are live (\`com.github.zernio-dev:zernio-java:${{ steps.version.outputs.new_version }}\`)."
-            echo "- Maven Central publication runs on \`publish.yml\`'s daily schedule (03:23 UTC; paused until the \`2027-01-01\` UTC Sonatype monthly quota reset)."
+            echo "- Maven Central publication runs on \`publish.yml\`'s weekly schedule (Mondays at 03:23 UTC; paused until the \`2027-01-01\` UTC Sonatype monthly quota reset)."
           } >> "$GITHUB_STEP_SUMMARY"
