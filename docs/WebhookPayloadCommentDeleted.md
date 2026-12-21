@@ -2,7 +2,7 @@
 
 # WebhookPayloadCommentDeleted
 
-Webhook payload for comment.deleted events: a comment was deleted (Facebook and TikTok). Carries no text or author.
+Webhook payload for comment.deleted events: a comment was deleted (Facebook and TikTok; Instagram and YouTube when made through Zernio). Carries no text or author.
 
 ## Properties
 

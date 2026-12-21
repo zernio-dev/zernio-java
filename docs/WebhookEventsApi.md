@@ -11033,7 +11033,7 @@ ApiResponse<Void>
 
 Comment deleted event
 
-A comment on a tracked post was deleted on the platform.  ### Platform notes  Delivered for Facebook and TikTok. &#x60;comment&#x60; identifies the comment and its post; it carries no text or author. 
+A comment on a tracked post was deleted on the platform.  ### Platform notes  Delivered for Facebook and TikTok. Instagram and YouTube send it only when the delete is made through Zernio; a delete made in the Instagram or YouTube app is not detected. &#x60;comment&#x60; identifies the comment and its post; it carries no text or author. 
 
 ### Example
 
@@ -11102,7 +11102,7 @@ null (empty response body)
 
 Comment deleted event
 
-A comment on a tracked post was deleted on the platform.  ### Platform notes  Delivered for Facebook and TikTok. &#x60;comment&#x60; identifies the comment and its post; it carries no text or author. 
+A comment on a tracked post was deleted on the platform.  ### Platform notes  Delivered for Facebook and TikTok. Instagram and YouTube send it only when the delete is made through Zernio; a delete made in the Instagram or YouTube app is not detected. &#x60;comment&#x60; identifies the comment and its post; it carries no text or author. 
 
 ### Example
 
@@ -11317,7 +11317,7 @@ ApiResponse<Void>
 
 Comment updated event
 
-A comment on a tracked post was edited, hidden or unhidden.  ### Platform notes  Delivered for Facebook (edits, hides and unhides) and TikTok (hides and unhides only: TikTok comments cannot be edited). Instagram, YouTube, Threads and LinkedIn send no such signal.  ### Payload notes  &#x60;comment&#x60; has the shape of a &#x60;comment.received&#x60; comment, as the comment is after the change, plus &#x60;change&#x60; (&#x60;edited&#x60;, &#x60;hidden&#x60; or &#x60;unhidden&#x60;) and &#x60;isHidden&#x60;. After an edit &#x60;comment.text&#x60; is the new text. A hide or unhide event can arrive without text or author.  Comment automations never run on this event. 
+A comment on a tracked post was edited, hidden or unhidden.  ### Platform notes  Delivered for Facebook (edits, hides and unhides) and TikTok (hides and unhides only: TikTok comments cannot be edited). Threads and LinkedIn send no such signal.  Instagram and YouTube send hides and unhides only when they are made through Zernio (API, dashboard, comment automations); changes made in the Instagram or YouTube app are not detected. A YouTube moderation of &#x60;rejected&#x60; or &#x60;heldForReview&#x60; reads as hidden, and &#x60;published&#x60; as unhidden.  ### Payload notes  &#x60;comment&#x60; has the shape of a &#x60;comment.received&#x60; comment, as the comment is after the change, plus &#x60;change&#x60; (&#x60;edited&#x60;, &#x60;hidden&#x60; or &#x60;unhidden&#x60;) and &#x60;isHidden&#x60;. After an edit &#x60;comment.text&#x60; is the new text. A hide or unhide event can arrive without text or author.  Comment automations never run on this event. 
 
 ### Example
 
@@ -11386,7 +11386,7 @@ null (empty response body)
 
 Comment updated event
 
-A comment on a tracked post was edited, hidden or unhidden.  ### Platform notes  Delivered for Facebook (edits, hides and unhides) and TikTok (hides and unhides only: TikTok comments cannot be edited). Instagram, YouTube, Threads and LinkedIn send no such signal.  ### Payload notes  &#x60;comment&#x60; has the shape of a &#x60;comment.received&#x60; comment, as the comment is after the change, plus &#x60;change&#x60; (&#x60;edited&#x60;, &#x60;hidden&#x60; or &#x60;unhidden&#x60;) and &#x60;isHidden&#x60;. After an edit &#x60;comment.text&#x60; is the new text. A hide or unhide event can arrive without text or author.  Comment automations never run on this event. 
+A comment on a tracked post was edited, hidden or unhidden.  ### Platform notes  Delivered for Facebook (edits, hides and unhides) and TikTok (hides and unhides only: TikTok comments cannot be edited). Threads and LinkedIn send no such signal.  Instagram and YouTube send hides and unhides only when they are made through Zernio (API, dashboard, comment automations); changes made in the Instagram or YouTube app are not detected. A YouTube moderation of &#x60;rejected&#x60; or &#x60;heldForReview&#x60; reads as hidden, and &#x60;published&#x60; as unhidden.  ### Payload notes  &#x60;comment&#x60; has the shape of a &#x60;comment.received&#x60; comment, as the comment is after the change, plus &#x60;change&#x60; (&#x60;edited&#x60;, &#x60;hidden&#x60; or &#x60;unhidden&#x60;) and &#x60;isHidden&#x60;. After an edit &#x60;comment.text&#x60; is the new text. A hide or unhide event can arrive without text or author.  Comment automations never run on this event. 
 
 ### Example
 

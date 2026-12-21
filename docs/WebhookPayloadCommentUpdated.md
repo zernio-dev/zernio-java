@@ -2,7 +2,7 @@
 
 # WebhookPayloadCommentUpdated
 
-Webhook payload for comment.updated events: a comment was edited, hidden or unhidden (Facebook and TikTok).
+Webhook payload for comment.updated events: a comment was edited, hidden or unhidden (Facebook and TikTok; Instagram and YouTube when made through Zernio).
 
 ## Properties
 
