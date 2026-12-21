@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   UpsertCommerceMarketingActivityRequestBudget.JSON_PROPERTY_TYPE,
   UpsertCommerceMarketingActivityRequestBudget.JSON_PROPERTY_AMOUNT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T09:53:42.399248460Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T10:54:19.524326734Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpsertCommerceMarketingActivityRequestBudget {
   /**
    * Gets or Sets type

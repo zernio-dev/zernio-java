@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   SetPartnershipAdPermissionRequest.JSON_PROPERTY_CREATOR_USERNAME,
   SetPartnershipAdPermissionRequest.JSON_PROPERTY_REVOKE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T09:53:42.399248460Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T10:54:19.524326734Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SetPartnershipAdPermissionRequest {
   public static final String JSON_PROPERTY_STAGE = "stage";
   @javax.annotation.Nullable

@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   CreateVerificationRequest.JSON_PROPERTY_CODE_LENGTH,
   CreateVerificationRequest.JSON_PROPERTY_TTL_MINUTES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T09:53:42.399248460Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T10:54:19.524326734Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateVerificationRequest {
   /**
    * Gets or Sets channel
