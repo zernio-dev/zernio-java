@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   SendGohighlevelPastWonDeals200Response.JSON_PROPERTY_FAILED,
   SendGohighlevelPastWonDeals200Response.JSON_PROPERTY_REMAINING
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T13:26:16.159187506Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T14:13:42.425109852Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SendGohighlevelPastWonDeals200Response {
   /**
    * Gets or Sets outcome
