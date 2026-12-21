@@ -17,7 +17,12 @@ class PublishTests(unittest.TestCase):
             return publish.upload()
 
     def test_success_does_not_upload_or_poll_again(self):
-        self.assertIsNone(self.run_maven('BUILD SUCCESS\n', 0))
+        output = f'Uploaded bundle successfully, deploymentId: {DEPLOYMENT}.\nBUILD SUCCESS\n'
+        self.assertEqual(self.run_maven(output, 0), DEPLOYMENT)
+
+    def test_success_without_deployment_id_fails_loudly(self):
+        with self.assertRaisesRegex(RuntimeError, 'without reporting a Sonatype deployment ID'):
+            self.run_maven('BUILD SUCCESS\n', 0)
 
     def test_timeout_resumes_the_uploaded_deployment(self):
         output = (f'Uploaded bundle successfully, deploymentId: {DEPLOYMENT}.\n'
