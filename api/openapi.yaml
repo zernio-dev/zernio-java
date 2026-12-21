@@ -36,7 +36,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261221.122223
+  version: 1.20261221.150218
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -396,7 +396,7 @@ tags:
 
     Ads access is included on usage-based plans; on a legacy plan, switch to usage-based billing.
 
-    Edits of campaigns, ad sets and ads can be staged on Meta, Google, TikTok, X, Snapchat and Reddit. Creates can be staged on Meta and Google only.
+    Edits of campaigns, ad sets and ads can be staged on Meta, Google, TikTok, X, Snapchat, Reddit, LinkedIn, Pinterest and Microsoft. Creates can be staged on Meta and Google only.
 
     `stage` is a boolean in a body. In the query it is `true`, `1`, `false` or `0`. Any other value answers `400`, so a request is never sent because the flag was misspelled.
 
@@ -244499,8 +244499,8 @@ components:
           description: "Send true to stage this change instead of applying it. Nothing\
             \ is written to the ad network; the response is `202` with the staged\
             \ change and its diff. Apply it with POST /v1/ads/changes/{changeId}/confirm.\
-            \ Meta, Google, TikTok, X, Snapchat and Reddit; cannot be combined with\
-            \ `validateOnly` or `dryRun`."
+            \ Meta, Google, TikTok, X, Snapchat, Reddit, LinkedIn, Pinterest and Microsoft;\
+            \ cannot be combined with `validateOnly` or `dryRun`."
           type: boolean
       required:
       - platform
@@ -244866,8 +244866,8 @@ components:
           description: "Send true to stage this change instead of applying it. Nothing\
             \ is written to the ad network; the response is `202` with the staged\
             \ change and its diff. Apply it with POST /v1/ads/changes/{changeId}/confirm.\
-            \ Meta, Google, TikTok, X, Snapchat and Reddit; cannot be combined with\
-            \ `validateOnly` or `dryRun`."
+            \ Meta, Google, TikTok, X, Snapchat, Reddit, LinkedIn, Pinterest and Microsoft;\
+            \ cannot be combined with `validateOnly` or `dryRun`."
           type: boolean
         platform:
           description: "Required: platform campaign IDs are not globally unique."
@@ -246922,8 +246922,8 @@ components:
           description: "Send true to stage this change instead of applying it. Nothing\
             \ is written to the ad network; the response is `202` with the staged\
             \ change and its diff. Apply it with POST /v1/ads/changes/{changeId}/confirm.\
-            \ Meta, Google, TikTok, X, Snapchat and Reddit; cannot be combined with\
-            \ `validateOnly` or `dryRun`."
+            \ Meta, Google, TikTok, X, Snapchat, Reddit, LinkedIn, Pinterest and Microsoft;\
+            \ cannot be combined with `validateOnly` or `dryRun`."
           type: boolean
         platform:
           enum:
@@ -246936,6 +246936,7 @@ components:
           - twitter
           - openai
           - reddit
+          - microsoft
           - snapchat
           - apple
           type: string
@@ -247478,8 +247479,8 @@ components:
           description: "Send true to stage this change instead of applying it. Nothing\
             \ is written to the ad network; the response is `202` with the staged\
             \ change and its diff. Apply it with POST /v1/ads/changes/{changeId}/confirm.\
-            \ Meta, Google, TikTok, X, Snapchat and Reddit; cannot be combined with\
-            \ `validateOnly` or `dryRun`."
+            \ Meta, Google, TikTok, X, Snapchat, Reddit, LinkedIn, Pinterest and Microsoft;\
+            \ cannot be combined with `validateOnly` or `dryRun`."
           type: boolean
       required:
       - platform
@@ -252749,10 +252750,10 @@ components:
           type: boolean
         stage:
           description: "Send true to stage this change instead of applying it. Nothing\
-            \ is written to the ad network; the response is `202` with the staged\
-            \ change and its diff. Apply it with POST /v1/ads/changes/{changeId}/confirm.\
-            \ Meta, Google, TikTok (not ad `targeting`), X, Snapchat and Reddit; cannot\
-            \ be combined with `validateOnly` or `dryRun`."
+            \ is written; the response is `202` with the staged change and its diff.\
+            \ Apply it with POST /v1/ads/changes/{changeId}/confirm. Meta, Google,\
+            \ TikTok (not ad `targeting`), X, Snapchat, Reddit, LinkedIn, Pinterest\
+            \ and Microsoft; cannot be combined with `validateOnly` or `dryRun`."
           type: boolean
         headlines:
           description: "Google Search and Display only. Replaces the complete headline\
@@ -253106,8 +253107,8 @@ components:
           description: "Send true to stage this change instead of applying it. Nothing\
             \ is written to the ad network; the response is `202` with the staged\
             \ change and its diff. Apply it with POST /v1/ads/changes/{changeId}/confirm.\
-            \ Meta, Google, TikTok, X, Snapchat and Reddit; cannot be combined with\
-            \ `validateOnly` or `dryRun`."
+            \ Meta, Google, TikTok, X, Snapchat, Reddit, LinkedIn, Pinterest and Microsoft;\
+            \ cannot be combined with `validateOnly` or `dryRun`."
           type: boolean
       required:
       - status
