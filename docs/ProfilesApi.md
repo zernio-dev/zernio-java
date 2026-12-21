@@ -497,7 +497,7 @@ ApiResponse<[**ProfileGetResponse**](ProfileGetResponse.md)>
 
 Get profile call limits
 
-Returns every voice call limit that applies to calls on this profile&#39;s numbers: the profile&#39;s own limits (set with &#x60;maxOutboundCallsPerHour&#x60;, &#x60;maxDailyCallSpendUsd&#x60; and &#x60;maxForwardedMinutesPerDay&#x60; on the profile) and the team limits they sit inside.  Each entry has the limit, what is used in its window and what remains. Spend entries are in billed USD, the unit &#x60;maxDailyCallSpendUsd&#x60; uses.  A null &#x60;limit&#x60; (and &#x60;remaining&#x60;) means the profile sets no limit there; only the team limits apply. Past any limit an outbound call returns 429 &#x60;call_limit_reached&#x60; and a forward to a phone goes to voicemail. A profile-scoped API key can read its own profile. 
+Returns every voice call limit that applies to calls on this profile&#39;s numbers: the profile&#39;s own limits (set with &#x60;maxOutboundCallsPerHour&#x60;, &#x60;maxDailyCallSpendUsd&#x60; and &#x60;maxForwardedMinutesPerDay&#x60; on the profile) and the team limits they sit inside.  Each entry has the limit, what is used in its window and what remains. Spend entries are in billed USD, the unit &#x60;maxDailyCallSpendUsd&#x60; uses.  A null &#x60;limit&#x60; (and &#x60;remaining&#x60;) means the profile sets no limit there; only the team limits apply. Past any limit an outbound call or a transfer to a phone returns 429 &#x60;call_limit_reached&#x60;, and a forward to a phone goes to voicemail. A profile-scoped API key can read its own profile. 
 
 ### Example
 
@@ -573,7 +573,7 @@ public class Example {
 
 Get profile call limits
 
-Returns every voice call limit that applies to calls on this profile&#39;s numbers: the profile&#39;s own limits (set with &#x60;maxOutboundCallsPerHour&#x60;, &#x60;maxDailyCallSpendUsd&#x60; and &#x60;maxForwardedMinutesPerDay&#x60; on the profile) and the team limits they sit inside.  Each entry has the limit, what is used in its window and what remains. Spend entries are in billed USD, the unit &#x60;maxDailyCallSpendUsd&#x60; uses.  A null &#x60;limit&#x60; (and &#x60;remaining&#x60;) means the profile sets no limit there; only the team limits apply. Past any limit an outbound call returns 429 &#x60;call_limit_reached&#x60; and a forward to a phone goes to voicemail. A profile-scoped API key can read its own profile. 
+Returns every voice call limit that applies to calls on this profile&#39;s numbers: the profile&#39;s own limits (set with &#x60;maxOutboundCallsPerHour&#x60;, &#x60;maxDailyCallSpendUsd&#x60; and &#x60;maxForwardedMinutesPerDay&#x60; on the profile) and the team limits they sit inside.  Each entry has the limit, what is used in its window and what remains. Spend entries are in billed USD, the unit &#x60;maxDailyCallSpendUsd&#x60; uses.  A null &#x60;limit&#x60; (and &#x60;remaining&#x60;) means the profile sets no limit there; only the team limits apply. Past any limit an outbound call or a transfer to a phone returns 429 &#x60;call_limit_reached&#x60;, and a forward to a phone goes to voicemail. A profile-scoped API key can read its own profile. 
 
 ### Example
 

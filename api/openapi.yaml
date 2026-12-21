@@ -36,7 +36,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261221.161819
+  version: 1.20261221.180222
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -17472,7 +17472,7 @@ paths:
 
         Each entry has the limit, what is used in its window and what remains. Spend entries are in billed USD, the unit `maxDailyCallSpendUsd` uses.
 
-        A null `limit` (and `remaining`) means the profile sets no limit there; only the team limits apply. Past any limit an outbound call returns 429 `call_limit_reached` and a forward to a phone goes to voicemail. A profile-scoped API key can read its own profile.
+        A null `limit` (and `remaining`) means the profile sets no limit there; only the team limits apply. Past any limit an outbound call or a transfer to a phone returns 429 `call_limit_reached`, and a forward to a phone goes to voicemail. A profile-scoped API key can read its own profile.
       operationId: getProfileLimits
       parameters:
       - explode: false
@@ -53856,7 +53856,14 @@ paths:
           description: The carrier refused presenting the caller's number on this
             route. Retry with callerId business.
         "429":
-          $ref: "#/components/responses/ApiKeyRateLimited"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiKeyRateLimitError"
+          description: |-
+            A transfer to a phone number would go past a team or profile call limit (`call_limit_reached`). `details.limit` names it: `team_concurrent_calls`, `team_daily_cost`, `team_daily_forward_cost`, `team_hourly_forward_minutes`, `profile_daily_call_spend`, or `profile_daily_forward_minutes`. A transfer to a `sip:` URI is not checked against these limits.
+
+            Also sent when the request is over this API key's own request limit (see `ApiKeyRateLimited`): the body is then `ApiKeyRateLimitError`, with `Retry-After` and `X-RateLimit-*` headers.
       security:
       - bearerAuth: []
       summary: Blind-transfer a live call
@@ -252757,8 +252764,8 @@ components:
           description: "Send true to stage this change instead of applying it. Nothing\
             \ is written; the response is `202` with the staged change and its diff.\
             \ Apply it with POST /v1/ads/changes/{changeId}/confirm. Meta, Google,\
-            \ TikTok (not ad `targeting`), X, Snapchat, Reddit, LinkedIn, Pinterest\
-            \ and Microsoft; cannot be combined with `validateOnly` or `dryRun`."
+            \ TikTok, X, Snapchat, Reddit, LinkedIn, Pinterest and Microsoft; cannot\
+            \ be combined with `validateOnly` or `dryRun`."
           type: boolean
         headlines:
           description: "Google Search and Display only. Replaces the complete headline\
@@ -296018,8 +296025,10 @@ components:
             True when this comment was authored by the connected account itself. Absent means not evaluated, never "not the account".
 
             - Instagram and Facebook realtime webhooks: populated (Meta re-delivers the account's own replies as comments events).
-            - TikTok: inferred. Comments created through this API are always flagged, and once the account's own author identifier is known (from one of those or from a comments listing), every author is compared against it.
+            - TikTok: TikTok's own owner flag when Zernio can read the new comment back on arrival (the same read fills username, name and picture).
+            - TikTok, when that read finds nothing: inferred. Comments created through this API are always flagged, and once the account's own author identifier is known, every author is compared against it.
             - LinkedIn: populated when author.id is present; true when it equals the actor URN Zernio comments as for this account (organization URN for a page, urn:li:person URN for a member).
+            - YouTube: populated when author.id is present; true when it equals the connected channel's ID.
           type: boolean
         instagramProfile:
           $ref: "#/components/schemas/WebhookPayloadComment_comment_author_instagramProfile"
