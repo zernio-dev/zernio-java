@@ -36,7 +36,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261221.180222
+  version: 1.20261221.192314
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -205691,6 +205691,7 @@ components:
           type: string
     connectWhatsAppCredentials_200_response:
       example:
+        webhookWarning: webhookWarning
         webhookNotice: webhookNotice
         message: message
         registrationWarning: registrationWarning
@@ -205715,6 +205716,12 @@ components:
           description: Present when the WABA webhook subscription (with the Zernio
             override callback) succeeded. Explains the delivery cutover and warns
             against unsubscribing the app from the WABA afterward.
+          type: string
+        webhookWarning:
+          description: "Present when subscribing its WABA to Zernio webhooks failed,\
+            \ or when a network interruption left the result unconfirmed. The warning\
+            \ includes the next step; it does not claim delivery failed when the result\
+            \ is unknown."
           type: string
         account:
           $ref: "#/components/schemas/connectWhatsAppCredentials_200_response_account"
