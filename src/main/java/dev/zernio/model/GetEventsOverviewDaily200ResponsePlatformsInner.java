@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   GetEventsOverviewDaily200ResponsePlatformsInner.JSON_PROPERTY_ACCEPTED,
   GetEventsOverviewDaily200ResponsePlatformsInner.JSON_PROPERTY_DAYS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T20:52:26.872210867Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T21:51:17.816128899Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetEventsOverviewDaily200ResponsePlatformsInner {
   public static final String JSON_PROPERTY_PLATFORM = "platform";
   @javax.annotation.Nullable
