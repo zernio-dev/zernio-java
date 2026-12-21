@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   CreateCommerceDraftOrder201Response.JSON_PROPERTY_DRAFT_ORDER
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T15:19:25.059367026Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T15:40:22.626007303Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateCommerceDraftOrder201Response {
   public static final String JSON_PROPERTY_DRAFT_ORDER = "draftOrder";
   @javax.annotation.Nullable
