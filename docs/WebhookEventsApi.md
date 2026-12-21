@@ -13163,7 +13163,7 @@ ApiResponse<Void>
 
 Conversation started event
 
-A new conversation began between a connected account and a contact, in either direction, on any DM platform.  ### When it fires  Once per conversation, the first time it appears. Covers Instagram, Messenger, WhatsApp, Telegram, X, Reddit, Bluesky, TikTok, SMS, RCS, iMessage, Slack, LINE, WeChat and email.  ### When it does not fire  DM history replayed when an Instagram or Facebook account connects never fires it. 
+A new conversation began between a connected account and a contact, in either direction, on any DM platform.  ### When it fires  Once per conversation, the first time it appears. Covers Instagram, Messenger, WhatsApp, Telegram (connected channels and groups), X, Reddit, Bluesky, TikTok, SMS, RCS, iMessage, Slack, LINE, WeChat and email.  ### When it does not fire  DM history replayed when an Instagram or Facebook account connects never fires it. 
 
 ### Example
 
@@ -13232,7 +13232,7 @@ null (empty response body)
 
 Conversation started event
 
-A new conversation began between a connected account and a contact, in either direction, on any DM platform.  ### When it fires  Once per conversation, the first time it appears. Covers Instagram, Messenger, WhatsApp, Telegram, X, Reddit, Bluesky, TikTok, SMS, RCS, iMessage, Slack, LINE, WeChat and email.  ### When it does not fire  DM history replayed when an Instagram or Facebook account connects never fires it. 
+A new conversation began between a connected account and a contact, in either direction, on any DM platform.  ### When it fires  Once per conversation, the first time it appears. Covers Instagram, Messenger, WhatsApp, Telegram (connected channels and groups), X, Reddit, Bluesky, TikTok, SMS, RCS, iMessage, Slack, LINE, WeChat and email.  ### When it does not fire  DM history replayed when an Instagram or Facebook account connects never fires it. 
 
 ### Example
 
@@ -18417,7 +18417,7 @@ ApiResponse<Void>
 
 Message received event
 
-A new message arrived in the inbox; &#x60;message.text&#x60;, &#x60;message.attachments[]&#x60; and &#x60;message.sender&#x60; describe it.  ### Standby  While another app owns the conversation it carries &#x60;metadata.standby: true&#x60;. Zernio runs no workflow or keyword automation on it. A bot must skip standby messages, or on WhatsApp it takes the conversation from the agent.  ### Interactive replies  Button and list taps, flow responses and orders arrive under &#x60;metadata&#x60; (&#x60;interactiveType&#x60;, &#x60;interactiveId&#x60;, &#x60;flowResponseData&#x60;, &#x60;order&#x60;). Only a referral that arrives without a message becomes &#x60;referral.received&#x60;.  ### Routing to your tenant  &#x60;profiles[0].externalId&#x60; is the externalId you set on the account&#39;s profile. &#x60;profiles&#x60; and &#x60;account.profileId&#x60; are absent together, only when the account has no profile (such as the shared WhatsApp sandbox).  ### Platform notes  New email from Google, Microsoft and IMAP mailboxes arrives as this event. 
+A new message arrived in the inbox; &#x60;message.text&#x60;, &#x60;message.attachments[]&#x60; and &#x60;message.sender&#x60; describe it.  ### Standby  While another app owns the conversation it carries &#x60;metadata.standby: true&#x60;. Zernio runs no workflow or keyword automation on it. A bot must skip standby messages, or on WhatsApp it takes the conversation from the agent.  ### Interactive replies  Button and list taps, flow responses and orders arrive under &#x60;metadata&#x60; (&#x60;interactiveType&#x60;, &#x60;interactiveId&#x60;, &#x60;flowResponseData&#x60;, &#x60;order&#x60;). Only a referral that arrives without a message becomes &#x60;referral.received&#x60;.  ### Routing to your tenant  &#x60;profiles[0].externalId&#x60; is the externalId you set on the account&#39;s profile. &#x60;profiles&#x60; and &#x60;account.profileId&#x60; are absent together, only when the account has no profile (such as the shared WhatsApp sandbox).  ### Platform notes  New email from Google, Microsoft and IMAP mailboxes arrives as this event.  On Telegram, only messages in a connected channel or group arrive here. Private 1:1 DMs sent to Zernio&#39;s shared bot are not stored. 
 
 ### Example
 
@@ -18486,7 +18486,7 @@ null (empty response body)
 
 Message received event
 
-A new message arrived in the inbox; &#x60;message.text&#x60;, &#x60;message.attachments[]&#x60; and &#x60;message.sender&#x60; describe it.  ### Standby  While another app owns the conversation it carries &#x60;metadata.standby: true&#x60;. Zernio runs no workflow or keyword automation on it. A bot must skip standby messages, or on WhatsApp it takes the conversation from the agent.  ### Interactive replies  Button and list taps, flow responses and orders arrive under &#x60;metadata&#x60; (&#x60;interactiveType&#x60;, &#x60;interactiveId&#x60;, &#x60;flowResponseData&#x60;, &#x60;order&#x60;). Only a referral that arrives without a message becomes &#x60;referral.received&#x60;.  ### Routing to your tenant  &#x60;profiles[0].externalId&#x60; is the externalId you set on the account&#39;s profile. &#x60;profiles&#x60; and &#x60;account.profileId&#x60; are absent together, only when the account has no profile (such as the shared WhatsApp sandbox).  ### Platform notes  New email from Google, Microsoft and IMAP mailboxes arrives as this event. 
+A new message arrived in the inbox; &#x60;message.text&#x60;, &#x60;message.attachments[]&#x60; and &#x60;message.sender&#x60; describe it.  ### Standby  While another app owns the conversation it carries &#x60;metadata.standby: true&#x60;. Zernio runs no workflow or keyword automation on it. A bot must skip standby messages, or on WhatsApp it takes the conversation from the agent.  ### Interactive replies  Button and list taps, flow responses and orders arrive under &#x60;metadata&#x60; (&#x60;interactiveType&#x60;, &#x60;interactiveId&#x60;, &#x60;flowResponseData&#x60;, &#x60;order&#x60;). Only a referral that arrives without a message becomes &#x60;referral.received&#x60;.  ### Routing to your tenant  &#x60;profiles[0].externalId&#x60; is the externalId you set on the account&#39;s profile. &#x60;profiles&#x60; and &#x60;account.profileId&#x60; are absent together, only when the account has no profile (such as the shared WhatsApp sandbox).  ### Platform notes  New email from Google, Microsoft and IMAP mailboxes arrives as this event.  On Telegram, only messages in a connected channel or group arrive here. Private 1:1 DMs sent to Zernio&#39;s shared bot are not stored. 
 
 ### Example
 
