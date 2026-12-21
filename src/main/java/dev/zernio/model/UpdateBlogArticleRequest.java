@@ -52,7 +52,7 @@ import dev.zernio.ApiClient;
   UpdateBlogArticleRequest.JSON_PROPERTY_PUBLISH_DATE,
   UpdateBlogArticleRequest.JSON_PROPERTY_FIELD_DATA
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T20:36:23.404208032Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T20:52:26.872210867Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateBlogArticleRequest {
   public static final String JSON_PROPERTY_TITLE = "title";
   @javax.annotation.Nullable

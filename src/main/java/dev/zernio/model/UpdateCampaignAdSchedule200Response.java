@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   UpdateCampaignAdSchedule200Response.JSON_PROPERTY_SCHEDULE,
   UpdateCampaignAdSchedule200Response.JSON_PROPERTY_SERVES_AROUND_THE_CLOCK
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T20:36:23.404208032Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T20:52:26.872210867Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateCampaignAdSchedule200Response {
   public static final String JSON_PROPERTY_CAMPAIGN_ID = "campaignId";
   @javax.annotation.Nullable
