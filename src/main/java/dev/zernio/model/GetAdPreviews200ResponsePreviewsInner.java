@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   GetAdPreviews200ResponsePreviewsInner.JSON_PROPERTY_HTML,
   GetAdPreviews200ResponsePreviewsInner.JSON_PROPERTY_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T10:54:19.524326734Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T11:45:36.890064887Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAdPreviews200ResponsePreviewsInner {
   public static final String JSON_PROPERTY_FORMAT = "format";
   @javax.annotation.Nullable
