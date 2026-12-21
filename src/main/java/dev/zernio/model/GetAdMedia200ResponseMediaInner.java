@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   GetAdMedia200ResponseMediaInner.JSON_PROPERTY_LENGTH,
   GetAdMedia200ResponseMediaInner.JSON_PROPERTY_INDEX
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T20:05:25.438262690Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T20:15:48.964909867Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAdMedia200ResponseMediaInner {
   /**
    * Gets or Sets type

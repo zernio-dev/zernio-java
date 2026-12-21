@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   CreatorCampaignCaps.JSON_PROPERTY_MAX_X_READ_SPEND_CENTS,
   CreatorCampaignCaps.JSON_PROPERTY_AUTHENTICITY_THRESHOLD
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T20:05:25.438262690Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T20:15:48.964909867Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreatorCampaignCaps {
   public static final String JSON_PROPERTY_MAX_PARTICIPANTS = "maxParticipants";
   @javax.annotation.Nullable

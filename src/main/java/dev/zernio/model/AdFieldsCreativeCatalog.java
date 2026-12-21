@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   AdFieldsCreativeCatalog.JSON_PROPERTY_FORMAT,
   AdFieldsCreativeCatalog.JSON_PROPERTY_FORMAT_TRANSFORMATION_SPEC
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T20:05:25.438262690Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T20:15:48.964909867Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdFieldsCreativeCatalog {
   public static final String JSON_PROPERTY_PRODUCT_SET_ID = "productSetId";
   @javax.annotation.Nullable

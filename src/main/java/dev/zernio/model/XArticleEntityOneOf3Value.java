@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   XArticleEntityOneOf3Value.JSON_PROPERTY_MUTABILITY,
   XArticleEntityOneOf3Value.JSON_PROPERTY_DATA
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T20:05:25.438262690Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T20:15:48.964909867Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class XArticleEntityOneOf3Value {
   /**
    * Gets or Sets type
