@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   CreatorPortalDraftCommentsInner.JSON_PROPERTY_AT_MS,
   CreatorPortalDraftCommentsInner.JSON_PROPERTY_BODY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T12:51:41.513792713Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T13:26:16.159187506Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreatorPortalDraftCommentsInner {
   public static final String JSON_PROPERTY_AT_MS = "atMs";
   @javax.annotation.Nullable

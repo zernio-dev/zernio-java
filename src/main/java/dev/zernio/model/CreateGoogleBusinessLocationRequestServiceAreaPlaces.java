@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   CreateGoogleBusinessLocationRequestServiceAreaPlaces.JSON_PROPERTY_PLACE_INFOS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T12:51:41.513792713Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T13:26:16.159187506Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateGoogleBusinessLocationRequestServiceAreaPlaces {
   public static final String JSON_PROPERTY_PLACE_INFOS = "placeInfos";
   @javax.annotation.Nullable

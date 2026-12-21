@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   ConnectChargebeeCredentialsRequest.JSON_PROPERTY_PROFILE_ID,
   ConnectChargebeeCredentialsRequest.JSON_PROPERTY_REDIRECT_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T12:51:41.513792713Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T13:26:16.159187506Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ConnectChargebeeCredentialsRequest {
   public static final String JSON_PROPERTY_SITE = "site";
   @javax.annotation.Nonnull
