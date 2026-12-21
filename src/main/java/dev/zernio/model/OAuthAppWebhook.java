@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   OAuthAppWebhook.JSON_PROPERTY_OBJECT,
   OAuthAppWebhook.JSON_PROPERTY_FIELDS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T12:31:30.322469471Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T12:41:47.091408562Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class OAuthAppWebhook {
   public static final String JSON_PROPERTY_CALLBACK_URL = "callbackUrl";
   @javax.annotation.Nonnull

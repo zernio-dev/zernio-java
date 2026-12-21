@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   ListSmsSenderIds200ResponseBudget.JSON_PROPERTY_LEVEL,
   ListSmsSenderIds200ResponseBudget.JSON_PROPERTY_PENDING_REQUEST
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T12:31:30.322469471Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T12:41:47.091408562Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListSmsSenderIds200ResponseBudget {
   public static final String JSON_PROPERTY_CAP = "cap";
   @javax.annotation.Nullable

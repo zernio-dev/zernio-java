@@ -51,7 +51,7 @@ import dev.zernio.ApiClient;
   GetEvent200ResponseDeliveriesInner.JSON_PROPERTY_CURRENCY_SENT,
   GetEvent200ResponseDeliveriesInner.JSON_PROPERTY_EVENT_NAME_SENT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T12:31:30.322469471Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T12:41:47.091408562Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetEvent200ResponseDeliveriesInner {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nullable
