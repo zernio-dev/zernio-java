@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   ConnectCustomEndpointCredentialsRequest.JSON_PROPERTY_STATE,
   ConnectCustomEndpointCredentialsRequest.JSON_PROPERTY_REDIRECT_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T20:26:11.249183565Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T20:36:23.404208032Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ConnectCustomEndpointCredentialsRequest {
   public static final String JSON_PROPERTY_URL = "url";
   @javax.annotation.Nonnull
