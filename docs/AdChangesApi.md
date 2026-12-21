@@ -341,7 +341,7 @@ ApiResponse<Void>
 
 Get a staged ad change
 
-Returns one ad change with its before/after diff. A change is created by sending a supported ad write with &#x60;stage: true&#x60;.  Campaign, ad set and ad edits, status changes and creates stage with a live read and a diff against the current values.  Every other write listed under &#x60;request.operation&#x60; stages as its request. Send &#x60;stage: true&#x60; in its body, or &#x60;?stage&#x3D;true&#x60; on a write without a body. The answer is &#x60;202&#x60; with the change.  A staged change does not expire. A confirmed or failed change stays readable for 7 days, a failed create for 30 days. Disconnecting the connection of a staged change deletes it. 
+Returns one ad change with its before/after diff. A change is created by sending a supported ad write with &#x60;stage: true&#x60;.  Campaign, ad set and ad edits, status changes and creates stage with a live read and a diff against the current values.  Every other write listed under &#x60;request.operation&#x60; stages as its request. Send &#x60;stage: true&#x60; in its body, or &#x60;?stage&#x3D;true&#x60; on a write without a body. The answer is &#x60;202&#x60; with the change.  A staged change expires 30 days after it was staged, and at once when its connection is disconnected, the member who staged it leaves or deletes their account, or the workspace is deleted. It is then no longer readable.  A confirmed or failed change stays readable for 7 days, a failed create for 30 days. 
 
 ### Example
 
@@ -417,7 +417,7 @@ public class Example {
 
 Get a staged ad change
 
-Returns one ad change with its before/after diff. A change is created by sending a supported ad write with &#x60;stage: true&#x60;.  Campaign, ad set and ad edits, status changes and creates stage with a live read and a diff against the current values.  Every other write listed under &#x60;request.operation&#x60; stages as its request. Send &#x60;stage: true&#x60; in its body, or &#x60;?stage&#x3D;true&#x60; on a write without a body. The answer is &#x60;202&#x60; with the change.  A staged change does not expire. A confirmed or failed change stays readable for 7 days, a failed create for 30 days. Disconnecting the connection of a staged change deletes it. 
+Returns one ad change with its before/after diff. A change is created by sending a supported ad write with &#x60;stage: true&#x60;.  Campaign, ad set and ad edits, status changes and creates stage with a live read and a diff against the current values.  Every other write listed under &#x60;request.operation&#x60; stages as its request. Send &#x60;stage: true&#x60; in its body, or &#x60;?stage&#x3D;true&#x60; on a write without a body. The answer is &#x60;202&#x60; with the change.  A staged change expires 30 days after it was staged, and at once when its connection is disconnected, the member who staged it leaves or deletes their account, or the workspace is deleted. It is then no longer readable.  A confirmed or failed change stays readable for 7 days, a failed create for 30 days. 
 
 ### Example
 
