@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   GetVoiceCallEstimate200ResponseBreakdown.JSON_PROPERTY_BILLABLE_COST_U_S_D,
   GetVoiceCallEstimate200ResponseBreakdown.JSON_PROPERTY_TOTAL_COST_U_S_D
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T14:13:42.425109852Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T14:42:52.441008438Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetVoiceCallEstimate200ResponseBreakdown {
   public static final String JSON_PROPERTY_TELNYX_COST_U_S_D = "telnyxCostUSD";
   @javax.annotation.Nullable

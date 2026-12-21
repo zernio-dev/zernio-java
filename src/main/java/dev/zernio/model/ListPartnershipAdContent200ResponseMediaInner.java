@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   ListPartnershipAdContent200ResponseMediaInner.JSON_PROPERTY_AD_ELIGIBILITY,
   ListPartnershipAdContent200ResponseMediaInner.JSON_PROPERTY_ELIGIBILITY_ERRORS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T14:13:42.425109852Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T14:42:52.441008438Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListPartnershipAdContent200ResponseMediaInner {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable
