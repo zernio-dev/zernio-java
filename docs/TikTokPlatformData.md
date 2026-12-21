@@ -2,13 +2,13 @@
 
 # TikTokPlatformData
 
-Photo carousels up to 35 images. Video titles up to 2200 chars, photo titles truncated to 90 chars. privacyLevel must match creator_info options. Both camelCase and snake_case accepted.  Creator Inbox (draft mode): Set draft: true to send content to the TikTok Creator Inbox instead of publishing immediately. The creator receives an inbox notification and completes the post using TikTok's editing flow. This maps to TikTok's post_mode: \"MEDIA_UPLOAD\" internally.  Important: The field publish_type is NOT supported. Use draft: true for Creator Inbox flow.  Photo drafts use the /v2/post/publish/content/init/ endpoint with post_mode: \"MEDIA_UPLOAD\". Video drafts use the dedicated /v2/post/publish/inbox/video/init/ endpoint.  When draft: true, the video.upload scope is required. When draft is false or omitted (direct post), the video.publish scope is required. For Creator Inbox, TikTok app version must be 31.8 or higher. 
+TikTok settings for photo carousels and videos, including draft delivery. Draft destinations, upload methods, scopes, and minimum app version depend on the TikTok API and account type.
 
 ## Properties
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**draft** | **Boolean** | When true, sends the media to the creator&#39;s TikTok inbox (drafts) instead of publishing. The creator finishes the post in the TikTok app.  Video drafts carry the video only: TikTok&#39;s video draft APIs do not apply the caption, cover, privacy or interaction settings, so the creator adds them in the app.  publish_type is not supported; use this field.  |  [optional] |
+|**draft** | **Boolean** | Sends media as a draft (not publish_type). Business app drafts land in mobile Inbox &gt; System notifications (not Profile &gt; Drafts or desktop Studio; do not resend). Content Posting API drafts land in Creator Inbox. Creator finishes in TikTok 31.8+ (requires video.upload); video drafts ignore post settings. |  [optional] |
 |**privacyLevel** | **String** | One of the values returned by the TikTok creator info API for the account. Accounts connected through the TikTok for Business app publish videos as public only: a non-public value on a video post is rejected at creation unless draft is true (photo posts keep every level). |  [optional] |
 |**allowComment** | **Boolean** | Allow comments on the post |  [optional] |
 |**allowDuet** | **Boolean** | Allow duets (required for video posts) |  [optional] |
