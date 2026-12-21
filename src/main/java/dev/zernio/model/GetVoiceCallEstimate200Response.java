@@ -54,7 +54,7 @@ import dev.zernio.ApiClient;
   GetVoiceCallEstimate200Response.JSON_PROPERTY_TRUNK,
   GetVoiceCallEstimate200Response.JSON_PROPERTY_BREAKDOWN
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T14:42:52.441008438Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T14:51:59.922465204Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetVoiceCallEstimate200Response {
   /**
    * Gets or Sets via
