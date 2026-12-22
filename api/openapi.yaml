@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261222.173658
+  version: 1.20261222.174816
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -226926,7 +226926,8 @@ components:
         country:
           default: US
           description: |
-            ISO 3166-1 alpha-2 country for the number (default US). International numbers require usage-based billing. Tier 3/4 countries return 202 { status: "kyc_required", kycUrl }. The customer must complete KYC at that URL before the number is ordered. See GET /v1/phone-numbers/countries.
+            ISO 3166-1 alpha-2 country for the number (default US). International numbers require usage-based billing. Tier 3/4 countries return 202 { status: "kyc_required", kycUrl }. See GET /v1/phone-numbers/countries.
+            The number is ordered once KYC is submitted: send it with POST /v1/phone-numbers/kyc, or give your customer a hosted form link from POST /v1/phone-numbers/kyc/share.
           type: string
         numberType:
           description: |
@@ -227125,6 +227126,10 @@ components:
             webhooks carry it.
           type: string
         kycUrl:
+          description: |-
+            Relative API path of the KYC form spec, for your server: it needs your API key and returns JSON. Never send it to your customer.
+
+            For a link they can open, call POST /v1/phone-numbers/kyc/share. Types marked `fulfilment: request` in GET /v1/phone-numbers/countries have no hosted link.
           type: string
     getPhoneNumberClaim_200_response_country:
       example:
@@ -227845,7 +227850,8 @@ components:
         country:
           default: US
           description: |
-            ISO 3166-1 alpha-2 country for the number (default US). International numbers require usage-based billing. Tier 3/4 countries return 202 { status: "kyc_required", kycUrl }. The customer must complete KYC at that URL before the number is ordered. See GET /v1/whatsapp/phone-numbers/countries.
+            ISO 3166-1 alpha-2 country for the number (default US). International numbers require usage-based billing. Tier 3/4 countries return 202 { status: "kyc_required", kycUrl }. See GET /v1/whatsapp/phone-numbers/countries.
+            The number is ordered once KYC is submitted: send it with POST /v1/phone-numbers/kyc, or give your customer a hosted form link from POST /v1/phone-numbers/kyc/share.
           type: string
         phoneNumber:
           description: |
