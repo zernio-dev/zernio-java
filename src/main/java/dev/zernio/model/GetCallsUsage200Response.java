@@ -50,7 +50,7 @@ import dev.zernio.ApiClient;
   GetCallsUsage200Response.JSON_PROPERTY_TOTALS,
   GetCallsUsage200Response.JSON_PROPERTY_GROUPS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T19:47:47.062329461Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T20:13:28.472930657Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetCallsUsage200Response {
   public static final String JSON_PROPERTY_SINCE = "since";
   @javax.annotation.Nullable

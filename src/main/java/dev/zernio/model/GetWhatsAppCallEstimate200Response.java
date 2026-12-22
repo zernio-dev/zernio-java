@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   GetWhatsAppCallEstimate200Response.JSON_PROPERTY_PER_MINUTE_USD,
   GetWhatsAppCallEstimate200Response.JSON_PROPERTY_BREAKDOWN
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T19:47:47.062329461Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T20:13:28.472930657Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetWhatsAppCallEstimate200Response {
   public static final String JSON_PROPERTY_DESTINATION_COUNTRY = "destinationCountry";
   private JsonNullable<String> destinationCountry = JsonNullable.<String>undefined();

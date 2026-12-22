@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   BlockWhatsAppUsers200ResponseBlockedInner.JSON_PROPERTY_INPUT,
   BlockWhatsAppUsers200ResponseBlockedInner.JSON_PROPERTY_WA_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T19:47:47.062329461Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T20:13:28.472930657Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class BlockWhatsAppUsers200ResponseBlockedInner {
   public static final String JSON_PROPERTY_INPUT = "input";
   @javax.annotation.Nullable
