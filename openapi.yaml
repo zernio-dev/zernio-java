@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261222.14413"
+  version: "1.20261222.103337"
   description: |
     Marketing infrastructure for agents: posting, DMs and comments inbox, ads,
     analytics, SMS/WhatsApp/calls and conversions, through one API and MCP.
@@ -7860,9 +7860,10 @@ components:
             - `priority` is `low` | `medium` | `high`.
             - Saves `{ id, contactId, dueAt }` to `vars[saveAs]` (default `crmTask`).
 
-            **ai**: `{ provider: anthropic|openai|google|mistral|groq|openrouter, model, preset: smart|tools|cheap, systemPrompt, userPromptTemplate, includeHistory, historyWindow, saveAs, temperature, maxTokens, outputType: text|json, tools:[{ name, description, parameters }] }`. Set `provider` + `model` for BYOK (uses your stored API key); omit `provider` for the legacy Telnyx path. Edges: `'success'`, `'tool:<name>'` (model picked a tool), `'error'`.
+            **ai**: `{ provider: anthropic|openai|google|mistral|groq|openrouter, model, preset: smart|tools|cheap, systemPrompt, userPromptTemplate, includeHistory, historyWindow, showTyping, saveAs, temperature, maxTokens, outputType: text|json, tools:[{ name, description, parameters }] }`. Set `provider` + `model` for BYOK (uses your stored API key); omit `provider` for the legacy Telnyx path. Edges: `'success'`, `'tool:<name>'` (model picked a tool), `'error'`.
 
             - `includeHistory: true` sends the last `historyWindow` (1 to 50, default 10) messages of the run's conversation before the prompt, incoming as `user` and outgoing as `assistant`. A run with no conversation (`api_call` trigger) sends none.
+            - `showTyping: true` shows the typing indicator in the run's conversation once, before the model call, on Facebook, Instagram, WhatsApp, Telegram, iMessage and LINE. It is best effort: a run with no conversation, another platform, or a failed indicator still runs the step.
             - `temperature` is 0 to 2 (default 0.3) and `maxTokens` at most 4000 (default 1500).
 
             **agent**: `{ provider, model, instructions, allowedTools:[lookup_order|add_tag|remove_tag|set_field|handoff_to_human], writableFields:[string], maxTurns:int (1-20, default 6), timeoutMinutes:int (max 43200, default 1440), outputSchema:[{ name, type: string|number|boolean, description, required }], handoffPolicy: end_run|follow_edge, conversion:{ eventName: QualifiedLead|Schedule, whenField, idField }, saveAs }`. An AI agent that holds a conversation with the contact using your stored provider key (BYOK, as `ai`).
@@ -70926,7 +70927,9 @@ paths:
         hosts this catalog on graph.facebook.com only, so accounts connected
         with classic Instagram Login receive a 400
         (`instagram_audio_requires_facebook_login`) and must be reconnected
-        choosing the Facebook option.
+        through Facebook Login.
+
+        To reconnect, call `GET /v1/connect/instagram` with `loginMethod=facebook_login` and `reconnectAccountId`, or use "Switch to Facebook Login" in the account's menu on the dashboard's Connections.
       parameters:
         - name: accountId
           in: path
@@ -71029,8 +71032,10 @@ paths:
         serves business discovery on graph.facebook.com only, so accounts
         connected with classic Instagram Login receive a 400
         (`instagram_business_discovery_requires_facebook_login`) and must be
-        reconnected choosing the Facebook option. Any one such account can look
+        reconnected through Facebook Login. Any one such account can look
         up any public Business or Creator handle.
+
+        To reconnect, call `GET /v1/connect/instagram` with `loginMethod=facebook_login` and `reconnectAccountId`, or use "Switch to Facebook Login" in the account's menu on the dashboard's Connections.
 
         `likeCount` is null when the owner hides like counts.
 
@@ -71087,7 +71092,9 @@ paths:
         serves hashtag search on graph.facebook.com only, so accounts
         connected with classic Instagram Login receive a 400
         (`instagram_hashtag_search_requires_facebook_login`) and must be
-        reconnected choosing the Facebook option.
+        reconnected through Facebook Login.
+
+        To reconnect, call `GET /v1/connect/instagram` with `loginMethod=facebook_login` and `reconnectAccountId`, or use "Switch to Facebook Login" in the account's menu on the dashboard's Connections.
 
         **Weekly limit:** Meta lets one Instagram account search at most 30
         unique hashtags in a rolling 7 days.
@@ -71166,7 +71173,9 @@ paths:
         serves this edge on graph.facebook.com only, so accounts connected with
         classic Instagram Login receive a 400
         (`instagram_collaborators_require_facebook_login`) and must be
-        reconnected choosing the Facebook option.
+        reconnected through Facebook Login.
+
+        To reconnect, call `GET /v1/connect/instagram` with `loginMethod=facebook_login` and `reconnectAccountId`, or use "Switch to Facebook Login" in the account's menu on the dashboard's Connections.
 
         Meta returns at most 5 collaborators and only those who allow
         collaborator tagging. A post without collaborators returns an empty list.
@@ -71234,7 +71243,9 @@ paths:
 
         The Instagram account must be connected via **Facebook Login**. Meta documents the live_media edge on graph.facebook.com only.
 
-        Accounts connected with classic Instagram Login receive a 400 (`instagram_live_media_requires_facebook_login`) and must be reconnected choosing the Facebook option.
+        Accounts connected with classic Instagram Login receive a 400 (`instagram_live_media_requires_facebook_login`) and must be reconnected through Facebook Login.
+
+        To reconnect, call `GET /v1/connect/instagram` with `loginMethod=facebook_login` and `reconnectAccountId`, or use "Switch to Facebook Login" in the account's menu on the dashboard's Connections.
       parameters:
         - name: accountId
           in: path
@@ -71299,7 +71310,9 @@ paths:
         does not give Instagram Login access to tagging, so accounts connected
         with classic Instagram Login receive a 400
         (`instagram_tagged_media_requires_facebook_login`) and must be
-        reconnected choosing the Facebook option.
+        reconnected through Facebook Login.
+
+        To reconnect, call `GET /v1/connect/instagram` with `loginMethod=facebook_login` and `reconnectAccountId`, or use "Switch to Facebook Login" in the account's menu on the dashboard's Connections.
       parameters:
         - name: accountId
           in: path
@@ -71527,7 +71540,9 @@ paths:
         serves mentions on graph.facebook.com only, so accounts connected with
         classic Instagram Login receive a 400
         (`instagram_mentions_require_facebook_login`) and must be reconnected
-        choosing the Facebook option.
+        through Facebook Login.
+
+        To reconnect, call `GET /v1/connect/instagram` with `loginMethod=facebook_login` and `reconnectAccountId`, or use "Switch to Facebook Login" in the account's menu on the dashboard's Connections.
       parameters:
         - name: accountId
           in: path
@@ -71586,7 +71601,9 @@ paths:
 
         The Instagram account must be connected via **Facebook Login**. Meta serves mentions on graph.facebook.com only.
 
-        Accounts connected with classic Instagram Login receive a 400 (`instagram_mentions_require_facebook_login`) and must be reconnected choosing the Facebook option.
+        Accounts connected with classic Instagram Login receive a 400 (`instagram_mentions_require_facebook_login`) and must be reconnected through Facebook Login.
+
+        To reconnect, call `GET /v1/connect/instagram` with `loginMethod=facebook_login` and `reconnectAccountId`, or use "Switch to Facebook Login" in the account's menu on the dashboard's Connections.
       parameters:
         - name: accountId
           in: path
