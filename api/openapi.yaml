@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261222.220111
+  version: 1.20261222.221113
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -267701,11 +267701,11 @@ components:
           description: Custom audience ID for targeting
           type: string
         campaignType:
-          description: "Google only. Omitted, it is display on a new campaign, and\
-            \ the existing campaign's own type with `existingCampaignId` or `adSetId`\
-            \ (Search, Display or Demand Gen; other types return 422). Performance\
-            \ Max requires assetGroup and Demand Gen requires demandGen; both are\
-            \ always created PAUSED."
+          description: "Google only. Defaults to display on a new campaign, or inherits\
+            \ the parent's type on joins. Performance Max needs assetGroup (starts\
+            \ PAUSED; send status or campaignStatus ACTIVE to activate, or auto-activate\
+            \ after review on Zernio accounts). Demand Gen needs demandGen and starts\
+            \ PAUSED."
           enum:
           - display
           - search
