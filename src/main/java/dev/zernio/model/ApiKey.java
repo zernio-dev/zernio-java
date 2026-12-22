@@ -61,7 +61,7 @@ import dev.zernio.ApiClient;
   ApiKey.JSON_PROPERTY_REVOKED_AT,
   ApiKey.JSON_PROPERTY_REVOKED_BY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T20:32:30.362313401Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T20:40:29.206046003Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ApiKey {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable
