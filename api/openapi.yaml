@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261222.214412
+  version: 1.20261222.215515
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -44260,6 +44260,12 @@ paths:
         - `conferencing: google_meet` adds a Meet link.
         - `teams` is rejected with 400.
         - `recurrence` accepts any RRULE Google Calendar supports.
+
+        ### Zoom meetings
+
+        - `conferencing: zoom` (or `{ "provider": "zoom", "zoomAccountId": "..." }`) works on both Google Calendar and Outlook timed events after a Zoom account is connected (`GET /v1/connect/zoom` or `https://zernio.com/connect/zoom`).
+        - Moving or renaming an event makes a best-effort Zoom update; deleting it makes a best-effort Zoom delete request. If Zoom's API call fails, the calendar event still saves or deletes, and the meeting can remain stale or active.
+        - All-day events cannot carry a Zoom meeting.
 
         ### Recurrence
 
