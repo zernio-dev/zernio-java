@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   QueryGoogleSearchConsoleSearchAnalytics200ResponseDataInner.JSON_PROPERTY_CTR,
   QueryGoogleSearchConsoleSearchAnalytics200ResponseDataInner.JSON_PROPERTY_POSITION
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T22:25:54.270581020Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T22:35:06.639232052Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class QueryGoogleSearchConsoleSearchAnalytics200ResponseDataInner {
   public static final String JSON_PROPERTY_KEYS = "keys";
   @javax.annotation.Nullable

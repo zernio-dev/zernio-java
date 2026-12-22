@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   ListGoogleAnalyticsProperties200Response.JSON_PROPERTY_PROPERTIES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T22:25:54.270581020Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T22:35:06.639232052Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListGoogleAnalyticsProperties200Response {
   public static final String JSON_PROPERTY_PROPERTIES = "properties";
   @javax.annotation.Nullable

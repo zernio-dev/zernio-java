@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   CreatePost404Response.JSON_PROPERTY_ERROR,
   CreatePost404Response.JSON_PROPERTY_CODE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T22:25:54.270581020Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T22:35:06.639232052Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreatePost404Response {
   public static final String JSON_PROPERTY_ERROR = "error";
   @javax.annotation.Nullable
