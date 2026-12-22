@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261222.175915"
+  version: "1.20261222.181351"
   description: |
     Marketing infrastructure for products and agents: posting, DMs and comments inbox,
     ads, analytics, white-label creator campaigns, SMS/WhatsApp/calls and conversions,
@@ -19358,6 +19358,10 @@ components:
         playlistId:
           type: string
           description: "Optional YouTube playlist ID to add the video to after upload (e.g. 'PLxxxxxxxxxxxxx'). Use GET /v1/accounts/{id}/youtube-playlists to list available playlists. Works for both immediate and scheduled uploads. Quota cost: 50 YouTube API units per call."
+        playlistWarning:
+          type: string
+          readOnly: true
+          description: 'Set when the video published but the playlist add failed: while Zernio retries, then with the final reason if it gives up. Cleared once the video is added.'
         defaultLanguage:
           type: string
           description: "Language of the title and description (BCP-47, e.g. ko)."

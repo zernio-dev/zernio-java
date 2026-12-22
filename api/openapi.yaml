@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261222.175915
+  version: 1.20261222.181351
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -154272,6 +154272,12 @@ components:
             \ (e.g. 'PLxxxxxxxxxxxxx'). Use GET /v1/accounts/{id}/youtube-playlists\
             \ to list available playlists. Works for both immediate and scheduled\
             \ uploads. Quota cost: 50 YouTube API units per call."
+          type: string
+        playlistWarning:
+          description: "Set when the video published but the playlist add failed:\
+            \ while Zernio retries, then with the final reason if it gives up. Cleared\
+            \ once the video is added."
+          readOnly: true
           type: string
         defaultLanguage:
           description: "Language of the title and description (BCP-47, e.g. ko)."
