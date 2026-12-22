@@ -2,14 +2,15 @@
 
 Zernio API
 
-- API version: 1.20261222.121731
+- API version: 1.20261222.125434
 
-- Build date: 2026-12-22T12:55:51.743514537Z[Etc/UTC]
+- Build date: 2026-12-22T13:04:26.069918010Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
-Marketing infrastructure for agents: posting, DMs and comments inbox, ads,
-analytics, SMS/WhatsApp/calls and conversions, through one API and MCP.
+Marketing infrastructure for products and agents: posting, DMs and comments inbox,
+ads, analytics, white-label creator campaigns, SMS/WhatsApp/calls and conversions,
+through one API and MCP.
 
 API reference for Zernio. Authenticate with a Bearer API key, or with an
 OAuth 2.1 access token when your app acts on another Zernio user's workspace
@@ -69,7 +70,7 @@ Add the JitPack repository and dependency to your `pom.xml`:
 <dependency>
   <groupId>com.github.zernio-dev</groupId>
   <artifactId>zernio-java</artifactId>
-  <version>v0.1.501</version>
+  <version>v0.1.502</version>
 </dependency>
 ```
 
@@ -83,7 +84,7 @@ repositories {
 }
 
 dependencies {
-  implementation 'com.github.zernio-dev:zernio-java:v0.1.501'
+  implementation 'com.github.zernio-dev:zernio-java:v0.1.502'
 }
 ```
 
