@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   ListCampaignResults200ResponseCampaignsInner.JSON_PROPERTY_CAMPAIGN_ID,
   ListCampaignResults200ResponseCampaignsInner.JSON_PROPERTY_VALUES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T13:50:40.851846877Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T14:07:42.179548151Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListCampaignResults200ResponseCampaignsInner {
   public static final String JSON_PROPERTY_PLATFORM = "platform";
   @javax.annotation.Nonnull

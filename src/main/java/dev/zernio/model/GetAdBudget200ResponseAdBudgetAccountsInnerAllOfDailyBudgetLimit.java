@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   GetAdBudget200ResponseAdBudgetAccountsInnerAllOfDailyBudgetLimit.JSON_PROPERTY_APPLIED_CENTS,
   GetAdBudget200ResponseAdBudgetAccountsInnerAllOfDailyBudgetLimit.JSON_PROPERTY_REQUESTED_CENTS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T13:50:40.851846877Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T14:07:42.179548151Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAdBudget200ResponseAdBudgetAccountsInnerAllOfDailyBudgetLimit {
   public static final String JSON_PROPERTY_APPLIED_CENTS = "appliedCents";
   @javax.annotation.Nullable

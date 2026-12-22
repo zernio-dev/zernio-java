@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   CampaignParticipantBalances.JSON_PROPERTY_SETTLING,
   CampaignParticipantBalances.JSON_PROPERTY_SETTLED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T13:50:40.851846877Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T14:07:42.179548151Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CampaignParticipantBalances {
   public static final String JSON_PROPERTY_ACCRUING = "accruing";
   @javax.annotation.Nonnull
