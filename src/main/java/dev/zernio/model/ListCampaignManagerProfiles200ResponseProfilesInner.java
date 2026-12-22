@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   ListCampaignManagerProfiles200ResponseProfilesInner.JSON_PROPERTY_ACCOUNT_NAME,
   ListCampaignManagerProfiles200ResponseProfilesInner.JSON_PROPERTY_USER_NAME
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T09:55:17.975283361Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T10:11:28.357998551Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListCampaignManagerProfiles200ResponseProfilesInner {
   public static final String JSON_PROPERTY_PROFILE_ID = "profileId";
   @javax.annotation.Nullable

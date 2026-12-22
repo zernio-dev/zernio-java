@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   GoogleBusinessPlatformDataCallToAction.JSON_PROPERTY_TYPE,
   GoogleBusinessPlatformDataCallToAction.JSON_PROPERTY_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T09:55:17.975283361Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T10:11:28.357998551Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GoogleBusinessPlatformDataCallToAction {
   /**
    * Button action type: LEARN_MORE, BOOK, ORDER, SHOP, SIGN_UP, CALL. CALL dials the phone number of the listing and ignores url.

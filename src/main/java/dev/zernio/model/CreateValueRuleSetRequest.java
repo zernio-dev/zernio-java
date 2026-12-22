@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   CreateValueRuleSetRequest.JSON_PROPERTY_NAME,
   CreateValueRuleSetRequest.JSON_PROPERTY_RULES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T09:55:17.975283361Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T10:11:28.357998551Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateValueRuleSetRequest {
   public static final String JSON_PROPERTY_STAGE = "stage";
   @javax.annotation.Nullable

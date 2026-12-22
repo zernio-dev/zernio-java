@@ -62,7 +62,7 @@ import com.fasterxml.jackson.databind.ser.std.StdSerializer;
 import dev.zernio.ApiClient;
 import dev.zernio.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T09:55:17.975283361Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T10:11:28.357998551Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 @JsonDeserialize(using = WhatsAppCarouselCardComponent.WhatsAppCarouselCardComponentDeserializer.class)
 @JsonSerialize(using = WhatsAppCarouselCardComponent.WhatsAppCarouselCardComponentSerializer.class)
 public class WhatsAppCarouselCardComponent extends AbstractOpenApiSchema {
