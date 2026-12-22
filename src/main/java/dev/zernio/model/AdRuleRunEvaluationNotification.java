@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   AdRuleRunEvaluationNotification.JSON_PROPERTY_STATUS,
   AdRuleRunEvaluationNotification.JSON_PROPERTY_REASON
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T02:35:18.892749459Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T09:55:17.975283361Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdRuleRunEvaluationNotification {
   /**
    * Gets or Sets status

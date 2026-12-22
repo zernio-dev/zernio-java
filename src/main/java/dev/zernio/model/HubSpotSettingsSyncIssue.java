@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   HubSpotSettingsSyncIssue.JSON_PROPERTY_MESSAGE,
   HubSpotSettingsSyncIssue.JSON_PROPERTY_AT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T02:35:18.892749459Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T09:55:17.975283361Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class HubSpotSettingsSyncIssue {
   /**
    * Gets or Sets code

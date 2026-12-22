@@ -53,7 +53,7 @@ import com.fasterxml.jackson.databind.ser.std.StdSerializer;
 import dev.zernio.ApiClient;
 import dev.zernio.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T02:35:18.892749459Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T09:55:17.975283361Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 @JsonDeserialize(using = OwnedPhoneNumberProfileId.OwnedPhoneNumberProfileIdDeserializer.class)
 @JsonSerialize(using = OwnedPhoneNumberProfileId.OwnedPhoneNumberProfileIdSerializer.class)
 public class OwnedPhoneNumberProfileId extends AbstractOpenApiSchema {

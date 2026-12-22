@@ -52,7 +52,7 @@ import dev.zernio.ApiClient;
   InlineObject4.JSON_PROPERTY_DETAILS,
   InlineObject4.JSON_PROPERTY_TRIAL_AVAILABLE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T02:35:18.892749459Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T09:55:17.975283361Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class InlineObject4 {
   public static final String JSON_PROPERTY_ERROR = "error";
   @javax.annotation.Nullable

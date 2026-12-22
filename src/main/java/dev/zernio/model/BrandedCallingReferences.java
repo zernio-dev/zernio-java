@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   BrandedCallingReferences.JSON_PROPERTY_BUSINESS,
   BrandedCallingReferences.JSON_PROPERTY_FINANCIAL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T02:35:18.892749459Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T09:55:17.975283361Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class BrandedCallingReferences {
   public static final String JSON_PROPERTY_BUSINESS = "business";
   @javax.annotation.Nonnull

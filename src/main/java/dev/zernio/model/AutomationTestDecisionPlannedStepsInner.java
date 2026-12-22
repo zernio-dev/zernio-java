@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   AutomationTestDecisionPlannedStepsInner.JSON_PROPERTY_TYPE,
   AutomationTestDecisionPlannedStepsInner.JSON_PROPERTY_SUMMARY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T02:35:18.892749459Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T09:55:17.975283361Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AutomationTestDecisionPlannedStepsInner {
   public static final String JSON_PROPERTY_TYPE = "type";
   @javax.annotation.Nonnull
