@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   CampaignDraftCounts.JSON_PROPERTY_REVISION_REQUESTED,
   CampaignDraftCounts.JSON_PROPERTY_REJECTED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T20:13:28.472930657Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T20:23:29.012304050Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CampaignDraftCounts {
   public static final String JSON_PROPERTY_SUBMITTED = "submitted";
   @javax.annotation.Nonnull

@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadEmailDeletedEmail.JSON_PROPERTY_MESSAGE_ID,
   WebhookPayloadEmailDeletedEmail.JSON_PROPERTY_THREAD_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T20:13:28.472930657Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T20:23:29.012304050Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadEmailDeletedEmail {
   public static final String JSON_PROPERTY_MESSAGE_ID = "messageId";
   @javax.annotation.Nullable
