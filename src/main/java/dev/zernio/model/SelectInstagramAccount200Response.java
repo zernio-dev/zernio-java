@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   SelectInstagramAccount200Response.JSON_PROPERTY_ACCOUNTS,
   SelectInstagramAccount200Response.JSON_PROPERTY_FAILED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T16:56:39.254001229Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T17:04:22.516634276Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SelectInstagramAccount200Response {
   public static final String JSON_PROPERTY_MESSAGE = "message";
   @javax.annotation.Nullable
