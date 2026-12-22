@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   PreviewTopup200Response.JSON_PROPERTY_REVERSE_CHARGE,
   PreviewTopup200Response.JSON_PROPERTY_COUNTRY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T15:48:59.572363204Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T16:00:23.512038760Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class PreviewTopup200Response {
   public static final String JSON_PROPERTY_AMOUNT_CENTS = "amountCents";
   @javax.annotation.Nonnull

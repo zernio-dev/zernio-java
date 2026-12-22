@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   ChangeManagedAdsContactEmailRequest.JSON_PROPERTY_CONTACT_EMAIL,
   ChangeManagedAdsContactEmailRequest.JSON_PROPERTY_ENROLLMENT_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T15:48:59.572363204Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T16:00:23.512038760Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ChangeManagedAdsContactEmailRequest {
   public static final String JSON_PROPERTY_CONTACT_EMAIL = "contactEmail";
   @javax.annotation.Nonnull
