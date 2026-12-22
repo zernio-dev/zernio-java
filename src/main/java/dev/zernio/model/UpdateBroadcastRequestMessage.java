@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   UpdateBroadcastRequestMessage.JSON_PROPERTY_ATTACHMENTS,
   UpdateBroadcastRequestMessage.JSON_PROPERTY_MESSAGE_TAG
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T11:31:47.117972897Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T11:44:35.623621652Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateBroadcastRequestMessage {
   public static final String JSON_PROPERTY_TEXT = "text";
   @javax.annotation.Nullable

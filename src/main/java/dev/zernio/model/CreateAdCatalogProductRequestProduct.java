@@ -69,7 +69,7 @@ import dev.zernio.ApiClient;
   CreateAdCatalogProductRequestProduct.JSON_PROPERTY_CUSTOM_LABEL3,
   CreateAdCatalogProductRequestProduct.JSON_PROPERTY_CUSTOM_LABEL4
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T11:31:47.117972897Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T11:44:35.623621652Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateAdCatalogProductRequestProduct {
   public static final String JSON_PROPERTY_RETAILER_ID = "retailerId";
   @javax.annotation.Nonnull

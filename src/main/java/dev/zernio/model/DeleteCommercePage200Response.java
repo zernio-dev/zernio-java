@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   DeleteCommercePage200Response.JSON_PROPERTY_DELETED,
   DeleteCommercePage200Response.JSON_PROPERTY_PAGE_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T11:31:47.117972897Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T11:44:35.623621652Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class DeleteCommercePage200Response {
   public static final String JSON_PROPERTY_DELETED = "deleted";
   @javax.annotation.Nullable

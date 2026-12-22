@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   AnalyticsShareCardSubjectOneOf.JSON_PROPERTY_USERNAME,
   AnalyticsShareCardSubjectOneOf.JSON_PROPERTY_DISPLAY_NAME
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T11:31:47.117972897Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T11:44:35.623621652Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AnalyticsShareCardSubjectOneOf {
   /**
    * Gets or Sets kind

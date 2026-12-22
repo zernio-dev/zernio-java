@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   InstagramHashtagMedia.JSON_PROPERTY_LIKE_COUNT,
   InstagramHashtagMedia.JSON_PROPERTY_COMMENTS_COUNT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T11:31:47.117972897Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T11:44:35.623621652Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class InstagramHashtagMedia {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull
