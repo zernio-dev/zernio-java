@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261222.174816
+  version: 1.20261222.175915
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -152493,10 +152493,11 @@ components:
         isAiGenerated:
           default: false
           description: |
-            When true, Facebook shows its AI-disclosure label on the video. Set it in platformSpecificData on the facebook entry, e.g. `{"contentType": "reel", "isAiGenerated": true}`.
+            When true, Facebook shows its AI-disclosure label on the post. Set it in platformSpecificData on the facebook entry, e.g. `{"contentType": "reel", "isAiGenerated": true}`.
 
             - Forwarded as is_ai_generated on feed videos, Reels and video Stories.
-            - Photo and text posts and photo Stories publish without the label, with a warning: Meta has no such parameter for them.
+            - Text, photo and carousel posts are labeled by an edit right after publishing. If Meta refuses it, the post stays published without the label.
+            - Photo Stories and photos added to an album (albumId) publish without the label, with a warning.
           type: boolean
         pageId:
           description: "Target Facebook Page ID for multi-page posting. If omitted,\
@@ -162938,6 +162939,9 @@ components:
           _id: _id
           status: draft
           updatedAt: 2000-01-23T04:56:07.000+00:00
+        warnings:
+        - warnings
+        - warnings
         platformResults:
         - retried: true
           accountId: accountId
@@ -162969,6 +162973,12 @@ components:
             \ order."
           items:
             $ref: "#/components/schemas/PostRetryPlatformResult"
+          type: array
+        warnings:
+          description: "What a retried platform leaves out, such as every video after\
+            \ the first on Facebook. Absent when there is nothing to say."
+          items:
+            type: string
           type: array
         post:
           $ref: "#/components/schemas/Post"
