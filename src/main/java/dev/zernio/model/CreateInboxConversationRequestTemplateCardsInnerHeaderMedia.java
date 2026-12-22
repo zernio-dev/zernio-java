@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   CreateInboxConversationRequestTemplateCardsInnerHeaderMedia.JSON_PROPERTY_LINK,
   CreateInboxConversationRequestTemplateCardsInnerHeaderMedia.JSON_PROPERTY_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T20:23:29.012304050Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T20:32:30.362313401Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateInboxConversationRequestTemplateCardsInnerHeaderMedia {
   /**
    * Must match the card header&#39;s media type.
