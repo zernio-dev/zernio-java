@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   VoiceCallLineRatesNetworksInner.JSON_PROPERTY_PER_MINUTE_USD,
   VoiceCallLineRatesNetworksInner.JSON_PROPERTY_ABOVE_RATE_CAP
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T10:55:49.732254368Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T11:05:27.348981807Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class VoiceCallLineRatesNetworksInner {
   public static final String JSON_PROPERTY_NAME = "name";
   @javax.annotation.Nullable
