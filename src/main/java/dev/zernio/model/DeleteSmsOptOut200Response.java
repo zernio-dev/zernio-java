@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   DeleteSmsOptOut200Response.JSON_PROPERTY_PHONE_NUMBER,
   DeleteSmsOptOut200Response.JSON_PROPERTY_OPTED_OUT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T02:02:47.529916826Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T02:35:18.892749459Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class DeleteSmsOptOut200Response {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nullable

@@ -45,7 +45,7 @@ import dev.zernio.ApiClient;
   CreateBidStrategyRequest.JSON_PROPERTY_TARGET_ROAS,
   CreateBidStrategyRequest.JSON_PROPERTY_TARGET_IMPRESSION_SHARE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T02:02:47.529916826Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T02:35:18.892749459Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateBidStrategyRequest {
   public static final String JSON_PROPERTY_STAGE = "stage";
   @javax.annotation.Nullable

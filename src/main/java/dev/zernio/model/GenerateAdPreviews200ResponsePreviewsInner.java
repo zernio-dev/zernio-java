@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   GenerateAdPreviews200ResponsePreviewsInner.JSON_PROPERTY_FORMAT,
   GenerateAdPreviews200ResponsePreviewsInner.JSON_PROPERTY_HTML
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T02:02:47.529916826Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T02:35:18.892749459Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GenerateAdPreviews200ResponsePreviewsInner {
   public static final String JSON_PROPERTY_FORMAT = "format";
   @javax.annotation.Nullable

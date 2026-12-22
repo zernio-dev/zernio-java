@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   ListAdvertisableApplications200ResponseApplicationsInner.JSON_PROPERTY_SUPPORTED_PLATFORMS,
   ListAdvertisableApplications200ResponseApplicationsInner.JSON_PROPERTY_STORE_URLS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T02:02:47.529916826Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T02:35:18.892749459Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListAdvertisableApplications200ResponseApplicationsInner {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull

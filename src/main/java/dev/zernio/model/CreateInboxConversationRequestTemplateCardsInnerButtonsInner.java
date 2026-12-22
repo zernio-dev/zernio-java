@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   CreateInboxConversationRequestTemplateCardsInnerButtonsInner.JSON_PROPERTY_SUB_TYPE,
   CreateInboxConversationRequestTemplateCardsInnerButtonsInner.JSON_PROPERTY_VALUE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T02:02:47.529916826Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T02:35:18.892749459Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateInboxConversationRequestTemplateCardsInnerButtonsInner {
   public static final String JSON_PROPERTY_INDEX = "index";
   @javax.annotation.Nonnull

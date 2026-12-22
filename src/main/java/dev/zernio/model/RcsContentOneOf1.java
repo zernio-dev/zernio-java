@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   RcsContentOneOf1.JSON_PROPERTY_MEDIA,
   RcsContentOneOf1.JSON_PROPERTY_SUGGESTIONS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T02:02:47.529916826Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T02:35:18.892749459Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class RcsContentOneOf1 {
   /**
    * Gets or Sets type

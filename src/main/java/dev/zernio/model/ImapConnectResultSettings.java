@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   ImapConnectResultSettings.JSON_PROPERTY_SMTP,
   ImapConnectResultSettings.JSON_PROPERTY_SOURCE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T02:02:47.529916826Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T02:35:18.892749459Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ImapConnectResultSettings {
   public static final String JSON_PROPERTY_IMAP = "imap";
   @javax.annotation.Nullable
