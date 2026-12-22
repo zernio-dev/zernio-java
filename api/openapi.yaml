@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261222.160044
+  version: 1.20261222.163336
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -15551,6 +15551,7 @@ paths:
 
         - Any other column is not read. It does not error, but it is reported in the response's `warnings` array as `unknown_columns:<a,b,c>` (see BulkUploadResult), so a misnamed or unsupported column is never silently dropped.
         - The `hashtags` and `mentions` columns are stored on the post but not added to the caption. Put them in `post_content` (or a `custom_content_<platform>` column). A filled column adds `not_added_to_caption:<columns>` to `warnings`.
+        - Facebook takes one video per post. Rows whose Facebook post has several videos publish the first one, and are listed in `warnings` as `facebook_first_video_only:<rows>`.
 
         ### Timezone
 
@@ -31569,12 +31570,16 @@ paths:
           $ref: "#/components/responses/AccountBillingRequired"
         "403":
           description: |-
-            Meta refused: the connecting user lacks business_management or is not an admin of the owning portfolio. Reconnect the account.
+            Meta refused the connecting user:
+
+            - Not an admin of the owning portfolio: an admin of that portfolio must give them the role. Reconnecting does not change it.
+            - `business_management` not granted for this portfolio: reconnect and select the portfolio on the Meta screen.
+            - The Meta token expired or was invalidated: reconnect the account.
 
             Also 403 `insufficient_permissions` when the caller may not perform the operation: a restricted API key or OAuth grant without its resource group (`required_group` names it), or, on a write, read-only access.
-          x-summary: "Meta refused because the connecting user lacks business management\
-            \ permission or is not an admin of the owning portfolio: reconnect the\
-            \ account."
+          x-summary: "Meta refused the connecting user: get the admin role on the\
+            \ owning portfolio, reconnect and select the portfolio if business management\
+            \ was not granted for it, or reconnect if the Meta token expired."
         "404":
           $ref: "#/components/responses/AccountUnavailable"
         "409":
@@ -31658,12 +31663,16 @@ paths:
           $ref: "#/components/responses/AccountBillingRequired"
         "403":
           description: |-
-            Meta refused: the connecting user lacks business_management or is not an admin of the owning portfolio. Reconnect the account.
+            Meta refused the connecting user:
+
+            - Not an admin of the owning portfolio: an admin of that portfolio must give them the role. Reconnecting does not change it.
+            - `business_management` not granted for this portfolio: reconnect and select the portfolio on the Meta screen.
+            - The Meta token expired or was invalidated: reconnect the account.
 
             Also 403 `insufficient_permissions` when the caller may not perform the operation: a restricted API key or OAuth grant without its resource group (`required_group` names it), or, on a write, read-only access.
-          x-summary: "Meta refused because the connecting user lacks business management\
-            \ permission or is not an admin of the owning portfolio: reconnect the\
-            \ account."
+          x-summary: "Meta refused the connecting user: get the admin role on the\
+            \ owning portfolio, reconnect and select the portfolio if business management\
+            \ was not granted for it, or reconnect if the Meta token expired."
         "404":
           description: "Account not found, or Meta could not load the partner business."
         "409":
@@ -135542,10 +135551,10 @@ components:
           type: array
         warnings:
           description: "Top-level advisory warnings, e.g. `rows_exceed_advisory_limit:500`,\
-            \ `unknown_columns:<a,b,c>` (comma-separated unrecognized CSV column names),\
-            \ or `not_added_to_caption:<columns>` (the `hashtags` and/or `mentions`\
-            \ column is filled: stored on the post, not added to the caption). Empty\
-            \ when none."
+            \ `unknown_columns:<a,b,c>`, `facebook_first_video_only:<rows>` (comma-separated\
+            \ unrecognized CSV column names), or `not_added_to_caption:<columns>`\
+            \ (the `hashtags` and/or `mentions` column is filled: stored on the post,\
+            \ not added to the caption). Empty when none."
           items:
             type: string
           type: array
