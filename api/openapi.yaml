@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261222.164546
+  version: 1.20261222.173658
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -225213,6 +225213,16 @@ components:
           type: string
         businessRegistrationCountry:
           description: ISO 3166-1 alpha-2.
+          type: string
+        entityType:
+          description: "Type of organisation. The toll-free registry refuses a request\
+            \ without it, so leaving it out answers 400."
+          enum:
+          - PRIVATE_PROFIT
+          - PUBLIC_PROFIT
+          - NON_PROFIT
+          - GOVERNMENT
+          - SOLE_PROPRIETOR
           type: string
       required:
       - additionalInformation

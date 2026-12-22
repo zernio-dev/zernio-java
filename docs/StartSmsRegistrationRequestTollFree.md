@@ -30,6 +30,7 @@ Required for toll_free. Text fields take up to 500 characters.
 |**businessRegistrationNumber** | **String** |  |  |
 |**businessRegistrationType** | **String** | e.g. EIN (US), Companies House (UK), ABN (AU). |  |
 |**businessRegistrationCountry** | **String** | ISO 3166-1 alpha-2. |  |
+|**entityType** | [**EntityTypeEnum**](#EntityTypeEnum) | Type of organisation. The toll-free registry refuses a request without it, so leaving it out answers 400. |  [optional] |
 
 
 
@@ -48,6 +49,18 @@ Required for toll_free. Text fields take up to 500 characters.
 | _1_000_000 | &quot;1,000,000&quot; |
 | _5_000_000 | &quot;5,000,000&quot; |
 | _10_000_000_ | &quot;10,000,000+&quot; |
+
+
+
+## Enum: EntityTypeEnum
+
+| Name | Value |
+|---- | -----|
+| PRIVATE_PROFIT | &quot;PRIVATE_PROFIT&quot; |
+| PUBLIC_PROFIT | &quot;PUBLIC_PROFIT&quot; |
+| NON_PROFIT | &quot;NON_PROFIT&quot; |
+| GOVERNMENT | &quot;GOVERNMENT&quot; |
+| SOLE_PROPRIETOR | &quot;SOLE_PROPRIETOR&quot; |
 
 
 
