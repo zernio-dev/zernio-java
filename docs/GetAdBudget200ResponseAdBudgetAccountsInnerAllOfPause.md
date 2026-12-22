@@ -19,6 +19,8 @@ Why the account is not delivering, with the sentence to show. Null while it may 
 |---- | -----|
 | BUDGET | &quot;budget&quot; |
 | MONTHLY_LIMIT | &quot;monthly_limit&quot; |
+| FLEET_LIMIT | &quot;fleet_limit&quot; |
+| INSTANT_RAMP | &quot;instant_ramp&quot; |
 | CHARGE_FAILED | &quot;charge_failed&quot; |
 | POLICY | &quot;policy&quot; |
 | PAUSED_BY_YOU | &quot;paused_by_you&quot; |

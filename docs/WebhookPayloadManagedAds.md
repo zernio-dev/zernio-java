@@ -68,6 +68,8 @@ Webhook payload for managed_ads.* events: ad accounts Zernio opens and owns for 
 |---- | -----|
 | BALANCE | &quot;balance&quot; |
 | CAP | &quot;cap&quot; |
+| INSTANT_RAMP | &quot;instant_ramp&quot; |
+| FLEET_LIMIT | &quot;fleet_limit&quot; |
 | GUARD | &quot;guard&quot; |
 | POLICY | &quot;policy&quot; |
 | CUSTOMER | &quot;customer&quot; |
@@ -81,6 +83,8 @@ Webhook payload for managed_ads.* events: ad accounts Zernio opens and owns for 
 |---- | -----|
 | BALANCE | &quot;balance&quot; |
 | CAP | &quot;cap&quot; |
+| INSTANT_RAMP | &quot;instant_ramp&quot; |
+| FLEET_LIMIT | &quot;fleet_limit&quot; |
 | GUARD | &quot;guard&quot; |
 | POLICY | &quot;policy&quot; |
 | CUSTOMER | &quot;customer&quot; |
@@ -94,6 +98,8 @@ Webhook payload for managed_ads.* events: ad accounts Zernio opens and owns for 
 |---- | -----|
 | BALANCE | &quot;balance&quot; |
 | CAP | &quot;cap&quot; |
+| INSTANT_RAMP | &quot;instant_ramp&quot; |
+| FLEET_LIMIT | &quot;fleet_limit&quot; |
 | GUARD | &quot;guard&quot; |
 | POLICY | &quot;policy&quot; |
 | CUSTOMER | &quot;customer&quot; |

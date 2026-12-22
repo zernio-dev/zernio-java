@@ -67,6 +67,8 @@ Webhook payload for the managed_ads.application.* and managed_ads.balance.low ev
 |---- | -----|
 | BALANCE | &quot;balance&quot; |
 | CAP | &quot;cap&quot; |
+| INSTANT_RAMP | &quot;instant_ramp&quot; |
+| FLEET_LIMIT | &quot;fleet_limit&quot; |
 | GUARD | &quot;guard&quot; |
 | POLICY | &quot;policy&quot; |
 | CUSTOMER | &quot;customer&quot; |
@@ -80,6 +82,8 @@ Webhook payload for the managed_ads.application.* and managed_ads.balance.low ev
 |---- | -----|
 | BALANCE | &quot;balance&quot; |
 | CAP | &quot;cap&quot; |
+| INSTANT_RAMP | &quot;instant_ramp&quot; |
+| FLEET_LIMIT | &quot;fleet_limit&quot; |
 | GUARD | &quot;guard&quot; |
 | POLICY | &quot;policy&quot; |
 | CUSTOMER | &quot;customer&quot; |
@@ -93,6 +97,8 @@ Webhook payload for the managed_ads.application.* and managed_ads.balance.low ev
 |---- | -----|
 | BALANCE | &quot;balance&quot; |
 | CAP | &quot;cap&quot; |
+| INSTANT_RAMP | &quot;instant_ramp&quot; |
+| FLEET_LIMIT | &quot;fleet_limit&quot; |
 | GUARD | &quot;guard&quot; |
 | POLICY | &quot;policy&quot; |
 | CUSTOMER | &quot;customer&quot; |

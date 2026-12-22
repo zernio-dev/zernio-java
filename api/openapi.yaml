@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261222.215515
+  version: 1.20261222.220111
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -144559,6 +144559,8 @@ components:
           enum:
           - balance
           - cap
+          - instant_ramp
+          - fleet_limit
           - guard
           - policy
           - customer
@@ -144570,6 +144572,8 @@ components:
             enum:
             - balance
             - cap
+            - instant_ramp
+            - fleet_limit
             - guard
             - policy
             - customer
@@ -144581,6 +144585,8 @@ components:
           enum:
           - balance
           - cap
+          - instant_ramp
+          - fleet_limit
           - guard
           - policy
           - customer
@@ -144741,6 +144747,8 @@ components:
           enum:
           - balance
           - cap
+          - instant_ramp
+          - fleet_limit
           - guard
           - policy
           - customer
@@ -144752,6 +144760,8 @@ components:
             enum:
             - balance
             - cap
+            - instant_ramp
+            - fleet_limit
             - guard
             - policy
             - customer
@@ -144763,6 +144773,8 @@ components:
           enum:
           - balance
           - cap
+          - instant_ramp
+          - fleet_limit
           - guard
           - policy
           - customer
@@ -263198,6 +263210,8 @@ components:
           enum:
           - budget
           - monthly_limit
+          - fleet_limit
+          - instant_ramp
           - charge_failed
           - policy
           - paused_by_you
@@ -315603,7 +315617,7 @@ x-documentation:
     - `managed_ads.application.rejected` - An application for ad accounts by Zernio is rejected, with the reason.
     - `managed_ads.account.opened` - Google or Meta created an ad account Zernio owns for the business.
     - `managed_ads.account.ready` - An ad account by Zernio can run ads: connected, billing set up, nothing waiting on verification.
-    - `managed_ads.account.paused` - An ad account by Zernio stopped delivering; `pauseReason` is `balance`, `cap`, `guard`, `policy`, `customer` or `suspended`.
+    - `managed_ads.account.paused` - An ad account by Zernio stopped delivering; `pauseReason` is `balance`, `cap`, `instant_ramp`, `fleet_limit`, `guard`, `policy`, `customer` or `suspended`.
     - `managed_ads.account.resumed` - A paused ad account by Zernio delivers again.
     - `managed_ads.verification.action_needed` - Google needs the end business to verify (`verification.actionUrl`) or upload documents.
     - `managed_ads.verification.verified` - Google verified the advertiser of an ad account by Zernio.
