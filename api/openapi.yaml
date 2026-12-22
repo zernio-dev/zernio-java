@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261222.131818
+  version: 1.20261222.140401
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -183293,6 +183293,31 @@ components:
         createdAt:
           format: date-time
           type: string
+    ForwardingRuleExcludedUserFields:
+      description: |-
+        The event's `user` fields this destination never gets, such as `email`. The event is stored, and sent to other rules, with them.
+
+        Fewer fields mean fewer matches, and a platform refuses an event left with nothing it can match. Click ids, the page URL, and fields you put in `platformData` are sent as they are.
+      items:
+        enum:
+        - email
+        - phone
+        - externalId
+        - firstName
+        - lastName
+        - city
+        - state
+        - zip
+        - country
+        - dob
+        - gender
+        - companyName
+        - title
+        - ipAddress
+        - userAgent
+        type: string
+      maxItems: 15
+      type: array
     ForwardingRuleAgentPolicy:
       description: |-
         What the rule does with conversions an AI agent made itself (`agent.involvement` executed, such as an agentic checkout). Conversions an assistant only referred always go as normal.
@@ -276452,6 +276477,7 @@ components:
         - sources
         - sources
         valueCondition: ""
+        excludedUserFields: ""
         eventNames:
         - eventNames
         - eventNames
@@ -276491,6 +276517,10 @@ components:
         eventValues:
           allOf:
           - $ref: "#/components/schemas/ForwardingRuleEventValues"
+          nullable: true
+        excludedUserFields:
+          allOf:
+          - $ref: "#/components/schemas/ForwardingRuleExcludedUserFields"
           nullable: true
         eventNameMap:
           additionalProperties:
@@ -276533,6 +276563,7 @@ components:
           - sources
           - sources
           valueCondition: ""
+          excludedUserFields: ""
           eventNames:
           - eventNames
           - eventNames
@@ -276551,6 +276582,7 @@ components:
           - sources
           - sources
           valueCondition: ""
+          excludedUserFields: ""
           eventNames:
           - eventNames
           - eventNames
@@ -276642,6 +276674,7 @@ components:
             - sources
             - sources
             valueCondition: ""
+            excludedUserFields: ""
             eventNames:
             - eventNames
             - eventNames
@@ -276660,6 +276693,7 @@ components:
             - sources
             - sources
             valueCondition: ""
+            excludedUserFields: ""
             eventNames:
             - eventNames
             - eventNames
@@ -276696,6 +276730,7 @@ components:
             - sources
             - sources
             valueCondition: ""
+            excludedUserFields: ""
             eventNames:
             - eventNames
             - eventNames
@@ -276714,6 +276749,7 @@ components:
             - sources
             - sources
             valueCondition: ""
+            excludedUserFields: ""
             eventNames:
             - eventNames
             - eventNames
@@ -276826,6 +276862,10 @@ components:
         eventValues:
           allOf:
           - $ref: "#/components/schemas/ForwardingRuleEventValues"
+          nullable: true
+        excludedUserFields:
+          allOf:
+          - $ref: "#/components/schemas/ForwardingRuleExcludedUserFields"
           nullable: true
       required:
       - accountId
