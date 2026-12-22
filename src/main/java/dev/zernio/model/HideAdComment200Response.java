@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   HideAdComment200Response.JSON_PROPERTY_COMMENT_ID,
   HideAdComment200Response.JSON_PROPERTY_HIDDEN
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T13:04:26.069918010Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T13:13:22.075027401Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class HideAdComment200Response {
   /**
    * Gets or Sets status

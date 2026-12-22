@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   GetWhatsAppCallPermissions200Response.JSON_PROPERTY_PERMISSION,
   GetWhatsAppCallPermissions200Response.JSON_PROPERTY_ACTIONS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T13:04:26.069918010Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T13:13:22.075027401Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetWhatsAppCallPermissions200Response {
   public static final String JSON_PROPERTY_PERMISSION = "permission";
   @javax.annotation.Nullable
