@@ -14,6 +14,7 @@ Apple Ads options in platformSpecificData on POST /v1/ads/create. `appId`, `targ
 |**searchMatch** | **Boolean** | Lets Apple match the ad group to searches from the app&#39;s metadata. Off when omitted. |  [optional] |
 |**devices** | [**List&lt;DevicesEnum&gt;**](#List&lt;DevicesEnum&gt;) | The devices the ad group shows on. |  [optional] |
 |**customerType** | [**CustomerTypeEnum**](#CustomerTypeEnum) | Who the new ad group reaches: &#x60;all&#x60; (the default), &#x60;new&#x60; (people who never downloaded the campaign&#39;s app) or &#x60;returning&#x60; (people who already did). |  [optional] |
+|**productPageId** | **String** | A custom product page of the campaign&#39;s app, by its App Store Connect id: the ad opens it instead of the default App Store page. The page must be visible. Refused in a new campaign with &#x60;targetCostPerInstall&#x60;. Required with &#x60;adSetId&#x60;, which adds this ad to an existing ad group. |  [optional] |
 |**frenchBusiness** | **Boolean** | The new campaign&#39;s Sapin Law answer: &#x60;true&#x60; when the advertiser is a French business, &#x60;false&#x60; when not, unanswered when omitted. Apple may limit or pause delivery in France while it is unanswered, and takes it only at creation (change it later in Apple Ads). |  [optional] |
 |**invoiceDetail** | [**AppleAdsInvoiceDetail**](AppleAdsInvoiceDetail.md) |  |  [optional] |
 
