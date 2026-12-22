@@ -62,7 +62,7 @@ import dev.zernio.ApiClient;
   InstagramPlatformData.JSON_PROPERTY_POLL,
   InstagramPlatformData.JSON_PROPERTY_POLL_NOT_ATTACHED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T13:30:00.093790536Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T13:40:32.982993509Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class InstagramPlatformData {
   /**
    * Set to &#39;story&#39; to publish as a Story. Default posts become Reels or feed depending on media.

@@ -67,7 +67,7 @@ import com.fasterxml.jackson.databind.ser.std.StdSerializer;
 import dev.zernio.ApiClient;
 import dev.zernio.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T13:30:00.093790536Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T13:40:32.982993509Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 @JsonDeserialize(using = WhatsAppTemplateComponent.WhatsAppTemplateComponentDeserializer.class)
 @JsonSerialize(using = WhatsAppTemplateComponent.WhatsAppTemplateComponentSerializer.class)
 public class WhatsAppTemplateComponent extends AbstractOpenApiSchema {
