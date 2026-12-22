@@ -36,7 +36,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261222.104436
+  version: 1.20261222.121731
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -230236,6 +230236,7 @@ components:
         id: id
         label: label
         transport: tls
+        outboundStatus: active
         numbersAttached: 6
       properties:
         id:
@@ -230256,6 +230257,19 @@ components:
           $ref: "#/components/schemas/listSipTrunks_200_response_trunks_inner_termination"
         numbersAttached:
           type: integer
+        outboundStatus:
+          description: "Whether the trunk can place outbound calls. paused_billing:\
+            \ billing is stopped on the paying account (empty balance, overdue payment\
+            \ or account hold); outbound resumes once that is cleared. disabled: switched\
+            \ off by Zernio support. Null when it could not be read. Inbound calls\
+            \ ring in every state."
+          enum:
+          - active
+          - paused_billing
+          - disabled
+          - null
+          nullable: true
+          type: string
         createdAt:
           format: date-time
           nullable: true
@@ -230272,6 +230286,7 @@ components:
           id: id
           label: label
           transport: tls
+          outboundStatus: active
           numbersAttached: 6
         - termination:
             uri: uri
@@ -230282,6 +230297,7 @@ components:
           id: id
           label: label
           transport: tls
+          outboundStatus: active
           numbersAttached: 6
         enabled: true
       properties:
