@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   SearchInboxConversations200ResponseDataInner.JSON_PROPERTY_MATCH_COUNT,
   SearchInboxConversations200ResponseDataInner.JSON_PROPERTY_MATCHES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T19:06:51.959180368Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T19:17:09.624557365Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SearchInboxConversations200ResponseDataInner {
   public static final String JSON_PROPERTY_CONVERSATION = "conversation";
   @javax.annotation.Nullable

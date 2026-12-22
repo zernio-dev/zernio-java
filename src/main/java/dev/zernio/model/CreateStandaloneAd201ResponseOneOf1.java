@@ -48,7 +48,7 @@ import dev.zernio.ApiClient;
   CreateStandaloneAd201ResponseOneOf1.JSON_PROPERTY_MANAGED_REVIEW,
   CreateStandaloneAd201ResponseOneOf1.JSON_PROPERTY_WARNINGS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T19:06:51.959180368Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T19:17:09.624557365Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateStandaloneAd201ResponseOneOf1 {
   public static final String JSON_PROPERTY_ADS = "ads";
   @javax.annotation.Nonnull

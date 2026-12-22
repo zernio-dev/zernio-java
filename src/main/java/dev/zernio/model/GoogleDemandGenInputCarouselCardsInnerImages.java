@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   GoogleDemandGenInputCarouselCardsInnerImages.JSON_PROPERTY_SQUARE,
   GoogleDemandGenInputCarouselCardsInnerImages.JSON_PROPERTY_PORTRAIT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T19:06:51.959180368Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T19:17:09.624557365Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GoogleDemandGenInputCarouselCardsInnerImages {
   public static final String JSON_PROPERTY_LANDSCAPE = "landscape";
   @javax.annotation.Nullable

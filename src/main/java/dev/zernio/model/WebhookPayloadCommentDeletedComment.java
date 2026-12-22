@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadCommentDeletedComment.JSON_PROPERTY_PLATFORM_POST_ID,
   WebhookPayloadCommentDeletedComment.JSON_PROPERTY_PLATFORM
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T19:06:51.959180368Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T19:17:09.624557365Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadCommentDeletedComment {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull

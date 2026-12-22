@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   ListAdRuleActivity200Response.JSON_PROPERTY_ACTIVITY,
   ListAdRuleActivity200Response.JSON_PROPERTY_NEXT_CURSOR
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T19:06:51.959180368Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T19:17:09.624557365Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListAdRuleActivity200Response {
   public static final String JSON_PROPERTY_ACTIVITY = "activity";
   @javax.annotation.Nonnull

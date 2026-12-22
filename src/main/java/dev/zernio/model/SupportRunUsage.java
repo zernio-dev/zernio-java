@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   SupportRunUsage.JSON_PROPERTY_CACHE_READ_TOKENS,
   SupportRunUsage.JSON_PROPERTY_CACHE_WRITE_TOKENS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T19:06:51.959180368Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T19:17:09.624557365Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SupportRunUsage {
   public static final String JSON_PROPERTY_INPUT_TOKENS = "inputTokens";
   @javax.annotation.Nonnull
