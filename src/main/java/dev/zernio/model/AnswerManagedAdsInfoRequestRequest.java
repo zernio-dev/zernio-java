@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   AnswerManagedAdsInfoRequestRequest.JSON_PROPERTY_REQUEST_ID,
   AnswerManagedAdsInfoRequestRequest.JSON_PROPERTY_ANSWER
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T17:24:26.373518405Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T17:42:08.576868609Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AnswerManagedAdsInfoRequestRequest {
   public static final String JSON_PROPERTY_ENROLLMENT_ID = "enrollmentId";
   @javax.annotation.Nonnull
