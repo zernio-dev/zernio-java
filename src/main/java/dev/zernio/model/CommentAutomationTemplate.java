@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   CommentAutomationTemplate.JSON_PROPERTY_IMAGE_ASPECT_RATIO,
   CommentAutomationTemplate.JSON_PROPERTY_ELEMENTS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T16:14:35.364684495Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T16:33:25.313762902Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CommentAutomationTemplate {
   /**
    * Gets or Sets type
