@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   GenerateAdPreviewsRequest.JSON_PROPERTY_CREATIVE_SPEC,
   GenerateAdPreviewsRequest.JSON_PROPERTY_PRODUCT_ITEM_IDS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T19:17:09.624557365Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T19:30:14.097662653Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GenerateAdPreviewsRequest {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nonnull

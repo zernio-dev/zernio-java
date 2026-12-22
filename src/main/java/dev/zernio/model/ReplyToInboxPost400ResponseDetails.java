@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   ReplyToInboxPost400ResponseDetails.JSON_PROPERTY_AUTHOR_URN,
   ReplyToInboxPost400ResponseDetails.JSON_PROPERTY_MENTIONS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T19:17:09.624557365Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T19:30:14.097662653Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ReplyToInboxPost400ResponseDetails {
   public static final String JSON_PROPERTY_AUTHOR_URN = "authorUrn";
   @javax.annotation.Nullable
