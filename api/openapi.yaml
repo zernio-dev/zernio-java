@@ -36,7 +36,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261222.103337
+  version: 1.20261222.104436
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -3378,7 +3378,9 @@ paths:
 
         ### LinkedIn personal accounts
 
-        Analytics are only available for posts published through Zernio. LinkedIn's API only returns metrics for posts authored by the authenticated user. Organization/company page analytics work for all posts.
+        Posts published through Zernio are tracked automatically. LinkedIn restricts `r_member_social`, so personal profiles have no listing API and external posts are not discovered automatically.
+
+        Import external personal posts individually via `POST /v1/posts/sync-external` with `url` or `postId`. LinkedIn only returns metrics for posts authored by the connected member; organization page analytics work for all posts.
 
         ### Facebook Page stories
 
@@ -12778,7 +12780,7 @@ paths:
         Opens a Stripe-hosted page where a person saves a card on the billing owner's account. Charges nothing. Hand `url` to the person: an agent or script must never fill in a card form itself, and Stripe may ask a person on that page to prove they are human.
 
         - The link is valid until `expiresAt` (about 30 minutes).
-        - After saving, Stripe sends the person to the Billing page of the dashboard. They need not sign in there.
+        - After saving, Stripe sends the person to `successUrl` (or the Billing page of the dashboard by default), and to `cancelUrl` (or the Billing page) if they cancel. They need not sign in there.
         - Zernio saves the card within seconds of the save, whether or not the person comes back.
         - The card becomes the default unless `makeDefault` is false. A card that pays a bill already owed always becomes the default.
 
@@ -15032,7 +15034,9 @@ paths:
 
         ### LinkedIn personal profiles
 
-        LinkedIn has no listing API for personal profiles, so a `url` is REQUIRED and imports that single post. Pass any LinkedIn post URL (`linkedin.com/posts/…`, `linkedin.com/feed/update/urn:li:activity:…`) or a `urn:li:share:…` / `urn:li:ugcPost:…` URN.
+        LinkedIn restricts `r_member_social`, so personal profiles have no listing API. Calling without `url` or `postId` returns `200` with only stored posts (no external discovery). API v2 (`POST /v2/accounts/{accountId}/external-posts/syncs`) also returns `result.warning.code = "personal_account_not_supported"`.
+
+        Pass a LinkedIn post link (`linkedin.com/posts/…`, `linkedin.com/feed/update/urn:li:activity:…`, `lnkd.in/…`) in `url`, or a `urn:li:share:…` / `urn:li:ugcPost:…` / `urn:li:activity:…` URN in `url` or `postId` to import that post. Posts published through Zernio are tracked automatically.
 
         It works for posts published outside Zernio and before the account was connected, at any age. The post must be authored by the connected member.
 
@@ -194130,6 +194134,19 @@ components:
           description: Make the new card the default one. False keeps the current
             default and saves the new card as a backup.
           type: boolean
+        successUrl:
+          description: "HTTPS URL where Stripe sends the person after saving a card.\
+            \ Defaults to the Zernio Billing page. Supports Stripe's `{CHECKOUT_SESSION_ID}`\
+            \ placeholder."
+          format: uri
+          maxLength: 2048
+          type: string
+        cancelUrl:
+          description: HTTPS URL where Stripe sends the person if they cancel without
+            saving a card. Defaults to the Zernio Billing page.
+          format: uri
+          maxLength: 2048
+          type: string
     createPaymentMethodSetupLink_201_response:
       example:
         makeDefault: true
