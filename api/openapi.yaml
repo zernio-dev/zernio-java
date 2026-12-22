@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261222.125434
+  version: 1.20261222.131818
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -216450,11 +216450,15 @@ components:
             \ instead."
           type: string
         unavailableReason:
-          description: "Set when the media has no `url` because the platform refuses\
-            \ Zernio its download: `platform_access` on TikTok when the account lacks\
-            \ TikTok's Advanced Access for direct message media. Show a placeholder."
+          description: "Set when the media has no `url`: `platform_access` (the TikTok\
+            \ account lacks Advanced Access for direct message media), `processing`\
+            \ (a large TikTok image or video is still downloading; read the conversation\
+            \ again within about half an hour for its `url`) or `download_failed`\
+            \ (the download gave up). Show a placeholder."
           enum:
           - platform_access
+          - processing
+          - download_failed
           type: string
         refreshUrl:
           description: |
@@ -297300,11 +297304,14 @@ components:
             (`originalType: "unsupported_type"`).
           type: string
         unavailableReason:
-          description: Set when the media has no `url` because the platform refuses
-            Zernio its download (TikTok without Advanced Access for direct message
-            media).
+          description: "Set when the media has no `url`: `platform_access` (TikTok\
+            \ without Advanced Access for direct message media), `processing` (still\
+            \ downloading; read the message again within about half an hour for its\
+            \ `url`) or `download_failed` (the download gave up)."
           enum:
           - platform_access
+          - processing
+          - download_failed
           type: string
         url:
           description: |
