@@ -176,6 +176,7 @@
 | BALANCE_LOW | &quot;balance.low&quot; |
 | BALANCE_EMPTY | &quot;balance.empty&quot; |
 | BALANCE_CHARGED | &quot;balance.charged&quot; |
+| BALANCE_AUTO_RECHARGE_FAILED | &quot;balance.auto_recharge.failed&quot; |
 | BILLING_PUBLISHING_BLOCKED | &quot;billing.publishing_blocked&quot; |
 | BILLING_PUBLISHING_UNBLOCKED | &quot;billing.publishing_unblocked&quot; |
 | CAMPAIGN_PARTICIPANT_PENDING | &quot;campaign_participant.pending&quot; |

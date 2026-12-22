@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261222.221113
+- API version: 1.20261222.233613
 
-- Build date: 2026-12-22T22:35:06.639232052Z[Etc/UTC]
+- Build date: 2026-12-22T23:54:58.439502487Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -70,7 +70,7 @@ Add the JitPack repository and dependency to your `pom.xml`:
 <dependency>
   <groupId>com.github.zernio-dev</groupId>
   <artifactId>zernio-java</artifactId>
-  <version>v0.1.545</version>
+  <version>v0.1.546</version>
 </dependency>
 ```
 
@@ -84,7 +84,7 @@ repositories {
 }
 
 dependencies {
-  implementation 'com.github.zernio-dev:zernio-java:v0.1.545'
+  implementation 'com.github.zernio-dev:zernio-java:v0.1.546'
 }
 ```
 
@@ -7569,6 +7569,9 @@ Class | Method | HTTP request | Description
  - [WebhookPayloadAutomationAlertAlert](docs/WebhookPayloadAutomationAlertAlert.md)
  - [WebhookPayloadAutomationCheckCompleted](docs/WebhookPayloadAutomationCheckCompleted.md)
  - [WebhookPayloadAutomationCheckCompletedCheck](docs/WebhookPayloadAutomationCheckCompletedCheck.md)
+ - [WebhookPayloadBalanceAutoRechargeFailed](docs/WebhookPayloadBalanceAutoRechargeFailed.md)
+ - [WebhookPayloadBalanceAutoRechargeFailedAutoRecharge](docs/WebhookPayloadBalanceAutoRechargeFailedAutoRecharge.md)
+ - [WebhookPayloadBalanceAutoRechargeFailedBalance](docs/WebhookPayloadBalanceAutoRechargeFailedBalance.md)
  - [WebhookPayloadBalanceCharged](docs/WebhookPayloadBalanceCharged.md)
  - [WebhookPayloadBalanceChargedBalance](docs/WebhookPayloadBalanceChargedBalance.md)
  - [WebhookPayloadBalanceChargedTopup](docs/WebhookPayloadBalanceChargedTopup.md)

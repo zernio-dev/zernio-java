@@ -4386,6 +4386,9 @@ docs/WebhookPayloadAutomationAlert.md
 docs/WebhookPayloadAutomationAlertAlert.md
 docs/WebhookPayloadAutomationCheckCompleted.md
 docs/WebhookPayloadAutomationCheckCompletedCheck.md
+docs/WebhookPayloadBalanceAutoRechargeFailed.md
+docs/WebhookPayloadBalanceAutoRechargeFailedAutoRecharge.md
+docs/WebhookPayloadBalanceAutoRechargeFailedBalance.md
 docs/WebhookPayloadBalanceCharged.md
 docs/WebhookPayloadBalanceChargedBalance.md
 docs/WebhookPayloadBalanceChargedTopup.md
@@ -9110,6 +9113,9 @@ src/main/java/dev/zernio/model/WebhookPayloadAutomationAlert.java
 src/main/java/dev/zernio/model/WebhookPayloadAutomationAlertAlert.java
 src/main/java/dev/zernio/model/WebhookPayloadAutomationCheckCompleted.java
 src/main/java/dev/zernio/model/WebhookPayloadAutomationCheckCompletedCheck.java
+src/main/java/dev/zernio/model/WebhookPayloadBalanceAutoRechargeFailed.java
+src/main/java/dev/zernio/model/WebhookPayloadBalanceAutoRechargeFailedAutoRecharge.java
+src/main/java/dev/zernio/model/WebhookPayloadBalanceAutoRechargeFailedBalance.java
 src/main/java/dev/zernio/model/WebhookPayloadBalanceCharged.java
 src/main/java/dev/zernio/model/WebhookPayloadBalanceChargedBalance.java
 src/main/java/dev/zernio/model/WebhookPayloadBalanceChargedTopup.java
@@ -9415,3 +9421,6 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/WebhookPayloadBalanceAutoRechargeFailedAutoRechargeTest.java
+src/test/java/dev/zernio/model/WebhookPayloadBalanceAutoRechargeFailedBalanceTest.java
+src/test/java/dev/zernio/model/WebhookPayloadBalanceAutoRechargeFailedTest.java

@@ -64,6 +64,8 @@ All URIs are relative to *https://zernio.com/api*
 | [**onAutomationAlertResolvedWithHttpInfo**](WebhookEventsApi.md#onAutomationAlertResolvedWithHttpInfo) | **POST** /automation.alert.resolved | Automation alert resolved event |
 | [**onAutomationCheckCompleted**](WebhookEventsApi.md#onAutomationCheckCompleted) | **POST** /automation.check.completed | Automation check completed event |
 | [**onAutomationCheckCompletedWithHttpInfo**](WebhookEventsApi.md#onAutomationCheckCompletedWithHttpInfo) | **POST** /automation.check.completed | Automation check completed event |
+| [**onBalanceAutoRechargeFailed**](WebhookEventsApi.md#onBalanceAutoRechargeFailed) | **POST** /balance.auto_recharge.failed | Auto top-up failed event |
+| [**onBalanceAutoRechargeFailedWithHttpInfo**](WebhookEventsApi.md#onBalanceAutoRechargeFailedWithHttpInfo) | **POST** /balance.auto_recharge.failed | Auto top-up failed event |
 | [**onBalanceCharged**](WebhookEventsApi.md#onBalanceCharged) | **POST** /balance.charged | Balance charged event |
 | [**onBalanceChargedWithHttpInfo**](WebhookEventsApi.md#onBalanceChargedWithHttpInfo) | **POST** /balance.charged | Balance charged event |
 | [**onBalanceEmpty**](WebhookEventsApi.md#onBalanceEmpty) | **POST** /balance.empty | Balance empty event |
@@ -4635,6 +4637,148 @@ ApiResponse<Void>
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Webhook received |  -  |
+
+
+## onBalanceAutoRechargeFailed
+
+> void onBalanceAutoRechargeFailed(webhookPayloadBalanceAutoRechargeFailed)
+
+Auto top-up failed event
+
+Balance billing only. An automatic top-up card charge failed.  ### When it fires  Once per failed auto top-up attempt. For soft declines (insufficient funds, velocity limits, &#x60;do_not_honor&#x60;, generic declines, transient issuer errors), Zernio retries with backoff (1 hour, 6 hours, 24 hours) and sends this event with &#x60;autoRecharge.disabled: false&#x60; and &#x60;autoRecharge.nextRetryAt&#x60; set.  When retries are exhausted, or on a hard decline, 3D Secure challenge, or missing card, it fires with &#x60;autoRecharge.disabled: true&#x60; and &#x60;autoRecharge.nextRetryAt: null&#x60;.  ### Who receives it  The billing owner&#39;s endpoints, like &#x60;balance.low&#x60;. Restricted keys need the &#x60;money&#x60; resource group.  ### How to act  Update the saved payment method or add funds at &#x60;fundingUrl&#x60; before auto top-up disables or the balance runs out. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.WebhookEventsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        WebhookEventsApi apiInstance = new WebhookEventsApi(defaultClient);
+        WebhookPayloadBalanceAutoRechargeFailed webhookPayloadBalanceAutoRechargeFailed = new WebhookPayloadBalanceAutoRechargeFailed(); // WebhookPayloadBalanceAutoRechargeFailed | 
+        try {
+            apiInstance.onBalanceAutoRechargeFailed(webhookPayloadBalanceAutoRechargeFailed);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling WebhookEventsApi#onBalanceAutoRechargeFailed");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **webhookPayloadBalanceAutoRechargeFailed** | [**WebhookPayloadBalanceAutoRechargeFailed**](WebhookPayloadBalanceAutoRechargeFailed.md)|  | |
+
+### Return type
+
+
+null (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+## onBalanceAutoRechargeFailedWithHttpInfo
+
+> ApiResponse<Void> onBalanceAutoRechargeFailed onBalanceAutoRechargeFailedWithHttpInfo(webhookPayloadBalanceAutoRechargeFailed)
+
+Auto top-up failed event
+
+Balance billing only. An automatic top-up card charge failed.  ### When it fires  Once per failed auto top-up attempt. For soft declines (insufficient funds, velocity limits, &#x60;do_not_honor&#x60;, generic declines, transient issuer errors), Zernio retries with backoff (1 hour, 6 hours, 24 hours) and sends this event with &#x60;autoRecharge.disabled: false&#x60; and &#x60;autoRecharge.nextRetryAt&#x60; set.  When retries are exhausted, or on a hard decline, 3D Secure challenge, or missing card, it fires with &#x60;autoRecharge.disabled: true&#x60; and &#x60;autoRecharge.nextRetryAt: null&#x60;.  ### Who receives it  The billing owner&#39;s endpoints, like &#x60;balance.low&#x60;. Restricted keys need the &#x60;money&#x60; resource group.  ### How to act  Update the saved payment method or add funds at &#x60;fundingUrl&#x60; before auto top-up disables or the balance runs out. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.WebhookEventsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        WebhookEventsApi apiInstance = new WebhookEventsApi(defaultClient);
+        WebhookPayloadBalanceAutoRechargeFailed webhookPayloadBalanceAutoRechargeFailed = new WebhookPayloadBalanceAutoRechargeFailed(); // WebhookPayloadBalanceAutoRechargeFailed | 
+        try {
+            ApiResponse<Void> response = apiInstance.onBalanceAutoRechargeFailedWithHttpInfo(webhookPayloadBalanceAutoRechargeFailed);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling WebhookEventsApi#onBalanceAutoRechargeFailed");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **webhookPayloadBalanceAutoRechargeFailed** | [**WebhookPayloadBalanceAutoRechargeFailed**](WebhookPayloadBalanceAutoRechargeFailed.md)|  | |
+
+### Return type
+
+
+ApiResponse<Void>
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
 
 
 ## onBalanceCharged
