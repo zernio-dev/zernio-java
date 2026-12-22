@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   CreatorCampaignEconomicsPerPost.JSON_PROPERTY_VIEW_BONUSES,
   CreatorCampaignEconomicsPerPost.JSON_PROPERTY_BUDGET_CENTS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T14:26:44.190584585Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T14:36:45.601272872Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreatorCampaignEconomicsPerPost {
   /**
    * Gets or Sets type
