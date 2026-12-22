@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   ListTrackingSites200Response.JSON_PROPERTY_SITES,
   ListTrackingSites200Response.JSON_PROPERTY_PAGINATION
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T21:19:29.761325920Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T21:30:08.068465120Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListTrackingSites200Response {
   public static final String JSON_PROPERTY_SITES = "sites";
   @javax.annotation.Nullable

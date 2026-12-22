@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   SetPostCommentsEnabledResponse.JSON_PROPERTY_ACCOUNT_ID,
   SetPostCommentsEnabledResponse.JSON_PROPERTY_MESSAGE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T21:19:29.761325920Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T21:30:08.068465120Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SetPostCommentsEnabledResponse {
   public static final String JSON_PROPERTY_SUCCESS = "success";
   @javax.annotation.Nullable

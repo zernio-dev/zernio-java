@@ -46,7 +46,7 @@ import dev.zernio.ApiClient;
   ListAdAccountRuleAlerts200ResponseAlertsInner.JSON_PROPERTY_RESOLVED_AT,
   ListAdAccountRuleAlerts200ResponseAlertsInner.JSON_PROPERTY_RESOLVED_REASON
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T21:19:29.761325920Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T21:30:08.068465120Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListAdAccountRuleAlerts200ResponseAlertsInner {
   public static final String JSON_PROPERTY_RULE_ID = "ruleId";
   @javax.annotation.Nonnull
