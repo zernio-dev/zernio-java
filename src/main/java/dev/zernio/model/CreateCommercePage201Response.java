@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   CreateCommercePage201Response.JSON_PROPERTY_PAGE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T13:40:32.982993509Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T13:50:40.851846877Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateCommercePage201Response {
   public static final String JSON_PROPERTY_PAGE = "page";
   @javax.annotation.Nullable

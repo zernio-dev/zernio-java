@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   StoredEventClickIds.JSON_PROPERTY_GCLID,
   StoredEventClickIds.JSON_PROPERTY_FBC
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T13:40:32.982993509Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T13:50:40.851846877Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class StoredEventClickIds {
   public static final String JSON_PROPERTY_GCLID = "gclid";
   private JsonNullable<String> gclid = JsonNullable.<String>undefined();
