@@ -60,7 +60,7 @@ import dev.zernio.ApiClient;
   AutomationOneOf4.JSON_PROPERTY_READ_ONLY,
   AutomationOneOf4.JSON_PROPERTY_STATS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T12:34:07.749156810Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T12:44:49.768922331Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AutomationOneOf4 {
   public static final String JSON_PROPERTY_NAME = "name";
   @javax.annotation.Nonnull
