@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   ContentRetentionResponse.JSON_PROPERTY_MODE,
   ContentRetentionResponse.JSON_PROPERTY_PROFILE_IDS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T12:10:07.448561974Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T12:20:55.075293Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ContentRetentionResponse {
   /**
    * &#x60;standard&#x60; stores content. &#x60;none&#x60; is zero content retention: identifiers and metadata only.
