@@ -46,7 +46,7 @@ import dev.zernio.ApiClient;
   ListAccountSitelinks200Response.JSON_PROPERTY_CACHED_AT,
   ListAccountSitelinks200Response.JSON_PROPERTY_STALE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T19:30:14.097662653Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T19:47:47.062329461Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListAccountSitelinks200Response {
   public static final String JSON_PROPERTY_CUSTOMER_ID = "customerId";
   @javax.annotation.Nullable

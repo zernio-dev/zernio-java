@@ -45,7 +45,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadBalanceEmpty.JSON_PROPERTY_FUNDING_URL,
   WebhookPayloadBalanceEmpty.JSON_PROPERTY_TIMESTAMP
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T19:30:14.097662653Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T19:47:47.062329461Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadBalanceEmpty {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull
