@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261222.140401
+  version: 1.20261222.140920
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -274948,16 +274948,20 @@ components:
           type: array
     getEvent_200_response_deliveries_inner:
       example:
-        accountId: accountId
-        valueSent: 5.962133916683182
         currencySent: currencySent
-        eventNameSent: eventNameSent
+        platformReply:
+          key: ""
         errorCode: errorCode
         sentAt: 2000-01-23T04:56:07.000+00:00
         destinationId: destinationId
         error: error
+        sentPayload:
+          key: ""
         attempt: 1
         platform: metaads
+        accountId: accountId
+        valueSent: 5.962133916683182
+        eventNameSent: eventNameSent
         status: sent
       properties:
         accountId:
@@ -275036,6 +275040,19 @@ components:
             \ arrived with, and on sends logged before Zernio recorded it."
           nullable: true
           type: string
+        sentPayload:
+          additionalProperties: {}
+          description: "What this destination got for the event, without personal\
+            \ data: identifiers show as present, hashes and click ids as their first\
+            \ 8 characters, and fields Zernio does not know to be safe as `[redacted]`.\
+            \ Long lists and texts are shortened. Null when not sent, and on older\
+            \ sends."
+        platformReply:
+          additionalProperties: {}
+          description: "What the platform answered to that send, when it says more\
+            \ than accepted or refused (Meta, Google Ads, Campaign Manager 360, TikTok,\
+            \ Pinterest, Snapchat): counts, codes, statuses and trace ids, with its\
+            \ messages as `[redacted]`. Null otherwise."
     getEvent_200_response_touches_inner_detail:
       description: Where the touch came from. Each field is present only when known;
         empty for an event credited before Zernio kept it.
@@ -275250,27 +275267,35 @@ components:
           value: 0.8008281904610115
           destinationsSent: 6
         deliveries:
-        - accountId: accountId
-          valueSent: 5.962133916683182
-          currencySent: currencySent
-          eventNameSent: eventNameSent
+        - currencySent: currencySent
+          platformReply:
+            key: ""
           errorCode: errorCode
           sentAt: 2000-01-23T04:56:07.000+00:00
           destinationId: destinationId
           error: error
+          sentPayload:
+            key: ""
           attempt: 1
           platform: metaads
+          accountId: accountId
+          valueSent: 5.962133916683182
+          eventNameSent: eventNameSent
           status: sent
-        - accountId: accountId
-          valueSent: 5.962133916683182
-          currencySent: currencySent
-          eventNameSent: eventNameSent
+        - currencySent: currencySent
+          platformReply:
+            key: ""
           errorCode: errorCode
           sentAt: 2000-01-23T04:56:07.000+00:00
           destinationId: destinationId
           error: error
+          sentPayload:
+            key: ""
           attempt: 1
           platform: metaads
+          accountId: accountId
+          valueSent: 5.962133916683182
+          eventNameSent: eventNameSent
           status: sent
       properties:
         event:
