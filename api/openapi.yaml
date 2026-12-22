@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261222.151244
+  version: 1.20261222.153400
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -50530,7 +50530,7 @@ paths:
         "409":
           $ref: "#/components/responses/AccountParked"
         "429":
-          $ref: "#/components/responses/ApiKeyRateLimited"
+          $ref: "#/components/responses/RateLimited"
       security:
       - bearerAuth: []
       summary: Unlike post
@@ -50622,7 +50622,7 @@ paths:
           x-summary: "The LinkedIn account already holds a reaction on this target:\
             \ remove it before creating another."
         "429":
-          $ref: "#/components/responses/ApiKeyRateLimited"
+          $ref: "#/components/responses/RateLimited"
       security:
       - bearerAuth: []
       summary: Like post
@@ -124866,6 +124866,7 @@ components:
         - **TikTok ads:** limits per app and per endpoint (per second, minute and day), answering overage with code 40100 or code 40002 `OVER_QPS_LIMIT`. Both return 429 `rate_limited` with `platform: tiktok` and `Retry-After: 10`. Space out bulk reads (e.g. one ad at a time per advertiser) instead of retrying at once.
         - **Inbox comment writes:** a platform `429` on a reply, edit, hide, unhide, pin, unpin, like, unlike or YouTube moderation (such as TikTok's on pins) returns 429 `rate_limited` with `Retry-After` (the platform's value when sent, else the platform default).
         - **Meta and Threads comment writes:** Meta's rate-limit codes (4, 17, 32, 613, 80000-80014 and Threads 80016) return the same 429, even when Meta answers HTTP 400 or 403.
+        - **YouTube comments and likes:** YouTube refuses a spent daily quota with a 403. Reading one post's comments, replies, deletes, moderation and video likes return it as 429 `rate_limited` with `platform: youtube`, `details.quotaExhausted: true`, `details.resetsAt` and `Retry-After` counting down to midnight Pacific.
 
         **TikTok Smart+ review read** (`GET /v1/ads/{adId}/tiktok-smart-plus-review`) has its own stricter TikTok quota. After an overage, Zernio answers 429 for that advertiser and connection without calling TikTok for about 60 seconds, then 120, up to 240 while TikTok keeps refusing, each with up to 10% random jitter.
 
@@ -225118,7 +225119,7 @@ components:
       - sample2
       - usecase
     startSmsRegistration_request_tollFree:
-      description: Required for toll_free.
+      description: Required for toll_free. Text fields take up to 500 characters.
       properties:
         businessName:
           type: string
@@ -225131,6 +225132,9 @@ components:
           minItems: 1
           type: array
         useCase:
+          description: "Toll-free use case category, such as 2FA, Order Notifications,\
+            \ Appointments, General Marketing or Mixed. Any other value answers 400\
+            \ with the full list."
           type: string
         useCaseSummary:
           type: string
@@ -293455,7 +293459,7 @@ components:
         - `privateReplyOutcome: "unknown"` on a 502: Meta answered a server error and the reply may have been delivered.
         - `privateReplyOutcome: "not_sent"` on a 429: Instagram's rate limit refused the reply, so retry later.
 
-        **Google quota 429.** On a Google Ads or YouTube Analytics 429, `quotaExhausted: true` marks the failure as Google's own quota, not a Zernio rate limit, so you can keep calling other platforms instead of backing off everywhere. When Google names the scope, `quotaScope` is also set:
+        **Google quota 429.** On a Google Ads, YouTube Data API or YouTube Analytics 429, `quotaExhausted: true` marks the failure as Google's own quota, not a Zernio rate limit, so you can keep calling other platforms instead of backing off everywhere. When Google names the scope, `quotaScope` is also set:
 
         - `DEVELOPER`: the shared budget (the developer token for Google Ads, the Google Cloud project for YouTube Analytics). Every account on Zernio is affected and there is nothing to change on your side.
         - `ACCOUNT`: your own ad account (Google Ads only).
@@ -293538,8 +293542,8 @@ components:
         unconfirmedWrite:
           $ref: "#/components/schemas/ErrorResponse_details_unconfirmedWrite"
         quotaExhausted:
-          description: Google Ads and YouTube Analytics 429 only. True when the upstream
-            Google quota is spent rather than a Zernio limit.
+          description: "Google Ads, YouTube Data API and YouTube Analytics 429 only.\
+            \ True when the upstream Google quota is spent rather than a Zernio limit."
           type: boolean
         quotaScope:
           description: "Google Ads and YouTube Analytics 429 only, when the scope\

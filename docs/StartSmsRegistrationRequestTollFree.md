@@ -2,7 +2,7 @@
 
 # StartSmsRegistrationRequestTollFree
 
-Required for toll_free.
+Required for toll_free. Text fields take up to 500 characters.
 
 ## Properties
 
@@ -11,7 +11,7 @@ Required for toll_free.
 |**businessName** | **String** |  |  |
 |**corporateWebsite** | **URI** |  |  |
 |**phoneNumbers** | **List&lt;String&gt;** |  |  |
-|**useCase** | **String** |  |  |
+|**useCase** | **String** | Toll-free use case category, such as 2FA, Order Notifications, Appointments, General Marketing or Mixed. Any other value answers 400 with the full list. |  |
 |**useCaseSummary** | **String** |  |  |
 |**productionMessageContent** | **String** |  |  |
 |**optInWorkflow** | **String** | How recipients opt in to your messages. |  |
