@@ -78,7 +78,7 @@ import dev.zernio.ApiClient;
   AdMetricRowDailyInner.JSON_PROPERTY_ENGAGEMENT_RATE_RANKING,
   AdMetricRowDailyInner.JSON_PROPERTY_CONVERSION_RATE_RANKING
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T11:16:01.718790335Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T11:31:47.117972897Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdMetricRowDailyInner {
   public static final String JSON_PROPERTY_SPEND = "spend";
   @javax.annotation.Nonnull
