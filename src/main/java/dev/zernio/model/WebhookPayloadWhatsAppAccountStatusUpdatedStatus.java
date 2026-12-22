@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadWhatsAppAccountStatusUpdatedStatus.JSON_PROPERTY_BAN_STATE,
   WebhookPayloadWhatsAppAccountStatusUpdatedStatus.JSON_PROPERTY_BAN_DATE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T14:36:45.601272872Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T14:53:00.991697037Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadWhatsAppAccountStatusUpdatedStatus {
   /**
    * &#x60;active&#x60; only on a reinstatement (DISABLED_UPDATE with ban state REINSTATE).

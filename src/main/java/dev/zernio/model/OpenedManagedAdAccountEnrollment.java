@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   OpenedManagedAdAccountEnrollment.JSON_PROPERTY_STATUS,
   OpenedManagedAdAccountEnrollment.JSON_PROPERTY_APPLY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T14:36:45.601272872Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T14:53:00.991697037Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class OpenedManagedAdAccountEnrollment {
   public static final String JSON_PROPERTY_ID = "id";
   private JsonNullable<String> id = JsonNullable.<String>undefined();

@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadNotificationSentNotificationActionsInner.JSON_PROPERTY_METHOD,
   WebhookPayloadNotificationSentNotificationActionsInner.JSON_PROPERTY_PATH
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T14:36:45.601272872Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T14:53:00.991697037Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadNotificationSentNotificationActionsInner {
   /**
    * Gets or Sets type
