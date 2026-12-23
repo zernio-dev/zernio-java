@@ -1176,6 +1176,7 @@ docs/CreateManagedAdsDocumentUpload201Response.md
 docs/CreateManagedAdsDocumentUploadRequest.md
 docs/CreateManagedAdsEnrollment201Response.md
 docs/CreateManagedAdsEnrollment201ResponseBillingSwitch.md
+docs/CreateManagedAdsEnrollment201ResponseWarningsInner.md
 docs/CreateManagedAdsEnrollment202Response.md
 docs/CreateManagedAdsEnrollment202ResponseBillingSwitch.md
 docs/CreateManagedAdsEnrollmentRequest.md
@@ -5961,6 +5962,7 @@ src/main/java/dev/zernio/model/CreateManagedAdsDocumentUpload201Response.java
 src/main/java/dev/zernio/model/CreateManagedAdsDocumentUploadRequest.java
 src/main/java/dev/zernio/model/CreateManagedAdsEnrollment201Response.java
 src/main/java/dev/zernio/model/CreateManagedAdsEnrollment201ResponseBillingSwitch.java
+src/main/java/dev/zernio/model/CreateManagedAdsEnrollment201ResponseWarningsInner.java
 src/main/java/dev/zernio/model/CreateManagedAdsEnrollment202Response.java
 src/main/java/dev/zernio/model/CreateManagedAdsEnrollment202ResponseBillingSwitch.java
 src/main/java/dev/zernio/model/CreateManagedAdsEnrollmentRequest.java
@@ -9429,4 +9431,4 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
-src/test/java/dev/zernio/model/WebhookPayloadManagedAdsDailyBudgetLimitTest.java
+src/test/java/dev/zernio/model/CreateManagedAdsEnrollment201ResponseWarningsInnerTest.java

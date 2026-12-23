@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261223.122609
+- API version: 1.20261223.125556
 
-- Build date: 2026-12-23T12:47:25.764317673Z[Etc/UTC]
+- Build date: 2026-12-23T13:13:53.770040488Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -70,7 +70,7 @@ Add the JitPack repository and dependency to your `pom.xml`:
 <dependency>
   <groupId>com.github.zernio-dev</groupId>
   <artifactId>zernio-java</artifactId>
-  <version>v0.1.589</version>
+  <version>v0.1.590</version>
 </dependency>
 ```
 
@@ -84,7 +84,7 @@ repositories {
 }
 
 dependencies {
-  implementation 'com.github.zernio-dev:zernio-java:v0.1.589'
+  implementation 'com.github.zernio-dev:zernio-java:v0.1.590'
 }
 ```
 
@@ -4413,6 +4413,7 @@ Class | Method | HTTP request | Description
  - [CreateManagedAdsDocumentUploadRequest](docs/CreateManagedAdsDocumentUploadRequest.md)
  - [CreateManagedAdsEnrollment201Response](docs/CreateManagedAdsEnrollment201Response.md)
  - [CreateManagedAdsEnrollment201ResponseBillingSwitch](docs/CreateManagedAdsEnrollment201ResponseBillingSwitch.md)
+ - [CreateManagedAdsEnrollment201ResponseWarningsInner](docs/CreateManagedAdsEnrollment201ResponseWarningsInner.md)
  - [CreateManagedAdsEnrollment202Response](docs/CreateManagedAdsEnrollment202Response.md)
  - [CreateManagedAdsEnrollment202ResponseBillingSwitch](docs/CreateManagedAdsEnrollment202ResponseBillingSwitch.md)
  - [CreateManagedAdsEnrollmentRequest](docs/CreateManagedAdsEnrollmentRequest.md)
