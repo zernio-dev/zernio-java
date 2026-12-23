@@ -52,7 +52,7 @@ import dev.zernio.ApiClient;
   MetaDatasetAuditEventsInner.JSON_PROPERTY_DIAGNOSTICS,
   MetaDatasetAuditEventsInner.JSON_PROPERTY_DEDUP
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T13:13:53.770040488Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T13:26:36.785938680Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class MetaDatasetAuditEventsInner {
   public static final String JSON_PROPERTY_NAME = "name";
   @javax.annotation.Nonnull
