@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261223.75704
+  version: 1.20261223.84454
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -216825,10 +216825,9 @@ components:
           type: string
         unavailableReason:
           description: "Set when the media has no `url`: `platform_access` (TikTok\
-            \ refuses to share it), `processing` (a large TikTok image or video is\
-            \ still downloading; read the conversation again within about half an\
-            \ hour for its `url`) or `download_failed` (the download gave up). Show\
-            \ a placeholder."
+            \ refuses to share it), `processing` (a TikTok image or video is still\
+            \ downloading; read the conversation again within about half an hour for\
+            \ its `url`) or `download_failed` (the download gave up). Show a placeholder."
           enum:
           - platform_access
           - processing

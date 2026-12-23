@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261223.75704
+- API version: 1.20261223.84454
 
-- Build date: 2026-12-23T08:21:02.124686266Z[Etc/UTC]
+- Build date: 2026-12-23T09:05:45.354452620Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -70,7 +70,7 @@ Add the JitPack repository and dependency to your `pom.xml`:
 <dependency>
   <groupId>com.github.zernio-dev</groupId>
   <artifactId>zernio-java</artifactId>
-  <version>v0.1.576</version>
+  <version>v0.1.577</version>
 </dependency>
 ```
 
@@ -84,7 +84,7 @@ repositories {
 }
 
 dependencies {
-  implementation 'com.github.zernio-dev:zernio-java:v0.1.576'
+  implementation 'com.github.zernio-dev:zernio-java:v0.1.577'
 }
 ```
 
