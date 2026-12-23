@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261223.203954
+  version: 1.20261223.211347
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -76119,7 +76119,7 @@ paths:
 
         ### Fields and errors
 
-        - `fields` is a raw-passthrough override; unknown fields return Meta's 400 verbatim.
+        - `fields` is a raw-passthrough override; an unknown field returns Meta's 400 message, followed by what to change.
         - A campaign the resolved connection cannot see comes back as Meta's own 400, not a 404.
       operationId: getAdCampaignDetails
       parameters:
@@ -77885,7 +77885,7 @@ paths:
         - dayparting (`adset_schedule`, `pacing_type`)
         - targeting
 
-        `fields` is a raw-passthrough override; unknown fields return Meta's 400 verbatim.
+        `fields` is a raw-passthrough override; an unknown field returns Meta's 400 message, followed by what to change.
       operationId: getAdSetDetails
       parameters:
       - description: Meta ad set id (platformAdSetId).
