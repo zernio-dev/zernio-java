@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   CreateCommerceMenu201Response.JSON_PROPERTY_MENU
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T11:29:19.300454029Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T11:45:18.504028289Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateCommerceMenu201Response {
   public static final String JSON_PROPERTY_MENU = "menu";
   @javax.annotation.Nullable

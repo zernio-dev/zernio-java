@@ -45,7 +45,7 @@ import dev.zernio.ApiClient;
   CreateInviteToken201Response.JSON_PROPERTY_CREATED_AT,
   CreateInviteToken201Response.JSON_PROPERTY_INVITE_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T11:29:19.300454029Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T11:45:18.504028289Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateInviteToken201Response {
   public static final String JSON_PROPERTY_TOKEN = "token";
   @javax.annotation.Nullable
