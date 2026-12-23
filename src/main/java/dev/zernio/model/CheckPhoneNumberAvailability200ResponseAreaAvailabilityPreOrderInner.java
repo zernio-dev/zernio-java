@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   CheckPhoneNumberAvailability200ResponseAreaAvailabilityPreOrderInner.JSON_PROPERTY_NDCS,
   CheckPhoneNumberAvailability200ResponseAreaAvailabilityPreOrderInner.JSON_PROPERTY_ALIASES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T04:26:11.302023279Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T04:36:31.537724562Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CheckPhoneNumberAvailability200ResponseAreaAvailabilityPreOrderInner {
   public static final String JSON_PROPERTY_NDC = "ndc";
   @javax.annotation.Nullable

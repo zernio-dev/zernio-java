@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   RemoveBookmark200Response.JSON_PROPERTY_BOOKMARKED,
   RemoveBookmark200Response.JSON_PROPERTY_PLATFORM
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T04:26:11.302023279Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T04:36:31.537724562Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class RemoveBookmark200Response {
   public static final String JSON_PROPERTY_STATUS = "status";
   @javax.annotation.Nullable

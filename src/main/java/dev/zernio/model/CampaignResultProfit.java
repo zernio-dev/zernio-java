@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   CampaignResultProfit.JSON_PROPERTY_MARGIN_PERCENT,
   CampaignResultProfit.JSON_PROPERTY_COST_PER_ORDER
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T04:26:11.302023279Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T04:36:31.537724562Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CampaignResultProfit {
   public static final String JSON_PROPERTY_MARGIN_PERCENT = "marginPercent";
   @javax.annotation.Nullable

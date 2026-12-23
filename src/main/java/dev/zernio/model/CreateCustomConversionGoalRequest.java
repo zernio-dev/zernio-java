@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   CreateCustomConversionGoalRequest.JSON_PROPERTY_NAME,
   CreateCustomConversionGoalRequest.JSON_PROPERTY_CONVERSION_ACTION_IDS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T04:26:11.302023279Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T04:36:31.537724562Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateCustomConversionGoalRequest {
   public static final String JSON_PROPERTY_STAGE = "stage";
   @javax.annotation.Nullable
