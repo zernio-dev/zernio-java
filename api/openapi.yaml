@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261223.1359
+  version: 1.20261223.2134
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -147848,8 +147848,7 @@ components:
           nullable: true
           type: string
         greeting:
-          description: "Outbound PSTN only. Message spoken to the callee on answer,\
-            \ before the bridge."
+          description: Outbound PSTN only. Message spoken to the callee on answer.
           nullable: true
           type: string
         status:

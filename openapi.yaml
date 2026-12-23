@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261223.1359"
+  version: "1.20261223.2134"
   description: |
     Marketing infrastructure for products and agents: posting, DMs and comments inbox,
     ads, analytics, white-label creator campaigns, SMS/WhatsApp/calls and conversions,
@@ -14901,7 +14901,7 @@ components:
         from: { type: string, description: "Caller number (E.164)." }
         to: { type: string, description: "Callee number (E.164)." }
         forwardTo: { type: [string, "null"], description: "Destination the call was routed to (tel:/sip:/wss:), snapshotted at routing time." }
-        greeting: { type: [string, "null"], description: "Outbound PSTN only. Message spoken to the callee on answer, before the bridge." }
+        greeting: { type: [string, "null"], description: "Outbound PSTN only. Message spoken to the callee on answer." }
         status: { type: string, enum: [ringing, answered, ended, failed] }
         isVoicemail: { type: boolean, description: True when an inbound call went to voicemail. }
         amd: { type: boolean, description: Outbound answering-machine detection was requested for this call. }
