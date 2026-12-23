@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   ChangeCommerceProductState200ResponseFailedInner.JSON_PROPERTY_PRODUCT_ID,
   ChangeCommerceProductState200ResponseFailedInner.JSON_PROPERTY_MESSAGE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T18:20:32.012697482Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T18:31:01.579128523Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ChangeCommerceProductState200ResponseFailedInner {
   public static final String JSON_PROPERTY_PRODUCT_ID = "productId";
   @javax.annotation.Nullable

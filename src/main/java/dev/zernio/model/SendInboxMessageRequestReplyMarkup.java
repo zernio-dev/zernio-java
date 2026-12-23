@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   SendInboxMessageRequestReplyMarkup.JSON_PROPERTY_KEYBOARD,
   SendInboxMessageRequestReplyMarkup.JSON_PROPERTY_ONE_TIME
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T18:20:32.012697482Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T18:31:01.579128523Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SendInboxMessageRequestReplyMarkup {
   /**
    * Keyboard type

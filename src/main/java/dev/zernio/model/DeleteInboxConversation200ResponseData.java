@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   DeleteInboxConversation200ResponseData.JSON_PROPERTY_PLATFORM,
   DeleteInboxConversation200ResponseData.JSON_PROPERTY_DELETED_MESSAGES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T18:20:32.012697482Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T18:31:01.579128523Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class DeleteInboxConversation200ResponseData {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable

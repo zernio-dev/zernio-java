@@ -57,7 +57,7 @@ import dev.zernio.ApiClient;
   CreateCalendarEventRequest.JSON_PROPERTY_ACCOUNT_ID,
   CreateCalendarEventRequest.JSON_PROPERTY_CALENDAR_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T18:20:32.012697482Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T18:31:01.579128523Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateCalendarEventRequest {
   public static final String JSON_PROPERTY_TITLE = "title";
   @javax.annotation.Nullable
