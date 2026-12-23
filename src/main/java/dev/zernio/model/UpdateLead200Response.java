@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   UpdateLead200Response.JSON_PROPERTY_STATUS,
   UpdateLead200Response.JSON_PROPERTY_LEAD
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T15:18:00.570192419Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T15:28:52.242098605Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateLead200Response {
   public static final String JSON_PROPERTY_STATUS = "status";
   @javax.annotation.Nullable

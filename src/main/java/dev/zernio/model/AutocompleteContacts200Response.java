@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   AutocompleteContacts200Response.JSON_PROPERTY_DATA,
   AutocompleteContacts200Response.JSON_PROPERTY_META
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T15:18:00.570192419Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T15:28:52.242098605Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AutocompleteContacts200Response {
   public static final String JSON_PROPERTY_DATA = "data";
   @javax.annotation.Nullable
