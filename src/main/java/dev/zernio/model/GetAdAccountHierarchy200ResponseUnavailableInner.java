@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   GetAdAccountHierarchy200ResponseUnavailableInner.JSON_PROPERTY_CUSTOMER_ID,
   GetAdAccountHierarchy200ResponseUnavailableInner.JSON_PROPERTY_REASON
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T02:27:32.471116528Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T02:37:07.292145951Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAdAccountHierarchy200ResponseUnavailableInner {
   public static final String JSON_PROPERTY_CUSTOMER_ID = "customerId";
   @javax.annotation.Nullable

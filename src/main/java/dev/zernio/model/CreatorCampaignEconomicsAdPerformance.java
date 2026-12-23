@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   CreatorCampaignEconomicsAdPerformance.JSON_PROPERTY_MAX_PAYOUT_PER_POST_CENTS,
   CreatorCampaignEconomicsAdPerformance.JSON_PROPERTY_BUDGET_CENTS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T02:27:32.471116528Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T02:37:07.292145951Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreatorCampaignEconomicsAdPerformance {
   /**
    * Gets or Sets type

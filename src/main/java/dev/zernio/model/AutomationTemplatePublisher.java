@@ -35,7 +35,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   AutomationTemplatePublisher.JSON_PROPERTY_TYPE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T02:27:32.471116528Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T02:37:07.292145951Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AutomationTemplatePublisher {
   /**
    * &#x60;team&#x60; for your team&#39;s templates and shared ones, &#x60;zernio&#x60; for Zernio&#39;s own.
