@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   Connected.JSON_PROPERTY_CHAT_TYPE,
   Connected.JSON_PROPERTY_ACCOUNT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T16:23:48.147144867Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T16:35:42.683800042Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class Connected {
   /**
    * Gets or Sets status

@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   AutomationEventActionStepOneOf4.JSON_PROPERTY_ACTION,
   AutomationEventActionStepOneOf4.JSON_PROPERTY_TAG
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T16:23:48.147144867Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T16:35:42.683800042Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AutomationEventActionStepOneOf4 {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable

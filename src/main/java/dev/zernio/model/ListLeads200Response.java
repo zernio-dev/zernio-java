@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   ListLeads200Response.JSON_PROPERTY_PAGINATION,
   ListLeads200Response.JSON_PROPERTY_META
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T16:23:48.147144867Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T16:35:42.683800042Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListLeads200Response {
   public static final String JSON_PROPERTY_STATUS = "status";
   @javax.annotation.Nullable
