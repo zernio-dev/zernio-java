@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   CreateAdCatalogProductSetRequest.JSON_PROPERTY_NAME,
   CreateAdCatalogProductSetRequest.JSON_PROPERTY_FILTER
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T16:46:55.161410701Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T16:55:43.780722577Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateAdCatalogProductSetRequest {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nonnull

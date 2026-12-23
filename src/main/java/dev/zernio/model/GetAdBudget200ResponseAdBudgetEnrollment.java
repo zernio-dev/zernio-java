@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   GetAdBudget200ResponseAdBudgetEnrollment.JSON_PROPERTY_FEE_ACCEPTED_AT,
   GetAdBudget200ResponseAdBudgetEnrollment.JSON_PROPERTY_REVIEW
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T16:46:55.161410701Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T16:55:43.780722577Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAdBudget200ResponseAdBudgetEnrollment {
   /**
    * &#x60;approved&#x60; when the checks passed, &#x60;pending&#x60; while Zernio reviews it, or &#x60;rejected&#x60; with &#x60;reason&#x60;. &#x60;awaiting_email_verification&#x60; is a legacy status only; no email verification code is sent or required.

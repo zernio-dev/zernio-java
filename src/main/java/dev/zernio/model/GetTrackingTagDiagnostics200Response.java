@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   GetTrackingTagDiagnostics200Response.JSON_PROPERTY_PLATFORM,
   GetTrackingTagDiagnostics200Response.JSON_PROPERTY_CHECKS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T16:46:55.161410701Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T16:55:43.780722577Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetTrackingTagDiagnostics200Response {
   public static final String JSON_PROPERTY_PLATFORM = "platform";
   @javax.annotation.Nullable
