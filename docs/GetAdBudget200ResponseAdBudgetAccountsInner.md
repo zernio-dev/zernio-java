@@ -24,11 +24,13 @@
 |**profileId** | **String** |  |  |
 |**platform** | [**PlatformEnum**](#PlatformEnum) |  |  |
 |**name** | **String** |  |  |
+|**currency** | **String** | Account billing currency (&#x60;USD&#x60;, &#x60;EUR&#x60;, or &#x60;GBP&#x60;). |  |
 |**platformAdAccountId** | **String** |  |  |
 |**status** | **ManagedAdAccountStatus** |  |  |
 |**pause** | [**GetAdBudget200ResponseAdBudgetAccountsInnerAllOfPause**](GetAdBudget200ResponseAdBudgetAccountsInnerAllOfPause.md) |  |  |
-|**monthlyCapCents** | **Integer** | Your own monthly cap on the account, in cents. Null when none. |  |
-|**spendMonthCents** | **Integer** | The account&#39;s media spend charged this calendar month (UTC), in cents. |  |
+|**monthlyCapCents** | **Integer** | Your own monthly cap on the account, in USD cents. Null when none. |  |
+|**spendMonthCents** | **Integer** | The account&#39;s media spend charged this calendar month (UTC), in USD cents. |  |
+|**nativeSpendMonthCents** | **Integer** | Non-USD accounts only: media spend charged this calendar month in the account&#39;s native currency cents. |  [optional] |
 |**resumedAt** | **OffsetDateTime** | When Zernio last switched the account&#39;s campaigns back on after a pause. |  |
 |**dailyBudgetLimit** | [**GetAdBudget200ResponseAdBudgetAccountsInnerAllOfDailyBudgetLimit**](GetAdBudget200ResponseAdBudgetAccountsInnerAllOfDailyBudgetLimit.md) |  |  [optional] |
 |**createdAt** | **OffsetDateTime** | When the account was asked for. |  |
