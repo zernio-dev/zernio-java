@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261223.34442"
+  version: "1.20261223.35720"
   description: |
     Marketing infrastructure for products and agents: posting, DMs and comments inbox,
     ads, analytics, white-label creator campaigns, SMS/WhatsApp/calls and conversions,
@@ -59657,16 +59657,16 @@ paths:
             schema:
               type: object
               additionalProperties: false
-              required: [profileId, timeZone]
               properties:
-                profileId: { type: string, description: 'The profile to open the account in.' }
-                timeZone: { type: string, maxLength: 64, description: 'IANA time zone of the account, for example `Europe/Madrid`. Days of spend are counted in it.' }
-                enrollmentId: { type: string, description: 'The business the account is for: the `id` of one of the workspace''s applications (`GET /v1/ads/managed/enrollment`, `enrollments`). Optional when the workspace has one business.' }
+                profileId: { type: string, description: 'Optional: the profile to open the account in. Defaults to the business''s linked profile, or creates one for the enrollment when missing.' }
+                timeZone: { type: string, maxLength: 64, description: 'Optional: IANA time zone of the account, for example `Europe/Madrid`. Derived from the business''s country and registered address when omitted.' }
+                enrollmentId: { type: string, description: 'The business the account is for: the `id` of one of the workspace''s applications (`GET /v1/ads/managed/enrollment`, `enrollments`). Optional when it can be resolved from the workspace, `profileId`, `website` or `customerLegalName`.' }
+                website: { type: string, format: uri, maxLength: 300, description: 'Optional: resolves the business by website domain when `enrollmentId` is omitted.' }
                 customerLegalName: { type: string, maxLength: 200, description: 'The legal name of the business the ads are for. Without `enrollmentId`, it picks the business whose legal name matches exactly (case, punctuation and legal suffix aside). Required before the workspace has applied.' }
                 name: { type: string, maxLength: 100, description: 'The account''s name.' }
                 endAdvertiserId: { type: string, pattern: '^[1-9]\d*$', description: 'Meta: the numeric id of your Facebook Page the ads are for.' }
                 dsaPayor: { type: string, maxLength: 200, description: 'Meta: who pays for the ads, as the EU Digital Services Act asks.' }
-                alertEmail: { type: string, format: email, description: 'Where account alerts are emailed.' }
+                alertEmail: { type: string, format: email, description: 'Where account alerts are emailed. Defaults to the workspace billing email when omitted.' }
       responses:
         '201':
           description: The account is open

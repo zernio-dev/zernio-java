@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261223.34442
+  version: 1.20261223.35720
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -199369,17 +199369,26 @@ components:
       additionalProperties: {}
       properties:
         profileId:
-          description: The profile to open the account in.
+          description: "Optional: the profile to open the account in. Defaults to\
+            \ the business's linked profile, or creates one for the enrollment when\
+            \ missing."
           type: string
         timeZone:
-          description: "IANA time zone of the account, for example `Europe/Madrid`.\
-            \ Days of spend are counted in it."
+          description: "Optional: IANA time zone of the account, for example `Europe/Madrid`.\
+            \ Derived from the business's country and registered address when omitted."
           maxLength: 64
           type: string
         enrollmentId:
           description: "The business the account is for: the `id` of one of the workspace's\
             \ applications (`GET /v1/ads/managed/enrollment`, `enrollments`). Optional\
-            \ when the workspace has one business."
+            \ when it can be resolved from the workspace, `profileId`, `website` or\
+            \ `customerLegalName`."
+          type: string
+        website:
+          description: "Optional: resolves the business by website domain when `enrollmentId`\
+            \ is omitted."
+          format: uri
+          maxLength: 300
           type: string
         customerLegalName:
           description: "The legal name of the business the ads are for. Without `enrollmentId`,\
@@ -199401,12 +199410,10 @@ components:
           maxLength: 200
           type: string
         alertEmail:
-          description: Where account alerts are emailed.
+          description: Where account alerts are emailed. Defaults to the workspace
+            billing email when omitted.
           format: email
           type: string
-      required:
-      - profileId
-      - timeZone
     getManagedAdAccountPage_200_response_candidates_inner:
       example:
         accountId: accountId
