@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   GetTweet200Response.JSON_PROPERTY_STATUS,
   GetTweet200Response.JSON_PROPERTY_TWEET
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T18:53:44.488144553Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T19:03:51.048498005Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetTweet200Response {
   public static final String JSON_PROPERTY_STATUS = "status";
   @javax.annotation.Nullable
