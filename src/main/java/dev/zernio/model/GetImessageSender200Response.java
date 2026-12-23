@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   GetImessageSender200Response.JSON_PROPERTY_HEALTH,
   GetImessageSender200Response.JSON_PROPERTY_IMESSAGE_LINK
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T00:39:46.739008314Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T00:54:44.837623981Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetImessageSender200Response {
   public static final String JSON_PROPERTY_SUCCESS = "success";
   @javax.annotation.Nullable

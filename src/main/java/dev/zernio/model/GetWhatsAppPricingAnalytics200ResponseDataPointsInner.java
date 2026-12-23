@@ -45,7 +45,7 @@ import dev.zernio.ApiClient;
   GetWhatsAppPricingAnalytics200ResponseDataPointsInner.JSON_PROPERTY_VOLUME,
   GetWhatsAppPricingAnalytics200ResponseDataPointsInner.JSON_PROPERTY_COST
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T00:39:46.739008314Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T00:54:44.837623981Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetWhatsAppPricingAnalytics200ResponseDataPointsInner {
   public static final String JSON_PROPERTY_START = "start";
   @javax.annotation.Nonnull

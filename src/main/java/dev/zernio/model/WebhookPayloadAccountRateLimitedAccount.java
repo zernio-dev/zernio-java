@@ -47,7 +47,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadAccountRateLimitedAccount.JSON_PROPERTY_COOLDOWN_MINUTES,
   WebhookPayloadAccountRateLimitedAccount.JSON_PROPERTY_RESETS_AT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T00:39:46.739008314Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T00:54:44.837623981Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadAccountRateLimitedAccount {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nonnull

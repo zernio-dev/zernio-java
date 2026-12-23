@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   ListInstagramPages200ResponsePagesInnerInstagramBusinessAccount.JSON_PROPERTY_PROFILE_PICTURE_URL,
   ListInstagramPages200ResponsePagesInnerInstagramBusinessAccount.JSON_PROPERTY_FOLLOWERS_COUNT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T00:39:46.739008314Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T00:54:44.837623981Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListInstagramPages200ResponsePagesInnerInstagramBusinessAccount {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable

@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   CtwaAdRequestBodyPlacements.JSON_PROPERTY_WHATSAPP_POSITIONS,
   CtwaAdRequestBodyPlacements.JSON_PROPERTY_DEVICE_PLATFORMS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T00:39:46.739008314Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T00:54:44.837623981Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CtwaAdRequestBodyPlacements {
   /**
    * Gets or Sets publisherPlatforms

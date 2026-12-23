@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   CalendarFreeBusy200ResponseDataInnerPeopleInner.JSON_PROPERTY_BUSY,
   CalendarFreeBusy200ResponseDataInnerPeopleInner.JSON_PROPERTY_ERROR
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T00:39:46.739008314Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T00:54:44.837623981Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CalendarFreeBusy200ResponseDataInnerPeopleInner {
   public static final String JSON_PROPERTY_EMAIL = "email";
   @javax.annotation.Nullable

@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadWorkflowRunExecution.JSON_PROPERTY_ID,
   WebhookPayloadWorkflowRunExecution.JSON_PROPERTY_STATUS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T00:39:46.739008314Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T00:54:44.837623981Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadWorkflowRunExecution {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable

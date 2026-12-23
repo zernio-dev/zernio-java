@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   GetPostTimeline200Response.JSON_PROPERTY_TIMELINE,
   GetPostTimeline200Response.JSON_PROPERTY_ANALYTICS_OFF
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T00:39:46.739008314Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T00:54:44.837623981Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetPostTimeline200Response {
   public static final String JSON_PROPERTY_POST_ID = "postId";
   @javax.annotation.Nullable
