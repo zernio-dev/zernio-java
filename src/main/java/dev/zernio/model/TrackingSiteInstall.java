@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   TrackingSiteInstall.JSON_PROPERTY_TAG_MANAGER_CONTAINER,
   TrackingSiteInstall.JSON_PROPERTY_SNIPPET
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T21:49:23.118316756Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T21:59:11.900260868Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class TrackingSiteInstall {
   /**
    * How the tag is installed. &#x60;snippet&#x60; means you paste it; &#x60;googletagmanager&#x60; means it is published in a Google Tag Manager container.
