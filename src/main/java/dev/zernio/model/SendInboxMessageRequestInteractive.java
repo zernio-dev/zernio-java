@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   SendInboxMessageRequestInteractive.JSON_PROPERTY_FOOTER,
   SendInboxMessageRequestInteractive.JSON_PROPERTY_ACTION
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T09:05:45.354452620Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T09:17:00.138268794Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SendInboxMessageRequestInteractive {
   /**
    * Which interactive layout to render.
