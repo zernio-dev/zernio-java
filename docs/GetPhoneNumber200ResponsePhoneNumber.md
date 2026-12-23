@@ -9,6 +9,7 @@
 |------------ | ------------- | ------------- | -------------|
 |**id** | **String** |  |  [optional] |
 |**phoneNumber** | **String** |  |  [optional] |
+|**label** | **String** | Optional label set by the user to organize numbers (up to 64 characters). Absent when unset. |  [optional] |
 |**status** | [**StatusEnum**](#StatusEnum) |  |  [optional] |
 |**country** | **String** |  |  [optional] |
 |**metaPreverifiedId** | **String** |  |  [optional] |
