@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261223.33222
+- API version: 1.20261223.34442
 
-- Build date: 2026-12-23T03:47:28.479208671Z[Etc/UTC]
+- Build date: 2026-12-23T04:02:11.754895274Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -70,7 +70,7 @@ Add the JitPack repository and dependency to your `pom.xml`:
 <dependency>
   <groupId>com.github.zernio-dev</groupId>
   <artifactId>zernio-java</artifactId>
-  <version>v0.1.560</version>
+  <version>v0.1.561</version>
 </dependency>
 ```
 
@@ -84,7 +84,7 @@ repositories {
 }
 
 dependencies {
-  implementation 'com.github.zernio-dev:zernio-java:v0.1.560'
+  implementation 'com.github.zernio-dev:zernio-java:v0.1.561'
 }
 ```
 
@@ -376,8 +376,8 @@ Class | Method | HTTP request | Description
 *AdAccountsApi* | [**assignPageUserWithHttpInfo**](docs/AdAccountsApi.md#assignPageUserWithHttpInfo) | **POST** /v1/ads/page-users | Assign a user to a Page
 *AdAccountsApi* | [**attachAdLabel**](docs/AdAccountsApi.md#attachAdLabel) | **POST** /v1/ads/labels/{labelId}/assignments | Attach a Google Ads label
 *AdAccountsApi* | [**attachAdLabelWithHttpInfo**](docs/AdAccountsApi.md#attachAdLabelWithHttpInfo) | **POST** /v1/ads/labels/{labelId}/assignments | Attach a Google Ads label
-*AdAccountsApi* | [**changeManagedAdsContactEmail**](docs/AdAccountsApi.md#changeManagedAdsContactEmail) | **POST** /v1/ads/managed/enrollment/contact-email | Change the application&#39;s contact email
-*AdAccountsApi* | [**changeManagedAdsContactEmailWithHttpInfo**](docs/AdAccountsApi.md#changeManagedAdsContactEmailWithHttpInfo) | **POST** /v1/ads/managed/enrollment/contact-email | Change the application&#39;s contact email
+*AdAccountsApi* | [**changeManagedAdsContactEmail**](docs/AdAccountsApi.md#changeManagedAdsContactEmail) | **POST** /v1/ads/managed/enrollment/contact-email | Deprecated; update a pending application&#39;s contact email without sending a code
+*AdAccountsApi* | [**changeManagedAdsContactEmailWithHttpInfo**](docs/AdAccountsApi.md#changeManagedAdsContactEmailWithHttpInfo) | **POST** /v1/ads/managed/enrollment/contact-email | Deprecated; update a pending application&#39;s contact email without sending a code
 *AdAccountsApi* | [**checkManagedAdAccountPage**](docs/AdAccountsApi.md#checkManagedAdAccountPage) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page/check | Re-check the Page step now
 *AdAccountsApi* | [**checkManagedAdAccountPageWithHttpInfo**](docs/AdAccountsApi.md#checkManagedAdAccountPageWithHttpInfo) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page/check | Re-check the Page step now
 *AdAccountsApi* | [**checkManagedMerchantCenter**](docs/AdAccountsApi.md#checkManagedMerchantCenter) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/merchant-center/check | Check the Merchant Center website now
@@ -536,8 +536,8 @@ Class | Method | HTTP request | Description
 *AdAccountsApi* | [**replaceAdNegativeKeywordListKeywordsWithHttpInfo**](docs/AdAccountsApi.md#replaceAdNegativeKeywordListKeywordsWithHttpInfo) | **PUT** /v1/ads/accounts/negative-keyword-lists/{listId}/keywords | Replace negative list keywords
 *AdAccountsApi* | [**replyToAdComment**](docs/AdAccountsApi.md#replyToAdComment) | **POST** /v1/ads/{adId}/comments/{commentId}/reply | Reply to an ad comment
 *AdAccountsApi* | [**replyToAdCommentWithHttpInfo**](docs/AdAccountsApi.md#replyToAdCommentWithHttpInfo) | **POST** /v1/ads/{adId}/comments/{commentId}/reply | Reply to an ad comment
-*AdAccountsApi* | [**resendManagedAdsVerification**](docs/AdAccountsApi.md#resendManagedAdsVerification) | **POST** /v1/ads/managed/enrollment/resend-verification | Resend the contact email code
-*AdAccountsApi* | [**resendManagedAdsVerificationWithHttpInfo**](docs/AdAccountsApi.md#resendManagedAdsVerificationWithHttpInfo) | **POST** /v1/ads/managed/enrollment/resend-verification | Resend the contact email code
+*AdAccountsApi* | [**resendManagedAdsVerification**](docs/AdAccountsApi.md#resendManagedAdsVerification) | **POST** /v1/ads/managed/enrollment/resend-verification | Deprecated no-op; email verification codes are no longer sent
+*AdAccountsApi* | [**resendManagedAdsVerificationWithHttpInfo**](docs/AdAccountsApi.md#resendManagedAdsVerificationWithHttpInfo) | **POST** /v1/ads/managed/enrollment/resend-verification | Deprecated no-op; email verification codes are no longer sent
 *AdAccountsApi* | [**resumeManagedAdAccount**](docs/AdAccountsApi.md#resumeManagedAdAccount) | **POST** /v1/ads/accounts/{accountId}/resume | Resume an ad account by Zernio
 *AdAccountsApi* | [**resumeManagedAdAccountWithHttpInfo**](docs/AdAccountsApi.md#resumeManagedAdAccountWithHttpInfo) | **POST** /v1/ads/accounts/{accountId}/resume | Resume an ad account by Zernio
 *AdAccountsApi* | [**revokeAdAccountUserInvitation**](docs/AdAccountsApi.md#revokeAdAccountUserInvitation) | **DELETE** /v1/ads/accounts/user-invitations | Revoke a user access invitation
@@ -570,8 +570,8 @@ Class | Method | HTTP request | Description
 *AdAccountsApi* | [**updateManagedAdsEnrollmentWithHttpInfo**](docs/AdAccountsApi.md#updateManagedAdsEnrollmentWithHttpInfo) | **PATCH** /v1/ads/managed/enrollment | Add verification details to the application
 *AdAccountsApi* | [**updateValueRuleSet**](docs/AdAccountsApi.md#updateValueRuleSet) | **PUT** /v1/ads/value-rule-sets/{valueRuleSetId} | Replace a value rule set
 *AdAccountsApi* | [**updateValueRuleSetWithHttpInfo**](docs/AdAccountsApi.md#updateValueRuleSetWithHttpInfo) | **PUT** /v1/ads/value-rule-sets/{valueRuleSetId} | Replace a value rule set
-*AdAccountsApi* | [**verifyManagedAdsContactEmail**](docs/AdAccountsApi.md#verifyManagedAdsContactEmail) | **POST** /v1/ads/managed/enrollment/verify-email | Confirm the application&#39;s contact email
-*AdAccountsApi* | [**verifyManagedAdsContactEmailWithHttpInfo**](docs/AdAccountsApi.md#verifyManagedAdsContactEmailWithHttpInfo) | **POST** /v1/ads/managed/enrollment/verify-email | Confirm the application&#39;s contact email
+*AdAccountsApi* | [**verifyManagedAdsContactEmail**](docs/AdAccountsApi.md#verifyManagedAdsContactEmail) | **POST** /v1/ads/managed/enrollment/verify-email | Deprecated no-op; email verification codes are no longer required
+*AdAccountsApi* | [**verifyManagedAdsContactEmailWithHttpInfo**](docs/AdAccountsApi.md#verifyManagedAdsContactEmailWithHttpInfo) | **POST** /v1/ads/managed/enrollment/verify-email | Deprecated no-op; email verification codes are no longer required
 *AdAccountsApi* | [**withdrawAdAccountUserInvitationApproval**](docs/AdAccountsApi.md#withdrawAdAccountUserInvitationApproval) | **DELETE** /v1/ads/accounts/user-invitations/pending-approvals | Withdraw an invitation awaiting multi-party approval
 *AdAccountsApi* | [**withdrawAdAccountUserInvitationApprovalWithHttpInfo**](docs/AdAccountsApi.md#withdrawAdAccountUserInvitationApprovalWithHttpInfo) | **DELETE** /v1/ads/accounts/user-invitations/pending-approvals | Withdraw an invitation awaiting multi-party approval
 *AdAudiencesApi* | [**addUsersToAdAudience**](docs/AdAudiencesApi.md#addUsersToAdAudience) | **POST** /v1/ads/audiences/{audienceId}/users | Add users to audience
@@ -3936,6 +3936,7 @@ Class | Method | HTTP request | Description
  - [ChangeCommerceProductTags200Response](docs/ChangeCommerceProductTags200Response.md)
  - [ChangeCommerceProductTags200ResponseFailedInner](docs/ChangeCommerceProductTags200ResponseFailedInner.md)
  - [ChangeCommerceProductTagsRequest](docs/ChangeCommerceProductTagsRequest.md)
+ - [ChangeManagedAdsContactEmail200Response](docs/ChangeManagedAdsContactEmail200Response.md)
  - [ChangeManagedAdsContactEmailRequest](docs/ChangeManagedAdsContactEmailRequest.md)
  - [ChannelPicker](docs/ChannelPicker.md)
  - [ChannelPickerChannelsInner](docs/ChannelPickerChannelsInner.md)
@@ -6641,7 +6642,7 @@ Class | Method | HTTP request | Description
  - [RequestWhatsAppVerificationCode200Response](docs/RequestWhatsAppVerificationCode200Response.md)
  - [RequestWhatsAppVerificationCodeRequest](docs/RequestWhatsAppVerificationCodeRequest.md)
  - [ResendBrandedCallingAuthorizerCode200Response](docs/ResendBrandedCallingAuthorizerCode200Response.md)
- - [ResendManagedAdsVerificationRequest](docs/ResendManagedAdsVerificationRequest.md)
+ - [ResendManagedAdsVerification200Response](docs/ResendManagedAdsVerification200Response.md)
  - [ResendSmsRegistrationOtp200Response](docs/ResendSmsRegistrationOtp200Response.md)
  - [ReserveImessageAvailableNumber200Response](docs/ReserveImessageAvailableNumber200Response.md)
  - [ReserveRfPrediction201Response](docs/ReserveRfPrediction201Response.md)
@@ -7486,7 +7487,7 @@ Class | Method | HTTP request | Description
  - [Verification](docs/Verification.md)
  - [VerifyCredential200Response](docs/VerifyCredential200Response.md)
  - [VerifyGohighlevelFunnelTrackingRequest](docs/VerifyGohighlevelFunnelTrackingRequest.md)
- - [VerifyManagedAdsContactEmailRequest](docs/VerifyManagedAdsContactEmailRequest.md)
+ - [VerifyManagedAdsContactEmail200Response](docs/VerifyManagedAdsContactEmail200Response.md)
  - [VerifyOrgConnectionRequest](docs/VerifyOrgConnectionRequest.md)
  - [VerifySmsRegistrationOtp200Response](docs/VerifySmsRegistrationOtp200Response.md)
  - [VerifySmsRegistrationOtpRequest](docs/VerifySmsRegistrationOtpRequest.md)

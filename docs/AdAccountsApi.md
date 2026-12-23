@@ -22,8 +22,8 @@ All URIs are relative to *https://zernio.com/api*
 | [**assignPageUserWithHttpInfo**](AdAccountsApi.md#assignPageUserWithHttpInfo) | **POST** /v1/ads/page-users | Assign a user to a Page |
 | [**attachAdLabel**](AdAccountsApi.md#attachAdLabel) | **POST** /v1/ads/labels/{labelId}/assignments | Attach a Google Ads label |
 | [**attachAdLabelWithHttpInfo**](AdAccountsApi.md#attachAdLabelWithHttpInfo) | **POST** /v1/ads/labels/{labelId}/assignments | Attach a Google Ads label |
-| [**changeManagedAdsContactEmail**](AdAccountsApi.md#changeManagedAdsContactEmail) | **POST** /v1/ads/managed/enrollment/contact-email | Change the application&#39;s contact email |
-| [**changeManagedAdsContactEmailWithHttpInfo**](AdAccountsApi.md#changeManagedAdsContactEmailWithHttpInfo) | **POST** /v1/ads/managed/enrollment/contact-email | Change the application&#39;s contact email |
+| [**changeManagedAdsContactEmail**](AdAccountsApi.md#changeManagedAdsContactEmail) | **POST** /v1/ads/managed/enrollment/contact-email | Deprecated; update a pending application&#39;s contact email without sending a code |
+| [**changeManagedAdsContactEmailWithHttpInfo**](AdAccountsApi.md#changeManagedAdsContactEmailWithHttpInfo) | **POST** /v1/ads/managed/enrollment/contact-email | Deprecated; update a pending application&#39;s contact email without sending a code |
 | [**checkManagedAdAccountPage**](AdAccountsApi.md#checkManagedAdAccountPage) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page/check | Re-check the Page step now |
 | [**checkManagedAdAccountPageWithHttpInfo**](AdAccountsApi.md#checkManagedAdAccountPageWithHttpInfo) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page/check | Re-check the Page step now |
 | [**checkManagedMerchantCenter**](AdAccountsApi.md#checkManagedMerchantCenter) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/merchant-center/check | Check the Merchant Center website now |
@@ -182,8 +182,8 @@ All URIs are relative to *https://zernio.com/api*
 | [**replaceAdNegativeKeywordListKeywordsWithHttpInfo**](AdAccountsApi.md#replaceAdNegativeKeywordListKeywordsWithHttpInfo) | **PUT** /v1/ads/accounts/negative-keyword-lists/{listId}/keywords | Replace negative list keywords |
 | [**replyToAdComment**](AdAccountsApi.md#replyToAdComment) | **POST** /v1/ads/{adId}/comments/{commentId}/reply | Reply to an ad comment |
 | [**replyToAdCommentWithHttpInfo**](AdAccountsApi.md#replyToAdCommentWithHttpInfo) | **POST** /v1/ads/{adId}/comments/{commentId}/reply | Reply to an ad comment |
-| [**resendManagedAdsVerification**](AdAccountsApi.md#resendManagedAdsVerification) | **POST** /v1/ads/managed/enrollment/resend-verification | Resend the contact email code |
-| [**resendManagedAdsVerificationWithHttpInfo**](AdAccountsApi.md#resendManagedAdsVerificationWithHttpInfo) | **POST** /v1/ads/managed/enrollment/resend-verification | Resend the contact email code |
+| [**resendManagedAdsVerification**](AdAccountsApi.md#resendManagedAdsVerification) | **POST** /v1/ads/managed/enrollment/resend-verification | Deprecated no-op; email verification codes are no longer sent |
+| [**resendManagedAdsVerificationWithHttpInfo**](AdAccountsApi.md#resendManagedAdsVerificationWithHttpInfo) | **POST** /v1/ads/managed/enrollment/resend-verification | Deprecated no-op; email verification codes are no longer sent |
 | [**resumeManagedAdAccount**](AdAccountsApi.md#resumeManagedAdAccount) | **POST** /v1/ads/accounts/{accountId}/resume | Resume an ad account by Zernio |
 | [**resumeManagedAdAccountWithHttpInfo**](AdAccountsApi.md#resumeManagedAdAccountWithHttpInfo) | **POST** /v1/ads/accounts/{accountId}/resume | Resume an ad account by Zernio |
 | [**revokeAdAccountUserInvitation**](AdAccountsApi.md#revokeAdAccountUserInvitation) | **DELETE** /v1/ads/accounts/user-invitations | Revoke a user access invitation |
@@ -216,8 +216,8 @@ All URIs are relative to *https://zernio.com/api*
 | [**updateManagedAdsEnrollmentWithHttpInfo**](AdAccountsApi.md#updateManagedAdsEnrollmentWithHttpInfo) | **PATCH** /v1/ads/managed/enrollment | Add verification details to the application |
 | [**updateValueRuleSet**](AdAccountsApi.md#updateValueRuleSet) | **PUT** /v1/ads/value-rule-sets/{valueRuleSetId} | Replace a value rule set |
 | [**updateValueRuleSetWithHttpInfo**](AdAccountsApi.md#updateValueRuleSetWithHttpInfo) | **PUT** /v1/ads/value-rule-sets/{valueRuleSetId} | Replace a value rule set |
-| [**verifyManagedAdsContactEmail**](AdAccountsApi.md#verifyManagedAdsContactEmail) | **POST** /v1/ads/managed/enrollment/verify-email | Confirm the application&#39;s contact email |
-| [**verifyManagedAdsContactEmailWithHttpInfo**](AdAccountsApi.md#verifyManagedAdsContactEmailWithHttpInfo) | **POST** /v1/ads/managed/enrollment/verify-email | Confirm the application&#39;s contact email |
+| [**verifyManagedAdsContactEmail**](AdAccountsApi.md#verifyManagedAdsContactEmail) | **POST** /v1/ads/managed/enrollment/verify-email | Deprecated no-op; email verification codes are no longer required |
+| [**verifyManagedAdsContactEmailWithHttpInfo**](AdAccountsApi.md#verifyManagedAdsContactEmailWithHttpInfo) | **POST** /v1/ads/managed/enrollment/verify-email | Deprecated no-op; email verification codes are no longer required |
 | [**withdrawAdAccountUserInvitationApproval**](AdAccountsApi.md#withdrawAdAccountUserInvitationApproval) | **DELETE** /v1/ads/accounts/user-invitations/pending-approvals | Withdraw an invitation awaiting multi-party approval |
 | [**withdrawAdAccountUserInvitationApprovalWithHttpInfo**](AdAccountsApi.md#withdrawAdAccountUserInvitationApprovalWithHttpInfo) | **DELETE** /v1/ads/accounts/user-invitations/pending-approvals | Withdraw an invitation awaiting multi-party approval |
 
@@ -1669,11 +1669,11 @@ ApiResponse<[**AttachAdLabel200Response**](AttachAdLabel200Response.md)>
 
 ## changeManagedAdsContactEmail
 
-> UpdateManagedAdsEnrollment200Response changeManagedAdsContactEmail(changeManagedAdsContactEmailRequest)
+> ChangeManagedAdsContactEmail200Response changeManagedAdsContactEmail(changeManagedAdsContactEmailRequest)
 
-Change the application&#39;s contact email
+Deprecated; update a pending application&#39;s contact email without sending a code
 
-Changes the contact email of an application still waiting for its email to be confirmed, and sends a new code to it.  The new email must be on the website&#39;s domain, or be your own verified login (which confirms it at once). Shares the resend limit: once a minute, 5 emails per application.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;contactEmail&#x60;: not on the website&#39;s domain, or already the contact email (ask for a new code instead). - 400 &#x60;missing_required_field&#x60; on &#x60;enrollmentId&#x60; (&#x60;details.reason: enrollment_required&#x60;): several businesses qualify; send &#x60;enrollmentId&#x60;. &#x60;details.enrollments&#x60; lists them. - 409 &#x60;invalid_resource_state&#x60;: the application is not waiting for its email to be confirmed. - 429 &#x60;rate_limited&#x60;: wait a minute, or the 5 emails are used up.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+Deprecated. Updates the contact email on a pending application without sending any verification code or changing approval status.  ### Errors  - 400 &#x60;missing_required_field&#x60; on &#x60;enrollmentId&#x60; (&#x60;details.reason: enrollment_required&#x60;): several businesses qualify; send &#x60;enrollmentId&#x60;. &#x60;details.enrollments&#x60; lists them. - 409 &#x60;invalid_resource_state&#x60;: the application is no longer pending.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
 
 ### Example
 
@@ -1698,7 +1698,7 @@ public class Example {
         AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
         ChangeManagedAdsContactEmailRequest changeManagedAdsContactEmailRequest = new ChangeManagedAdsContactEmailRequest(); // ChangeManagedAdsContactEmailRequest | 
         try {
-            UpdateManagedAdsEnrollment200Response result = apiInstance.changeManagedAdsContactEmail(changeManagedAdsContactEmailRequest);
+            ChangeManagedAdsContactEmail200Response result = apiInstance.changeManagedAdsContactEmail(changeManagedAdsContactEmailRequest);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling AdAccountsApi#changeManagedAdsContactEmail");
@@ -1720,7 +1720,7 @@ public class Example {
 
 ### Return type
 
-[**UpdateManagedAdsEnrollment200Response**](UpdateManagedAdsEnrollment200Response.md)
+[**ChangeManagedAdsContactEmail200Response**](ChangeManagedAdsContactEmail200Response.md)
 
 
 ### Authorization
@@ -1735,7 +1735,7 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | The application with the new contact email |  -  |
+| **200** | The application with the updated contact email (no code sent) |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **402** | A billing gate that runs before the operation, for API keys and OAuth tokens. &#x60;code&#x60; says which:  - &#x60;PAYMENT_REQUIRED&#x60; (uppercase): the account or its workspace is paused, for an unpaid bill (pay it at &#x60;billingUrl&#x60;) or by a hold Zernio placed (contact support). The body has no &#x60;type&#x60; and no &#x60;reason&#x60;. - &#x60;workspace_billing_required&#x60;: a write (POST, PUT, PATCH or DELETE, except the POSTs that only read, such as validations and previews) in a workspace with no billing set up yet. Reads keep working. Set up billing for the workspace in the dashboard.  |  -  |
@@ -1746,11 +1746,11 @@ public class Example {
 
 ## changeManagedAdsContactEmailWithHttpInfo
 
-> ApiResponse<UpdateManagedAdsEnrollment200Response> changeManagedAdsContactEmail changeManagedAdsContactEmailWithHttpInfo(changeManagedAdsContactEmailRequest)
+> ApiResponse<ChangeManagedAdsContactEmail200Response> changeManagedAdsContactEmail changeManagedAdsContactEmailWithHttpInfo(changeManagedAdsContactEmailRequest)
 
-Change the application&#39;s contact email
+Deprecated; update a pending application&#39;s contact email without sending a code
 
-Changes the contact email of an application still waiting for its email to be confirmed, and sends a new code to it.  The new email must be on the website&#39;s domain, or be your own verified login (which confirms it at once). Shares the resend limit: once a minute, 5 emails per application.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;contactEmail&#x60;: not on the website&#39;s domain, or already the contact email (ask for a new code instead). - 400 &#x60;missing_required_field&#x60; on &#x60;enrollmentId&#x60; (&#x60;details.reason: enrollment_required&#x60;): several businesses qualify; send &#x60;enrollmentId&#x60;. &#x60;details.enrollments&#x60; lists them. - 409 &#x60;invalid_resource_state&#x60;: the application is not waiting for its email to be confirmed. - 429 &#x60;rate_limited&#x60;: wait a minute, or the 5 emails are used up.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+Deprecated. Updates the contact email on a pending application without sending any verification code or changing approval status.  ### Errors  - 400 &#x60;missing_required_field&#x60; on &#x60;enrollmentId&#x60; (&#x60;details.reason: enrollment_required&#x60;): several businesses qualify; send &#x60;enrollmentId&#x60;. &#x60;details.enrollments&#x60; lists them. - 409 &#x60;invalid_resource_state&#x60;: the application is no longer pending.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
 
 ### Example
 
@@ -1776,7 +1776,7 @@ public class Example {
         AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
         ChangeManagedAdsContactEmailRequest changeManagedAdsContactEmailRequest = new ChangeManagedAdsContactEmailRequest(); // ChangeManagedAdsContactEmailRequest | 
         try {
-            ApiResponse<UpdateManagedAdsEnrollment200Response> response = apiInstance.changeManagedAdsContactEmailWithHttpInfo(changeManagedAdsContactEmailRequest);
+            ApiResponse<ChangeManagedAdsContactEmail200Response> response = apiInstance.changeManagedAdsContactEmailWithHttpInfo(changeManagedAdsContactEmailRequest);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -1800,7 +1800,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**UpdateManagedAdsEnrollment200Response**](UpdateManagedAdsEnrollment200Response.md)>
+ApiResponse<[**ChangeManagedAdsContactEmail200Response**](ChangeManagedAdsContactEmail200Response.md)>
 
 
 ### Authorization
@@ -1815,7 +1815,7 @@ ApiResponse<[**UpdateManagedAdsEnrollment200Response**](UpdateManagedAdsEnrollme
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | The application with the new contact email |  -  |
+| **200** | The application with the updated contact email (no code sent) |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **402** | A billing gate that runs before the operation, for API keys and OAuth tokens. &#x60;code&#x60; says which:  - &#x60;PAYMENT_REQUIRED&#x60; (uppercase): the account or its workspace is paused, for an unpaid bill (pay it at &#x60;billingUrl&#x60;) or by a hold Zernio placed (contact support). The body has no &#x60;type&#x60; and no &#x60;reason&#x60;. - &#x60;workspace_billing_required&#x60;: a write (POST, PUT, PATCH or DELETE, except the POSTs that only read, such as validations and previews) in a workspace with no billing set up yet. Reads keep working. Set up billing for the workspace in the dashboard.  |  -  |
@@ -3789,7 +3789,7 @@ ApiResponse<[**CreateManagedAdsDocumentUpload201Response**](CreateManagedAdsDocu
 
 Apply for ad accounts by Zernio
 
-Applies for ad accounts by Zernio: Meta and Google ad accounts Zernio opens and pays for, funded from your balance. Media spend is passed through at the amount the platforms bill, with no Zernio spend fee.  One application per business: an agency, or a platform for its customers, applies once for each business it advertises for. Each is verified on its own; one Zernio approved opens more ad accounts without applying again.  Unless the contact email is your own verified login, a 6-digit code is emailed to &#x60;contactEmail&#x60; and the application waits (&#x60;status: awaiting_email_verification&#x60;) until you send it to &#x60;POST /v1/ads/managed/enrollment/verify-email&#x60;.  The contact email must be on the website&#39;s domain to approve automatically. A clean application (tax id confirmed, contact email proven, unrestricted industry) is approved at once; any other waits for Zernio&#39;s review (&#x60;pending&#x60;).  Ad accounts by Zernio are paid from the usage balance, so the workspace must be on usage-based billing. Send &#x60;switchBilling: true&#x60; to switch a per-seat workspace in the same request, with the rules and permission of &#x60;POST /v1/billing/upgrade-to-metronome&#x60;.  - A business (&#x60;entityType: business&#x60;, the default) sends its tax id (&#x60;vatId&#x60;). It can attach its registration document (&#x60;registrationDocumentKey&#x60;, uploaded with &#x60;POST /v1/ads/managed/enrollment/document&#x60;) for Google&#39;s advertiser verification. - A person (&#x60;entityType: individual&#x60;, a sole trader for example) sends their full legal name as &#x60;legalName&#x60; and may leave &#x60;vatId&#x60; out (the application then waits for review). They send no document: Google verifies the person through a link Zernio shares later (&#x60;googleVerifications&#x60;).  ### Errors  - 400 &#x60;missing_required_field&#x60; on &#x60;vatId&#x60;: a business sends its VAT ID or EIN. - 400 &#x60;missing_required_field&#x60; on &#x60;clientNote&#x60;: &#x60;applyingFor: client&#x60; needs a sentence on how you work with that client. - 400 &#x60;invalid_field_value&#x60; on &#x60;industry&#x60;: a restricted industry (crypto, gambling, finance, health, weight loss, political, dating, adult, weapons, tobacco). Connect your own ad account instead. - 400 &#x60;invalid_field_value&#x60; on &#x60;registrationDocumentKey&#x60;: sent with &#x60;entityType: individual&#x60;, or not an upload of this workspace that is in place (a PDF, JPEG or PNG of at most 10 MB). - 402 &#x60;payment_method_required&#x60;: &#x60;switchBilling&#x60; needs a card first. Nothing changed; &#x60;details.switch&#x60; and &#x60;details.pricing&#x60; say so. - 409 &#x60;invalid_resource_state&#x60; (&#x60;details.reason: enrollment_exists&#x60;, with &#x60;details.enrollmentId&#x60;): the same business (same tax id, else same legal name and country) already applied or is approved. - 409 &#x60;invalid_resource_state&#x60; (&#x60;details.reason: application_not_approved&#x60;, with &#x60;details.enrollmentId&#x60;): rejected before. In a workspace with an approved business, only re-applying for a rejected business fails here; other businesses apply independently. Re-applications go through support. - 409 &#x60;usage_billing_required&#x60;: the workspace has a conflicting subscription (for example an active per-seat or Shopify plan) and &#x60;switchBilling&#x60; was not sent. Workspaces without a conflicting subscription are switched to usage-based billing automatically. &#x60;details.action&#x60; explains the required next step and &#x60;details.pricing&#x60; compares the plan with usage-based billing.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+Applies for ad accounts by Zernio: Meta and Google ad accounts Zernio opens and pays for, funded from your balance. Media spend is passed through at the amount the platforms bill, with no Zernio spend fee.  One application per business: an agency, or a platform for its customers, applies once for each business it advertises for. Each is verified on its own; one Zernio approved opens more ad accounts without applying again.  No email verification code is sent. A clean application (tax id confirmed, funded usage balance or active auto-recharge, unrestricted industry) is approved at once; any other waits for Zernio&#39;s review (&#x60;pending&#x60;).  Ad accounts by Zernio are paid from the usage balance, so the workspace must be on usage-based billing. Send &#x60;switchBilling: true&#x60; to switch a per-seat workspace in the same request, with the rules and permission of &#x60;POST /v1/billing/upgrade-to-metronome&#x60;.  - Only &#x60;legalName&#x60;, &#x60;website&#x60;, and &#x60;vatId&#x60; (tax ID) are required. - When omitted, &#x60;entityType&#x60;, &#x60;country&#x60;, &#x60;industry&#x60;, &#x60;contactName&#x60;, and &#x60;contactEmail&#x60; are derived automatically from the VAT ID, website, and workspace. - Consent is implied under the Terms of Service; documents are requested later via PATCH only if Google advertiser verification asks.  ### Errors  - 400 &#x60;missing_required_field&#x60; on &#x60;vatId&#x60;: a tax ID (VAT ID or EIN) is required. - 400 &#x60;missing_required_field&#x60; on &#x60;country&#x60;: &#x60;country&#x60; was omitted and could not be inferred from &#x60;vatId&#x60;, address, website ccTLD or workspace billing. - 400 &#x60;invalid_field_value&#x60; on &#x60;country&#x60;: sanctioned/blocked country (Cuba, Iran, North Korea, Russia). - 402 &#x60;payment_method_required&#x60;: &#x60;switchBilling&#x60; needs a card first. Nothing changed; &#x60;details.switch&#x60; and &#x60;details.pricing&#x60; say so. - 409 &#x60;invalid_resource_state&#x60; (&#x60;details.reason: enrollment_exists&#x60;, with &#x60;details.enrollmentId&#x60;): the same business (same tax id, else same legal name and country) already applied or is approved. - 409 &#x60;invalid_resource_state&#x60; (&#x60;details.reason: application_not_approved&#x60;, with &#x60;details.enrollmentId&#x60;): rejected before. In a workspace with an approved business, only re-applying for a rejected business fails here; other businesses apply independently. Re-applications go through support. - 409 &#x60;usage_billing_required&#x60;: the workspace has a conflicting subscription (for example an active per-seat or Shopify plan) and &#x60;switchBilling&#x60; was not sent. Workspaces without a conflicting subscription are switched to usage-based billing automatically. &#x60;details.action&#x60; explains the required next step and &#x60;details.pricing&#x60; compares the plan with usage-based billing.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
 
 ### Example
 
@@ -3867,7 +3867,7 @@ public class Example {
 
 Apply for ad accounts by Zernio
 
-Applies for ad accounts by Zernio: Meta and Google ad accounts Zernio opens and pays for, funded from your balance. Media spend is passed through at the amount the platforms bill, with no Zernio spend fee.  One application per business: an agency, or a platform for its customers, applies once for each business it advertises for. Each is verified on its own; one Zernio approved opens more ad accounts without applying again.  Unless the contact email is your own verified login, a 6-digit code is emailed to &#x60;contactEmail&#x60; and the application waits (&#x60;status: awaiting_email_verification&#x60;) until you send it to &#x60;POST /v1/ads/managed/enrollment/verify-email&#x60;.  The contact email must be on the website&#39;s domain to approve automatically. A clean application (tax id confirmed, contact email proven, unrestricted industry) is approved at once; any other waits for Zernio&#39;s review (&#x60;pending&#x60;).  Ad accounts by Zernio are paid from the usage balance, so the workspace must be on usage-based billing. Send &#x60;switchBilling: true&#x60; to switch a per-seat workspace in the same request, with the rules and permission of &#x60;POST /v1/billing/upgrade-to-metronome&#x60;.  - A business (&#x60;entityType: business&#x60;, the default) sends its tax id (&#x60;vatId&#x60;). It can attach its registration document (&#x60;registrationDocumentKey&#x60;, uploaded with &#x60;POST /v1/ads/managed/enrollment/document&#x60;) for Google&#39;s advertiser verification. - A person (&#x60;entityType: individual&#x60;, a sole trader for example) sends their full legal name as &#x60;legalName&#x60; and may leave &#x60;vatId&#x60; out (the application then waits for review). They send no document: Google verifies the person through a link Zernio shares later (&#x60;googleVerifications&#x60;).  ### Errors  - 400 &#x60;missing_required_field&#x60; on &#x60;vatId&#x60;: a business sends its VAT ID or EIN. - 400 &#x60;missing_required_field&#x60; on &#x60;clientNote&#x60;: &#x60;applyingFor: client&#x60; needs a sentence on how you work with that client. - 400 &#x60;invalid_field_value&#x60; on &#x60;industry&#x60;: a restricted industry (crypto, gambling, finance, health, weight loss, political, dating, adult, weapons, tobacco). Connect your own ad account instead. - 400 &#x60;invalid_field_value&#x60; on &#x60;registrationDocumentKey&#x60;: sent with &#x60;entityType: individual&#x60;, or not an upload of this workspace that is in place (a PDF, JPEG or PNG of at most 10 MB). - 402 &#x60;payment_method_required&#x60;: &#x60;switchBilling&#x60; needs a card first. Nothing changed; &#x60;details.switch&#x60; and &#x60;details.pricing&#x60; say so. - 409 &#x60;invalid_resource_state&#x60; (&#x60;details.reason: enrollment_exists&#x60;, with &#x60;details.enrollmentId&#x60;): the same business (same tax id, else same legal name and country) already applied or is approved. - 409 &#x60;invalid_resource_state&#x60; (&#x60;details.reason: application_not_approved&#x60;, with &#x60;details.enrollmentId&#x60;): rejected before. In a workspace with an approved business, only re-applying for a rejected business fails here; other businesses apply independently. Re-applications go through support. - 409 &#x60;usage_billing_required&#x60;: the workspace has a conflicting subscription (for example an active per-seat or Shopify plan) and &#x60;switchBilling&#x60; was not sent. Workspaces without a conflicting subscription are switched to usage-based billing automatically. &#x60;details.action&#x60; explains the required next step and &#x60;details.pricing&#x60; compares the plan with usage-based billing.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+Applies for ad accounts by Zernio: Meta and Google ad accounts Zernio opens and pays for, funded from your balance. Media spend is passed through at the amount the platforms bill, with no Zernio spend fee.  One application per business: an agency, or a platform for its customers, applies once for each business it advertises for. Each is verified on its own; one Zernio approved opens more ad accounts without applying again.  No email verification code is sent. A clean application (tax id confirmed, funded usage balance or active auto-recharge, unrestricted industry) is approved at once; any other waits for Zernio&#39;s review (&#x60;pending&#x60;).  Ad accounts by Zernio are paid from the usage balance, so the workspace must be on usage-based billing. Send &#x60;switchBilling: true&#x60; to switch a per-seat workspace in the same request, with the rules and permission of &#x60;POST /v1/billing/upgrade-to-metronome&#x60;.  - Only &#x60;legalName&#x60;, &#x60;website&#x60;, and &#x60;vatId&#x60; (tax ID) are required. - When omitted, &#x60;entityType&#x60;, &#x60;country&#x60;, &#x60;industry&#x60;, &#x60;contactName&#x60;, and &#x60;contactEmail&#x60; are derived automatically from the VAT ID, website, and workspace. - Consent is implied under the Terms of Service; documents are requested later via PATCH only if Google advertiser verification asks.  ### Errors  - 400 &#x60;missing_required_field&#x60; on &#x60;vatId&#x60;: a tax ID (VAT ID or EIN) is required. - 400 &#x60;missing_required_field&#x60; on &#x60;country&#x60;: &#x60;country&#x60; was omitted and could not be inferred from &#x60;vatId&#x60;, address, website ccTLD or workspace billing. - 400 &#x60;invalid_field_value&#x60; on &#x60;country&#x60;: sanctioned/blocked country (Cuba, Iran, North Korea, Russia). - 402 &#x60;payment_method_required&#x60;: &#x60;switchBilling&#x60; needs a card first. Nothing changed; &#x60;details.switch&#x60; and &#x60;details.pricing&#x60; say so. - 409 &#x60;invalid_resource_state&#x60; (&#x60;details.reason: enrollment_exists&#x60;, with &#x60;details.enrollmentId&#x60;): the same business (same tax id, else same legal name and country) already applied or is approved. - 409 &#x60;invalid_resource_state&#x60; (&#x60;details.reason: application_not_approved&#x60;, with &#x60;details.enrollmentId&#x60;): rejected before. In a workspace with an approved business, only re-applying for a rejected business fails here; other businesses apply independently. Re-applications go through support. - 409 &#x60;usage_billing_required&#x60;: the workspace has a conflicting subscription (for example an active per-seat or Shopify plan) and &#x60;switchBilling&#x60; was not sent. Workspaces without a conflicting subscription are switched to usage-based billing automatically. &#x60;details.action&#x60; explains the required next step and &#x60;details.pricing&#x60; compares the plan with usage-based billing.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
 
 ### Example
 
@@ -15159,11 +15159,11 @@ ApiResponse<[**ReplyToAdComment200Response**](ReplyToAdComment200Response.md)>
 
 ## resendManagedAdsVerification
 
-> UpdateManagedAdsEnrollment200Response resendManagedAdsVerification(resendManagedAdsVerificationRequest)
+> ResendManagedAdsVerification200Response resendManagedAdsVerification(requestBody)
 
-Resend the contact email code
+Deprecated no-op; email verification codes are no longer sent
 
-Sends a new confirmation code to the application&#39;s contact email. The previous code stops working.  ### Errors  - 400 &#x60;missing_required_field&#x60; on &#x60;enrollmentId&#x60; (&#x60;details.reason: enrollment_required&#x60;): several businesses qualify; send &#x60;enrollmentId&#x60;. &#x60;details.enrollments&#x60; lists them. - 409 &#x60;invalid_resource_state&#x60;: no contact email is waiting to be confirmed. - 429 &#x60;rate_limited&#x60;: once a minute, and at most 5 emails per application (then contact support).  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+Deprecated compatibility no-op. Email verification codes are no longer required or sent; accepts and ignores any body, mutates nothing, and returns &#x60;{ deprecated: true, sent: false, message }&#x60;.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
 
 ### Example
 
@@ -15186,9 +15186,9 @@ public class Example {
         bearerAuth.setBearerToken("BEARER TOKEN");
 
         AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
-        ResendManagedAdsVerificationRequest resendManagedAdsVerificationRequest = new ResendManagedAdsVerificationRequest(); // ResendManagedAdsVerificationRequest | 
+        Map<String, Object> requestBody = null; // Map<String, Object> | 
         try {
-            UpdateManagedAdsEnrollment200Response result = apiInstance.resendManagedAdsVerification(resendManagedAdsVerificationRequest);
+            ResendManagedAdsVerification200Response result = apiInstance.resendManagedAdsVerification(requestBody);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling AdAccountsApi#resendManagedAdsVerification");
@@ -15206,11 +15206,11 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **resendManagedAdsVerificationRequest** | [**ResendManagedAdsVerificationRequest**](ResendManagedAdsVerificationRequest.md)|  | [optional] |
+| **requestBody** | [**Map&lt;String, Object&gt;**](Object.md)|  | [optional] |
 
 ### Return type
 
-[**UpdateManagedAdsEnrollment200Response**](UpdateManagedAdsEnrollment200Response.md)
+[**ResendManagedAdsVerification200Response**](ResendManagedAdsVerification200Response.md)
 
 
 ### Authorization
@@ -15225,22 +15225,22 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | The application, with the new code&#39;s send and expiry times |  -  |
+| **200** | Deprecated no-op response (no email sent) |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **402** | A billing gate that runs before the operation, for API keys and OAuth tokens. &#x60;code&#x60; says which:  - &#x60;PAYMENT_REQUIRED&#x60; (uppercase): the account or its workspace is paused, for an unpaid bill (pay it at &#x60;billingUrl&#x60;) or by a hold Zernio placed (contact support). The body has no &#x60;type&#x60; and no &#x60;reason&#x60;. - &#x60;workspace_billing_required&#x60;: a write (POST, PUT, PATCH or DELETE, except the POSTs that only read, such as validations and previews) in a workspace with no billing set up yet. Reads keep working. Set up billing for the workspace in the dashboard.  |  -  |
 | **403** | Code &#x60;insufficient_permissions&#x60; for a profile-scoped key or a caller without access to every profile, &#x60;workspace_billing_forbidden&#x60; for a role that does not manage the workspace&#39;s billing (only an owner or billing admin does).  Also 403 &#x60;insufficient_permissions&#x60; when the caller may not perform the operation: a restricted API key or OAuth grant without its resource group (&#x60;required_group&#x60; names it), or, on a write, read-only access. |  -  |
 | **404** | The resource does not exist or the caller cannot see it. Some operations send only &#x60;error&#x60;.  Otherwise the body is the error envelope and &#x60;code&#x60; names what was not found, for example &#x60;account_not_found&#x60;, &#x60;profile_not_found&#x60;, &#x60;post_not_found&#x60;, &#x60;workflow_not_found&#x60; or &#x60;resource_not_found&#x60;.  |  -  |
-| **409** | Code &#x60;invalid_resource_state&#x60;: no contact email is waiting to be confirmed. |  -  |
-| **429** | Code &#x60;rate_limited&#x60;: wait a minute, or the 5 emails per application are used up.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
+| **409** | Compatibility response; email verification codes are no longer required. |  -  |
+| **429** | Sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 ## resendManagedAdsVerificationWithHttpInfo
 
-> ApiResponse<UpdateManagedAdsEnrollment200Response> resendManagedAdsVerification resendManagedAdsVerificationWithHttpInfo(resendManagedAdsVerificationRequest)
+> ApiResponse<ResendManagedAdsVerification200Response> resendManagedAdsVerification resendManagedAdsVerificationWithHttpInfo(requestBody)
 
-Resend the contact email code
+Deprecated no-op; email verification codes are no longer sent
 
-Sends a new confirmation code to the application&#39;s contact email. The previous code stops working.  ### Errors  - 400 &#x60;missing_required_field&#x60; on &#x60;enrollmentId&#x60; (&#x60;details.reason: enrollment_required&#x60;): several businesses qualify; send &#x60;enrollmentId&#x60;. &#x60;details.enrollments&#x60; lists them. - 409 &#x60;invalid_resource_state&#x60;: no contact email is waiting to be confirmed. - 429 &#x60;rate_limited&#x60;: once a minute, and at most 5 emails per application (then contact support).  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+Deprecated compatibility no-op. Email verification codes are no longer required or sent; accepts and ignores any body, mutates nothing, and returns &#x60;{ deprecated: true, sent: false, message }&#x60;.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
 
 ### Example
 
@@ -15264,9 +15264,9 @@ public class Example {
         bearerAuth.setBearerToken("BEARER TOKEN");
 
         AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
-        ResendManagedAdsVerificationRequest resendManagedAdsVerificationRequest = new ResendManagedAdsVerificationRequest(); // ResendManagedAdsVerificationRequest | 
+        Map<String, Object> requestBody = null; // Map<String, Object> | 
         try {
-            ApiResponse<UpdateManagedAdsEnrollment200Response> response = apiInstance.resendManagedAdsVerificationWithHttpInfo(resendManagedAdsVerificationRequest);
+            ApiResponse<ResendManagedAdsVerification200Response> response = apiInstance.resendManagedAdsVerificationWithHttpInfo(requestBody);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -15286,11 +15286,11 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **resendManagedAdsVerificationRequest** | [**ResendManagedAdsVerificationRequest**](ResendManagedAdsVerificationRequest.md)|  | [optional] |
+| **requestBody** | [**Map&lt;String, Object&gt;**](Object.md)|  | [optional] |
 
 ### Return type
 
-ApiResponse<[**UpdateManagedAdsEnrollment200Response**](UpdateManagedAdsEnrollment200Response.md)>
+ApiResponse<[**ResendManagedAdsVerification200Response**](ResendManagedAdsVerification200Response.md)>
 
 
 ### Authorization
@@ -15305,14 +15305,14 @@ ApiResponse<[**UpdateManagedAdsEnrollment200Response**](UpdateManagedAdsEnrollme
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | The application, with the new code&#39;s send and expiry times |  -  |
+| **200** | Deprecated no-op response (no email sent) |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **402** | A billing gate that runs before the operation, for API keys and OAuth tokens. &#x60;code&#x60; says which:  - &#x60;PAYMENT_REQUIRED&#x60; (uppercase): the account or its workspace is paused, for an unpaid bill (pay it at &#x60;billingUrl&#x60;) or by a hold Zernio placed (contact support). The body has no &#x60;type&#x60; and no &#x60;reason&#x60;. - &#x60;workspace_billing_required&#x60;: a write (POST, PUT, PATCH or DELETE, except the POSTs that only read, such as validations and previews) in a workspace with no billing set up yet. Reads keep working. Set up billing for the workspace in the dashboard.  |  -  |
 | **403** | Code &#x60;insufficient_permissions&#x60; for a profile-scoped key or a caller without access to every profile, &#x60;workspace_billing_forbidden&#x60; for a role that does not manage the workspace&#39;s billing (only an owner or billing admin does).  Also 403 &#x60;insufficient_permissions&#x60; when the caller may not perform the operation: a restricted API key or OAuth grant without its resource group (&#x60;required_group&#x60; names it), or, on a write, read-only access. |  -  |
 | **404** | The resource does not exist or the caller cannot see it. Some operations send only &#x60;error&#x60;.  Otherwise the body is the error envelope and &#x60;code&#x60; names what was not found, for example &#x60;account_not_found&#x60;, &#x60;profile_not_found&#x60;, &#x60;post_not_found&#x60;, &#x60;workflow_not_found&#x60; or &#x60;resource_not_found&#x60;.  |  -  |
-| **409** | Code &#x60;invalid_resource_state&#x60;: no contact email is waiting to be confirmed. |  -  |
-| **429** | Code &#x60;rate_limited&#x60;: wait a minute, or the 5 emails per application are used up.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
+| **409** | Compatibility response; email verification codes are no longer required. |  -  |
+| **429** | Sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 
 ## resumeManagedAdAccount
@@ -17935,11 +17935,11 @@ ApiResponse<[**UpdateValueRuleSet200Response**](UpdateValueRuleSet200Response.md
 
 ## verifyManagedAdsContactEmail
 
-> UpdateManagedAdsEnrollment200Response verifyManagedAdsContactEmail(verifyManagedAdsContactEmailRequest)
+> VerifyManagedAdsContactEmail200Response verifyManagedAdsContactEmail(requestBody)
 
-Confirm the application&#39;s contact email
+Deprecated no-op; email verification codes are no longer required
 
-Confirms the application&#39;s contact email with the 6-digit code emailed to it. A clean application is approved in the same call; otherwise it waits for Zernio&#39;s review (&#x60;pending&#x60;).  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;code&#x60;: the code is wrong or expired. Ask for a new one with &#x60;POST /v1/ads/managed/enrollment/resend-verification&#x60;. - 400 &#x60;missing_required_field&#x60; on &#x60;enrollmentId&#x60; (&#x60;details.reason: enrollment_required&#x60;): several businesses qualify; send &#x60;enrollmentId&#x60;. &#x60;details.enrollments&#x60; lists them. - 409 &#x60;invalid_resource_state&#x60;: no contact email is waiting to be confirmed. - 429 &#x60;too_many_attempts&#x60;: too many wrong codes. Ask for a new one.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+Deprecated compatibility no-op. Email verification codes are no longer required or verified; accepts and ignores any body, mutates nothing, and returns &#x60;{ deprecated: true, sent: false, message }&#x60;.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
 
 ### Example
 
@@ -17962,9 +17962,9 @@ public class Example {
         bearerAuth.setBearerToken("BEARER TOKEN");
 
         AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
-        VerifyManagedAdsContactEmailRequest verifyManagedAdsContactEmailRequest = new VerifyManagedAdsContactEmailRequest(); // VerifyManagedAdsContactEmailRequest | 
+        Map<String, Object> requestBody = null; // Map<String, Object> | 
         try {
-            UpdateManagedAdsEnrollment200Response result = apiInstance.verifyManagedAdsContactEmail(verifyManagedAdsContactEmailRequest);
+            VerifyManagedAdsContactEmail200Response result = apiInstance.verifyManagedAdsContactEmail(requestBody);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling AdAccountsApi#verifyManagedAdsContactEmail");
@@ -17982,11 +17982,11 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **verifyManagedAdsContactEmailRequest** | [**VerifyManagedAdsContactEmailRequest**](VerifyManagedAdsContactEmailRequest.md)|  | |
+| **requestBody** | [**Map&lt;String, Object&gt;**](Object.md)|  | [optional] |
 
 ### Return type
 
-[**UpdateManagedAdsEnrollment200Response**](UpdateManagedAdsEnrollment200Response.md)
+[**VerifyManagedAdsContactEmail200Response**](VerifyManagedAdsContactEmail200Response.md)
 
 
 ### Authorization
@@ -18001,22 +18001,22 @@ public class Example {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | The application, with the email confirmed |  -  |
+| **200** | Deprecated no-op response (nothing verified) |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **402** | A billing gate that runs before the operation, for API keys and OAuth tokens. &#x60;code&#x60; says which:  - &#x60;PAYMENT_REQUIRED&#x60; (uppercase): the account or its workspace is paused, for an unpaid bill (pay it at &#x60;billingUrl&#x60;) or by a hold Zernio placed (contact support). The body has no &#x60;type&#x60; and no &#x60;reason&#x60;. - &#x60;workspace_billing_required&#x60;: a write (POST, PUT, PATCH or DELETE, except the POSTs that only read, such as validations and previews) in a workspace with no billing set up yet. Reads keep working. Set up billing for the workspace in the dashboard.  |  -  |
 | **403** | Code &#x60;insufficient_permissions&#x60; for a profile-scoped key or a caller without access to every profile, &#x60;workspace_billing_forbidden&#x60; for a role that does not manage the workspace&#39;s billing (only an owner or billing admin does).  Also 403 &#x60;insufficient_permissions&#x60; when the caller may not perform the operation: a restricted API key or OAuth grant without its resource group (&#x60;required_group&#x60; names it), or, on a write, read-only access. |  -  |
 | **404** | The resource does not exist or the caller cannot see it. Some operations send only &#x60;error&#x60;.  Otherwise the body is the error envelope and &#x60;code&#x60; names what was not found, for example &#x60;account_not_found&#x60;, &#x60;profile_not_found&#x60;, &#x60;post_not_found&#x60;, &#x60;workflow_not_found&#x60; or &#x60;resource_not_found&#x60;.  |  -  |
-| **409** | Code &#x60;invalid_resource_state&#x60;: no contact email is waiting to be confirmed. |  -  |
-| **429** | Code &#x60;too_many_attempts&#x60;: too many wrong codes. Ask for a new one.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
+| **409** | Compatibility response; email verification codes are no longer required. |  -  |
+| **429** | Sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 ## verifyManagedAdsContactEmailWithHttpInfo
 
-> ApiResponse<UpdateManagedAdsEnrollment200Response> verifyManagedAdsContactEmail verifyManagedAdsContactEmailWithHttpInfo(verifyManagedAdsContactEmailRequest)
+> ApiResponse<VerifyManagedAdsContactEmail200Response> verifyManagedAdsContactEmail verifyManagedAdsContactEmailWithHttpInfo(requestBody)
 
-Confirm the application&#39;s contact email
+Deprecated no-op; email verification codes are no longer required
 
-Confirms the application&#39;s contact email with the 6-digit code emailed to it. A clean application is approved in the same call; otherwise it waits for Zernio&#39;s review (&#x60;pending&#x60;).  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;code&#x60;: the code is wrong or expired. Ask for a new one with &#x60;POST /v1/ads/managed/enrollment/resend-verification&#x60;. - 400 &#x60;missing_required_field&#x60; on &#x60;enrollmentId&#x60; (&#x60;details.reason: enrollment_required&#x60;): several businesses qualify; send &#x60;enrollmentId&#x60;. &#x60;details.enrollments&#x60; lists them. - 409 &#x60;invalid_resource_state&#x60;: no contact email is waiting to be confirmed. - 429 &#x60;too_many_attempts&#x60;: too many wrong codes. Ask for a new one.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+Deprecated compatibility no-op. Email verification codes are no longer required or verified; accepts and ignores any body, mutates nothing, and returns &#x60;{ deprecated: true, sent: false, message }&#x60;.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
 
 ### Example
 
@@ -18040,9 +18040,9 @@ public class Example {
         bearerAuth.setBearerToken("BEARER TOKEN");
 
         AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
-        VerifyManagedAdsContactEmailRequest verifyManagedAdsContactEmailRequest = new VerifyManagedAdsContactEmailRequest(); // VerifyManagedAdsContactEmailRequest | 
+        Map<String, Object> requestBody = null; // Map<String, Object> | 
         try {
-            ApiResponse<UpdateManagedAdsEnrollment200Response> response = apiInstance.verifyManagedAdsContactEmailWithHttpInfo(verifyManagedAdsContactEmailRequest);
+            ApiResponse<VerifyManagedAdsContactEmail200Response> response = apiInstance.verifyManagedAdsContactEmailWithHttpInfo(requestBody);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -18062,11 +18062,11 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **verifyManagedAdsContactEmailRequest** | [**VerifyManagedAdsContactEmailRequest**](VerifyManagedAdsContactEmailRequest.md)|  | |
+| **requestBody** | [**Map&lt;String, Object&gt;**](Object.md)|  | [optional] |
 
 ### Return type
 
-ApiResponse<[**UpdateManagedAdsEnrollment200Response**](UpdateManagedAdsEnrollment200Response.md)>
+ApiResponse<[**VerifyManagedAdsContactEmail200Response**](VerifyManagedAdsContactEmail200Response.md)>
 
 
 ### Authorization
@@ -18081,14 +18081,14 @@ ApiResponse<[**UpdateManagedAdsEnrollment200Response**](UpdateManagedAdsEnrollme
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | The application, with the email confirmed |  -  |
+| **200** | Deprecated no-op response (nothing verified) |  -  |
 | **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **402** | A billing gate that runs before the operation, for API keys and OAuth tokens. &#x60;code&#x60; says which:  - &#x60;PAYMENT_REQUIRED&#x60; (uppercase): the account or its workspace is paused, for an unpaid bill (pay it at &#x60;billingUrl&#x60;) or by a hold Zernio placed (contact support). The body has no &#x60;type&#x60; and no &#x60;reason&#x60;. - &#x60;workspace_billing_required&#x60;: a write (POST, PUT, PATCH or DELETE, except the POSTs that only read, such as validations and previews) in a workspace with no billing set up yet. Reads keep working. Set up billing for the workspace in the dashboard.  |  -  |
 | **403** | Code &#x60;insufficient_permissions&#x60; for a profile-scoped key or a caller without access to every profile, &#x60;workspace_billing_forbidden&#x60; for a role that does not manage the workspace&#39;s billing (only an owner or billing admin does).  Also 403 &#x60;insufficient_permissions&#x60; when the caller may not perform the operation: a restricted API key or OAuth grant without its resource group (&#x60;required_group&#x60; names it), or, on a write, read-only access. |  -  |
 | **404** | The resource does not exist or the caller cannot see it. Some operations send only &#x60;error&#x60;.  Otherwise the body is the error envelope and &#x60;code&#x60; names what was not found, for example &#x60;account_not_found&#x60;, &#x60;profile_not_found&#x60;, &#x60;post_not_found&#x60;, &#x60;workflow_not_found&#x60; or &#x60;resource_not_found&#x60;.  |  -  |
-| **409** | Code &#x60;invalid_resource_state&#x60;: no contact email is waiting to be confirmed. |  -  |
-| **429** | Code &#x60;too_many_attempts&#x60;: too many wrong codes. Ask for a new one.  Also sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
+| **409** | Compatibility response; email verification codes are no longer required. |  -  |
+| **429** | Sent when the request is over this API key&#39;s own request limit (see &#x60;ApiKeyRateLimited&#x60;): the body is then &#x60;ApiKeyRateLimitError&#x60;, with &#x60;Retry-After&#x60; and &#x60;X-RateLimit-*&#x60; headers. |  -  |
 
 
 ## withdrawAdAccountUserInvitationApproval
