@@ -45,7 +45,7 @@ import dev.zernio.ApiClient;
   GetAccountHealth200ResponseMessagingRestriction.JSON_PROPERTY_LAST_SEEN_AT,
   GetAccountHealth200ResponseMessagingRestriction.JSON_PROPERTY_PAUSED_UNTIL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T20:11:14.743801379Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T20:19:23.909194875Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAccountHealth200ResponseMessagingRestriction {
   public static final String JSON_PROPERTY_CODE = "code";
   private JsonNullable<Integer> code = JsonNullable.<Integer>undefined();

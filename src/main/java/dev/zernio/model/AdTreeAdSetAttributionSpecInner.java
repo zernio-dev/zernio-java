@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   AdTreeAdSetAttributionSpecInner.JSON_PROPERTY_EVENT_TYPE,
   AdTreeAdSetAttributionSpecInner.JSON_PROPERTY_WINDOW_DAYS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T20:11:14.743801379Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T20:19:23.909194875Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdTreeAdSetAttributionSpecInner {
   /**
    * Gets or Sets eventType

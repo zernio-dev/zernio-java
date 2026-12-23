@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   DuplicateAdCampaign200Response.JSON_PROPERTY_DISCOVERY,
   DuplicateAdCampaign200Response.JSON_PROPERTY_RAW
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T20:11:14.743801379Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T20:19:23.909194875Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class DuplicateAdCampaign200Response {
   public static final String JSON_PROPERTY_COPIED_CAMPAIGN_ID = "copiedCampaignId";
   @javax.annotation.Nullable
