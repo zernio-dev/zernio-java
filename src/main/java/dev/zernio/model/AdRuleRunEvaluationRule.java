@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   AdRuleRunEvaluationRule.JSON_PROPERTY_PLATFORM_AD_ACCOUNT_ID,
   AdRuleRunEvaluationRule.JSON_PROPERTY_LEVEL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T11:19:52.491423642Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T11:29:19.300454029Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdRuleRunEvaluationRule {
   public static final String JSON_PROPERTY_NAME = "name";
   @javax.annotation.Nullable
