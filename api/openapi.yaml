@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261223.113827
+  version: 1.20261223.115407
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -91470,6 +91470,8 @@ paths:
       description: |
         Lists the ad accounts a connection can manage, such as Meta ad accounts, TikTok advertisers or Google Ads customers.
 
+        `accountId` is the id of one connection. A `profileId` is not accepted: `GET /v1/accounts?category=ads&profileId=...` lists the ads connections of a profile, and `_id` is the value to pass.
+
         Returns the platform ad accounts available for the given account (e.g. Meta ad accounts, TikTok advertiser IDs, Google Ads customer IDs).
 
         ### Meta
@@ -91506,7 +91508,7 @@ paths:
         A connection opened with `POST /v1/connect/{platform}/zernio-managed` lists exactly one ad account, its own, with `managedByZernio: true`. `live`, `inScopeOnly` and `limit` do not change that.
       operationId: listAdAccounts
       parameters:
-      - description: Account ID
+      - description: Id of the connection (`_id` in `GET /v1/accounts`)
         explode: true
         in: query
         name: accountId
