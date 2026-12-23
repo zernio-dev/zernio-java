@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261223.125556
+- API version: 1.20261223.145416
 
-- Build date: 2026-12-23T13:55:46.021595513Z[Etc/UTC]
+- Build date: 2026-12-23T15:09:07.059931487Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -70,7 +70,7 @@ Add the JitPack repository and dependency to your `pom.xml`:
 <dependency>
   <groupId>com.github.zernio-dev</groupId>
   <artifactId>zernio-java</artifactId>
-  <version>v0.1.593</version>
+  <version>v0.1.594</version>
 </dependency>
 ```
 
@@ -84,7 +84,7 @@ repositories {
 }
 
 dependencies {
-  implementation 'com.github.zernio-dev:zernio-java:v0.1.593'
+  implementation 'com.github.zernio-dev:zernio-java:v0.1.594'
 }
 ```
 
@@ -3983,6 +3983,7 @@ Class | Method | HTTP request | Description
  - [CommentAutomationLogPlatformError](docs/CommentAutomationLogPlatformError.md)
  - [CommentAutomationQuickReply](docs/CommentAutomationQuickReply.md)
  - [CommentAutomationRepeatPolicy](docs/CommentAutomationRepeatPolicy.md)
+ - [CommentAutomationSendCheckoutAction](docs/CommentAutomationSendCheckoutAction.md)
  - [CommentAutomationStats](docs/CommentAutomationStats.md)
  - [CommentAutomationTemplate](docs/CommentAutomationTemplate.md)
  - [CommentAutomationTemplateElement](docs/CommentAutomationTemplateElement.md)
@@ -4010,6 +4011,10 @@ Class | Method | HTTP request | Description
  - [CommerceMenu](docs/CommerceMenu.md)
  - [CommerceMenuItem](docs/CommerceMenuItem.md)
  - [CommerceMenuItemInput](docs/CommerceMenuItemInput.md)
+ - [CommerceMessageRef](docs/CommerceMessageRef.md)
+ - [CommerceMessageRefOneOf](docs/CommerceMessageRefOneOf.md)
+ - [CommerceMessageRefOneOf1](docs/CommerceMessageRefOneOf1.md)
+ - [CommerceMessageRefOneOf2](docs/CommerceMessageRefOneOf2.md)
  - [CommerceMetafield](docs/CommerceMetafield.md)
  - [CommerceMetaobject](docs/CommerceMetaobject.md)
  - [CommerceMetaobjectDefinition](docs/CommerceMetaobjectDefinition.md)
@@ -4413,6 +4418,7 @@ Class | Method | HTTP request | Description
  - [CreateManagedAdsDocumentUploadRequest](docs/CreateManagedAdsDocumentUploadRequest.md)
  - [CreateManagedAdsEnrollment201Response](docs/CreateManagedAdsEnrollment201Response.md)
  - [CreateManagedAdsEnrollment201ResponseBillingSwitch](docs/CreateManagedAdsEnrollment201ResponseBillingSwitch.md)
+ - [CreateManagedAdsEnrollment201ResponseNextAction](docs/CreateManagedAdsEnrollment201ResponseNextAction.md)
  - [CreateManagedAdsEnrollment201ResponseWarningsInner](docs/CreateManagedAdsEnrollment201ResponseWarningsInner.md)
  - [CreateManagedAdsEnrollment202Response](docs/CreateManagedAdsEnrollment202Response.md)
  - [CreateManagedAdsEnrollment202ResponseBillingSwitch](docs/CreateManagedAdsEnrollment202ResponseBillingSwitch.md)

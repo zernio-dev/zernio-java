@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261223.125556
+  version: 1.20261223.145416
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -1636,6 +1636,8 @@ paths:
         - `groupBy`: `account` (the default, one row per account and period), `platform` or `none`.
         - `granularity`: `total` (the default), `day`, `week` (rows start on Monday) or `month`. A row's `date` is the start of its period, never before `fromDate`.
         - `attribution`: `publish` (the default) counts each post on the day it was published; `received` counts each interaction on the day it arrived, for windows up to 92 days.
+        - With `received`, a post's first reading counts on its publish day and later readings count the increase on the day it arrived, so days before tracking started show only that first credit, for the posts published on them.
+        - Days of `received` computed before 2026-12-17 keep an older split: everything a post had by the end of its first sync day counts on its publish day.
         - `granularity=week&groupBy=platform&metrics=postCount,engagementRate`: how many posts each platform got per week and their pooled engagement rate. The newer way to read `GET /v1/analytics/posting-frequency`.
 
         Without `fromDate` and `toDate` it reads the last 90 days; the window is at most 366 days. Followers are one value per day, taken at 02:00 UTC. `GET /v1/metrics/catalog?entity=accounts` lists every metric with the platforms that report it.
@@ -6548,6 +6550,8 @@ paths:
 
         `totals` sums the whole range for the applied filters (pass `accountId` for one account). With attribution "publish" they are the lifetime metrics of posts published in the range, with "received" the engagement that arrived in the range.
 
+        With "received", a post's first reading is the exception: it counts in `totals` only when the range holds the post's publish date.
+
         The newer way to read this is `GET /v1/metrics/accounts` with `granularity=day`, grouped by `account`, `platform` or `none`.
       operationId: getDailyMetrics
       parameters:
@@ -6613,6 +6617,10 @@ paths:
 
           - "publish" (default): sums each post's lifetime total on its publish date.
           - "received": buckets the per-day increase in engagement by the day it actually arrived (engagement-over-time), so engagement on older posts appears on the day it was gained rather than the post's publish date.
+
+          With "received", a post's first reading is the exception: everything it had gained by then counts on its publish date, along with the post in `postCount`. Days before tracking started therefore show only that credit, for the posts published on them.
+
+          Days computed before 2026-12-17 keep an older split: everything a post had by the end of its first sync day counts on its publish date.
         explode: true
         in: query
         name: attribution
@@ -6706,7 +6714,9 @@ paths:
 
         ### Daily and total metrics
 
-        Daily and total metrics use received attribution: each day holds the engagement that arrived that day, on any post. So `totals` is always the sum of `daily`.
+        Daily and total metrics use received attribution: each day holds the engagement that arrived that day, on any post, and a post's first reading counts on its publish day. So `totals` is always the sum of `daily`.
+
+        Days computed before 2026-12-17 keep an older split: everything a post had by the end of its first sync day counts on its publish day.
 
         ### Post lists
 
@@ -92140,6 +92150,10 @@ paths:
 
         No email verification code is sent. A clean application (tax id confirmed, funded usage balance or active auto-recharge, unrestricted industry) is approved at once; any other waits for Zernio's review (`pending`).
 
+        In the dashboard, unfunded workspaces add a first top-up or save a card for auto-recharge on the final step (skipped for already-funded owners and internal-billing workspaces).
+
+        Unfunded workspaces can still create an enrollment through the API. Its `201` response includes `next_action` with a hosted link for a first top-up. The owner can follow it to fund the balance before approval opens the account.
+
         Ad accounts by Zernio are paid from the usage balance, so the workspace must be on usage-based billing. Send `switchBilling: true` to switch a per-seat workspace in the same request, with the rules and permission of `POST /v1/billing/upgrade-to-metronome`.
 
         - Only `legalName`, `website`, and `vatId` (tax ID) are required.
@@ -93392,7 +93406,7 @@ paths:
   /v1/ads/accounts/{accountId}/resume:
     post:
       description: |
-        Ends your pause of an ad account by Zernio (`canResume`): the campaigns that were running when you paused it switch back on within about 30 minutes, once the balance allows. An account that is running or paused for its budget (balance or spend limit) is returned as it stands.
+        Ends your pause of an ad account by Zernio (`canResume`): the campaigns that were running when you paused it switch back on immediately in the background, once the balance allows. An account that is running or paused for its budget (balance or spend limit) is returned as it stands.
 
         ### Errors
 
@@ -136825,14 +136839,43 @@ components:
           type: integer
       required:
       - mode
+    CommentAutomationSendCheckoutAction:
+      description: "Send a product checkout card DM using the connected store's untouched\
+        \ checkout URL. Mutually exclusive with buttons, template, and quickReplies."
+      properties:
+        storeAccountId:
+          description: Connected commerce store account ID (Shopify or WooCommerce)
+            on the same profile.
+          pattern: "^[a-fA-F0-9]{24}$"
+          type: string
+        productId:
+          description: Product ID from the connected store.
+          type: string
+        variantId:
+          description: Optional variant ID. Defaults to the product's first available
+            variant.
+          type: string
+        quantity:
+          default: 1
+          description: Quantity to add to the checkout cart.
+          maximum: 99
+          minimum: 1
+          type: integer
+        buttonLabel:
+          description: "Checkout button label on the DM card (max 20 characters, defaults\
+            \ to Checkout)."
+          maxLength: 20
+          type: string
+      required:
+      - productId
+      - storeAccountId
     CommentAutomationActions:
       description: |
-        Actions taken on the matched comment itself (comment trigger only; ignored on the
-        story-reply and DM doors). They never block or fail the DM: when one cannot run,
-        the log row says why (`likeSkipped`, `hideSkipped`).
+        Actions taken when a comment automation fires. `likeComment` and `hideComment` act on the matched comment (comment trigger only); `sendCheckout` builds a live checkout from a connected store and DMs the untouched checkout link card.
       example:
         likeComment: true
         hideComment: true
+        sendCheckout: ""
       properties:
         likeComment:
           description: Like the comment as the account. Facebook always; Instagram
@@ -136844,6 +136887,19 @@ components:
           description: "Hide the comment once the first DM has been attempted, so\
             \ the private reply is never sent to an already hidden comment."
           type: boolean
+        sendCheckout:
+          allOf:
+          - $ref: "#/components/schemas/CommentAutomationSendCheckoutAction"
+          nullable: true
+    CommerceMessageRef:
+      description: "Connected-store product, cart, or checkout reference. On WhatsApp\
+        \ renders a native product or product_list when a Meta catalog is linked,\
+        \ otherwise a cta_url interactive card (or media carousel). On Instagram and\
+        \ Facebook renders a DM link card with the untouched store or checkout URL."
+      oneOf:
+      - $ref: "#/components/schemas/CommerceMessageRef_oneOf"
+      - $ref: "#/components/schemas/CommerceMessageRef_oneOf_1"
+      - $ref: "#/components/schemas/CommerceMessageRef_oneOf_2"
     CommentAutomationDmMedia:
       description: |
         An image, video, audio clip or file sent right after the DM text as a second message (a Meta message carries one body, so text and attachment are two sends).
@@ -159591,7 +159647,7 @@ components:
 
             - qualityRating: phone number quality rating from Meta (GREEN, YELLOW, RED, or UNKNOWN).
             - nameStatus: display name review status (APPROVED, PENDING_REVIEW, DECLINED, or NONE). A declined or pending name does not by itself block sending; sendability is reported separately via health_status (can_send_message).
-            - messagingLimitTier: maximum unique business-initiated conversations per 24h rolling window (TIER_250, TIER_1K, TIER_10K, TIER_100K, or TIER_UNLIMITED). Scales automatically as quality rating improves.
+            - messagingLimitTier: maximum unique business-initiated conversations per 24h rolling window (TIER_250, TIER_2K, TIER_10K, TIER_100K, TIER_UNLIMITED, UNTIERED, or the legacy TIER_1K). Leaving TIER_250 requires a Meta scaling path, such as business verification, and Meta's approval. From TIER_2K up, Meta may raise it automatically.
             - verifiedName: Meta-verified business display name.
             - displayPhoneNumber: formatted phone number (e.g., "+1 555-123-4567").
             - wabaId: WhatsApp Business Account ID.
@@ -206327,7 +206383,8 @@ components:
           description: "APPROVED, PENDING_REVIEW, DECLINED, or NONE"
           type: string
         messaging_limit_tier:
-          description: "TIER_250, TIER_1K, TIER_10K, TIER_100K, or TIER_UNLIMITED"
+          description: "TIER_250, TIER_2K, TIER_10K, TIER_100K, TIER_UNLIMITED, UNTIERED,\
+            \ or the legacy TIER_1K"
           type: string
         wabaId:
           description: WhatsApp Business Account ID (Zernio enrichment)
@@ -218366,6 +218423,8 @@ components:
           items:
             $ref: "#/components/schemas/sendInboxMessage_request_contacts_inner"
           type: array
+        commerce:
+          $ref: "#/components/schemas/CommerceMessageRef"
       required:
       - accountId
     sendInboxMessage_request_1:
@@ -226561,7 +226620,8 @@ components:
           description: "GREEN, YELLOW, RED, UNKNOWN"
           type: string
         messaging_limit_tier:
-          description: "e.g. TIER_250, TIER_1K, TIER_UNLIMITED"
+          description: "TIER_250, TIER_2K, TIER_10K, TIER_100K, TIER_UNLIMITED, UNTIERED,\
+            \ or the legacy TIER_1K"
           type: string
         throughput:
           $ref: "#/components/schemas/getWhatsAppNumberInfo_200_response_phone_throughput"
@@ -235904,6 +235964,7 @@ components:
         actions:
           likeComment: true
           hideComment: true
+          sendCheckout: ""
         platformPostId: platformPostId
       properties:
         id:
@@ -236214,6 +236275,7 @@ components:
           actions:
             likeComment: true
             hideComment: true
+            sendCheckout: ""
           platformPostId: platformPostId
         - template:
             imageAspectRatio: horizontal
@@ -236385,6 +236447,7 @@ components:
           actions:
             likeComment: true
             hideComment: true
+            sendCheckout: ""
           platformPostId: platformPostId
         success: true
       properties:
@@ -236689,6 +236752,7 @@ components:
         actions:
           likeComment: true
           hideComment: true
+          sendCheckout: ""
         platformPostId: platformPostId
       properties:
         id:
@@ -236895,6 +236959,7 @@ components:
           actions:
             likeComment: true
             hideComment: true
+            sendCheckout: ""
           platformPostId: platformPostId
         success: true
         warnings:
@@ -237031,6 +237096,7 @@ components:
         actions:
           likeComment: true
           hideComment: true
+          sendCheckout: ""
         platformPostId: platformPostId
       properties:
         id:
@@ -237258,6 +237324,7 @@ components:
           actions:
             likeComment: true
             hideComment: true
+            sendCheckout: ""
           platformPostId: platformPostId
         success: true
         logs:
@@ -237595,6 +237662,7 @@ components:
         actions:
           likeComment: true
           hideComment: true
+          sendCheckout: ""
         platformPostId: platformPostId
       properties:
         id:
@@ -237803,6 +237871,7 @@ components:
           actions:
             likeComment: true
             hideComment: true
+            sendCheckout: ""
           platformPostId: platformPostId
         success: true
         warnings:
@@ -262957,6 +263026,35 @@ components:
           additionalProperties: {}
           description: The plan paid today compared with usage-based billing. Null
             when it cannot be read.
+    createManagedAdsEnrollment_201_response_next_action:
+      description: "Returned when funding is needed before the approved account can\
+        \ open. Omitted for already-funded owners, internal-billing workspaces, and\
+        \ rejected applications. The one-day link is bound to the enrollment and billing\
+        \ owner; one top-up is accepted, with same-payment retries safe."
+      example:
+        reason: reason
+        type: fund_account
+        url: https://openapi-generator.tech
+      properties:
+        type:
+          description: Action needed so the ad account opens straight away on approval.
+          enum:
+          - fund_account
+          type: string
+        url:
+          description: "Hosted Zernio Billing funding link. Expires after 24 hours,\
+            \ is bound to this enrollment and billing owner, and accepts one top-up\
+            \ attempt."
+          format: uri
+          type: string
+        reason:
+          description: Plain-English explanation of why funding is needed and the
+            refund-if-not-approved guarantee.
+          type: string
+      required:
+      - reason
+      - type
+      - url
     createManagedAdsEnrollment_201_response:
       example:
         warnings:
@@ -262966,6 +263064,10 @@ components:
         - code: code
           field: vatId
           message: message
+        next_action:
+          reason: reason
+          type: fund_account
+          url: https://openapi-generator.tech
         billingSwitch:
           mode: mode
           migratesAt: migratesAt
@@ -263021,6 +263123,8 @@ components:
           type: array
         billingSwitch:
           $ref: "#/components/schemas/createManagedAdsEnrollment_201_response_billingSwitch"
+        next_action:
+          $ref: "#/components/schemas/createManagedAdsEnrollment_201_response_next_action"
       required:
       - enrollment
       - warnings
@@ -294381,6 +294485,132 @@ components:
           - account
           - user
           type: string
+    CommerceMessageRef_oneOf:
+      properties:
+        type:
+          enum:
+          - product
+          type: string
+        storeAccountId:
+          description: Connected commerce store account ID (Shopify or WooCommerce).
+          pattern: "^[a-fA-F0-9]{24}$"
+          type: string
+        productId:
+          description: Single product ID from the connected store. Mutually exclusive
+            with productIds.
+          type: string
+        productIds:
+          description: "Up to 10 product IDs for a WhatsApp product_list or carousel,\
+            \ or an Instagram/Facebook link-card carousel. Mutually exclusive with\
+            \ productId."
+          items:
+            type: string
+          maxItems: 10
+          minItems: 1
+          type: array
+        variantId:
+          description: Optional variant ID for single-product sends. Defaults to the
+            first available variant.
+          type: string
+        quantity:
+          description: Quantity used when creating a checkout for a single product
+            (defaults to 1).
+          maximum: 99
+          minimum: 1
+          type: integer
+        createCheckout:
+          description: "When true on a single-product send, creates a live cart and\
+            \ checkout and links directly to the untouched checkoutUrl."
+          type: boolean
+        headerText:
+          description: WhatsApp product_list header text (max 60 characters).
+          maxLength: 60
+          type: string
+        sectionTitle:
+          description: WhatsApp product_list section title (max 24 characters).
+          maxLength: 24
+          type: string
+        ctaLabel:
+          description: Button label shown on the card (max 20 characters).
+          maxLength: 20
+          type: string
+        catalogId:
+          description: "WhatsApp only: Meta Commerce Catalog ID linked to the WABA.\
+            \ When omitted, Zernio matches catalogs synced from the store and linked\
+            \ to the WABA."
+          type: string
+        preferNativeCatalog:
+          default: true
+          description: "WhatsApp only: when true, renders a native product or product_list\
+            \ message when a Meta catalog is linked; set false to always render a\
+            \ cta_url card."
+          type: boolean
+      required:
+      - storeAccountId
+      - type
+    CommerceMessageRef_oneOf_1:
+      properties:
+        type:
+          enum:
+          - cart
+          type: string
+        storeAccountId:
+          description: Connected commerce store account ID (Shopify or WooCommerce).
+          pattern: "^[a-fA-F0-9]{24}$"
+          type: string
+        cartId:
+          description: Cart ID from the store UCP cart endpoint. Zernio creates a
+            checkout and renders a link card with the untouched checkoutUrl.
+          type: string
+        ctaLabel:
+          description: Button label shown on the card (max 20 characters).
+          maxLength: 20
+          type: string
+      required:
+      - cartId
+      - storeAccountId
+      - type
+    CommerceMessageRef_oneOf_2:
+      properties:
+        type:
+          enum:
+          - checkout
+          type: string
+        storeAccountId:
+          description: Connected commerce store account ID (Shopify or WooCommerce).
+          pattern: "^[a-fA-F0-9]{24}$"
+          type: string
+        cartId:
+          description: Cart ID to convert into a checkout when checkoutUrl is not
+            already provided.
+          type: string
+        checkoutId:
+          description: Optional checkout identifier from the store.
+          type: string
+        checkoutUrl:
+          description: "Direct checkout or continue URL returned by the store. Sent\
+            \ verbatim, never rewritten or wrapped."
+          format: uri
+          type: string
+        title:
+          description: Optional card headline (max 80 characters).
+          maxLength: 80
+          type: string
+        subtitle:
+          description: Optional card subtitle or total summary (max 80 characters).
+          maxLength: 80
+          type: string
+        imageUrl:
+          description: Optional product or checkout header image URL.
+          format: uri
+          type: string
+        ctaLabel:
+          description: Button label shown on the card (max 20 characters).
+          maxLength: 20
+          type: string
+      required:
+      - storeAccountId
+      - type
     CommentAutomationLog_platformError:
       description: "Platform error codes of the failed DM (Meta `code` and `error_subcode`),\
         \ when the platform sent them. Null on successful rows and on rows written\

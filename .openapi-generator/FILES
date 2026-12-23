@@ -737,6 +737,7 @@ docs/CommentAutomationLog.md
 docs/CommentAutomationLogPlatformError.md
 docs/CommentAutomationQuickReply.md
 docs/CommentAutomationRepeatPolicy.md
+docs/CommentAutomationSendCheckoutAction.md
 docs/CommentAutomationStats.md
 docs/CommentAutomationTemplate.md
 docs/CommentAutomationTemplateElement.md
@@ -767,6 +768,10 @@ docs/CommerceMarket.md
 docs/CommerceMenu.md
 docs/CommerceMenuItem.md
 docs/CommerceMenuItemInput.md
+docs/CommerceMessageRef.md
+docs/CommerceMessageRefOneOf.md
+docs/CommerceMessageRefOneOf1.md
+docs/CommerceMessageRefOneOf2.md
 docs/CommerceMetafield.md
 docs/CommerceMetaobject.md
 docs/CommerceMetaobjectDefinition.md
@@ -1176,6 +1181,7 @@ docs/CreateManagedAdsDocumentUpload201Response.md
 docs/CreateManagedAdsDocumentUploadRequest.md
 docs/CreateManagedAdsEnrollment201Response.md
 docs/CreateManagedAdsEnrollment201ResponseBillingSwitch.md
+docs/CreateManagedAdsEnrollment201ResponseNextAction.md
 docs/CreateManagedAdsEnrollment201ResponseWarningsInner.md
 docs/CreateManagedAdsEnrollment202Response.md
 docs/CreateManagedAdsEnrollment202ResponseBillingSwitch.md
@@ -5532,6 +5538,7 @@ src/main/java/dev/zernio/model/CommentAutomationLog.java
 src/main/java/dev/zernio/model/CommentAutomationLogPlatformError.java
 src/main/java/dev/zernio/model/CommentAutomationQuickReply.java
 src/main/java/dev/zernio/model/CommentAutomationRepeatPolicy.java
+src/main/java/dev/zernio/model/CommentAutomationSendCheckoutAction.java
 src/main/java/dev/zernio/model/CommentAutomationStats.java
 src/main/java/dev/zernio/model/CommentAutomationTemplate.java
 src/main/java/dev/zernio/model/CommentAutomationTemplateElement.java
@@ -5559,6 +5566,10 @@ src/main/java/dev/zernio/model/CommerceMarket.java
 src/main/java/dev/zernio/model/CommerceMenu.java
 src/main/java/dev/zernio/model/CommerceMenuItem.java
 src/main/java/dev/zernio/model/CommerceMenuItemInput.java
+src/main/java/dev/zernio/model/CommerceMessageRef.java
+src/main/java/dev/zernio/model/CommerceMessageRefOneOf.java
+src/main/java/dev/zernio/model/CommerceMessageRefOneOf1.java
+src/main/java/dev/zernio/model/CommerceMessageRefOneOf2.java
 src/main/java/dev/zernio/model/CommerceMetafield.java
 src/main/java/dev/zernio/model/CommerceMetaobject.java
 src/main/java/dev/zernio/model/CommerceMetaobjectDefinition.java
@@ -5962,6 +5973,7 @@ src/main/java/dev/zernio/model/CreateManagedAdsDocumentUpload201Response.java
 src/main/java/dev/zernio/model/CreateManagedAdsDocumentUploadRequest.java
 src/main/java/dev/zernio/model/CreateManagedAdsEnrollment201Response.java
 src/main/java/dev/zernio/model/CreateManagedAdsEnrollment201ResponseBillingSwitch.java
+src/main/java/dev/zernio/model/CreateManagedAdsEnrollment201ResponseNextAction.java
 src/main/java/dev/zernio/model/CreateManagedAdsEnrollment201ResponseWarningsInner.java
 src/main/java/dev/zernio/model/CreateManagedAdsEnrollment202Response.java
 src/main/java/dev/zernio/model/CreateManagedAdsEnrollment202ResponseBillingSwitch.java
@@ -9431,3 +9443,9 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/CommentAutomationSendCheckoutActionTest.java
+src/test/java/dev/zernio/model/CommerceMessageRefOneOf1Test.java
+src/test/java/dev/zernio/model/CommerceMessageRefOneOf2Test.java
+src/test/java/dev/zernio/model/CommerceMessageRefOneOfTest.java
+src/test/java/dev/zernio/model/CommerceMessageRefTest.java
+src/test/java/dev/zernio/model/CreateManagedAdsEnrollment201ResponseNextActionTest.java
