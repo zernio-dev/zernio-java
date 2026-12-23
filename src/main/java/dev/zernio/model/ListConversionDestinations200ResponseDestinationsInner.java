@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   ListConversionDestinations200ResponseDestinationsInner.JSON_PROPERTY_AD_ACCOUNT_ID,
   ListConversionDestinations200ResponseDestinationsInner.JSON_PROPERTY_CONVERSION_EVENTS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T02:13:52.057712310Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T02:27:32.471116528Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListConversionDestinations200ResponseDestinationsInner {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable

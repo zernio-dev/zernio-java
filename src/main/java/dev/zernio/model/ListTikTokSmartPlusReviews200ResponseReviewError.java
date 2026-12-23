@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   ListTikTokSmartPlusReviews200ResponseReviewError.JSON_PROPERTY_TIKTOK_CODE,
   ListTikTokSmartPlusReviews200ResponseReviewError.JSON_PROPERTY_MESSAGE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T02:13:52.057712310Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T02:27:32.471116528Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListTikTokSmartPlusReviews200ResponseReviewError {
   public static final String JSON_PROPERTY_TIKTOK_CODE = "tiktokCode";
   private JsonNullable<Integer> tiktokCode = JsonNullable.<Integer>undefined();

@@ -46,7 +46,7 @@ import dev.zernio.ApiClient;
   UpdateConversionAction200ResponseAction.JSON_PROPERTY_CLICK_THROUGH_LOOKBACK_WINDOW_DAYS,
   UpdateConversionAction200ResponseAction.JSON_PROPERTY_VIEW_THROUGH_LOOKBACK_WINDOW_DAYS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T02:13:52.057712310Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T02:27:32.471116528Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateConversionAction200ResponseAction {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable

@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   UpdateBroadcastRequestTemplate.JSON_PROPERTY_LANGUAGE,
   UpdateBroadcastRequestTemplate.JSON_PROPERTY_VARIABLE_MAPPING
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T02:13:52.057712310Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T02:27:32.471116528Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateBroadcastRequestTemplate {
   public static final String JSON_PROPERTY_NAME = "name";
   @javax.annotation.Nullable

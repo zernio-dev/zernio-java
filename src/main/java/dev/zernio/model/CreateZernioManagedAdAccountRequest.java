@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   CreateZernioManagedAdAccountRequest.JSON_PROPERTY_DSA_PAYOR,
   CreateZernioManagedAdAccountRequest.JSON_PROPERTY_ALERT_EMAIL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T02:13:52.057712310Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T02:27:32.471116528Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateZernioManagedAdAccountRequest {
   public static final String JSON_PROPERTY_PROFILE_ID = "profileId";
   @javax.annotation.Nonnull
