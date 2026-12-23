@@ -13,6 +13,7 @@ While pending: a detail Zernio's review needs from you (also emailed, and remind
 |**requestedAt** | **OffsetDateTime** |  |  |
 |**answer** | **String** | Your answer, once sent. |  |
 |**answeredAt** | **OffsetDateTime** |  |  |
+|**documentCount** | **Integer** | Number of files attached to your answer (omitted when none). |  [optional] |
 
 
 
