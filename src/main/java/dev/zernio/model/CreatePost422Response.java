@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   CreatePost422Response.JSON_PROPERTY_CODE,
   CreatePost422Response.JSON_PROPERTY_DETAILS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T18:31:01.579128523Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T18:42:46.019644257Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreatePost422Response {
   public static final String JSON_PROPERTY_ERROR = "error";
   @javax.annotation.Nullable

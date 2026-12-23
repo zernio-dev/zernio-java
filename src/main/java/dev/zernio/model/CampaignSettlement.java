@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   CampaignSettlement.JSON_PROPERTY_FEE_CENTS,
   CampaignSettlement.JSON_PROPERTY_TOTAL_CENTS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T18:31:01.579128523Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T18:42:46.019644257Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CampaignSettlement {
   public static final String JSON_PROPERTY_ENTRY_ID = "entryId";
   @javax.annotation.Nonnull

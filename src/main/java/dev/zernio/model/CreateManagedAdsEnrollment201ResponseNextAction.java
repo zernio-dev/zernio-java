@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   CreateManagedAdsEnrollment201ResponseNextAction.JSON_PROPERTY_URL,
   CreateManagedAdsEnrollment201ResponseNextAction.JSON_PROPERTY_REASON
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T18:31:01.579128523Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T18:42:46.019644257Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateManagedAdsEnrollment201ResponseNextAction {
   /**
    * Action needed so the ad account opens straight away on approval.
