@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   Pagination.JSON_PROPERTY_TOTAL,
   Pagination.JSON_PROPERTY_PAGES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T01:53:10.663510521Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T02:02:32.012902822Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class Pagination {
   public static final String JSON_PROPERTY_PAGE = "page";
   @javax.annotation.Nullable

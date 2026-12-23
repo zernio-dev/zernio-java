@@ -50,7 +50,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadCommentDeleted.JSON_PROPERTY_ACCOUNT,
   WebhookPayloadCommentDeleted.JSON_PROPERTY_TIMESTAMP
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T01:53:10.663510521Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T02:02:32.012902822Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadCommentDeleted {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull
