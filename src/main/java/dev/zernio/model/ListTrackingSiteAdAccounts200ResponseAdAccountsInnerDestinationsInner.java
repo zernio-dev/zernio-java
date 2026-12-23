@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   ListTrackingSiteAdAccounts200ResponseAdAccountsInnerDestinationsInner.JSON_PROPERTY_TYPE,
   ListTrackingSiteAdAccounts200ResponseAdAccountsInnerDestinationsInner.JSON_PROPERTY_STATUS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T18:42:46.019644257Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T18:53:44.488144553Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListTrackingSiteAdAccounts200ResponseAdAccountsInnerDestinationsInner {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull

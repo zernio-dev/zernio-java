@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   TelegramPlatformData.JSON_PROPERTY_PROTECT_CONTENT,
   TelegramPlatformData.JSON_PROPERTY_MESSAGE_THREAD_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T18:42:46.019644257Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T18:53:44.488144553Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class TelegramPlatformData {
   /**
    * Text formatting mode for the message (default is HTML)
