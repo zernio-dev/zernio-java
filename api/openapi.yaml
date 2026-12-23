@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261223.102242
+  version: 1.20261223.105251
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -18332,6 +18332,7 @@ paths:
           - reddit
           - bluesky
           - googlebusiness
+          - googlechat
           - telegram
           - snapchat
           - discord
@@ -20623,6 +20624,7 @@ paths:
           - pinterest
           - bluesky
           - googlebusiness
+          - googlechat
           - telegram
           - snapchat
           - discord
@@ -21226,6 +21228,7 @@ paths:
           - reddit
           - pinterest
           - google
+          - googlechat
           - microsoft
           type: string
         style: simple
@@ -41604,6 +41607,7 @@ paths:
           - reddit
           - bluesky
           - googlebusiness
+          - googlechat
           - telegram
           - snapchat
           - discord
@@ -159268,6 +159272,7 @@ components:
           - reddit
           - bluesky
           - googlebusiness
+          - googlechat
           - telegram
           - snapchat
           - discord

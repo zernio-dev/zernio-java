@@ -47,6 +47,7 @@
 | REDDIT | &quot;reddit&quot; |
 | BLUESKY | &quot;bluesky&quot; |
 | GOOGLEBUSINESS | &quot;googlebusiness&quot; |
+| GOOGLECHAT | &quot;googlechat&quot; |
 | TELEGRAM | &quot;telegram&quot; |
 | SNAPCHAT | &quot;snapchat&quot; |
 | DISCORD | &quot;discord&quot; |
