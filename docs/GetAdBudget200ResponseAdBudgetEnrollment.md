@@ -8,7 +8,7 @@ The application. Null before applying.
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**status** | [**StatusEnum**](#StatusEnum) | &#x60;awaiting_email_verification&#x60; until the code emailed to the contact email is confirmed, as &#x60;GET /v1/ads/managed/enrollment&#x60; says. |  [optional] |
+|**status** | [**StatusEnum**](#StatusEnum) | &#x60;approved&#x60; when the checks passed, &#x60;pending&#x60; while Zernio reviews it, or &#x60;rejected&#x60; with &#x60;reason&#x60;. &#x60;awaiting_email_verification&#x60; is a legacy status only; no email verification code is sent or required. |  [optional] |
 |**reason** | **String** |  |  [optional] |
 |**legalName** | **String** |  |  [optional] |
 |**feeAcceptedAt** | **OffsetDateTime** |  |  [optional] |

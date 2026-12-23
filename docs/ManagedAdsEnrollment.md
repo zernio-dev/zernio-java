@@ -22,8 +22,8 @@ One business's application for ad accounts by Zernio (Zernio-managed ad accounts
 |**contactName** | **String** |  |  |
 |**contactEmail** | **String** | Contact email for the application, defaulting to the workspace email when omitted; null when neither is available. |  |
 |**contactEmailVerified** | **Boolean** |  |  |
-|**contactEmailVerificationSentAt** | **String** | When the latest confirmation code was sent (ISO 8601). Null once the email is confirmed. |  |
-|**contactEmailVerificationExpiresAt** | **String** | When the latest confirmation code expires (ISO 8601). Null once the email is confirmed. |  |
+|**contactEmailVerificationSentAt** | **String** | Legacy field; always null for new enrollments (no email verification code is sent). |  |
+|**contactEmailVerificationExpiresAt** | **String** | Legacy field; always null for new enrollments (no email verification code is sent). |  |
 |**contactPhone** | **String** |  |  |
 |**registeredAddress** | **String** | The registered address. Null when none was sent; the workspace&#39;s billing address stands in. |  |
 |**registrationDocumentUploaded** | **Boolean** | Whether the company registration document is on file. |  |

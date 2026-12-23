@@ -16573,7 +16573,7 @@ ApiResponse<Void>
 
 Application needs info event
 
-An application waits on the business: &#x60;application.needs&#x60; lists what. &#x60;confirm_contact_email&#x60;: type the 6-digit code Zernio emailed to the contact address. &#x60;answer_review_question&#x60;: the review asks one more detail (&#x60;reason&#x60; is the question); answer it with &#x60;POST /v1/ads/managed/enrollment/info-answer&#x60;.  ### When it fires  When the application is submitted or its contact email changed and the code was sent. A new code (a changed email) fires again. Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event &#x60;id&#x60; follows the application and the code it waits on. Deduplicate on it. 
+An application waits on the business: &#x60;application.needs&#x60; lists what (&#x60;answer_review_question&#x60;: answer &#x60;reason&#x60; with &#x60;POST /v1/ads/managed/enrollment/info-answer&#x60;). Email verification codes are retired: &#x60;confirm_contact_email&#x60; is a legacy value no longer emitted, and verify/resend endpoints are deprecated no-ops that never send a code.  ### When it fires  When Zernio&#39;s review asks the business for more information. Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event &#x60;id&#x60; follows the application and the request it waits on. Deduplicate on it. 
 
 ### Example
 
@@ -16642,7 +16642,7 @@ null (empty response body)
 
 Application needs info event
 
-An application waits on the business: &#x60;application.needs&#x60; lists what. &#x60;confirm_contact_email&#x60;: type the 6-digit code Zernio emailed to the contact address. &#x60;answer_review_question&#x60;: the review asks one more detail (&#x60;reason&#x60; is the question); answer it with &#x60;POST /v1/ads/managed/enrollment/info-answer&#x60;.  ### When it fires  When the application is submitted or its contact email changed and the code was sent. A new code (a changed email) fires again. Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event &#x60;id&#x60; follows the application and the code it waits on. Deduplicate on it. 
+An application waits on the business: &#x60;application.needs&#x60; lists what (&#x60;answer_review_question&#x60;: answer &#x60;reason&#x60; with &#x60;POST /v1/ads/managed/enrollment/info-answer&#x60;). Email verification codes are retired: &#x60;confirm_contact_email&#x60; is a legacy value no longer emitted, and verify/resend endpoints are deprecated no-ops that never send a code.  ### When it fires  When Zernio&#39;s review asks the business for more information. Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event &#x60;id&#x60; follows the application and the request it waits on. Deduplicate on it. 
 
 ### Example
 

@@ -10,7 +10,7 @@
 |**currency** | [**CurrencyEnum**](#CurrencyEnum) |  |  |
 |**from** | **OffsetDateTime** |  |  |
 |**to** | **OffsetDateTime** |  |  |
-|**feeBps** | **Integer** | The Zernio fee on media spend, in basis points. |  |
+|**feeBps** | **Integer** | The Zernio fee on media spend, in basis points. Current managed ad spend has no platform fee. |  |
 |**spendCents** | **Integer** | Media spend charged in the period. |  |
 |**feeCents** | **Integer** | Zernio fee charged in the period. |  |
 |**accounts** | [**List&lt;GetAdSpendStatement200ResponseAccountsInner&gt;**](GetAdSpendStatement200ResponseAccountsInner.md) |  |  |
