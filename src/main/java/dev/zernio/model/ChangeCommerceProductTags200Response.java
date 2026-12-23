@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   ChangeCommerceProductTags200Response.JSON_PROPERTY_SUCCEEDED,
   ChangeCommerceProductTags200Response.JSON_PROPERTY_FAILED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T15:51:41.923162741Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T16:11:50.024187396Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ChangeCommerceProductTags200Response {
   public static final String JSON_PROPERTY_SUCCEEDED = "succeeded";
   @javax.annotation.Nullable
