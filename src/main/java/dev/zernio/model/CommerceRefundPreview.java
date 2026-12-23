@@ -46,7 +46,7 @@ import dev.zernio.ApiClient;
   CommerceRefundPreview.JSON_PROPERTY_LINE_ITEMS,
   CommerceRefundPreview.JSON_PROPERTY_TRANSACTIONS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T15:28:52.242098605Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T15:40:12.498346472Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CommerceRefundPreview {
   public static final String JSON_PROPERTY_AMOUNT = "amount";
   @javax.annotation.Nullable

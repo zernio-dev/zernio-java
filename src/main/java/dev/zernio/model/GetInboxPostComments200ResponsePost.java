@@ -52,7 +52,7 @@ import com.fasterxml.jackson.databind.ser.std.StdSerializer;
 import dev.zernio.ApiClient;
 import dev.zernio.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T15:28:52.242098605Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T15:40:12.498346472Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 @JsonDeserialize(using=GetInboxPostComments200ResponsePost.GetInboxPostComments200ResponsePostDeserializer.class)
 @JsonSerialize(using = GetInboxPostComments200ResponsePost.GetInboxPostComments200ResponsePostSerializer.class)
 public class GetInboxPostComments200ResponsePost extends AbstractOpenApiSchema {
