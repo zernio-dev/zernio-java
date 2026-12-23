@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   GetEventsOverviewDaily200ResponsePrevious.JSON_PROPERTY_DAYS,
   GetEventsOverviewDaily200ResponsePrevious.JSON_PROPERTY_PIXEL_MISSED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T05:31:36.811712357Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T05:42:56.090993544Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetEventsOverviewDaily200ResponsePrevious {
   public static final String JSON_PROPERTY_TOTALS = "totals";
   @javax.annotation.Nullable

@@ -35,7 +35,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   UpdateStoreSettingsRequest.JSON_PROPERTY_FORWARD_ORDERS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T05:31:36.811712357Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T05:42:56.090993544Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateStoreSettingsRequest {
   public static final String JSON_PROPERTY_FORWARD_ORDERS = "forwardOrders";
   @javax.annotation.Nonnull
