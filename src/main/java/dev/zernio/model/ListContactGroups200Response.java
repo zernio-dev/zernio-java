@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   ListContactGroups200Response.JSON_PROPERTY_DATA,
   ListContactGroups200Response.JSON_PROPERTY_META
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T23:02:38.006881044Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T23:12:29.822858992Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListContactGroups200Response {
   public static final String JSON_PROPERTY_DATA = "data";
   @javax.annotation.Nullable

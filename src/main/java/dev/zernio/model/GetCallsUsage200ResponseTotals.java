@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   GetCallsUsage200ResponseTotals.JSON_PROPERTY_BRANDED_CALLS,
   GetCallsUsage200ResponseTotals.JSON_PROPERTY_BRANDED_CALL_U_S_D
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T23:02:38.006881044Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T23:12:29.822858992Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetCallsUsage200ResponseTotals {
   public static final String JSON_PROPERTY_CALLS = "calls";
   @javax.annotation.Nullable
