@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261223.172013
+  version: 1.20261223.181018
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -72776,6 +72776,10 @@ paths:
         Hourly windows (`last_complete_hour`, `last_3h`, `today_so_far`) read campaign totals hour by hour, which Zernio syncs only for some Meta and Google ad accounts.
 
         A rule with an hourly condition is saved only on an ad account that has them: on any other, creating or editing it returns 400. `hourlyWindows` says which case applies.
+
+        `hourlyWindows` can be true before the first hour is synced. The sync starts within about 15 minutes after the rule is saved. Until an hour has settled, the hourly conditions read as unknown and never match.
+
+        The number of ad accounts with hourly windows is limited, per workspace and in total. An ad account that is not synced yet can be refused.
       operationId: getAdRuleHourlyWindows
       parameters:
       - description: The ads connection.
@@ -263729,10 +263733,20 @@ components:
             type: string
           managedAdAccountId:
             type: string
+          canEdit:
+            description: Whether customer edits to reviewed fields are allowed on
+              this ad.
+            type: boolean
           createdAt:
             format: date-time
             type: string
           decidedAt:
+            format: date-time
+            nullable: true
+            type: string
+          disputedAt:
+            description: When the customer asked a person to review a rejection. Null
+              otherwise.
             format: date-time
             nullable: true
             type: string
@@ -263758,6 +263772,8 @@ components:
       example:
         reason: reason
         expectedBy: 2000-01-23T04:56:07.000+00:00
+        canEdit: true
+        disputedAt: 2000-01-23T04:56:07.000+00:00
         pendingChange:
           reason: reason
           submittedAt: 2000-01-23T04:56:07.000+00:00
@@ -263780,6 +263796,8 @@ components:
         reviews:
         - reason: reason
           expectedBy: 2000-01-23T04:56:07.000+00:00
+          canEdit: true
+          disputedAt: 2000-01-23T04:56:07.000+00:00
           pendingChange:
             reason: reason
             submittedAt: 2000-01-23T04:56:07.000+00:00
@@ -263796,6 +263814,8 @@ components:
           status: pending
         - reason: reason
           expectedBy: 2000-01-23T04:56:07.000+00:00
+          canEdit: true
+          disputedAt: 2000-01-23T04:56:07.000+00:00
           pendingChange:
             reason: reason
             submittedAt: 2000-01-23T04:56:07.000+00:00

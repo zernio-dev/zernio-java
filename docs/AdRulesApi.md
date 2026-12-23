@@ -509,7 +509,7 @@ ApiResponse<[**CreateAdRule201Response**](CreateAdRule201Response.md)>
 
 Check whether an ad account has hourly windows
 
-Hourly windows (&#x60;last_complete_hour&#x60;, &#x60;last_3h&#x60;, &#x60;today_so_far&#x60;) read campaign totals hour by hour, which Zernio syncs only for some Meta and Google ad accounts.  A rule with an hourly condition is saved only on an ad account that has them: on any other, creating or editing it returns 400. &#x60;hourlyWindows&#x60; says which case applies. 
+Hourly windows (&#x60;last_complete_hour&#x60;, &#x60;last_3h&#x60;, &#x60;today_so_far&#x60;) read campaign totals hour by hour, which Zernio syncs only for some Meta and Google ad accounts.  A rule with an hourly condition is saved only on an ad account that has them: on any other, creating or editing it returns 400. &#x60;hourlyWindows&#x60; says which case applies.  &#x60;hourlyWindows&#x60; can be true before the first hour is synced. The sync starts within about 15 minutes after the rule is saved. Until an hour has settled, the hourly conditions read as unknown and never match.  The number of ad accounts with hourly windows is limited, per workspace and in total. An ad account that is not synced yet can be refused. 
 
 ### Example
 
@@ -587,7 +587,7 @@ public class Example {
 
 Check whether an ad account has hourly windows
 
-Hourly windows (&#x60;last_complete_hour&#x60;, &#x60;last_3h&#x60;, &#x60;today_so_far&#x60;) read campaign totals hour by hour, which Zernio syncs only for some Meta and Google ad accounts.  A rule with an hourly condition is saved only on an ad account that has them: on any other, creating or editing it returns 400. &#x60;hourlyWindows&#x60; says which case applies. 
+Hourly windows (&#x60;last_complete_hour&#x60;, &#x60;last_3h&#x60;, &#x60;today_so_far&#x60;) read campaign totals hour by hour, which Zernio syncs only for some Meta and Google ad accounts.  A rule with an hourly condition is saved only on an ad account that has them: on any other, creating or editing it returns 400. &#x60;hourlyWindows&#x60; says which case applies.  &#x60;hourlyWindows&#x60; can be true before the first hour is synced. The sync starts within about 15 minutes after the rule is saved. Until an hour has settled, the hourly conditions read as unknown and never match.  The number of ad accounts with hourly windows is limited, per workspace and in total. An ad account that is not synced yet can be refused. 
 
 ### Example
 
