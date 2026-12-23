@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261223.913"
+  version: "1.20261223.1359"
   description: |
     Marketing infrastructure for products and agents: posting, DMs and comments inbox,
     ads, analytics, white-label creator campaigns, SMS/WhatsApp/calls and conversions,
@@ -121747,6 +121747,36 @@ paths:
         - `googleVerifications`: one entry per Google ad account by Zernio. `display: documents_needed` lists the documents to upload (`needs`) before `deadline`; upload them with `POST /v1/ads/managed/enrollment/document`, then attach them with `PATCH /v1/ads/managed/enrollment`. `display: verify_with_google`: once Zernio shares Google's verification link (usually for an individual), verify at `link` before `deadline`.
 
         Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and the workspace's owner, an admin or a billing admin.
+      parameters:
+        - name: enrollmentId
+          in: query
+          required: false
+          schema: { type: string }
+          description: 'Only this business (enrollmentId).'
+        - name: accountId
+          in: query
+          required: false
+          schema: { type: string }
+          description: 'Only the business owning this account (matches managedAdAccountId or the connected ads accountId).'
+        - name: profileId
+          in: query
+          required: false
+          schema: { type: string }
+          description: 'Only businesses linked to this profile.'
+        - name: status
+          in: query
+          required: false
+          schema: { type: string, enum: [awaiting_email_verification, pending, approved, rejected] }
+          description: 'Only businesses with this application status.'
+        - name: limit
+          in: query
+          required: false
+          schema: { type: integer, minimum: 1, maximum: 200, default: 50 }
+        - name: cursor
+          in: query
+          required: false
+          schema: { type: string }
+          description: 'Opaque cursor from the previous response''s pagination.nextCursor.'
       responses:
         '200':
           description: The application and the verification follow-ups
@@ -121787,6 +121817,14 @@ paths:
                     type: object
                     properties:
                       registeredAddress: { type: [string, "null"], description: 'The workspace''s billing address, to suggest as the registered address. Null when there is none.' }
+                  pagination:
+                    type: object
+                    required: [nextCursor, hasMore]
+                    properties:
+                      nextCursor: { type: [string, "null"], description: 'Opaque cursor to pass as `cursor` for the next page, or null when no more records remain.' }
+                      hasMore: { type: boolean, description: 'True when more records follow this page.' }
+        '400':
+          $ref: '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '402': { $ref: '#/components/responses/AccountBillingRequired' }
@@ -122587,10 +122625,30 @@ paths:
 
         Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and a role that manages the workspace's billing.
       parameters:
+        - name: accountId
+          in: query
+          required: false
+          schema: { type: string }
+          description: 'Only reviews for this account (matches managedAdAccountId or the connected ads accountId).'
+        - name: enrollmentId
+          in: query
+          required: false
+          schema: { type: string }
+          description: 'Only reviews for accounts belonging to this business (enrollmentId).'
+        - name: status
+          in: query
+          required: false
+          schema: { type: string, enum: [pending, approved, rejected, paused] }
+          description: 'Only reviews with this status.'
         - name: limit
           in: query
           required: false
           schema: { type: integer, minimum: 1, maximum: 200, default: 50 }
+        - name: cursor
+          in: query
+          required: false
+          schema: { type: string }
+          description: 'Opaque cursor from the previous response''s pagination.nextCursor.'
       responses:
         '200':
           description: The reviews
@@ -122621,6 +122679,12 @@ paths:
                                 status: { type: string, enum: [pending, rejected] }
                                 reason: { type: [string, "null"] }
                                 submittedAt: { type: string, format: date-time }
+                  pagination:
+                    type: object
+                    required: [nextCursor, hasMore]
+                    properties:
+                      nextCursor: { type: [string, "null"], description: 'Opaque cursor to pass as `cursor` for the next page, or null when no more records remain.' }
+                      hasMore: { type: boolean, description: 'True when more records follow this page.' }
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -122778,6 +122842,36 @@ paths:
         `accounts` lists only accounts in profiles you can see; the totals are the workspace's. A workspace with no billing set up yet answers `state: not_enrolled` with no accounts.
 
         Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and the workspace's owner, an admin or a billing admin.
+      parameters:
+        - name: enrollmentId
+          in: query
+          required: false
+          schema: { type: string }
+          description: 'Only accounts belonging to this business (enrollmentId).'
+        - name: accountId
+          in: query
+          required: false
+          schema: { type: string }
+          description: 'Only this account (matches managedAdAccountId or the connected ads accountId).'
+        - name: profileId
+          in: query
+          required: false
+          schema: { type: string }
+          description: 'Only accounts in this profile.'
+        - name: status
+          in: query
+          required: false
+          schema: { $ref: '#/components/schemas/ManagedAdAccountStatus' }
+          description: 'Only accounts with this lifecycle status.'
+        - name: limit
+          in: query
+          required: false
+          schema: { type: integer, minimum: 1, maximum: 200, default: 50 }
+        - name: cursor
+          in: query
+          required: false
+          schema: { type: string }
+          description: 'Opaque cursor from the previous response''s pagination.nextCursor.'
       responses:
         '200':
           description: The ad budget
@@ -122869,6 +122963,14 @@ paths:
                                     - type: "null"
                                 transition: { type: [string, "null"], enum: [switching_on, switching_off, null], description: 'Zernio is switching the account back on (`switching_on`: paused for the balance, now above `resumesAboveCents`) or off (`switching_off`: while its pause call runs). Set until the network confirms, a minute at most; read the budget again until it is null.' }
                             - $ref: '#/components/schemas/ManagedAdAccountState'
+                      pagination:
+                        type: object
+                        required: [nextCursor, hasMore]
+                        properties:
+                          nextCursor: { type: [string, "null"], description: 'Opaque cursor to pass as `cursor` for the next page, or null when no more records remain.' }
+                          hasMore: { type: boolean, description: 'True when more records follow this page.' }
+        '400':
+          $ref: '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '402': { $ref: '#/components/responses/AccountBillingRequired' }
@@ -122911,6 +123013,25 @@ paths:
           in: query
           required: false
           schema: { type: string, enum: [usd, eur], default: usd }
+        - name: enrollmentId
+          in: query
+          required: false
+          schema: { type: string }
+          description: 'Only charges for accounts belonging to this business (enrollmentId).'
+        - name: accountId
+          in: query
+          required: false
+          schema: { type: string }
+          description: 'Only charges for this account (matches managedAdAccountId or the connected ads accountId).'
+        - name: limit
+          in: query
+          required: false
+          schema: { type: integer, minimum: 1, maximum: 200, default: 50 }
+        - name: cursor
+          in: query
+          required: false
+          schema: { type: string }
+          description: 'Opaque cursor from the previous response''s pagination.nextCursor.'
       responses:
         '200':
           description: The statement
@@ -122962,6 +123083,12 @@ paths:
                   owedCurrency: { type: string, enum: [usd], description: 'Only with `currency: usd`.' }
                   owedCents: { type: integer, description: 'Only with `currency: usd`: what the balance is below zero now.' }
                   owedExplanation: { type: [string, "null"], description: 'Only with `currency: usd`: the sentence to show while something is owed.' }
+                  pagination:
+                    type: object
+                    required: [nextCursor, hasMore]
+                    properties:
+                      nextCursor: { type: [string, "null"], description: 'Opaque cursor to pass as `cursor` for the next page, or null when no more records remain.' }
+                      hasMore: { type: boolean, description: 'True when more records follow this page.' }
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':

@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261223.913
+  version: 1.20261223.1359
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -91956,6 +91956,63 @@ paths:
 
         Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and the workspace's owner, an admin or a billing admin.
       operationId: getManagedAdsEnrollment
+      parameters:
+      - description: Only this business (enrollmentId).
+        explode: true
+        in: query
+        name: enrollmentId
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: Only the business owning this account (matches managedAdAccountId
+          or the connected ads accountId).
+        explode: true
+        in: query
+        name: accountId
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: Only businesses linked to this profile.
+        explode: true
+        in: query
+        name: profileId
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: Only businesses with this application status.
+        explode: true
+        in: query
+        name: status
+        required: false
+        schema:
+          enum:
+          - awaiting_email_verification
+          - pending
+          - approved
+          - rejected
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 50
+          maximum: 200
+          minimum: 1
+          type: integer
+        style: form
+      - description: Opaque cursor from the previous response's pagination.nextCursor.
+        explode: true
+        in: query
+        name: cursor
+        required: false
+        schema:
+          type: string
+        style: form
       responses:
         "200":
           content:
@@ -91963,6 +92020,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/getManagedAdsEnrollment_200_response"
           description: The application and the verification follow-ups
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
         "402":
@@ -92733,6 +92792,36 @@ paths:
         Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and a role that manages the workspace's billing.
       operationId: listManagedAdReviews
       parameters:
+      - description: Only reviews for this account (matches managedAdAccountId or
+          the connected ads accountId).
+        explode: true
+        in: query
+        name: accountId
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: Only reviews for accounts belonging to this business (enrollmentId).
+        explode: true
+        in: query
+        name: enrollmentId
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: Only reviews with this status.
+        explode: true
+        in: query
+        name: status
+        required: false
+        schema:
+          enum:
+          - pending
+          - approved
+          - rejected
+          - paused
+          type: string
+        style: form
       - explode: true
         in: query
         name: limit
@@ -92742,6 +92831,14 @@ paths:
           maximum: 200
           minimum: 1
           type: integer
+        style: form
+      - description: Opaque cursor from the previous response's pagination.nextCursor.
+        explode: true
+        in: query
+        name: cursor
+        required: false
+        schema:
+          type: string
         style: form
       responses:
         "200":
@@ -92934,6 +93031,58 @@ paths:
 
         Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and the workspace's owner, an admin or a billing admin.
       operationId: getAdBudget
+      parameters:
+      - description: Only accounts belonging to this business (enrollmentId).
+        explode: true
+        in: query
+        name: enrollmentId
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: Only this account (matches managedAdAccountId or the connected
+          ads accountId).
+        explode: true
+        in: query
+        name: accountId
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: Only accounts in this profile.
+        explode: true
+        in: query
+        name: profileId
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: Only accounts with this lifecycle status.
+        explode: true
+        in: query
+        name: status
+        required: false
+        schema:
+          $ref: "#/components/schemas/ManagedAdAccountStatus"
+        style: form
+      - explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 50
+          maximum: 200
+          minimum: 1
+          type: integer
+        style: form
+      - description: Opaque cursor from the previous response's pagination.nextCursor.
+        explode: true
+        in: query
+        name: cursor
+        required: false
+        schema:
+          type: string
+        style: form
       responses:
         "200":
           content:
@@ -92941,6 +93090,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/getAdBudget_200_response"
           description: The ad budget
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
         "402":
@@ -93008,6 +93159,41 @@ paths:
           enum:
           - usd
           - eur
+          type: string
+        style: form
+      - description: Only charges for accounts belonging to this business (enrollmentId).
+        explode: true
+        in: query
+        name: enrollmentId
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: Only charges for this account (matches managedAdAccountId or
+          the connected ads accountId).
+        explode: true
+        in: query
+        name: accountId
+        required: false
+        schema:
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 50
+          maximum: 200
+          minimum: 1
+          type: integer
+        style: form
+      - description: Opaque cursor from the previous response's pagination.nextCursor.
+        explode: true
+        in: query
+        name: cursor
+        required: false
+        schema:
           type: string
         style: form
       responses:
@@ -262227,8 +262413,27 @@ components:
             \ address. Null when there is none."
           nullable: true
           type: string
+    getManagedAdsEnrollment_200_response_pagination:
+      example:
+        nextCursor: nextCursor
+        hasMore: true
+      properties:
+        nextCursor:
+          description: "Opaque cursor to pass as `cursor` for the next page, or null\
+            \ when no more records remain."
+          nullable: true
+          type: string
+        hasMore:
+          description: True when more records follow this page.
+          type: boolean
+      required:
+      - hasMore
+      - nextCursor
     getManagedAdsEnrollment_200_response:
       example:
+        pagination:
+          nextCursor: nextCursor
+          hasMore: true
         googleVerifications:
         - needs:
           - representative_id
@@ -262343,6 +262548,8 @@ components:
           type: array
         prefill:
           $ref: "#/components/schemas/getManagedAdsEnrollment_200_response_prefill"
+        pagination:
+          $ref: "#/components/schemas/getManagedAdsEnrollment_200_response_pagination"
       required:
       - enrollment
       - enrollments
@@ -263107,6 +263314,9 @@ components:
         status: pending
     listManagedAdReviews_200_response:
       example:
+        pagination:
+          nextCursor: nextCursor
+          hasMore: true
         reviews:
         - reason: reason
           expectedBy: 2000-01-23T04:56:07.000+00:00
@@ -263145,6 +263355,8 @@ components:
           items:
             $ref: "#/components/schemas/listManagedAdReviews_200_response_reviews_inner"
           type: array
+        pagination:
+          $ref: "#/components/schemas/getManagedAdsEnrollment_200_response_pagination"
       required:
       - reviews
     disputeManagedAdReview_request:
@@ -263419,15 +263631,23 @@ components:
     getAdBudget_200_response_adBudget:
       example:
         owedExplanation: owedExplanation
+        pagination:
+          nextCursor: nextCursor
+          hasMore: true
+        creditCents: 5
+        spendMonthCents: 2
+        spendTodayCents: 9
+        balanceCents: 0
+        fullSpeedAboveCents: 1
+        currency: currency
+        state: not_enrolled
+        runsAboveCents: 1
         adsEverSpent: true
         feeMonthCents: 4
         totalBalanceCents: 1
         feeTodayCents: 3
-        creditCents: 5
         runwayDays: 7
         firstAdRunsAboveCents: 6
-        spendMonthCents: 2
-        spendTodayCents: 9
         enrollment:
           legalName: legalName
           reason: reason
@@ -263436,11 +263656,7 @@ components:
           status: awaiting_email_verification
         feeBps: 7
         owedCents: 6
-        balanceCents: 0
-        fullSpeedAboveCents: 1
-        currency: currency
         resumesAboveCents: 1
-        state: not_enrolled
         accounts:
         - takingLonger: true
           reason: reason
@@ -263505,7 +263721,6 @@ components:
           platformAdAccountId: platformAdAccountId
           status: requested
         lowBalance: low
-        runsAboveCents: 1
         liveDailyBudgetCents: 7
         internalBilling: true
         negativeBreakdown:
@@ -263622,6 +263837,8 @@ components:
           items:
             $ref: "#/components/schemas/getAdBudget_200_response_adBudget_accounts_inner"
           type: array
+        pagination:
+          $ref: "#/components/schemas/getManagedAdsEnrollment_200_response_pagination"
       required:
       - accounts
       - balanceCents
@@ -263643,15 +263860,23 @@ components:
       example:
         adBudget:
           owedExplanation: owedExplanation
+          pagination:
+            nextCursor: nextCursor
+            hasMore: true
+          creditCents: 5
+          spendMonthCents: 2
+          spendTodayCents: 9
+          balanceCents: 0
+          fullSpeedAboveCents: 1
+          currency: currency
+          state: not_enrolled
+          runsAboveCents: 1
           adsEverSpent: true
           feeMonthCents: 4
           totalBalanceCents: 1
           feeTodayCents: 3
-          creditCents: 5
           runwayDays: 7
           firstAdRunsAboveCents: 6
-          spendMonthCents: 2
-          spendTodayCents: 9
           enrollment:
             legalName: legalName
             reason: reason
@@ -263660,11 +263885,7 @@ components:
             status: awaiting_email_verification
           feeBps: 7
           owedCents: 6
-          balanceCents: 0
-          fullSpeedAboveCents: 1
-          currency: currency
           resumesAboveCents: 1
-          state: not_enrolled
           accounts:
           - takingLonger: true
             reason: reason
@@ -263729,7 +263950,6 @@ components:
             platformAdAccountId: platformAdAccountId
             status: requested
           lowBalance: low
-          runsAboveCents: 1
           liveDailyBudgetCents: 7
           internalBilling: true
           negativeBreakdown:
@@ -263844,6 +264064,9 @@ components:
         feeBps: 0
         feeCents: 1
         owedExplanation: owedExplanation
+        pagination:
+          nextCursor: nextCursor
+          hasMore: true
         owedCents: 4
         owedCurrency: usd
         currency: usd
@@ -263941,6 +264164,8 @@ components:
             \ is owed."
           nullable: true
           type: string
+        pagination:
+          $ref: "#/components/schemas/getManagedAdsEnrollment_200_response_pagination"
       required:
       - accounts
       - businesses

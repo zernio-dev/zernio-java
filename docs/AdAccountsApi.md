@@ -6183,7 +6183,7 @@ ApiResponse<[**GetAdAccountLiveEntities200Response**](GetAdAccountLiveEntities20
 
 ## getAdBudget
 
-> GetAdBudget200Response getAdBudget()
+> GetAdBudget200Response getAdBudget(enrollmentId, accountId, profileId, status, limit, cursor)
 
 Get the ad budget of ad accounts by Zernio
 
@@ -6210,8 +6210,14 @@ public class Example {
         bearerAuth.setBearerToken("BEARER TOKEN");
 
         AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String enrollmentId = "enrollmentId_example"; // String | Only accounts belonging to this business (enrollmentId).
+        String accountId = "accountId_example"; // String | Only this account (matches managedAdAccountId or the connected ads accountId).
+        String profileId = "profileId_example"; // String | Only accounts in this profile.
+        ManagedAdAccountStatus status = ManagedAdAccountStatus.fromValue("requested"); // ManagedAdAccountStatus | Only accounts with this lifecycle status.
+        Integer limit = 50; // Integer | 
+        String cursor = "cursor_example"; // String | Opaque cursor from the previous response's pagination.nextCursor.
         try {
-            GetAdBudget200Response result = apiInstance.getAdBudget();
+            GetAdBudget200Response result = apiInstance.getAdBudget(enrollmentId, accountId, profileId, status, limit, cursor);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling AdAccountsApi#getAdBudget");
@@ -6226,7 +6232,15 @@ public class Example {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **enrollmentId** | **String**| Only accounts belonging to this business (enrollmentId). | [optional] |
+| **accountId** | **String**| Only this account (matches managedAdAccountId or the connected ads accountId). | [optional] |
+| **profileId** | **String**| Only accounts in this profile. | [optional] |
+| **status** | [**ManagedAdAccountStatus**](.md)| Only accounts with this lifecycle status. | [optional] [enum: requested, provisioning, active, paused_budget, paused_policy, paused_customer, suspended, settling, closed, failed] |
+| **limit** | **Integer**|  | [optional] [default to 50] |
+| **cursor** | **String**| Opaque cursor from the previous response&#39;s pagination.nextCursor. | [optional] |
 
 ### Return type
 
@@ -6246,6 +6260,7 @@ This endpoint does not need any parameter.
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The ad budget |  -  |
+| **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **402** | A billing gate that runs before the operation, for API keys and OAuth tokens. &#x60;code&#x60; says which:  - &#x60;PAYMENT_REQUIRED&#x60; (uppercase): the account or its workspace is paused, for an unpaid bill (pay it at &#x60;billingUrl&#x60;) or by a hold Zernio placed (contact support). The body has no &#x60;type&#x60; and no &#x60;reason&#x60;. - &#x60;workspace_billing_required&#x60;: a write (POST, PUT, PATCH or DELETE, except the POSTs that only read, such as validations and previews) in a workspace with no billing set up yet. Reads keep working. Set up billing for the workspace in the dashboard.  |  -  |
 | **403** | A profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;money&#x60; resource group, or a role other than owner, admin or billing admin (&#x60;workspace_billing_forbidden&#x60;). |  -  |
@@ -6254,7 +6269,7 @@ This endpoint does not need any parameter.
 
 ## getAdBudgetWithHttpInfo
 
-> ApiResponse<GetAdBudget200Response> getAdBudget getAdBudgetWithHttpInfo()
+> ApiResponse<GetAdBudget200Response> getAdBudget getAdBudgetWithHttpInfo(enrollmentId, accountId, profileId, status, limit, cursor)
 
 Get the ad budget of ad accounts by Zernio
 
@@ -6282,8 +6297,14 @@ public class Example {
         bearerAuth.setBearerToken("BEARER TOKEN");
 
         AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String enrollmentId = "enrollmentId_example"; // String | Only accounts belonging to this business (enrollmentId).
+        String accountId = "accountId_example"; // String | Only this account (matches managedAdAccountId or the connected ads accountId).
+        String profileId = "profileId_example"; // String | Only accounts in this profile.
+        ManagedAdAccountStatus status = ManagedAdAccountStatus.fromValue("requested"); // ManagedAdAccountStatus | Only accounts with this lifecycle status.
+        Integer limit = 50; // Integer | 
+        String cursor = "cursor_example"; // String | Opaque cursor from the previous response's pagination.nextCursor.
         try {
-            ApiResponse<GetAdBudget200Response> response = apiInstance.getAdBudgetWithHttpInfo();
+            ApiResponse<GetAdBudget200Response> response = apiInstance.getAdBudgetWithHttpInfo(enrollmentId, accountId, profileId, status, limit, cursor);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -6300,7 +6321,15 @@ public class Example {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **enrollmentId** | **String**| Only accounts belonging to this business (enrollmentId). | [optional] |
+| **accountId** | **String**| Only this account (matches managedAdAccountId or the connected ads accountId). | [optional] |
+| **profileId** | **String**| Only accounts in this profile. | [optional] |
+| **status** | [**ManagedAdAccountStatus**](.md)| Only accounts with this lifecycle status. | [optional] [enum: requested, provisioning, active, paused_budget, paused_policy, paused_customer, suspended, settling, closed, failed] |
+| **limit** | **Integer**|  | [optional] [default to 50] |
+| **cursor** | **String**| Opaque cursor from the previous response&#39;s pagination.nextCursor. | [optional] |
 
 ### Return type
 
@@ -6320,6 +6349,7 @@ ApiResponse<[**GetAdBudget200Response**](GetAdBudget200Response.md)>
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The ad budget |  -  |
+| **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **402** | A billing gate that runs before the operation, for API keys and OAuth tokens. &#x60;code&#x60; says which:  - &#x60;PAYMENT_REQUIRED&#x60; (uppercase): the account or its workspace is paused, for an unpaid bill (pay it at &#x60;billingUrl&#x60;) or by a hold Zernio placed (contact support). The body has no &#x60;type&#x60; and no &#x60;reason&#x60;. - &#x60;workspace_billing_required&#x60;: a write (POST, PUT, PATCH or DELETE, except the POSTs that only read, such as validations and previews) in a workspace with no billing set up yet. Reads keep working. Set up billing for the workspace in the dashboard.  |  -  |
 | **403** | A profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;money&#x60; resource group, or a role other than owner, admin or billing admin (&#x60;workspace_billing_forbidden&#x60;). |  -  |
@@ -6685,7 +6715,7 @@ ApiResponse<[**GetAdNegativeKeywordList200Response**](GetAdNegativeKeywordList20
 
 ## getAdSpendStatement
 
-> GetAdSpendStatement200Response getAdSpendStatement(from, to, currency)
+> GetAdSpendStatement200Response getAdSpendStatement(from, to, currency, enrollmentId, accountId, limit, cursor)
 
 Get the ad spend statement
 
@@ -6715,8 +6745,12 @@ public class Example {
         OffsetDateTime from = OffsetDateTime.now(); // OffsetDateTime | Start, included (ISO 8601).
         OffsetDateTime to = OffsetDateTime.now(); // OffsetDateTime | End, excluded (ISO 8601). After `from`.
         String currency = "usd"; // String | 
+        String enrollmentId = "enrollmentId_example"; // String | Only charges for accounts belonging to this business (enrollmentId).
+        String accountId = "accountId_example"; // String | Only charges for this account (matches managedAdAccountId or the connected ads accountId).
+        Integer limit = 50; // Integer | 
+        String cursor = "cursor_example"; // String | Opaque cursor from the previous response's pagination.nextCursor.
         try {
-            GetAdSpendStatement200Response result = apiInstance.getAdSpendStatement(from, to, currency);
+            GetAdSpendStatement200Response result = apiInstance.getAdSpendStatement(from, to, currency, enrollmentId, accountId, limit, cursor);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling AdAccountsApi#getAdSpendStatement");
@@ -6737,6 +6771,10 @@ public class Example {
 | **from** | **OffsetDateTime**| Start, included (ISO 8601). | |
 | **to** | **OffsetDateTime**| End, excluded (ISO 8601). After &#x60;from&#x60;. | |
 | **currency** | **String**|  | [optional] [default to usd] [enum: usd, eur] |
+| **enrollmentId** | **String**| Only charges for accounts belonging to this business (enrollmentId). | [optional] |
+| **accountId** | **String**| Only charges for this account (matches managedAdAccountId or the connected ads accountId). | [optional] |
+| **limit** | **Integer**|  | [optional] [default to 50] |
+| **cursor** | **String**| Opaque cursor from the previous response&#39;s pagination.nextCursor. | [optional] |
 
 ### Return type
 
@@ -6765,7 +6803,7 @@ public class Example {
 
 ## getAdSpendStatementWithHttpInfo
 
-> ApiResponse<GetAdSpendStatement200Response> getAdSpendStatement getAdSpendStatementWithHttpInfo(from, to, currency)
+> ApiResponse<GetAdSpendStatement200Response> getAdSpendStatement getAdSpendStatementWithHttpInfo(from, to, currency, enrollmentId, accountId, limit, cursor)
 
 Get the ad spend statement
 
@@ -6796,8 +6834,12 @@ public class Example {
         OffsetDateTime from = OffsetDateTime.now(); // OffsetDateTime | Start, included (ISO 8601).
         OffsetDateTime to = OffsetDateTime.now(); // OffsetDateTime | End, excluded (ISO 8601). After `from`.
         String currency = "usd"; // String | 
+        String enrollmentId = "enrollmentId_example"; // String | Only charges for accounts belonging to this business (enrollmentId).
+        String accountId = "accountId_example"; // String | Only charges for this account (matches managedAdAccountId or the connected ads accountId).
+        Integer limit = 50; // Integer | 
+        String cursor = "cursor_example"; // String | Opaque cursor from the previous response's pagination.nextCursor.
         try {
-            ApiResponse<GetAdSpendStatement200Response> response = apiInstance.getAdSpendStatementWithHttpInfo(from, to, currency);
+            ApiResponse<GetAdSpendStatement200Response> response = apiInstance.getAdSpendStatementWithHttpInfo(from, to, currency, enrollmentId, accountId, limit, cursor);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -6820,6 +6862,10 @@ public class Example {
 | **from** | **OffsetDateTime**| Start, included (ISO 8601). | |
 | **to** | **OffsetDateTime**| End, excluded (ISO 8601). After &#x60;from&#x60;. | |
 | **currency** | **String**|  | [optional] [default to usd] [enum: usd, eur] |
+| **enrollmentId** | **String**| Only charges for accounts belonging to this business (enrollmentId). | [optional] |
+| **accountId** | **String**| Only charges for this account (matches managedAdAccountId or the connected ads accountId). | [optional] |
+| **limit** | **Integer**|  | [optional] [default to 50] |
+| **cursor** | **String**| Opaque cursor from the previous response&#39;s pagination.nextCursor. | [optional] |
 
 ### Return type
 
@@ -7831,7 +7877,7 @@ ApiResponse<[**GetManagedAdsCapabilities200Response**](GetManagedAdsCapabilities
 
 ## getManagedAdsEnrollment
 
-> GetManagedAdsEnrollment200Response getManagedAdsEnrollment()
+> GetManagedAdsEnrollment200Response getManagedAdsEnrollment(enrollmentId, accountId, profileId, status, limit, cursor)
 
 Get the application for ad accounts by Zernio
 
@@ -7858,8 +7904,14 @@ public class Example {
         bearerAuth.setBearerToken("BEARER TOKEN");
 
         AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String enrollmentId = "enrollmentId_example"; // String | Only this business (enrollmentId).
+        String accountId = "accountId_example"; // String | Only the business owning this account (matches managedAdAccountId or the connected ads accountId).
+        String profileId = "profileId_example"; // String | Only businesses linked to this profile.
+        String status = "awaiting_email_verification"; // String | Only businesses with this application status.
+        Integer limit = 50; // Integer | 
+        String cursor = "cursor_example"; // String | Opaque cursor from the previous response's pagination.nextCursor.
         try {
-            GetManagedAdsEnrollment200Response result = apiInstance.getManagedAdsEnrollment();
+            GetManagedAdsEnrollment200Response result = apiInstance.getManagedAdsEnrollment(enrollmentId, accountId, profileId, status, limit, cursor);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling AdAccountsApi#getManagedAdsEnrollment");
@@ -7874,7 +7926,15 @@ public class Example {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **enrollmentId** | **String**| Only this business (enrollmentId). | [optional] |
+| **accountId** | **String**| Only the business owning this account (matches managedAdAccountId or the connected ads accountId). | [optional] |
+| **profileId** | **String**| Only businesses linked to this profile. | [optional] |
+| **status** | **String**| Only businesses with this application status. | [optional] [enum: awaiting_email_verification, pending, approved, rejected] |
+| **limit** | **Integer**|  | [optional] [default to 50] |
+| **cursor** | **String**| Opaque cursor from the previous response&#39;s pagination.nextCursor. | [optional] |
 
 ### Return type
 
@@ -7894,6 +7954,7 @@ This endpoint does not need any parameter.
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The application and the verification follow-ups |  -  |
+| **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **402** | A billing gate that runs before the operation, for API keys and OAuth tokens. &#x60;code&#x60; says which:  - &#x60;PAYMENT_REQUIRED&#x60; (uppercase): the account or its workspace is paused, for an unpaid bill (pay it at &#x60;billingUrl&#x60;) or by a hold Zernio placed (contact support). The body has no &#x60;type&#x60; and no &#x60;reason&#x60;. - &#x60;workspace_billing_required&#x60;: a write (POST, PUT, PATCH or DELETE, except the POSTs that only read, such as validations and previews) in a workspace with no billing set up yet. Reads keep working. Set up billing for the workspace in the dashboard.  |  -  |
 | **403** | A profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;ads&#x60; resource group, or a role other than owner, admin or billing admin (&#x60;workspace_billing_forbidden&#x60;). |  -  |
@@ -7902,7 +7963,7 @@ This endpoint does not need any parameter.
 
 ## getManagedAdsEnrollmentWithHttpInfo
 
-> ApiResponse<GetManagedAdsEnrollment200Response> getManagedAdsEnrollment getManagedAdsEnrollmentWithHttpInfo()
+> ApiResponse<GetManagedAdsEnrollment200Response> getManagedAdsEnrollment getManagedAdsEnrollmentWithHttpInfo(enrollmentId, accountId, profileId, status, limit, cursor)
 
 Get the application for ad accounts by Zernio
 
@@ -7930,8 +7991,14 @@ public class Example {
         bearerAuth.setBearerToken("BEARER TOKEN");
 
         AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String enrollmentId = "enrollmentId_example"; // String | Only this business (enrollmentId).
+        String accountId = "accountId_example"; // String | Only the business owning this account (matches managedAdAccountId or the connected ads accountId).
+        String profileId = "profileId_example"; // String | Only businesses linked to this profile.
+        String status = "awaiting_email_verification"; // String | Only businesses with this application status.
+        Integer limit = 50; // Integer | 
+        String cursor = "cursor_example"; // String | Opaque cursor from the previous response's pagination.nextCursor.
         try {
-            ApiResponse<GetManagedAdsEnrollment200Response> response = apiInstance.getManagedAdsEnrollmentWithHttpInfo();
+            ApiResponse<GetManagedAdsEnrollment200Response> response = apiInstance.getManagedAdsEnrollmentWithHttpInfo(enrollmentId, accountId, profileId, status, limit, cursor);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -7948,7 +8015,15 @@ public class Example {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **enrollmentId** | **String**| Only this business (enrollmentId). | [optional] |
+| **accountId** | **String**| Only the business owning this account (matches managedAdAccountId or the connected ads accountId). | [optional] |
+| **profileId** | **String**| Only businesses linked to this profile. | [optional] |
+| **status** | **String**| Only businesses with this application status. | [optional] [enum: awaiting_email_verification, pending, approved, rejected] |
+| **limit** | **Integer**|  | [optional] [default to 50] |
+| **cursor** | **String**| Opaque cursor from the previous response&#39;s pagination.nextCursor. | [optional] |
 
 ### Return type
 
@@ -7968,6 +8043,7 @@ ApiResponse<[**GetManagedAdsEnrollment200Response**](GetManagedAdsEnrollment200R
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The application and the verification follow-ups |  -  |
+| **400** | Invalid request |  -  |
 | **401** | Missing or invalid API key. &#x60;code&#x60; is &#x60;missing_credentials&#x60; when no Authorization header was sent and &#x60;invalid_credentials&#x60; when the key is unknown, revoked or expired. |  -  |
 | **402** | A billing gate that runs before the operation, for API keys and OAuth tokens. &#x60;code&#x60; says which:  - &#x60;PAYMENT_REQUIRED&#x60; (uppercase): the account or its workspace is paused, for an unpaid bill (pay it at &#x60;billingUrl&#x60;) or by a hold Zernio placed (contact support). The body has no &#x60;type&#x60; and no &#x60;reason&#x60;. - &#x60;workspace_billing_required&#x60;: a write (POST, PUT, PATCH or DELETE, except the POSTs that only read, such as validations and previews) in a workspace with no billing set up yet. Reads keep working. Set up billing for the workspace in the dashboard.  |  -  |
 | **403** | A profile-scoped key (&#x60;insufficient_permissions&#x60;), a restricted key without the &#x60;ads&#x60; resource group, or a role other than owner, admin or billing admin (&#x60;workspace_billing_forbidden&#x60;). |  -  |
@@ -12005,7 +12081,7 @@ ApiResponse<[**ListHighDemandPeriods200Response**](ListHighDemandPeriods200Respo
 
 ## listManagedAdReviews
 
-> ListManagedAdReviews200Response listManagedAdReviews(limit)
+> ListManagedAdReviews200Response listManagedAdReviews(accountId, enrollmentId, status, limit, cursor)
 
 List the Zernio check of ads
 
@@ -12032,9 +12108,13 @@ public class Example {
         bearerAuth.setBearerToken("BEARER TOKEN");
 
         AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String accountId = "accountId_example"; // String | Only reviews for this account (matches managedAdAccountId or the connected ads accountId).
+        String enrollmentId = "enrollmentId_example"; // String | Only reviews for accounts belonging to this business (enrollmentId).
+        String status = "pending"; // String | Only reviews with this status.
         Integer limit = 50; // Integer | 
+        String cursor = "cursor_example"; // String | Opaque cursor from the previous response's pagination.nextCursor.
         try {
-            ListManagedAdReviews200Response result = apiInstance.listManagedAdReviews(limit);
+            ListManagedAdReviews200Response result = apiInstance.listManagedAdReviews(accountId, enrollmentId, status, limit, cursor);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling AdAccountsApi#listManagedAdReviews");
@@ -12052,7 +12132,11 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
+| **accountId** | **String**| Only reviews for this account (matches managedAdAccountId or the connected ads accountId). | [optional] |
+| **enrollmentId** | **String**| Only reviews for accounts belonging to this business (enrollmentId). | [optional] |
+| **status** | **String**| Only reviews with this status. | [optional] [enum: pending, approved, rejected, paused] |
 | **limit** | **Integer**|  | [optional] [default to 50] |
+| **cursor** | **String**| Opaque cursor from the previous response&#39;s pagination.nextCursor. | [optional] |
 
 ### Return type
 
@@ -12081,7 +12165,7 @@ public class Example {
 
 ## listManagedAdReviewsWithHttpInfo
 
-> ApiResponse<ListManagedAdReviews200Response> listManagedAdReviews listManagedAdReviewsWithHttpInfo(limit)
+> ApiResponse<ListManagedAdReviews200Response> listManagedAdReviews listManagedAdReviewsWithHttpInfo(accountId, enrollmentId, status, limit, cursor)
 
 List the Zernio check of ads
 
@@ -12109,9 +12193,13 @@ public class Example {
         bearerAuth.setBearerToken("BEARER TOKEN");
 
         AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String accountId = "accountId_example"; // String | Only reviews for this account (matches managedAdAccountId or the connected ads accountId).
+        String enrollmentId = "enrollmentId_example"; // String | Only reviews for accounts belonging to this business (enrollmentId).
+        String status = "pending"; // String | Only reviews with this status.
         Integer limit = 50; // Integer | 
+        String cursor = "cursor_example"; // String | Opaque cursor from the previous response's pagination.nextCursor.
         try {
-            ApiResponse<ListManagedAdReviews200Response> response = apiInstance.listManagedAdReviewsWithHttpInfo(limit);
+            ApiResponse<ListManagedAdReviews200Response> response = apiInstance.listManagedAdReviewsWithHttpInfo(accountId, enrollmentId, status, limit, cursor);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -12131,7 +12219,11 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
+| **accountId** | **String**| Only reviews for this account (matches managedAdAccountId or the connected ads accountId). | [optional] |
+| **enrollmentId** | **String**| Only reviews for accounts belonging to this business (enrollmentId). | [optional] |
+| **status** | **String**| Only reviews with this status. | [optional] [enum: pending, approved, rejected, paused] |
 | **limit** | **Integer**|  | [optional] [default to 50] |
+| **cursor** | **String**| Opaque cursor from the previous response&#39;s pagination.nextCursor. | [optional] |
 
 ### Return type
 

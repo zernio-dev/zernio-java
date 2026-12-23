@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261223.913
+- API version: 1.20261223.1359
 
-- Build date: 2026-12-23T00:17:58.816171953Z[Etc/UTC]
+- Build date: 2026-12-23T00:28:20.075015551Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -70,7 +70,7 @@ Add the JitPack repository and dependency to your `pom.xml`:
 <dependency>
   <groupId>com.github.zernio-dev</groupId>
   <artifactId>zernio-java</artifactId>
-  <version>v0.1.547</version>
+  <version>v0.1.548</version>
 </dependency>
 ```
 
@@ -84,7 +84,7 @@ repositories {
 }
 
 dependencies {
-  implementation 'com.github.zernio-dev:zernio-java:v0.1.547'
+  implementation 'com.github.zernio-dev:zernio-java:v0.1.548'
 }
 ```
 
@@ -5301,6 +5301,7 @@ Class | Method | HTTP request | Description
  - [GetManagedAdsCapabilities200ResponseCapabilitiesUnavailableCountriesInner](docs/GetManagedAdsCapabilities200ResponseCapabilitiesUnavailableCountriesInner.md)
  - [GetManagedAdsEnrollment200Response](docs/GetManagedAdsEnrollment200Response.md)
  - [GetManagedAdsEnrollment200ResponseGoogleVerificationsInner](docs/GetManagedAdsEnrollment200ResponseGoogleVerificationsInner.md)
+ - [GetManagedAdsEnrollment200ResponsePagination](docs/GetManagedAdsEnrollment200ResponsePagination.md)
  - [GetManagedAdsEnrollment200ResponsePrefill](docs/GetManagedAdsEnrollment200ResponsePrefill.md)
  - [GetManagedAppAuthorization200Response](docs/GetManagedAppAuthorization200Response.md)
  - [GetManagedAppAuthorization200ResponseAuthorization](docs/GetManagedAppAuthorization200ResponseAuthorization.md)

@@ -2072,6 +2072,7 @@ docs/GetManagedAdsCapabilities200ResponseCapabilitiesReservedBuying.md
 docs/GetManagedAdsCapabilities200ResponseCapabilitiesUnavailableCountriesInner.md
 docs/GetManagedAdsEnrollment200Response.md
 docs/GetManagedAdsEnrollment200ResponseGoogleVerificationsInner.md
+docs/GetManagedAdsEnrollment200ResponsePagination.md
 docs/GetManagedAdsEnrollment200ResponsePrefill.md
 docs/GetManagedAppAuthorization200Response.md
 docs/GetManagedAppAuthorization200ResponseAuthorization.md
@@ -6845,6 +6846,7 @@ src/main/java/dev/zernio/model/GetManagedAdsCapabilities200ResponseCapabilitiesR
 src/main/java/dev/zernio/model/GetManagedAdsCapabilities200ResponseCapabilitiesUnavailableCountriesInner.java
 src/main/java/dev/zernio/model/GetManagedAdsEnrollment200Response.java
 src/main/java/dev/zernio/model/GetManagedAdsEnrollment200ResponseGoogleVerificationsInner.java
+src/main/java/dev/zernio/model/GetManagedAdsEnrollment200ResponsePagination.java
 src/main/java/dev/zernio/model/GetManagedAdsEnrollment200ResponsePrefill.java
 src/main/java/dev/zernio/model/GetManagedAppAuthorization200Response.java
 src/main/java/dev/zernio/model/GetManagedAppAuthorization200ResponseAuthorization.java
@@ -9421,3 +9423,4 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/GetManagedAdsEnrollment200ResponsePaginationTest.java
