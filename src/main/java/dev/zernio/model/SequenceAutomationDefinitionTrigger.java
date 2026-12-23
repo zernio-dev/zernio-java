@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   SequenceAutomationDefinitionTrigger.JSON_PROPERTY_PROFILE_ID,
   SequenceAutomationDefinitionTrigger.JSON_PROPERTY_ACCOUNT_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T23:12:29.822858992Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T23:21:16.344819606Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SequenceAutomationDefinitionTrigger {
   /**
    * Gets or Sets type
