@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadConversationControlChangedControl.JSON_PROPERTY_OWNER_APP_ID,
   WebhookPayloadConversationControlChangedControl.JSON_PROPERTY_METADATA
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T10:42:05.096672846Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T10:54:37.273439778Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadConversationControlChangedControl {
   /**
    * Who answers now. ai_agent: Meta Business Agent (WhatsApp); app: you; other: another app (a WhatsApp partner, or a Messenger / Instagram receiver such as Page Inbox).

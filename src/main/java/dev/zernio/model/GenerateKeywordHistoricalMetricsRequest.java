@@ -45,7 +45,7 @@ import dev.zernio.ApiClient;
   GenerateKeywordHistoricalMetricsRequest.JSON_PROPERTY_INCLUDE_ADULT_KEYWORDS,
   GenerateKeywordHistoricalMetricsRequest.JSON_PROPERTY_INCLUDE_AVERAGE_CPC
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T10:42:05.096672846Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T10:54:37.273439778Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GenerateKeywordHistoricalMetricsRequest {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nonnull

@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   ValidatePhoneNumberKycAddress400Response.JSON_PROPERTY_PARAM,
   ValidatePhoneNumberKycAddress400Response.JSON_PROPERTY_DETAILS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T10:42:05.096672846Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T10:54:37.273439778Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ValidatePhoneNumberKycAddress400Response {
   public static final String JSON_PROPERTY_ERROR = "error";
   @javax.annotation.Nullable

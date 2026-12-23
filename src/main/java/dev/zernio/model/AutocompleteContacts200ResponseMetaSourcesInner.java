@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   AutocompleteContacts200ResponseMetaSourcesInner.JSON_PROPERTY_SEARCHED,
   AutocompleteContacts200ResponseMetaSourcesInner.JSON_PROPERTY_ERROR
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T10:42:05.096672846Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T10:54:37.273439778Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AutocompleteContacts200ResponseMetaSourcesInner {
   /**
    * Gets or Sets source
