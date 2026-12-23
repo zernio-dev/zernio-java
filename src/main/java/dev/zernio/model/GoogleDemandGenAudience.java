@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   GoogleDemandGenAudience.JSON_PROPERTY_AGE_RANGES,
   GoogleDemandGenAudience.JSON_PROPERTY_GENDERS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T13:37:34.991569318Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T13:55:46.021595513Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GoogleDemandGenAudience {
   public static final String JSON_PROPERTY_USER_LISTS = "userLists";
   @javax.annotation.Nullable

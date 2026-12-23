@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   AddAdConversionAssociations200ResponseFailedInner.JSON_PROPERTY_CAMPAIGN_ID,
   AddAdConversionAssociations200ResponseFailedInner.JSON_PROPERTY_REASON
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T13:37:34.991569318Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T13:55:46.021595513Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AddAdConversionAssociations200ResponseFailedInner {
   public static final String JSON_PROPERTY_CAMPAIGN_ID = "campaignId";
   @javax.annotation.Nullable

@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   AttachBrandedCallingNumbersRequestSignature.JSON_PROPERTY_IMAGE_BASE64,
   AttachBrandedCallingNumbersRequestSignature.JSON_PROPERTY_SIGNER_NAME
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T13:37:34.991569318Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T13:55:46.021595513Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AttachBrandedCallingNumbersRequestSignature {
   public static final String JSON_PROPERTY_IMAGE_BASE64 = "imageBase64";
   @javax.annotation.Nonnull
