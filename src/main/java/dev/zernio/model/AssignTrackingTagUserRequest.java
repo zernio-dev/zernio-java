@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   AssignTrackingTagUserRequest.JSON_PROPERTY_USER_ID,
   AssignTrackingTagUserRequest.JSON_PROPERTY_TASKS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T16:35:42.683800042Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T16:46:55.161410701Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AssignTrackingTagUserRequest {
   public static final String JSON_PROPERTY_USER_ID = "userId";
   @javax.annotation.Nonnull
