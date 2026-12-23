@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   AddOrgConnectionMailboxRequest.JSON_PROPERTY_EMAIL,
   AddOrgConnectionMailboxRequest.JSON_PROPERTY_NAME
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T21:25:28.543442697Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T21:38:00.498718708Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AddOrgConnectionMailboxRequest {
   public static final String JSON_PROPERTY_EMAIL = "email";
   @javax.annotation.Nonnull

@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   RcsAgentProfileEmail.JSON_PROPERTY_ADDRESS,
   RcsAgentProfileEmail.JSON_PROPERTY_LABEL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T21:25:28.543442697Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T21:38:00.498718708Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class RcsAgentProfileEmail {
   public static final String JSON_PROPERTY_ADDRESS = "address";
   @javax.annotation.Nonnull
