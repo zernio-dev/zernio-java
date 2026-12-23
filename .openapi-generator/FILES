@@ -9443,9 +9443,3 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
-src/test/java/dev/zernio/model/CommentAutomationSendCheckoutActionTest.java
-src/test/java/dev/zernio/model/CommerceMessageRefOneOf1Test.java
-src/test/java/dev/zernio/model/CommerceMessageRefOneOf2Test.java
-src/test/java/dev/zernio/model/CommerceMessageRefOneOfTest.java
-src/test/java/dev/zernio/model/CommerceMessageRefTest.java
-src/test/java/dev/zernio/model/CreateManagedAdsEnrollment201ResponseNextActionTest.java
