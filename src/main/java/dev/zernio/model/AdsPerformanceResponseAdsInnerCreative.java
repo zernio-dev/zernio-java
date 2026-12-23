@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   AdsPerformanceResponseAdsInnerCreative.JSON_PROPERTY_BODY,
   AdsPerformanceResponseAdsInnerCreative.JSON_PROPERTY_LINK_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T23:21:16.344819606Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T23:31:31.688032112Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdsPerformanceResponseAdsInnerCreative {
   /**
    * Same classification as the ad &#x60;creativeType&#x60;.

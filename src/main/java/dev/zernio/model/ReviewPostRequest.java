@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   ReviewPostRequest.JSON_PROPERTY_DECISION,
   ReviewPostRequest.JSON_PROPERTY_COMMENT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T23:21:16.344819606Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T23:31:31.688032112Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ReviewPostRequest {
   /**
    * approve schedules the post; reject returns it to draft.
