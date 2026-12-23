@@ -22,6 +22,14 @@ Webhook payload for managed_ads.* events: ad accounts Zernio opens and owns for 
 |**reason** | **String** | What happened and what to do, in a sentence for people. |  |
 |**application** | [**WebhookPayloadManagedAdsApplication**](WebhookPayloadManagedAdsApplication.md) |  |  [optional] |
 |**account** | [**WebhookPayloadManagedAdsAccount**](WebhookPayloadManagedAdsAccount.md) |  |  [optional] |
+|**failureReason** | [**FailureReasonEnum**](#FailureReasonEnum) | managed_ads.account.failed only: customer-safe reason code for why the account could not be opened. |  [optional] |
+|**closesUnusedAt** | **OffsetDateTime** | managed_ads.account.unused_warned only: when Zernio closes the account if no campaign starts and Keep is not used. |  [optional] |
+|**closeReason** | [**CloseReasonEnum**](#CloseReasonEnum) | managed_ads.account.settling and managed_ads.account.closed only. |  [optional] |
+|**settlingSince** | **OffsetDateTime** | managed_ads.account.settling only: when settling started. |  [optional] |
+|**settled** | **Boolean** | managed_ads.account.closed only: true once final settlement ran; false when an unopened request closed directly. |  [optional] |
+|**finalSpendCents** | **Integer** | managed_ads.account.closed only: final media spend charged on the account in US cents. |  [optional] |
+|**finalFeeCents** | **Integer** | managed_ads.account.closed only: final Zernio fee charged on the account in US cents. |  [optional] |
+|**dailyBudgetLimit** | [**WebhookPayloadManagedAdsDailyBudgetLimit**](WebhookPayloadManagedAdsDailyBudgetLimit.md) |  |  [optional] |
 |**pauseReason** | [**PauseReasonEnum**](#PauseReasonEnum) | managed_ads.account.paused only. |  [optional] |
 |**pauseReasons** | [**List&lt;PauseReasonsEnum&gt;**](#List&lt;PauseReasonsEnum&gt;) | managed_ads.account.paused only: every reason that applied. |  [optional] |
 |**resumedFrom** | [**ResumedFromEnum**](#ResumedFromEnum) | managed_ads.account.resumed only. |  [optional] |
@@ -44,10 +52,17 @@ Webhook payload for managed_ads.* events: ad accounts Zernio opens and owns for 
 | MANAGED_ADS_APPLICATION_REJECTED | &quot;managed_ads.application.rejected&quot; |
 | MANAGED_ADS_ACCOUNT_OPENED | &quot;managed_ads.account.opened&quot; |
 | MANAGED_ADS_ACCOUNT_READY | &quot;managed_ads.account.ready&quot; |
+| MANAGED_ADS_ACCOUNT_FAILED | &quot;managed_ads.account.failed&quot; |
 | MANAGED_ADS_ACCOUNT_PAUSED | &quot;managed_ads.account.paused&quot; |
 | MANAGED_ADS_ACCOUNT_RESUMED | &quot;managed_ads.account.resumed&quot; |
+| MANAGED_ADS_ACCOUNT_UNUSED_WARNED | &quot;managed_ads.account.unused_warned&quot; |
+| MANAGED_ADS_ACCOUNT_SETTLING | &quot;managed_ads.account.settling&quot; |
+| MANAGED_ADS_ACCOUNT_CLOSED | &quot;managed_ads.account.closed&quot; |
+| MANAGED_ADS_ACCOUNT_BUDGET_DOWNSIZED | &quot;managed_ads.account.budget_downsized&quot; |
 | MANAGED_ADS_VERIFICATION_ACTION_NEEDED | &quot;managed_ads.verification.action_needed&quot; |
+| MANAGED_ADS_VERIFICATION_IN_REVIEW | &quot;managed_ads.verification.in_review&quot; |
 | MANAGED_ADS_VERIFICATION_VERIFIED | &quot;managed_ads.verification.verified&quot; |
+| MANAGED_ADS_VERIFICATION_FAILED | &quot;managed_ads.verification.failed&quot; |
 | MANAGED_ADS_BALANCE_LOW | &quot;managed_ads.balance.low&quot; |
 | MANAGED_ADS_AD_REVIEW | &quot;managed_ads.ad.review&quot; |
 
@@ -59,6 +74,24 @@ Webhook payload for managed_ads.* events: ad accounts Zernio opens and owns for 
 |---- | -----|
 | GOOGLEADS | &quot;googleads&quot; |
 | METAADS | &quot;metaads&quot; |
+
+
+
+## Enum: FailureReasonEnum
+
+| Name | Value |
+|---- | -----|
+| PROVISIONING_FAILED | &quot;provisioning_failed&quot; |
+
+
+
+## Enum: CloseReasonEnum
+
+| Name | Value |
+|---- | -----|
+| CUSTOMER | &quot;customer&quot; |
+| UNUSED | &quot;unused&quot; |
+| APPLICATION_REJECTED | &quot;application_rejected&quot; |
 
 
 

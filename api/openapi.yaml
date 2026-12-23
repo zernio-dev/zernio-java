@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261223.120629
+  version: 1.20261223.122609
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -550,7 +550,7 @@ tags:
     - Calls: `call.received`, `call.ended`, `call.failed`, `call.permission_request`, `call.transcript_segment`, `call.recording_ready`
     - Engagement and leads: `comment.received`, `comment.updated`, `comment.deleted`, `mention.received`, `review.new`, `review.updated`, `review.deleted`, `review.restored`, `lead.received`
     - Ads: `ad.status_changed`, `ad.created`, `ad.updated`, `campaign.created`, `campaign.updated`, `ad_set.created`, `ad_set.updated`, `ad.review.approved`, `ad.review.rejected`, `ad.delivery_issue`, `campaign.budget.depleted`, `ad_account.status_changed`, `campaign.status_changed`, `ad.video.processed`, `ad_rule.triggered`, `tracking_site.ready`, `tracking_site.status_changed`
-    - Ad accounts by Zernio: `managed_ads.application.submitted`, `managed_ads.application.needs_info`, `managed_ads.application.approved`, `managed_ads.application.rejected`, `managed_ads.account.opened`, `managed_ads.account.ready`, `managed_ads.account.paused`, `managed_ads.account.resumed`, `managed_ads.verification.action_needed`, `managed_ads.verification.verified`, `managed_ads.balance.low`, `managed_ads.ad.review`
+    - Ad accounts by Zernio: `managed_ads.application.submitted`, `managed_ads.application.needs_info`, `managed_ads.application.approved`, `managed_ads.application.rejected`, `managed_ads.account.opened`, `managed_ads.account.ready`, `managed_ads.account.failed`, `managed_ads.account.paused`, `managed_ads.account.resumed`, `managed_ads.account.unused_warned`, `managed_ads.account.settling`, `managed_ads.account.closed`, `managed_ads.account.budget_downsized`, `managed_ads.verification.action_needed`, `managed_ads.verification.in_review`, `managed_ads.verification.verified`, `managed_ads.verification.failed`, `managed_ads.balance.low`, `managed_ads.ad.review`
     - WhatsApp: `whatsapp.template.status_updated`, `whatsapp.template.category_updated`, `whatsapp.account.name_status_updated`, `whatsapp.account.quality_updated`, `whatsapp.account.health_updated`, `whatsapp.account.status_updated`, `whatsapp.account.alert_received`, `whatsapp.contact.identity_changed`, `whatsapp.automatic_event`
     - WhatsApp numbers: `whatsapp.number.activated`, `whatsapp.number.declined`, `whatsapp.number.action_required`, `whatsapp.number.verification_required`, `whatsapp.number.suspended`, `whatsapp.number.reactivated`, `whatsapp.number.released`, `whatsapp.number.kyc_submitted`
     - Telephony: `phone_number.stock_available`, `verification.approved`, `verification.failed`, `sms.registration.action_required`, `sms.registration.status_updated`, `branded_calling.identity.status_updated`, `branded_calling.identity.action_required`, `branded_calling.number.status_updated`, `rcs.agent.status_updated`
@@ -138833,10 +138833,17 @@ components:
             - managed_ads.application.rejected
             - managed_ads.account.opened
             - managed_ads.account.ready
+            - managed_ads.account.failed
             - managed_ads.account.paused
             - managed_ads.account.resumed
+            - managed_ads.account.unused_warned
+            - managed_ads.account.settling
+            - managed_ads.account.closed
+            - managed_ads.account.budget_downsized
             - managed_ads.verification.action_needed
+            - managed_ads.verification.in_review
             - managed_ads.verification.verified
+            - managed_ads.verification.failed
             - managed_ads.balance.low
             - managed_ads.ad.review
             - automation.check.completed
@@ -144641,20 +144648,55 @@ components:
         \ workspace, the enrollment (the business's application), the ad account when\
         \ there is one, and a human-readable `reason`; the event's own object follows."
       example:
-        enrollmentId: enrollmentId
         reason: reason
+        dailyBudgetLimit:
+          requestedCents: 5
+          appliedCents: 1
+        managedAdAccountId: managedAdAccountId
+        platform: googleads
+        finalFeeCents: 6
+        balance:
+          level: low
+          remainingUsdCents: 5
+          runLineUsdCents: 7
+          autoTopUp: true
+          runwayDays: 2.3021358869347655
+          autoTopUpBelowUsdCents: 9
+        pauseReason: balance
+        review:
+          reason: reason
+          status: held
+          revision: 3
+        fundingUrl: fundingUrl
+        settlingSince: 2000-01-23T04:56:07.000+00:00
+        id: id
+        event: managed_ads.application.submitted
+        closeReason: customer
+        resumedFrom: balance
+        verification:
+          documents:
+          - registration_document
+          - registration_document
+          actionUrl: actionUrl
+          action: verify_with_google
+          state: action_needed
+          deadline: 2000-01-23T04:56:07.000+00:00
+        workspaceId: workspaceId
+        timestamp: 2000-01-23T04:56:07.000+00:00
+        enrollmentId: enrollmentId
         ad:
           name: name
           id: id
           platformAdId: platformAdId
         test: true
+        closesUnusedAt: 2000-01-23T04:56:07.000+00:00
+        settled: true
+        finalSpendCents: 0
         profiles:
         - externalId: tenant_42
           id: id
         - externalId: tenant_42
           id: id
-        managedAdAccountId: managedAdAccountId
-        platform: googleads
         accountId: accountId
         pauseReasons:
         - balance
@@ -144666,38 +144708,13 @@ components:
           - confirm_contact_email
           decidedAt: 2000-01-23T04:56:07.000+00:00
           status: pending
-        balance:
-          level: low
-          remainingUsdCents: 0
-          runLineUsdCents: 1
-          autoTopUp: true
-          runwayDays: 6.027456183070403
-          autoTopUpBelowUsdCents: 5
-        pauseReason: balance
         profileId: profileId
-        review:
-          reason: reason
-          status: held
-          revision: 5
-        fundingUrl: fundingUrl
-        id: id
-        event: managed_ads.application.submitted
-        resumedFrom: balance
+        failureReason: provisioning_failed
         platformAdAccountId: platformAdAccountId
         account:
           name: name
           currency: currency
           status: status
-        verification:
-          documents:
-          - registration_document
-          - registration_document
-          actionUrl: actionUrl
-          action: verify_with_google
-          state: action_needed
-          deadline: 2000-01-23T04:56:07.000+00:00
-        workspaceId: workspaceId
-        timestamp: 2000-01-23T04:56:07.000+00:00
       properties:
         id:
           description: "Stable webhook event ID: the dedupe key, also sent as the\
@@ -144724,10 +144741,17 @@ components:
           - managed_ads.application.rejected
           - managed_ads.account.opened
           - managed_ads.account.ready
+          - managed_ads.account.failed
           - managed_ads.account.paused
           - managed_ads.account.resumed
+          - managed_ads.account.unused_warned
+          - managed_ads.account.settling
+          - managed_ads.account.closed
+          - managed_ads.account.budget_downsized
           - managed_ads.verification.action_needed
+          - managed_ads.verification.in_review
           - managed_ads.verification.verified
+          - managed_ads.verification.failed
           - managed_ads.balance.low
           - managed_ads.ad.review
           type: string
@@ -144769,6 +144793,48 @@ components:
           $ref: "#/components/schemas/WebhookPayloadManagedAds_application"
         account:
           $ref: "#/components/schemas/WebhookPayloadManagedAds_account"
+        failureReason:
+          description: "managed_ads.account.failed only: customer-safe reason code\
+            \ for why the account could not be opened."
+          enum:
+          - provisioning_failed
+          type: string
+        closesUnusedAt:
+          description: "managed_ads.account.unused_warned only: when Zernio closes\
+            \ the account if no campaign starts and Keep is not used."
+          format: date-time
+          type: string
+        closeReason:
+          description: managed_ads.account.settling and managed_ads.account.closed
+            only.
+          enum:
+          - customer
+          - unused
+          - application_rejected
+          - null
+          nullable: true
+          type: string
+        settlingSince:
+          description: "managed_ads.account.settling only: when settling started."
+          format: date-time
+          nullable: true
+          type: string
+        settled:
+          description: "managed_ads.account.closed only: true once final settlement\
+            \ ran; false when an unopened request closed directly."
+          type: boolean
+        finalSpendCents:
+          description: "managed_ads.account.closed only: final media spend charged\
+            \ on the account in US cents."
+          nullable: true
+          type: integer
+        finalFeeCents:
+          description: "managed_ads.account.closed only: final Zernio fee charged\
+            \ on the account in US cents."
+          nullable: true
+          type: integer
+        dailyBudgetLimit:
+          $ref: "#/components/schemas/WebhookPayloadManagedAds_dailyBudgetLimit"
         pauseReason:
           description: managed_ads.account.paused only.
           enum:
@@ -144842,15 +144908,50 @@ components:
         \ events. They belong to the workspace rather than a profile, so they carry\
         \ no `profiles`. Otherwise the same as WebhookPayloadManagedAds."
       example:
-        enrollmentId: enrollmentId
         reason: reason
+        dailyBudgetLimit:
+          requestedCents: 5
+          appliedCents: 1
+        managedAdAccountId: managedAdAccountId
+        platform: googleads
+        finalFeeCents: 6
+        balance:
+          level: low
+          remainingUsdCents: 5
+          runLineUsdCents: 7
+          autoTopUp: true
+          runwayDays: 2.3021358869347655
+          autoTopUpBelowUsdCents: 9
+        pauseReason: balance
+        review:
+          reason: reason
+          status: held
+          revision: 3
+        fundingUrl: fundingUrl
+        settlingSince: 2000-01-23T04:56:07.000+00:00
+        id: id
+        event: managed_ads.application.submitted
+        closeReason: customer
+        resumedFrom: balance
+        verification:
+          documents:
+          - registration_document
+          - registration_document
+          actionUrl: actionUrl
+          action: verify_with_google
+          state: action_needed
+          deadline: 2000-01-23T04:56:07.000+00:00
+        workspaceId: workspaceId
+        timestamp: 2000-01-23T04:56:07.000+00:00
+        enrollmentId: enrollmentId
         ad:
           name: name
           id: id
           platformAdId: platformAdId
         test: true
-        managedAdAccountId: managedAdAccountId
-        platform: googleads
+        closesUnusedAt: 2000-01-23T04:56:07.000+00:00
+        settled: true
+        finalSpendCents: 0
         accountId: accountId
         pauseReasons:
         - balance
@@ -144862,38 +144963,13 @@ components:
           - confirm_contact_email
           decidedAt: 2000-01-23T04:56:07.000+00:00
           status: pending
-        balance:
-          level: low
-          remainingUsdCents: 0
-          runLineUsdCents: 1
-          autoTopUp: true
-          runwayDays: 6.027456183070403
-          autoTopUpBelowUsdCents: 5
-        pauseReason: balance
         profileId: profileId
-        review:
-          reason: reason
-          status: held
-          revision: 5
-        fundingUrl: fundingUrl
-        id: id
-        event: managed_ads.application.submitted
-        resumedFrom: balance
+        failureReason: provisioning_failed
         platformAdAccountId: platformAdAccountId
         account:
           name: name
           currency: currency
           status: status
-        verification:
-          documents:
-          - registration_document
-          - registration_document
-          actionUrl: actionUrl
-          action: verify_with_google
-          state: action_needed
-          deadline: 2000-01-23T04:56:07.000+00:00
-        workspaceId: workspaceId
-        timestamp: 2000-01-23T04:56:07.000+00:00
       properties:
         id:
           description: "Stable webhook event ID: the dedupe key, also sent as the\
@@ -144912,10 +144988,17 @@ components:
           - managed_ads.application.rejected
           - managed_ads.account.opened
           - managed_ads.account.ready
+          - managed_ads.account.failed
           - managed_ads.account.paused
           - managed_ads.account.resumed
+          - managed_ads.account.unused_warned
+          - managed_ads.account.settling
+          - managed_ads.account.closed
+          - managed_ads.account.budget_downsized
           - managed_ads.verification.action_needed
+          - managed_ads.verification.in_review
           - managed_ads.verification.verified
+          - managed_ads.verification.failed
           - managed_ads.balance.low
           - managed_ads.ad.review
           type: string
@@ -144957,6 +145040,48 @@ components:
           $ref: "#/components/schemas/WebhookPayloadManagedAds_application"
         account:
           $ref: "#/components/schemas/WebhookPayloadManagedAds_account"
+        failureReason:
+          description: "managed_ads.account.failed only: customer-safe reason code\
+            \ for why the account could not be opened."
+          enum:
+          - provisioning_failed
+          type: string
+        closesUnusedAt:
+          description: "managed_ads.account.unused_warned only: when Zernio closes\
+            \ the account if no campaign starts and Keep is not used."
+          format: date-time
+          type: string
+        closeReason:
+          description: managed_ads.account.settling and managed_ads.account.closed
+            only.
+          enum:
+          - customer
+          - unused
+          - application_rejected
+          - null
+          nullable: true
+          type: string
+        settlingSince:
+          description: "managed_ads.account.settling only: when settling started."
+          format: date-time
+          nullable: true
+          type: string
+        settled:
+          description: "managed_ads.account.closed only: true once final settlement\
+            \ ran; false when an unopened request closed directly."
+          type: boolean
+        finalSpendCents:
+          description: "managed_ads.account.closed only: final media spend charged\
+            \ on the account in US cents."
+          nullable: true
+          type: integer
+        finalFeeCents:
+          description: "managed_ads.account.closed only: final Zernio fee charged\
+            \ on the account in US cents."
+          nullable: true
+          type: integer
+        dailyBudgetLimit:
+          $ref: "#/components/schemas/WebhookPayloadManagedAds_dailyBudgetLimit"
         pauseReason:
           description: managed_ads.account.paused only.
           enum:
@@ -211331,10 +211456,17 @@ components:
             - managed_ads.application.rejected
             - managed_ads.account.opened
             - managed_ads.account.ready
+            - managed_ads.account.failed
             - managed_ads.account.paused
             - managed_ads.account.resumed
+            - managed_ads.account.unused_warned
+            - managed_ads.account.settling
+            - managed_ads.account.closed
+            - managed_ads.account.budget_downsized
             - managed_ads.verification.action_needed
+            - managed_ads.verification.in_review
             - managed_ads.verification.verified
+            - managed_ads.verification.failed
             - managed_ads.balance.low
             - managed_ads.ad.review
             - automation.check.completed
@@ -211607,10 +211739,17 @@ components:
             - managed_ads.application.rejected
             - managed_ads.account.opened
             - managed_ads.account.ready
+            - managed_ads.account.failed
             - managed_ads.account.paused
             - managed_ads.account.resumed
+            - managed_ads.account.unused_warned
+            - managed_ads.account.settling
+            - managed_ads.account.closed
+            - managed_ads.account.budget_downsized
             - managed_ads.verification.action_needed
+            - managed_ads.verification.in_review
             - managed_ads.verification.verified
+            - managed_ads.verification.failed
             - managed_ads.balance.low
             - managed_ads.ad.review
             - automation.check.completed
@@ -211989,10 +212128,17 @@ components:
           - managed_ads.application.rejected
           - managed_ads.account.opened
           - managed_ads.account.ready
+          - managed_ads.account.failed
           - managed_ads.account.paused
           - managed_ads.account.resumed
+          - managed_ads.account.unused_warned
+          - managed_ads.account.settling
+          - managed_ads.account.closed
+          - managed_ads.account.budget_downsized
           - managed_ads.verification.action_needed
+          - managed_ads.verification.in_review
           - managed_ads.verification.verified
+          - managed_ads.verification.failed
           - managed_ads.balance.low
           - managed_ads.ad.review
           - whatsapp.template.status_updated
@@ -297206,10 +297352,22 @@ components:
           type: string
         status:
           description: "The ad account's status after the change: `active`, `paused_budget`,\
-            \ `paused_policy`, `paused_customer`, `suspended`."
+            \ `paused_policy`, `paused_customer`, `suspended`, `settling`, `closed`,\
+            \ `failed`."
           type: string
         currency:
           type: string
+    WebhookPayloadManagedAds_dailyBudgetLimit:
+      description: "managed_ads.account.budget_downsized only: combined live Google\
+        \ daily budgets in the account's currency cents."
+      example:
+        requestedCents: 5
+        appliedCents: 1
+      properties:
+        appliedCents:
+          type: integer
+        requestedCents:
+          type: integer
     WebhookPayloadManagedAds_verification:
       description: managed_ads.verification.* only.
       example:
@@ -297224,7 +297382,9 @@ components:
         state:
           enum:
           - action_needed
+          - in_review
           - verified
+          - failed
           type: string
         action:
           enum:
@@ -297253,11 +297413,11 @@ components:
       description: managed_ads.balance.low only. Amounts in US cents.
       example:
         level: low
-        remainingUsdCents: 0
-        runLineUsdCents: 1
+        remainingUsdCents: 5
+        runLineUsdCents: 7
         autoTopUp: true
-        runwayDays: 6.027456183070403
-        autoTopUpBelowUsdCents: 5
+        runwayDays: 2.3021358869347655
+        autoTopUpBelowUsdCents: 9
       properties:
         level:
           enum:
@@ -297297,7 +297457,7 @@ components:
       example:
         reason: reason
         status: held
-        revision: 5
+        revision: 3
       properties:
         status:
           enum:
@@ -316234,10 +316394,17 @@ x-documentation:
     - `managed_ads.application.rejected` - An application for ad accounts by Zernio is rejected, with the reason.
     - `managed_ads.account.opened` - Google or Meta created an ad account Zernio owns for the business.
     - `managed_ads.account.ready` - An ad account by Zernio can run ads: connected, billing set up, nothing waiting on verification.
+    - `managed_ads.account.failed` - An ad account by Zernio could not be created at the network (`failureReason: provisioning_failed`).
     - `managed_ads.account.paused` - An ad account by Zernio stopped delivering; `pauseReason` is `balance`, `cap`, `instant_ramp`, `fleet_limit`, `guard`, `policy`, `customer` or `suspended`.
     - `managed_ads.account.resumed` - A paused ad account by Zernio delivers again.
+    - `managed_ads.account.unused_warned` - An ad account by Zernio with no campaigns and no spend for 60 days will close on `closesUnusedAt` unless used or kept.
+    - `managed_ads.account.settling` - An ad account by Zernio began settling before closing.
+    - `managed_ads.account.closed` - An ad account by Zernio closed, with `settled`, `finalSpendCents`, and `finalFeeCents`.
+    - `managed_ads.account.budget_downsized` - Google daily campaign budgets were lowered to fit the ads balance (`dailyBudgetLimit`).
     - `managed_ads.verification.action_needed` - Google needs the end business to verify (`verification.actionUrl`) or upload documents.
+    - `managed_ads.verification.in_review` - Google is reviewing the advertiser verification for an ad account by Zernio.
     - `managed_ads.verification.verified` - Google verified the advertiser of an ad account by Zernio.
+    - `managed_ads.verification.failed` - Google did not accept the advertiser verification for an ad account by Zernio.
     - `managed_ads.balance.low` - The ads balance for ad accounts by Zernio is low or critical, with the run line and auto top-up.
     - `managed_ads.ad.review` - Zernio's review of an ad moved to `held`, `approved` or `rejected`, with the policy reason.
     - `lead.received` - New lead from a Meta, TikTok, Google Ads or LinkedIn lead form, a tracked website form or `POST /v1/leads` (`lead.platform` names the source). `lead.fields` is the question-key → answer map; `lead.formId`/`lead.adId` give provenance.

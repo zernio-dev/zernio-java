@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261223.120629
+- API version: 1.20261223.122609
 
-- Build date: 2026-12-23T12:22:40.070164551Z[Etc/UTC]
+- Build date: 2026-12-23T12:47:25.764317673Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -70,7 +70,7 @@ Add the JitPack repository and dependency to your `pom.xml`:
 <dependency>
   <groupId>com.github.zernio-dev</groupId>
   <artifactId>zernio-java</artifactId>
-  <version>v0.1.588</version>
+  <version>v0.1.589</version>
 </dependency>
 ```
 
@@ -84,7 +84,7 @@ repositories {
 }
 
 dependencies {
-  implementation 'com.github.zernio-dev:zernio-java:v0.1.588'
+  implementation 'com.github.zernio-dev:zernio-java:v0.1.589'
 }
 ```
 
@@ -7699,6 +7699,7 @@ Class | Method | HTTP request | Description
  - [WebhookPayloadManagedAdsAd](docs/WebhookPayloadManagedAdsAd.md)
  - [WebhookPayloadManagedAdsApplication](docs/WebhookPayloadManagedAdsApplication.md)
  - [WebhookPayloadManagedAdsBalance](docs/WebhookPayloadManagedAdsBalance.md)
+ - [WebhookPayloadManagedAdsDailyBudgetLimit](docs/WebhookPayloadManagedAdsDailyBudgetLimit.md)
  - [WebhookPayloadManagedAdsReview](docs/WebhookPayloadManagedAdsReview.md)
  - [WebhookPayloadManagedAdsVerification](docs/WebhookPayloadManagedAdsVerification.md)
  - [WebhookPayloadManagedAdsWorkspace](docs/WebhookPayloadManagedAdsWorkspace.md)

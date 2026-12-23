@@ -220,6 +220,12 @@ All URIs are relative to *https://zernio.com/api*
 | [**onFileUpdatedWithHttpInfo**](WebhookEventsApi.md#onFileUpdatedWithHttpInfo) | **POST** /file.updated | File updated |
 | [**onLeadReceived**](WebhookEventsApi.md#onLeadReceived) | **POST** /lead.received | Lead received event |
 | [**onLeadReceivedWithHttpInfo**](WebhookEventsApi.md#onLeadReceivedWithHttpInfo) | **POST** /lead.received | Lead received event |
+| [**onManagedAdsAccountBudgetDownsized**](WebhookEventsApi.md#onManagedAdsAccountBudgetDownsized) | **POST** /managed_ads.account.budget_downsized | Ad account Google daily budget downsized event |
+| [**onManagedAdsAccountBudgetDownsizedWithHttpInfo**](WebhookEventsApi.md#onManagedAdsAccountBudgetDownsizedWithHttpInfo) | **POST** /managed_ads.account.budget_downsized | Ad account Google daily budget downsized event |
+| [**onManagedAdsAccountClosed**](WebhookEventsApi.md#onManagedAdsAccountClosed) | **POST** /managed_ads.account.closed | Ad account closed event |
+| [**onManagedAdsAccountClosedWithHttpInfo**](WebhookEventsApi.md#onManagedAdsAccountClosedWithHttpInfo) | **POST** /managed_ads.account.closed | Ad account closed event |
+| [**onManagedAdsAccountFailed**](WebhookEventsApi.md#onManagedAdsAccountFailed) | **POST** /managed_ads.account.failed | Ad account failed event |
+| [**onManagedAdsAccountFailedWithHttpInfo**](WebhookEventsApi.md#onManagedAdsAccountFailedWithHttpInfo) | **POST** /managed_ads.account.failed | Ad account failed event |
 | [**onManagedAdsAccountOpened**](WebhookEventsApi.md#onManagedAdsAccountOpened) | **POST** /managed_ads.account.opened | Ad account opened event |
 | [**onManagedAdsAccountOpenedWithHttpInfo**](WebhookEventsApi.md#onManagedAdsAccountOpenedWithHttpInfo) | **POST** /managed_ads.account.opened | Ad account opened event |
 | [**onManagedAdsAccountPaused**](WebhookEventsApi.md#onManagedAdsAccountPaused) | **POST** /managed_ads.account.paused | Ad account paused event |
@@ -228,6 +234,10 @@ All URIs are relative to *https://zernio.com/api*
 | [**onManagedAdsAccountReadyWithHttpInfo**](WebhookEventsApi.md#onManagedAdsAccountReadyWithHttpInfo) | **POST** /managed_ads.account.ready | Ad account ready event |
 | [**onManagedAdsAccountResumed**](WebhookEventsApi.md#onManagedAdsAccountResumed) | **POST** /managed_ads.account.resumed | Ad account resumed event |
 | [**onManagedAdsAccountResumedWithHttpInfo**](WebhookEventsApi.md#onManagedAdsAccountResumedWithHttpInfo) | **POST** /managed_ads.account.resumed | Ad account resumed event |
+| [**onManagedAdsAccountSettling**](WebhookEventsApi.md#onManagedAdsAccountSettling) | **POST** /managed_ads.account.settling | Ad account settling event |
+| [**onManagedAdsAccountSettlingWithHttpInfo**](WebhookEventsApi.md#onManagedAdsAccountSettlingWithHttpInfo) | **POST** /managed_ads.account.settling | Ad account settling event |
+| [**onManagedAdsAccountUnusedWarned**](WebhookEventsApi.md#onManagedAdsAccountUnusedWarned) | **POST** /managed_ads.account.unused_warned | Ad account unused warning event |
+| [**onManagedAdsAccountUnusedWarnedWithHttpInfo**](WebhookEventsApi.md#onManagedAdsAccountUnusedWarnedWithHttpInfo) | **POST** /managed_ads.account.unused_warned | Ad account unused warning event |
 | [**onManagedAdsAdReview**](WebhookEventsApi.md#onManagedAdsAdReview) | **POST** /managed_ads.ad.review | Ad review event |
 | [**onManagedAdsAdReviewWithHttpInfo**](WebhookEventsApi.md#onManagedAdsAdReviewWithHttpInfo) | **POST** /managed_ads.ad.review | Ad review event |
 | [**onManagedAdsApplicationApproved**](WebhookEventsApi.md#onManagedAdsApplicationApproved) | **POST** /managed_ads.application.approved | Application approved event |
@@ -242,6 +252,10 @@ All URIs are relative to *https://zernio.com/api*
 | [**onManagedAdsBalanceLowWithHttpInfo**](WebhookEventsApi.md#onManagedAdsBalanceLowWithHttpInfo) | **POST** /managed_ads.balance.low | Ads balance low event |
 | [**onManagedAdsVerificationActionNeeded**](WebhookEventsApi.md#onManagedAdsVerificationActionNeeded) | **POST** /managed_ads.verification.action_needed | Verification action needed event |
 | [**onManagedAdsVerificationActionNeededWithHttpInfo**](WebhookEventsApi.md#onManagedAdsVerificationActionNeededWithHttpInfo) | **POST** /managed_ads.verification.action_needed | Verification action needed event |
+| [**onManagedAdsVerificationFailed**](WebhookEventsApi.md#onManagedAdsVerificationFailed) | **POST** /managed_ads.verification.failed | Verification failed event |
+| [**onManagedAdsVerificationFailedWithHttpInfo**](WebhookEventsApi.md#onManagedAdsVerificationFailedWithHttpInfo) | **POST** /managed_ads.verification.failed | Verification failed event |
+| [**onManagedAdsVerificationInReview**](WebhookEventsApi.md#onManagedAdsVerificationInReview) | **POST** /managed_ads.verification.in_review | Verification in review event |
+| [**onManagedAdsVerificationInReviewWithHttpInfo**](WebhookEventsApi.md#onManagedAdsVerificationInReviewWithHttpInfo) | **POST** /managed_ads.verification.in_review | Verification in review event |
 | [**onManagedAdsVerificationVerified**](WebhookEventsApi.md#onManagedAdsVerificationVerified) | **POST** /managed_ads.verification.verified | Verification verified event |
 | [**onManagedAdsVerificationVerifiedWithHttpInfo**](WebhookEventsApi.md#onManagedAdsVerificationVerifiedWithHttpInfo) | **POST** /managed_ads.verification.verified | Verification verified event |
 | [**onMentionReceived**](WebhookEventsApi.md#onMentionReceived) | **POST** /mention.received | Mention received event |
@@ -15715,6 +15729,432 @@ ApiResponse<Void>
 | **200** | Webhook received successfully |  -  |
 
 
+## onManagedAdsAccountBudgetDownsized
+
+> void onManagedAdsAccountBudgetDownsized(webhookPayloadManagedAds)
+
+Ad account Google daily budget downsized event
+
+Zernio lowered one or more live Google campaign daily budgets on the ad account so combined exposure fits the workspace ads balance. &#x60;dailyBudgetLimit.appliedCents&#x60; is the combined daily amount now active on Google against &#x60;dailyBudgetLimit.requestedCents&#x60;.  ### When it fires  When spend sync lowers a Google campaign budget on the account below its requested daily amount.  ### Deduplication  The event &#x60;id&#x60; follows the ad account and downsize episode (stable across retries within an episode; a new episode after budgets return to the requested amounts gets a fresh &#x60;id&#x60;). Deduplicate on it. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.WebhookEventsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        WebhookEventsApi apiInstance = new WebhookEventsApi(defaultClient);
+        WebhookPayloadManagedAds webhookPayloadManagedAds = new WebhookPayloadManagedAds(); // WebhookPayloadManagedAds | 
+        try {
+            apiInstance.onManagedAdsAccountBudgetDownsized(webhookPayloadManagedAds);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling WebhookEventsApi#onManagedAdsAccountBudgetDownsized");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **webhookPayloadManagedAds** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md)|  | |
+
+### Return type
+
+
+null (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+## onManagedAdsAccountBudgetDownsizedWithHttpInfo
+
+> ApiResponse<Void> onManagedAdsAccountBudgetDownsized onManagedAdsAccountBudgetDownsizedWithHttpInfo(webhookPayloadManagedAds)
+
+Ad account Google daily budget downsized event
+
+Zernio lowered one or more live Google campaign daily budgets on the ad account so combined exposure fits the workspace ads balance. &#x60;dailyBudgetLimit.appliedCents&#x60; is the combined daily amount now active on Google against &#x60;dailyBudgetLimit.requestedCents&#x60;.  ### When it fires  When spend sync lowers a Google campaign budget on the account below its requested daily amount.  ### Deduplication  The event &#x60;id&#x60; follows the ad account and downsize episode (stable across retries within an episode; a new episode after budgets return to the requested amounts gets a fresh &#x60;id&#x60;). Deduplicate on it. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.WebhookEventsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        WebhookEventsApi apiInstance = new WebhookEventsApi(defaultClient);
+        WebhookPayloadManagedAds webhookPayloadManagedAds = new WebhookPayloadManagedAds(); // WebhookPayloadManagedAds | 
+        try {
+            ApiResponse<Void> response = apiInstance.onManagedAdsAccountBudgetDownsizedWithHttpInfo(webhookPayloadManagedAds);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling WebhookEventsApi#onManagedAdsAccountBudgetDownsized");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **webhookPayloadManagedAds** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md)|  | |
+
+### Return type
+
+
+ApiResponse<Void>
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+
+## onManagedAdsAccountClosed
+
+> void onManagedAdsAccountClosed(webhookPayloadManagedAds)
+
+Ad account closed event
+
+An ad account by Zernio closed (&#x60;status: closed&#x60;). For accounts that opened at the network, &#x60;settled&#x60; is &#x60;true&#x60; and &#x60;finalSpendCents&#x60; and &#x60;finalFeeCents&#x60; carry the final settled totals in US cents. For unopened requests closed directly, &#x60;settled&#x60; is &#x60;false&#x60; and totals are &#x60;0&#x60;.  ### When it fires  Once per ad account when it transitions to &#x60;closed&#x60;.  ### Deduplication  The event &#x60;id&#x60; follows the ad account. Deduplicate on it. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.WebhookEventsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        WebhookEventsApi apiInstance = new WebhookEventsApi(defaultClient);
+        WebhookPayloadManagedAds webhookPayloadManagedAds = new WebhookPayloadManagedAds(); // WebhookPayloadManagedAds | 
+        try {
+            apiInstance.onManagedAdsAccountClosed(webhookPayloadManagedAds);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling WebhookEventsApi#onManagedAdsAccountClosed");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **webhookPayloadManagedAds** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md)|  | |
+
+### Return type
+
+
+null (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+## onManagedAdsAccountClosedWithHttpInfo
+
+> ApiResponse<Void> onManagedAdsAccountClosed onManagedAdsAccountClosedWithHttpInfo(webhookPayloadManagedAds)
+
+Ad account closed event
+
+An ad account by Zernio closed (&#x60;status: closed&#x60;). For accounts that opened at the network, &#x60;settled&#x60; is &#x60;true&#x60; and &#x60;finalSpendCents&#x60; and &#x60;finalFeeCents&#x60; carry the final settled totals in US cents. For unopened requests closed directly, &#x60;settled&#x60; is &#x60;false&#x60; and totals are &#x60;0&#x60;.  ### When it fires  Once per ad account when it transitions to &#x60;closed&#x60;.  ### Deduplication  The event &#x60;id&#x60; follows the ad account. Deduplicate on it. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.WebhookEventsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        WebhookEventsApi apiInstance = new WebhookEventsApi(defaultClient);
+        WebhookPayloadManagedAds webhookPayloadManagedAds = new WebhookPayloadManagedAds(); // WebhookPayloadManagedAds | 
+        try {
+            ApiResponse<Void> response = apiInstance.onManagedAdsAccountClosedWithHttpInfo(webhookPayloadManagedAds);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling WebhookEventsApi#onManagedAdsAccountClosed");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **webhookPayloadManagedAds** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md)|  | |
+
+### Return type
+
+
+ApiResponse<Void>
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+
+## onManagedAdsAccountFailed
+
+> void onManagedAdsAccountFailed(webhookPayloadManagedAds)
+
+Ad account failed event
+
+An ad account by Zernio could not be created at the network (&#x60;status: failed&#x60;). &#x60;failureReason&#x60; carries the customer-safe reason code (&#x60;provisioning_failed&#x60;).  ### When it fires  Once per ad account, when provisioning marks the account failed.  ### Deduplication  The event &#x60;id&#x60; follows the ad account. Deduplicate on it. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.WebhookEventsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        WebhookEventsApi apiInstance = new WebhookEventsApi(defaultClient);
+        WebhookPayloadManagedAds webhookPayloadManagedAds = new WebhookPayloadManagedAds(); // WebhookPayloadManagedAds | 
+        try {
+            apiInstance.onManagedAdsAccountFailed(webhookPayloadManagedAds);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling WebhookEventsApi#onManagedAdsAccountFailed");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **webhookPayloadManagedAds** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md)|  | |
+
+### Return type
+
+
+null (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+## onManagedAdsAccountFailedWithHttpInfo
+
+> ApiResponse<Void> onManagedAdsAccountFailed onManagedAdsAccountFailedWithHttpInfo(webhookPayloadManagedAds)
+
+Ad account failed event
+
+An ad account by Zernio could not be created at the network (&#x60;status: failed&#x60;). &#x60;failureReason&#x60; carries the customer-safe reason code (&#x60;provisioning_failed&#x60;).  ### When it fires  Once per ad account, when provisioning marks the account failed.  ### Deduplication  The event &#x60;id&#x60; follows the ad account. Deduplicate on it. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.WebhookEventsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        WebhookEventsApi apiInstance = new WebhookEventsApi(defaultClient);
+        WebhookPayloadManagedAds webhookPayloadManagedAds = new WebhookPayloadManagedAds(); // WebhookPayloadManagedAds | 
+        try {
+            ApiResponse<Void> response = apiInstance.onManagedAdsAccountFailedWithHttpInfo(webhookPayloadManagedAds);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling WebhookEventsApi#onManagedAdsAccountFailed");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **webhookPayloadManagedAds** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md)|  | |
+
+### Return type
+
+
+ApiResponse<Void>
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+
 ## onManagedAdsAccountOpened
 
 > void onManagedAdsAccountOpened(webhookPayloadManagedAds)
@@ -16247,6 +16687,290 @@ public class Example {
             System.out.println("Response headers: " + response.getHeaders());
         } catch (ApiException e) {
             System.err.println("Exception when calling WebhookEventsApi#onManagedAdsAccountResumed");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **webhookPayloadManagedAds** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md)|  | |
+
+### Return type
+
+
+ApiResponse<Void>
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+
+## onManagedAdsAccountSettling
+
+> void onManagedAdsAccountSettling(webhookPayloadManagedAds)
+
+Ad account settling event
+
+An ad account by Zernio began closing (&#x60;status: settling&#x60;). Running campaigns are paused while late-reported spend settles before final close.  ### When it fires  Once per ad account when it enters &#x60;settling&#x60; (customer close or unused close).  ### Deduplication  The event &#x60;id&#x60; follows the ad account. Deduplicate on it. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.WebhookEventsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        WebhookEventsApi apiInstance = new WebhookEventsApi(defaultClient);
+        WebhookPayloadManagedAds webhookPayloadManagedAds = new WebhookPayloadManagedAds(); // WebhookPayloadManagedAds | 
+        try {
+            apiInstance.onManagedAdsAccountSettling(webhookPayloadManagedAds);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling WebhookEventsApi#onManagedAdsAccountSettling");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **webhookPayloadManagedAds** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md)|  | |
+
+### Return type
+
+
+null (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+## onManagedAdsAccountSettlingWithHttpInfo
+
+> ApiResponse<Void> onManagedAdsAccountSettling onManagedAdsAccountSettlingWithHttpInfo(webhookPayloadManagedAds)
+
+Ad account settling event
+
+An ad account by Zernio began closing (&#x60;status: settling&#x60;). Running campaigns are paused while late-reported spend settles before final close.  ### When it fires  Once per ad account when it enters &#x60;settling&#x60; (customer close or unused close).  ### Deduplication  The event &#x60;id&#x60; follows the ad account. Deduplicate on it. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.WebhookEventsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        WebhookEventsApi apiInstance = new WebhookEventsApi(defaultClient);
+        WebhookPayloadManagedAds webhookPayloadManagedAds = new WebhookPayloadManagedAds(); // WebhookPayloadManagedAds | 
+        try {
+            ApiResponse<Void> response = apiInstance.onManagedAdsAccountSettlingWithHttpInfo(webhookPayloadManagedAds);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling WebhookEventsApi#onManagedAdsAccountSettling");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **webhookPayloadManagedAds** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md)|  | |
+
+### Return type
+
+
+ApiResponse<Void>
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+
+## onManagedAdsAccountUnusedWarned
+
+> void onManagedAdsAccountUnusedWarned(webhookPayloadManagedAds)
+
+Ad account unused warning event
+
+An ad account by Zernio has had no campaigns and no spend for 60 days and is scheduled to close on &#x60;closesUnusedAt&#x60; (7 days later) unless a campaign launches or &#x60;POST /v1/ads/accounts/{accountId}/keep&#x60; is called.  ### When it fires  Once when the 60-day idle warning is recorded on the account.  ### Deduplication  The event &#x60;id&#x60; follows the ad account and warning timestamp. Deduplicate on it. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.WebhookEventsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        WebhookEventsApi apiInstance = new WebhookEventsApi(defaultClient);
+        WebhookPayloadManagedAds webhookPayloadManagedAds = new WebhookPayloadManagedAds(); // WebhookPayloadManagedAds | 
+        try {
+            apiInstance.onManagedAdsAccountUnusedWarned(webhookPayloadManagedAds);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling WebhookEventsApi#onManagedAdsAccountUnusedWarned");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **webhookPayloadManagedAds** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md)|  | |
+
+### Return type
+
+
+null (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+## onManagedAdsAccountUnusedWarnedWithHttpInfo
+
+> ApiResponse<Void> onManagedAdsAccountUnusedWarned onManagedAdsAccountUnusedWarnedWithHttpInfo(webhookPayloadManagedAds)
+
+Ad account unused warning event
+
+An ad account by Zernio has had no campaigns and no spend for 60 days and is scheduled to close on &#x60;closesUnusedAt&#x60; (7 days later) unless a campaign launches or &#x60;POST /v1/ads/accounts/{accountId}/keep&#x60; is called.  ### When it fires  Once when the 60-day idle warning is recorded on the account.  ### Deduplication  The event &#x60;id&#x60; follows the ad account and warning timestamp. Deduplicate on it. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.WebhookEventsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        WebhookEventsApi apiInstance = new WebhookEventsApi(defaultClient);
+        WebhookPayloadManagedAds webhookPayloadManagedAds = new WebhookPayloadManagedAds(); // WebhookPayloadManagedAds | 
+        try {
+            ApiResponse<Void> response = apiInstance.onManagedAdsAccountUnusedWarnedWithHttpInfo(webhookPayloadManagedAds);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling WebhookEventsApi#onManagedAdsAccountUnusedWarned");
             System.err.println("Status code: " + e.getCode());
             System.err.println("Response headers: " + e.getResponseHeaders());
             System.err.println("Reason: " + e.getResponseBody());
@@ -17241,6 +17965,290 @@ public class Example {
             System.out.println("Response headers: " + response.getHeaders());
         } catch (ApiException e) {
             System.err.println("Exception when calling WebhookEventsApi#onManagedAdsVerificationActionNeeded");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **webhookPayloadManagedAds** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md)|  | |
+
+### Return type
+
+
+ApiResponse<Void>
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+
+## onManagedAdsVerificationFailed
+
+> void onManagedAdsVerificationFailed(webhookPayloadManagedAds)
+
+Verification failed event
+
+Google did not accept the advertiser verification submission for an ad account by Zernio (&#x60;verification.state: failed&#x60;).  ### When it fires  When Zernio observes Google&#39;s verification state move to &#x60;failed&#x60;.  ### Deduplication  The event &#x60;id&#x60; follows the ad account and the read timestamp. Deduplicate on it. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.WebhookEventsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        WebhookEventsApi apiInstance = new WebhookEventsApi(defaultClient);
+        WebhookPayloadManagedAds webhookPayloadManagedAds = new WebhookPayloadManagedAds(); // WebhookPayloadManagedAds | 
+        try {
+            apiInstance.onManagedAdsVerificationFailed(webhookPayloadManagedAds);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling WebhookEventsApi#onManagedAdsVerificationFailed");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **webhookPayloadManagedAds** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md)|  | |
+
+### Return type
+
+
+null (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+## onManagedAdsVerificationFailedWithHttpInfo
+
+> ApiResponse<Void> onManagedAdsVerificationFailed onManagedAdsVerificationFailedWithHttpInfo(webhookPayloadManagedAds)
+
+Verification failed event
+
+Google did not accept the advertiser verification submission for an ad account by Zernio (&#x60;verification.state: failed&#x60;).  ### When it fires  When Zernio observes Google&#39;s verification state move to &#x60;failed&#x60;.  ### Deduplication  The event &#x60;id&#x60; follows the ad account and the read timestamp. Deduplicate on it. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.WebhookEventsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        WebhookEventsApi apiInstance = new WebhookEventsApi(defaultClient);
+        WebhookPayloadManagedAds webhookPayloadManagedAds = new WebhookPayloadManagedAds(); // WebhookPayloadManagedAds | 
+        try {
+            ApiResponse<Void> response = apiInstance.onManagedAdsVerificationFailedWithHttpInfo(webhookPayloadManagedAds);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling WebhookEventsApi#onManagedAdsVerificationFailed");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **webhookPayloadManagedAds** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md)|  | |
+
+### Return type
+
+
+ApiResponse<Void>
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+
+## onManagedAdsVerificationInReview
+
+> void onManagedAdsVerificationInReview(webhookPayloadManagedAds)
+
+Verification in review event
+
+Google received the advertiser verification submission for an ad account by Zernio and is reviewing it.  ### When it fires  When Zernio observes Google&#39;s verification state move to &#x60;in_review&#x60;.  ### Deduplication  The event &#x60;id&#x60; follows the ad account and the read timestamp. Deduplicate on it. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.WebhookEventsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        WebhookEventsApi apiInstance = new WebhookEventsApi(defaultClient);
+        WebhookPayloadManagedAds webhookPayloadManagedAds = new WebhookPayloadManagedAds(); // WebhookPayloadManagedAds | 
+        try {
+            apiInstance.onManagedAdsVerificationInReview(webhookPayloadManagedAds);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling WebhookEventsApi#onManagedAdsVerificationInReview");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **webhookPayloadManagedAds** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md)|  | |
+
+### Return type
+
+
+null (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Webhook received successfully |  -  |
+
+## onManagedAdsVerificationInReviewWithHttpInfo
+
+> ApiResponse<Void> onManagedAdsVerificationInReview onManagedAdsVerificationInReviewWithHttpInfo(webhookPayloadManagedAds)
+
+Verification in review event
+
+Google received the advertiser verification submission for an ad account by Zernio and is reviewing it.  ### When it fires  When Zernio observes Google&#39;s verification state move to &#x60;in_review&#x60;.  ### Deduplication  The event &#x60;id&#x60; follows the ad account and the read timestamp. Deduplicate on it. 
+
+### Example
+
+```java
+// Import classes:
+import dev.zernio.ApiClient;
+import dev.zernio.ApiException;
+import dev.zernio.ApiResponse;
+import dev.zernio.Configuration;
+import dev.zernio.auth.*;
+import dev.zernio.models.*;
+import dev.zernio.api.WebhookEventsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://zernio.com/api");
+        
+        // Configure HTTP bearer authorization: bearerAuth
+        HttpBearerAuth bearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("bearerAuth");
+        bearerAuth.setBearerToken("BEARER TOKEN");
+
+        WebhookEventsApi apiInstance = new WebhookEventsApi(defaultClient);
+        WebhookPayloadManagedAds webhookPayloadManagedAds = new WebhookPayloadManagedAds(); // WebhookPayloadManagedAds | 
+        try {
+            ApiResponse<Void> response = apiInstance.onManagedAdsVerificationInReviewWithHttpInfo(webhookPayloadManagedAds);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling WebhookEventsApi#onManagedAdsVerificationInReview");
             System.err.println("Status code: " + e.getCode());
             System.err.println("Response headers: " + e.getResponseHeaders());
             System.err.println("Reason: " + e.getResponseBody());

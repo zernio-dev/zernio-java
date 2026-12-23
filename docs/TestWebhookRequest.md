@@ -155,10 +155,17 @@
 | MANAGED_ADS_APPLICATION_REJECTED | &quot;managed_ads.application.rejected&quot; |
 | MANAGED_ADS_ACCOUNT_OPENED | &quot;managed_ads.account.opened&quot; |
 | MANAGED_ADS_ACCOUNT_READY | &quot;managed_ads.account.ready&quot; |
+| MANAGED_ADS_ACCOUNT_FAILED | &quot;managed_ads.account.failed&quot; |
 | MANAGED_ADS_ACCOUNT_PAUSED | &quot;managed_ads.account.paused&quot; |
 | MANAGED_ADS_ACCOUNT_RESUMED | &quot;managed_ads.account.resumed&quot; |
+| MANAGED_ADS_ACCOUNT_UNUSED_WARNED | &quot;managed_ads.account.unused_warned&quot; |
+| MANAGED_ADS_ACCOUNT_SETTLING | &quot;managed_ads.account.settling&quot; |
+| MANAGED_ADS_ACCOUNT_CLOSED | &quot;managed_ads.account.closed&quot; |
+| MANAGED_ADS_ACCOUNT_BUDGET_DOWNSIZED | &quot;managed_ads.account.budget_downsized&quot; |
 | MANAGED_ADS_VERIFICATION_ACTION_NEEDED | &quot;managed_ads.verification.action_needed&quot; |
+| MANAGED_ADS_VERIFICATION_IN_REVIEW | &quot;managed_ads.verification.in_review&quot; |
 | MANAGED_ADS_VERIFICATION_VERIFIED | &quot;managed_ads.verification.verified&quot; |
+| MANAGED_ADS_VERIFICATION_FAILED | &quot;managed_ads.verification.failed&quot; |
 | MANAGED_ADS_BALANCE_LOW | &quot;managed_ads.balance.low&quot; |
 | MANAGED_ADS_AD_REVIEW | &quot;managed_ads.ad.review&quot; |
 | WHATSAPP_TEMPLATE_STATUS_UPDATED | &quot;whatsapp.template.status_updated&quot; |

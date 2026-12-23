@@ -21,7 +21,9 @@ managed_ads.verification.* only.
 | Name | Value |
 |---- | -----|
 | ACTION_NEEDED | &quot;action_needed&quot; |
+| IN_REVIEW | &quot;in_review&quot; |
 | VERIFIED | &quot;verified&quot; |
+| FAILED | &quot;failed&quot; |
 
 
 

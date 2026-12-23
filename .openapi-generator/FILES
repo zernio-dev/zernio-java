@@ -4516,6 +4516,7 @@ docs/WebhookPayloadManagedAdsAccount.md
 docs/WebhookPayloadManagedAdsAd.md
 docs/WebhookPayloadManagedAdsApplication.md
 docs/WebhookPayloadManagedAdsBalance.md
+docs/WebhookPayloadManagedAdsDailyBudgetLimit.md
 docs/WebhookPayloadManagedAdsReview.md
 docs/WebhookPayloadManagedAdsVerification.md
 docs/WebhookPayloadManagedAdsWorkspace.md
@@ -9246,6 +9247,7 @@ src/main/java/dev/zernio/model/WebhookPayloadManagedAdsAccount.java
 src/main/java/dev/zernio/model/WebhookPayloadManagedAdsAd.java
 src/main/java/dev/zernio/model/WebhookPayloadManagedAdsApplication.java
 src/main/java/dev/zernio/model/WebhookPayloadManagedAdsBalance.java
+src/main/java/dev/zernio/model/WebhookPayloadManagedAdsDailyBudgetLimit.java
 src/main/java/dev/zernio/model/WebhookPayloadManagedAdsReview.java
 src/main/java/dev/zernio/model/WebhookPayloadManagedAdsVerification.java
 src/main/java/dev/zernio/model/WebhookPayloadManagedAdsWorkspace.java
@@ -9427,3 +9429,4 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/WebhookPayloadManagedAdsDailyBudgetLimitTest.java
