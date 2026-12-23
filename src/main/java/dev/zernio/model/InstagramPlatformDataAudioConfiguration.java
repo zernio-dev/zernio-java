@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   InstagramPlatformDataAudioConfiguration.JSON_PROPERTY_AUDIO_VOLUME,
   InstagramPlatformDataAudioConfiguration.JSON_PROPERTY_VIDEO_VOLUME
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T22:21:38.995967447Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T22:32:53.726953829Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class InstagramPlatformDataAudioConfiguration {
   public static final String JSON_PROPERTY_AUDIO_ID = "audioId";
   @javax.annotation.Nonnull

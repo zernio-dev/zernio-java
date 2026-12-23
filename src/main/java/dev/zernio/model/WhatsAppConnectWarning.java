@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   WhatsAppConnectWarning.JSON_PROPERTY_CODE,
   WhatsAppConnectWarning.JSON_PROPERTY_MESSAGE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T22:21:38.995967447Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T22:32:53.726953829Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WhatsAppConnectWarning {
   /**
    * Gets or Sets code
