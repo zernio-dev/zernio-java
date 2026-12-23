@@ -65,7 +65,7 @@ import dev.zernio.ApiClient;
   StoredEvent.JSON_PROPERTY_CAMPAIGN,
   StoredEvent.JSON_PROPERTY_COUNTED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T13:26:36.785938680Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T13:37:34.991569318Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class StoredEvent {
   public static final String JSON_PROPERTY_EVENT_ID = "eventId";
   @javax.annotation.Nullable
