@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261223.14338
+  version: 1.20261223.15734
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -189382,6 +189382,7 @@ components:
         managedByZernio: true
         takingLonger: true
         conversions:
+          pixelId: pixelId
           reason: reason
           destinations:
           - eventNames:
@@ -315282,6 +315283,7 @@ components:
       description: Whether Zernio connected the profile's conversion tracking to the
         new account.
       example:
+        pixelId: pixelId
         reason: reason
         destinations:
         - eventNames:
@@ -315312,6 +315314,12 @@ components:
           items:
             $ref: "#/components/schemas/OpenedManagedAdAccount_conversions_destinations_inner"
           type: array
+        pixelId:
+          description: "Meta only: the Pixel created or reused for this account on\
+            \ open. Matches destinations[0].destinationId when connected; also returned\
+            \ with needs_tag while CAPI forwarding waits for an active, tag-confirmed\
+            \ site."
+          type: string
         missedEvents:
           description: "With `connected`: events the network refused while the others\
             \ connected. Set them up from Conversions."
