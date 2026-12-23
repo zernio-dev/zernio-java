@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261223.185314
+  version: 1.20261223.202326
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -135586,7 +135586,7 @@ components:
             **ai**: `{ provider: anthropic|openai|google|mistral|groq|openrouter, model, preset: smart|tools|cheap, systemPrompt, userPromptTemplate, includeHistory, historyWindow, showTyping, saveAs, temperature, maxTokens, outputType: text|json, tools:[{ name, description, parameters }] }`. Set `provider` + `model` for BYOK (uses your stored API key); omit `provider` for the legacy Telnyx path. Edges: `'success'`, `'tool:<name>'` (model picked a tool), `'error'`.
 
             - `includeHistory: true` sends the last `historyWindow` (1 to 50, default 10) messages of the run's conversation before the prompt, incoming as `user` and outgoing as `assistant`. A run with no conversation (`api_call` trigger) sends none.
-            - `showTyping: true` shows the typing indicator in the run's conversation once, before the model call, on Facebook, Instagram, WhatsApp, Telegram, iMessage and LINE. It is best effort: a run with no conversation, another platform, or a failed indicator still runs the step.
+            - `showTyping: true` shows the typing indicator in the run's conversation from before the model call until it answers, on Facebook, Instagram, WhatsApp, Telegram, iMessage and LINE. It is best effort: a run with no conversation, another platform, or a failed indicator still runs the step.
             - `temperature` is 0 to 2 (default 0.3) and `maxTokens` at most 4000 (default 1500).
 
             **agent**: `{ provider, model, instructions, allowedTools:[lookup_order|add_tag|remove_tag|set_field|handoff_to_human], writableFields:[string], maxTurns:int (1-20, default 6), timeoutMinutes:int (max 43200, default 1440), outputSchema:[{ name, type: string|number|boolean, description, required }], handoffPolicy: end_run|follow_edge, conversion:{ eventName: QualifiedLead|Schedule, whenField, idField }, saveAs }`. An AI agent that holds a conversation with the contact using your stored provider key (BYOK, as `ai`).
@@ -189080,6 +189080,7 @@ components:
         decidedAt: 2000-01-23T04:56:07.000+00:00
         contactPhone: contactPhone
         representativeIdUploaded: true
+        replaceOnSuspension: true
         status: awaiting_email_verification
       properties:
         id:
@@ -189183,6 +189184,10 @@ components:
           - null
           nullable: true
           type: string
+        replaceOnSuspension:
+          description: Whether a Meta or Google account closed for inactivity should
+            be replaced automatically.
+          type: boolean
         clientNote:
           description: "With `applyingFor: client`: how the applicant works with that\
             \ client."
@@ -189233,6 +189238,7 @@ components:
       - legalName
       - registeredAddress
       - registrationDocumentUploaded
+      - replaceOnSuspension
       - representativeIdUploaded
       - status
       - vatId
@@ -262806,6 +262812,7 @@ components:
           decidedAt: 2000-01-23T04:56:07.000+00:00
           contactPhone: contactPhone
           representativeIdUploaded: true
+          replaceOnSuspension: true
           status: awaiting_email_verification
         - applyingFor: own
           country: country
@@ -262842,6 +262849,7 @@ components:
           decidedAt: 2000-01-23T04:56:07.000+00:00
           contactPhone: contactPhone
           representativeIdUploaded: true
+          replaceOnSuspension: true
           status: awaiting_email_verification
       properties:
         enrollment:
@@ -263131,6 +263139,7 @@ components:
           decidedAt: 2000-01-23T04:56:07.000+00:00
           contactPhone: contactPhone
           representativeIdUploaded: true
+          replaceOnSuspension: true
           status: awaiting_email_verification
       properties:
         enrollment:
@@ -263223,6 +263232,10 @@ components:
             \ ads."
           maxLength: 200
           type: string
+        replaceOnSuspension:
+          description: Whether a Meta or Google account closed for inactivity should
+            be replaced automatically.
+          type: boolean
     updateManagedAdsEnrollment_200_response:
       example:
         enrollment:
@@ -263261,6 +263274,7 @@ components:
           decidedAt: 2000-01-23T04:56:07.000+00:00
           contactPhone: contactPhone
           representativeIdUploaded: true
+          replaceOnSuspension: true
           status: awaiting_email_verification
       properties:
         enrollment:
@@ -263360,6 +263374,7 @@ components:
           decidedAt: 2000-01-23T04:56:07.000+00:00
           contactPhone: contactPhone
           representativeIdUploaded: true
+          replaceOnSuspension: true
           status: awaiting_email_verification
       properties:
         enrollment:
@@ -264032,6 +264047,19 @@ components:
             type: string
           status:
             $ref: "#/components/schemas/ManagedAdAccountStatus"
+          replacementStatus:
+            description: "Progress of an automatic replacement for this account, when\
+              \ one was started."
+            enum:
+            - opening
+            - migrating
+            - cloning
+            - live
+            - blocked
+            - failed
+            - null
+            nullable: true
+            type: string
           pause:
             $ref: "#/components/schemas/getAdBudget_200_response_adBudget_accounts_inner_allOf_pause"
           monthlyCapCents:
@@ -264123,6 +264151,7 @@ components:
         nativeSpendMonthCents: 5
         name: name
         resumedAt: 2000-01-23T04:56:07.000+00:00
+        replacementStatus: opening
         platformAdAccountId: platformAdAccountId
         status: requested
     getAdBudget_200_response_adBudget:
@@ -264186,6 +264215,7 @@ components:
           nativeSpendMonthCents: 5
           name: name
           resumedAt: 2000-01-23T04:56:07.000+00:00
+          replacementStatus: opening
           platformAdAccountId: platformAdAccountId
           status: requested
         - takingLonger: true
@@ -264219,6 +264249,7 @@ components:
           nativeSpendMonthCents: 5
           name: name
           resumedAt: 2000-01-23T04:56:07.000+00:00
+          replacementStatus: opening
           platformAdAccountId: platformAdAccountId
           status: requested
         lowBalance: low
@@ -264419,6 +264450,7 @@ components:
             nativeSpendMonthCents: 5
             name: name
             resumedAt: 2000-01-23T04:56:07.000+00:00
+            replacementStatus: opening
             platformAdAccountId: platformAdAccountId
             status: requested
           - takingLonger: true
@@ -264452,6 +264484,7 @@ components:
             nativeSpendMonthCents: 5
             name: name
             resumedAt: 2000-01-23T04:56:07.000+00:00
+            replacementStatus: opening
             platformAdAccountId: platformAdAccountId
             status: requested
           lowBalance: low

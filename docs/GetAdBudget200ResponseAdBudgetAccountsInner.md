@@ -27,6 +27,7 @@
 |**currency** | **String** | Account billing currency (&#x60;USD&#x60;, &#x60;EUR&#x60;, or &#x60;GBP&#x60;). |  |
 |**platformAdAccountId** | **String** |  |  |
 |**status** | **ManagedAdAccountStatus** |  |  |
+|**replacementStatus** | [**ReplacementStatusEnum**](#ReplacementStatusEnum) | Progress of an automatic replacement for this account, when one was started. |  [optional] |
 |**pause** | [**GetAdBudget200ResponseAdBudgetAccountsInnerAllOfPause**](GetAdBudget200ResponseAdBudgetAccountsInnerAllOfPause.md) |  |  |
 |**monthlyCapCents** | **Integer** | Your own monthly cap on the account, in USD cents. Null when none. |  |
 |**spendMonthCents** | **Integer** | The account&#39;s media spend charged this calendar month (UTC), in USD cents. |  |
@@ -69,6 +70,19 @@
 |---- | -----|
 | METAADS | &quot;metaads&quot; |
 | GOOGLEADS | &quot;googleads&quot; |
+
+
+
+## Enum: ReplacementStatusEnum
+
+| Name | Value |
+|---- | -----|
+| OPENING | &quot;opening&quot; |
+| MIGRATING | &quot;migrating&quot; |
+| CLONING | &quot;cloning&quot; |
+| LIVE | &quot;live&quot; |
+| BLOCKED | &quot;blocked&quot; |
+| FAILED | &quot;failed&quot; |
 
 
 

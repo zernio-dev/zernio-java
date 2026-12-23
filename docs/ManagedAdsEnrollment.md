@@ -30,6 +30,7 @@ One business's application for ad accounts by Zernio (Zernio-managed ad accounts
 |**representativeIdUploaded** | **Boolean** | Whether the photo ID of the business&#39;s authorized representative is on file. |  |
 |**brandName** | **String** | The brand or trading name the ads show, when it differs from the legal name. Null when not given. |  [optional] |
 |**applyingFor** | [**ApplyingForEnum**](#ApplyingForEnum) | &#x60;own&#x60;: the applicant&#39;s own business; &#x60;client&#x60;: an agency or freelancer applying for a client&#39;s business. Null on applications made before it was asked. |  [optional] |
+|**replaceOnSuspension** | **Boolean** | Whether a Meta or Google account closed for inactivity should be replaced automatically. |  |
 |**clientNote** | **String** | With &#x60;applyingFor: client&#x60;: how the applicant works with that client. |  [optional] |
 |**infoRequest** | [**ManagedAdsEnrollmentInfoRequest**](ManagedAdsEnrollmentInfoRequest.md) |  |  [optional] |
 |**feeBps** | **Integer** | The Zernio fee on media spend the applicant accepted, in basis points. Current managed ad spend has no platform fee. |  |
