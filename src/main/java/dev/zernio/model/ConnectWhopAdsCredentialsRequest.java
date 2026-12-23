@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   ConnectWhopAdsCredentialsRequest.JSON_PROPERTY_STATE,
   ConnectWhopAdsCredentialsRequest.JSON_PROPERTY_REDIRECT_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T15:40:12.498346472Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T15:51:41.923162741Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ConnectWhopAdsCredentialsRequest {
   public static final String JSON_PROPERTY_API_KEY = "apiKey";
   @javax.annotation.Nonnull

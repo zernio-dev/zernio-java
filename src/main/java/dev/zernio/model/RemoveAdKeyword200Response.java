@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   RemoveAdKeyword200Response.JSON_PROPERTY_CAMPAIGN_ID,
   RemoveAdKeyword200Response.JSON_PROPERTY_AD_SET_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T15:40:12.498346472Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T15:51:41.923162741Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class RemoveAdKeyword200Response {
   public static final String JSON_PROPERTY_REMOVED = "removed";
   @javax.annotation.Nullable
