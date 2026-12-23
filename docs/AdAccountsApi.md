@@ -12081,7 +12081,7 @@ ApiResponse<[**ListHighDemandPeriods200Response**](ListHighDemandPeriods200Respo
 
 ## listManagedAdReviews
 
-> ListManagedAdReviews200Response listManagedAdReviews(accountId, enrollmentId, status, limit, cursor)
+> ListManagedAdReviews200Response listManagedAdReviews(adId, accountId, enrollmentId, status, limit, cursor)
 
 List the Zernio check of ads
 
@@ -12108,13 +12108,14 @@ public class Example {
         bearerAuth.setBearerToken("BEARER TOKEN");
 
         AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String adId = "adId_example"; // String | Only the review for this ad (adId).
         String accountId = "accountId_example"; // String | Only reviews for this account (matches managedAdAccountId or the connected ads accountId).
         String enrollmentId = "enrollmentId_example"; // String | Only reviews for accounts belonging to this business (enrollmentId).
         String status = "pending"; // String | Only reviews with this status.
         Integer limit = 50; // Integer | 
         String cursor = "cursor_example"; // String | Opaque cursor from the previous response's pagination.nextCursor.
         try {
-            ListManagedAdReviews200Response result = apiInstance.listManagedAdReviews(accountId, enrollmentId, status, limit, cursor);
+            ListManagedAdReviews200Response result = apiInstance.listManagedAdReviews(adId, accountId, enrollmentId, status, limit, cursor);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling AdAccountsApi#listManagedAdReviews");
@@ -12132,6 +12133,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
+| **adId** | **String**| Only the review for this ad (adId). | [optional] |
 | **accountId** | **String**| Only reviews for this account (matches managedAdAccountId or the connected ads accountId). | [optional] |
 | **enrollmentId** | **String**| Only reviews for accounts belonging to this business (enrollmentId). | [optional] |
 | **status** | **String**| Only reviews with this status. | [optional] [enum: pending, approved, rejected, paused] |
@@ -12165,7 +12167,7 @@ public class Example {
 
 ## listManagedAdReviewsWithHttpInfo
 
-> ApiResponse<ListManagedAdReviews200Response> listManagedAdReviews listManagedAdReviewsWithHttpInfo(accountId, enrollmentId, status, limit, cursor)
+> ApiResponse<ListManagedAdReviews200Response> listManagedAdReviews listManagedAdReviewsWithHttpInfo(adId, accountId, enrollmentId, status, limit, cursor)
 
 List the Zernio check of ads
 
@@ -12193,13 +12195,14 @@ public class Example {
         bearerAuth.setBearerToken("BEARER TOKEN");
 
         AdAccountsApi apiInstance = new AdAccountsApi(defaultClient);
+        String adId = "adId_example"; // String | Only the review for this ad (adId).
         String accountId = "accountId_example"; // String | Only reviews for this account (matches managedAdAccountId or the connected ads accountId).
         String enrollmentId = "enrollmentId_example"; // String | Only reviews for accounts belonging to this business (enrollmentId).
         String status = "pending"; // String | Only reviews with this status.
         Integer limit = 50; // Integer | 
         String cursor = "cursor_example"; // String | Opaque cursor from the previous response's pagination.nextCursor.
         try {
-            ApiResponse<ListManagedAdReviews200Response> response = apiInstance.listManagedAdReviewsWithHttpInfo(accountId, enrollmentId, status, limit, cursor);
+            ApiResponse<ListManagedAdReviews200Response> response = apiInstance.listManagedAdReviewsWithHttpInfo(adId, accountId, enrollmentId, status, limit, cursor);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -12219,6 +12222,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
+| **adId** | **String**| Only the review for this ad (adId). | [optional] |
 | **accountId** | **String**| Only reviews for this account (matches managedAdAccountId or the connected ads accountId). | [optional] |
 | **enrollmentId** | **String**| Only reviews for accounts belonging to this business (enrollmentId). | [optional] |
 | **status** | **String**| Only reviews with this status. | [optional] [enum: pending, approved, rejected, paused] |

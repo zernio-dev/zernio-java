@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261223.202326
+  version: 1.20261223.203954
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -54539,6 +54539,7 @@ paths:
         - Display name, used in the inbox and API responses.
         - Contact card (vCard) recipients see when they save the sender. It is also what a contactCard send shares.
         - Call forwarding number. Available on phone senders ordered through Zernio (`callForwardingAvailable: true`); it must be in the same country as the sender.
+        - What contacts see as soon as their message arrives (`autoPresence`): nothing, "Read" or a typing indicator. Your own inbox still shows the message as unread.
       operationId: updateImessageSender
       parameters:
       - explode: false
@@ -54580,8 +54581,8 @@ paths:
         "404":
           description: Sender not found
         "409":
-          description: "callForwardingNumber was set while the sender is still being\
-            \ set up (code: imessage_sender_setting_up)"
+          description: "callForwardingNumber or autoPresence was set while the sender\
+            \ is still being set up (code: imessage_sender_setting_up)"
         "429":
           $ref: "#/components/responses/ApiKeyRateLimited"
       security:
@@ -92815,6 +92816,14 @@ paths:
         Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and a role that manages the workspace's billing.
       operationId: listManagedAdReviews
       parameters:
+      - description: Only the review for this ad (adId).
+        explode: true
+        in: query
+        name: adId
+        required: false
+        schema:
+          type: string
+        style: form
       - description: Only reviews for this account (matches managedAdAccountId or
           the connected ads accountId).
         explode: true
@@ -223592,6 +223601,7 @@ components:
           type: string
     getImessageSender_200_response:
       example:
+        autoPresence: "off"
         sender:
           callForwardingAvailable: true
           kind: phone
@@ -223626,6 +223636,14 @@ components:
             cannot report it.
           nullable: true
           type: string
+        autoPresence:
+          description: "What a contact sees as soon as their message arrives: off\
+            \ (nothing), read, or typing, which also marks the conversation read."
+          enum:
+          - "off"
+          - read
+          - typing
+          type: string
     updateImessageSender_request_contact:
       properties:
         firstName:
@@ -223653,6 +223671,14 @@ components:
           example: "+12025550199"
           nullable: true
           pattern: "^\\+[1-9]\\d{6,14}$"
+          type: string
+        autoPresence:
+          description: "What a contact sees as soon as their message arrives: off\
+            \ (nothing), read, or typing, which also marks the conversation read."
+          enum:
+          - "off"
+          - read
+          - typing
           type: string
     listImessageAudience_200_response:
       example:
