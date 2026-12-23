@@ -9421,6 +9421,3 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
-src/test/java/dev/zernio/model/WebhookPayloadBalanceAutoRechargeFailedAutoRechargeTest.java
-src/test/java/dev/zernio/model/WebhookPayloadBalanceAutoRechargeFailedBalanceTest.java
-src/test/java/dev/zernio/model/WebhookPayloadBalanceAutoRechargeFailedTest.java

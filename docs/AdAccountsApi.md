@@ -2151,7 +2151,7 @@ ApiResponse<[**StartManagedMerchantCenter200Response**](StartManagedMerchantCent
 
 Close an ad account by Zernio
 
-Closes an ad account by Zernio: ads stop now, spend the network reports late is charged for about 72 hours (&#x60;state: settling&#x60;, &#x60;settlesAt&#x60;), then the account closes (&#x60;state: closed&#x60;) and leaves your profile. Works on a running, paused or suspended account.  Unspent money stays in your balance. Repeating it answers the account as it stands; it cannot be undone.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;accountId&#x60;: not an ad account by Zernio. - 409 &#x60;invalid_resource_state&#x60;: the account is still being created. Close it once it is open.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+Closes an ad account by Zernio and stops ads immediately. Late network spend is charged during about 72 hours of settling; then the account closes and leaves your profile. An account that never spent and never held a campaign closes right away. Works on running, paused or suspended accounts.  Unspent money stays in your balance. Repeating it answers the account as it stands; it cannot be undone.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;accountId&#x60;: not an ad account by Zernio. - 409 &#x60;invalid_resource_state&#x60;: the account is still being created. Close it once it is open.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
 
 ### Example
 
@@ -2228,7 +2228,7 @@ public class Example {
 
 Close an ad account by Zernio
 
-Closes an ad account by Zernio: ads stop now, spend the network reports late is charged for about 72 hours (&#x60;state: settling&#x60;, &#x60;settlesAt&#x60;), then the account closes (&#x60;state: closed&#x60;) and leaves your profile. Works on a running, paused or suspended account.  Unspent money stays in your balance. Repeating it answers the account as it stands; it cannot be undone.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;accountId&#x60;: not an ad account by Zernio. - 409 &#x60;invalid_resource_state&#x60;: the account is still being created. Close it once it is open.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+Closes an ad account by Zernio and stops ads immediately. Late network spend is charged during about 72 hours of settling; then the account closes and leaves your profile. An account that never spent and never held a campaign closes right away. Works on running, paused or suspended accounts.  Unspent money stays in your balance. Repeating it answers the account as it stands; it cannot be undone.  ### Errors  - 400 &#x60;invalid_field_value&#x60; on &#x60;accountId&#x60;: not an ad account by Zernio. - 409 &#x60;invalid_resource_state&#x60;: the account is still being created. Close it once it is open.  Answers 404 unless ad accounts by Zernio are enabled for the account&#39;s workspace. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
 
 ### Example
 
