@@ -45,7 +45,7 @@ import dev.zernio.ApiClient;
   YouTubePlatformData.JSON_PROPERTY_DEFAULT_LANGUAGE,
   YouTubePlatformData.JSON_PROPERTY_DEFAULT_AUDIO_LANGUAGE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T17:37:50.516446902Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T17:54:10.652570622Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class YouTubePlatformData {
   public static final String JSON_PROPERTY_TITLE = "title";
   @javax.annotation.Nullable
