@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261223.50451
+  version: 1.20261223.51541
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -49230,6 +49230,8 @@ paths:
         ### Other platforms
 
         Only Instagram and Facebook media can be re-minted. On other platforms the stored url is returned as-is when it still resolves, and `404` otherwise.
+
+        A WhatsApp file that a contact sent resolves to `GET /v1/whatsapp/media/{mediaId}` on zernio.com, which needs the same API key in the `Authorization` header. A file you sent resolves to the address you gave us: never send your key to another host.
       operationId: getMessageAttachment
       parameters:
       - description: The conversation ID (Zernio id or platform conversation id)
