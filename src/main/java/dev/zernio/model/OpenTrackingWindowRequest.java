@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   OpenTrackingWindowRequest.JSON_PROPERTY_TRACKING_DAYS,
   OpenTrackingWindowRequest.JSON_PROPERTY_REQUESTED_BY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T05:53:26.001578646Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T06:02:42.280286679Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class OpenTrackingWindowRequest {
   public static final String JSON_PROPERTY_POST_ID = "postId";
   @javax.annotation.Nullable

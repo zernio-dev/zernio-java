@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   TakeOverWorkflow200ResponseWorkflow.JSON_PROPERTY_ID,
   TakeOverWorkflow200ResponseWorkflow.JSON_PROPERTY_USER_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T05:53:26.001578646Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T06:02:42.280286679Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class TakeOverWorkflow200ResponseWorkflow {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable

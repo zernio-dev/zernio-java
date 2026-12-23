@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadCommerceProductResource.JSON_PROPERTY_STATUS,
   WebhookPayloadCommerceProductResource.JSON_PROPERTY_PLATFORM_STATUS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T05:53:26.001578646Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T06:02:42.280286679Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadCommerceProductResource {
   /**
    * Gets or Sets type

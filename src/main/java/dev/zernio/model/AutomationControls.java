@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   AutomationControls.JSON_PROPERTY_PAUSED_AT,
   AutomationControls.JSON_PROPERTY_AD_ACCOUNTS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T05:53:26.001578646Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T06:02:42.280286679Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AutomationControls {
   public static final String JSON_PROPERTY_PAUSED = "paused";
   @javax.annotation.Nonnull
