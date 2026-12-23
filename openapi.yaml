@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261223.41818"
+  version: "1.20261223.44634"
   description: |
     Marketing infrastructure for products and agents: posting, DMs and comments inbox,
     ads, analytics, white-label creator campaigns, SMS/WhatsApp/calls and conversions,
@@ -59624,7 +59624,9 @@ paths:
       x-platforms: [meta, google]
       summary: Open an ad account by Zernio
       description: |
-        "Create an ad account with Zernio": opens a Meta or Google ad account that Zernio owns and pays for, in the profile, funded from your balance. USD only. Every call opens another account: send an `Idempotency-Key` to retry one safely.
+        "Create an ad account with Zernio": opens a Meta or Google ad account that Zernio owns and pays for, in the profile, funded from your USD balance. Every call opens another account: send an `Idempotency-Key` to retry one safely.
+
+        Accounts default to `USD`. Workspaces enabled for multi-currency can also open `EUR` or `GBP` accounts (immutable after creation, settled against your USD balance at 0% pass-through using the locked daily ECB reference rate).
 
         Google Ads (`googleads`) is available to every workspace. Meta (`metaads`) is not offered yet and answers 404.
 
@@ -59661,6 +59663,7 @@ paths:
               properties:
                 profileId: { type: string, description: 'Optional: the profile to open the account in. Defaults to the business''s linked profile, or creates one for the enrollment when missing.' }
                 timeZone: { type: string, maxLength: 64, description: 'Optional: IANA time zone of the account, for example `Europe/Madrid`. Derived from the business''s country and registered address when omitted.' }
+                currency: { type: string, enum: [USD, EUR, GBP], default: USD, description: 'ISO 4217 account currency (`USD`, `EUR`, or `GBP`). Immutable after creation. `EUR` and `GBP` require multi-currency enablement on the workspace and settle against your USD balance at 0% pass-through daily ECB reference rates.' }
                 enrollmentId: { type: string, description: 'The business the account is for: the `id` of one of the workspace''s applications (`GET /v1/ads/managed/enrollment`, `enrollments`). Optional when it can be resolved from the workspace, `profileId`, `website` or `customerLegalName`.' }
                 website: { type: string, format: uri, maxLength: 300, description: 'Optional: resolves the business by website domain when `enrollmentId` is omitted.' }
                 customerLegalName: { type: string, maxLength: 200, description: 'The legal name of the business the ads are for. Without `enrollmentId`, it picks the business whose legal name matches exactly (case, punctuation and legal suffix aside). Required before the workspace has applied.' }
