@@ -66,7 +66,7 @@ import dev.zernio.ApiClient;
   CommentAutomationCheck.JSON_PROPERTY_CLICK_COUNT,
   CommentAutomationCheck.JSON_PROPERTY_CREATED_AT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T22:53:27.884379821Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T23:02:38.006881044Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CommentAutomationCheck {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull

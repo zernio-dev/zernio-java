@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   ManagedAdReviewState.JSON_PROPERTY_MESSAGE,
   ManagedAdReviewState.JSON_PROPERTY_EXPECTED_BY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T22:53:27.884379821Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T23:02:38.006881044Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ManagedAdReviewState {
   public static final String JSON_PROPERTY_AD_ID = "adId";
   @javax.annotation.Nonnull

@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   AttachAdGroupAssets201Response.JSON_PROPERTY_CALL_ASSET_RESOURCE_NAMES,
   AttachAdGroupAssets201Response.JSON_PROPERTY_IMAGE_ASSET_RESOURCE_NAMES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T22:53:27.884379821Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T23:02:38.006881044Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AttachAdGroupAssets201Response {
   public static final String JSON_PROPERTY_AD_GROUP_ID = "adGroupId";
   @javax.annotation.Nullable
