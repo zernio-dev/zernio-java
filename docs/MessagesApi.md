@@ -1916,7 +1916,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **profileId** | **String**| Count only accounts in this profile | [optional] |
-| **platform** | **String**| Count only accounts on this platform | [optional] [enum: facebook, instagram, twitter, bluesky, reddit, telegram, whatsapp, sms, rcs, slack, tiktok, imessage, line, wechat, google, microsoft, imap] |
+| **platform** | **String**| Count only accounts on this platform | [optional] [enum: facebook, instagram, twitter, bluesky, reddit, telegram, whatsapp, sms, rcs, slack, tiktok, imessage, line, wechat, googlechat, google, microsoft, imap] |
 | **accountId** | **String**| Count only this account | [optional] |
 | **status** | **String**| Count only conversations with this status. Both are counted when omitted, as GET /v1/inbox/conversations lists both. | [optional] [enum: active, archived] |
 
@@ -2000,7 +2000,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **profileId** | **String**| Count only accounts in this profile | [optional] |
-| **platform** | **String**| Count only accounts on this platform | [optional] [enum: facebook, instagram, twitter, bluesky, reddit, telegram, whatsapp, sms, rcs, slack, tiktok, imessage, line, wechat, google, microsoft, imap] |
+| **platform** | **String**| Count only accounts on this platform | [optional] [enum: facebook, instagram, twitter, bluesky, reddit, telegram, whatsapp, sms, rcs, slack, tiktok, imessage, line, wechat, googlechat, google, microsoft, imap] |
 | **accountId** | **String**| Count only this account | [optional] |
 | **status** | **String**| Count only conversations with this status. Both are counted when omitted, as GET /v1/inbox/conversations lists both. | [optional] [enum: active, archived] |
 
@@ -2587,7 +2587,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **profileId** | **String**| Filter by profile ID | [optional] |
-| **platform** | **String**| Filter by platform | [optional] [enum: facebook, instagram, twitter, bluesky, reddit, telegram, whatsapp, imessage, sms, line, wechat] |
+| **platform** | **String**| Filter by platform | [optional] [enum: facebook, instagram, twitter, bluesky, reddit, telegram, whatsapp, imessage, sms, line, wechat, googlechat] |
 | **updatedSince** | **OffsetDateTime**| ISO 8601 date-time with a timezone (e.g. &#x60;2026-11-19T10:00:00Z&#x60;). Does not filter the list on this operation, and &#x60;sync&#x60; is not returned, but it cannot be combined with &#x60;unread&#x3D;true&#x60; or &#x60;folder&#x3D;requests&#x60; (400). &#x60;GET /v2/conversations&#x60; filters by it. See Staying in sync above. | [optional] |
 | **status** | **String**| Filter by conversation status | [optional] [enum: active, archived] |
 | **folder** | **String**| &#x60;requests&#x60; lists Facebook Page Message Requests (threads from people the account has not accepted) live from Meta, each item with &#x60;folder: requests&#x60;.  Meta has no accept call: replying moves a thread to the inbox, which is what POST /v1/inbox/conversations/{conversationId}/accept does.  - When Meta will not list the folder for the one account asked (&#x60;accountId&#x60;), the call answers 400 PLATFORM_LIMITATION. Across several accounts, the refusal is reported per account in meta.failedAccounts. - Instagram accounts (Instagram Login and Facebook Login) answer PLATFORM_LIMITATION, because Meta does not separate the folder on Instagram. Only Facebook Pages are served.  One page of up to &#x60;limit&#x60; threads. &#x60;pagination.hasMore&#x60; is true when threads past &#x60;limit&#x60; were cut (narrow with &#x60;accountId&#x60;). &#x60;pagination.nextCursor&#x60; is always null and a &#x60;cursor&#x60; answers 400.  | [optional] [default to inbox] [enum: inbox, requests] |
@@ -2685,7 +2685,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **profileId** | **String**| Filter by profile ID | [optional] |
-| **platform** | **String**| Filter by platform | [optional] [enum: facebook, instagram, twitter, bluesky, reddit, telegram, whatsapp, imessage, sms, line, wechat] |
+| **platform** | **String**| Filter by platform | [optional] [enum: facebook, instagram, twitter, bluesky, reddit, telegram, whatsapp, imessage, sms, line, wechat, googlechat] |
 | **updatedSince** | **OffsetDateTime**| ISO 8601 date-time with a timezone (e.g. &#x60;2026-11-19T10:00:00Z&#x60;). Does not filter the list on this operation, and &#x60;sync&#x60; is not returned, but it cannot be combined with &#x60;unread&#x3D;true&#x60; or &#x60;folder&#x3D;requests&#x60; (400). &#x60;GET /v2/conversations&#x60; filters by it. See Staying in sync above. | [optional] |
 | **status** | **String**| Filter by conversation status | [optional] [enum: active, archived] |
 | **folder** | **String**| &#x60;requests&#x60; lists Facebook Page Message Requests (threads from people the account has not accepted) live from Meta, each item with &#x60;folder: requests&#x60;.  Meta has no accept call: replying moves a thread to the inbox, which is what POST /v1/inbox/conversations/{conversationId}/accept does.  - When Meta will not list the folder for the one account asked (&#x60;accountId&#x60;), the call answers 400 PLATFORM_LIMITATION. Across several accounts, the refusal is reported per account in meta.failedAccounts. - Instagram accounts (Instagram Login and Facebook Login) answer PLATFORM_LIMITATION, because Meta does not separate the folder on Instagram. Only Facebook Pages are served.  One page of up to &#x60;limit&#x60; threads. &#x60;pagination.hasMore&#x60; is true when threads past &#x60;limit&#x60; were cut (narrow with &#x60;accountId&#x60;). &#x60;pagination.nextCursor&#x60; is always null and a &#x60;cursor&#x60; answers 400.  | [optional] [default to inbox] [enum: inbox, requests] |
@@ -3429,7 +3429,7 @@ public class Example {
 | **query** | **String**| Text to search for, in message content and in the contact&#39;s name, username, or phone number | |
 | **direction** | **String**| Only match messages sent to you (incoming) or by you (outgoing). Contact-identity matching is not applied when this is set. | [optional] [enum: incoming, outgoing] |
 | **profileId** | **String**| Filter by profile ID | [optional] |
-| **platform** | **String**| Filter by platform (searchable platforms only) | [optional] [enum: facebook, instagram, telegram, whatsapp, sms, rcs, slack, imessage, line, wechat] |
+| **platform** | **String**| Filter by platform (searchable platforms only) | [optional] [enum: facebook, instagram, telegram, whatsapp, sms, rcs, slack, imessage, line, wechat, googlechat] |
 | **accountId** | **String**| Filter by specific account ID | [optional] |
 | **limit** | **Integer**| Maximum number of conversations to return | [optional] [default to 20] |
 | **cursor** | **String**| Opaque pagination cursor. Pass back pagination.nextCursor verbatim; do not construct one. | [optional] |
@@ -3519,7 +3519,7 @@ public class Example {
 | **query** | **String**| Text to search for, in message content and in the contact&#39;s name, username, or phone number | |
 | **direction** | **String**| Only match messages sent to you (incoming) or by you (outgoing). Contact-identity matching is not applied when this is set. | [optional] [enum: incoming, outgoing] |
 | **profileId** | **String**| Filter by profile ID | [optional] |
-| **platform** | **String**| Filter by platform (searchable platforms only) | [optional] [enum: facebook, instagram, telegram, whatsapp, sms, rcs, slack, imessage, line, wechat] |
+| **platform** | **String**| Filter by platform (searchable platforms only) | [optional] [enum: facebook, instagram, telegram, whatsapp, sms, rcs, slack, imessage, line, wechat, googlechat] |
 | **accountId** | **String**| Filter by specific account ID | [optional] |
 | **limit** | **Integer**| Maximum number of conversations to return | [optional] [default to 20] |
 | **cursor** | **String**| Opaque pagination cursor. Pass back pagination.nextCursor verbatim; do not construct one. | [optional] |

@@ -38,6 +38,7 @@ The conversation object included in conversation lifecycle webhook payloads (con
 | IMESSAGE | &quot;imessage&quot; |
 | LINE | &quot;line&quot; |
 | WECHAT | &quot;wechat&quot; |
+| GOOGLECHAT | &quot;googlechat&quot; |
 
 
 
