@@ -14,7 +14,7 @@ Additional structured context for the error (for example field-level validation 
 |**unconfirmedWrite** | [**ErrorResponseDetailsUnconfirmedWrite**](ErrorResponseDetailsUnconfirmedWrite.md) |  |  [optional] |
 |**quotaExhausted** | **Boolean** | Google Ads, YouTube Data API and YouTube Analytics 429 only. True when the upstream Google quota is spent rather than a Zernio limit. |  [optional] |
 |**quotaScope** | [**QuotaScopeEnum**](#QuotaScopeEnum) | Google Ads and YouTube Analytics 429 only, when the scope is known. DEVELOPER is the shared budget (the developer token for Google Ads, the Google Cloud project for YouTube Analytics); ACCOUNT is your ad account (Google Ads only). |  [optional] |
-|**budgetScope** | [**BudgetScopeEnum**](#BudgetScopeEnum) | Zernio Google Ads burst-limit 429 only (never set alongside &#x60;quotaExhausted&#x60;). &#x60;account&#x60; is the limit of 15 requests per minute per connected Google Ads account; &#x60;user&#x60; is the ceiling of 120 requests per minute per Zernio user across all their Google Ads accounts. Both clear within a minute. |  [optional] |
+|**budgetScope** | [**BudgetScopeEnum**](#BudgetScopeEnum) | Zernio Google Ads burst-limit 429 only (never with &#x60;quotaExhausted&#x60;). &#x60;account&#x60; is 15 req/min per Google Ads account; &#x60;user&#x60; is 120 req/min per user (or 15 per active ad account by Zernio when higher). Clears within a minute. |  [optional] |
 
 
 
