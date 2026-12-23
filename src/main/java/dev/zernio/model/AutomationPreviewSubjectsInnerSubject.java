@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   AutomationPreviewSubjectsInnerSubject.JSON_PROPERTY_NAME,
   AutomationPreviewSubjectsInnerSubject.JSON_PROPERTY_CAMPAIGN_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T21:03:01.886868898Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T21:13:47.898182160Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AutomationPreviewSubjectsInnerSubject {
   /**
    * Gets or Sets kind

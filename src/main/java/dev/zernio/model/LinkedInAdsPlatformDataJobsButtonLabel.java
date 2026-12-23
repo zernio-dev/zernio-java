@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   LinkedInAdsPlatformDataJobsButtonLabel.JSON_PROPERTY_PRE_APPROVED,
   LinkedInAdsPlatformDataJobsButtonLabel.JSON_PROPERTY_CUSTOM
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T21:03:01.886868898Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T21:13:47.898182160Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class LinkedInAdsPlatformDataJobsButtonLabel {
   public static final String JSON_PROPERTY_PRE_APPROVED = "preApproved";
   @javax.annotation.Nullable
