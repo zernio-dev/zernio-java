@@ -10,7 +10,7 @@ Privacy policy and custom disclaimer as Meta stores them.
 |------------ | ------------- | ------------- | -------------|
 |**id** | **String** |  |  [optional] |
 |**privacyPolicy** | [**MetaLeadFormLegalContentPrivacyPolicy**](MetaLeadFormLegalContentPrivacyPolicy.md) |  |  [optional] |
-|**customDisclaimer** | **Object** | Set in Meta form builder only; there is no create parameter for it. |  [optional] |
+|**customDisclaimer** | **Object** | The disclaimer set on create with &#x60;platformSpecificData.customDisclaimer&#x60;, or in the Meta form builder. |  [optional] |
 
 
 

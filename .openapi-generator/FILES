@@ -3091,6 +3091,7 @@ docs/MetaLeadFormPlatformData.md
 docs/MetaLeadFormPlatformDataContextCard.md
 docs/MetaLeadFormPlatformDataCustomDisclaimer.md
 docs/MetaLeadFormPlatformDataCustomDisclaimerCheckboxesInner.md
+docs/MetaLeadFormPrivacyPolicy.md
 docs/MetaLeadFormQuestionsInner.md
 docs/MetaLeadFormThankYouPage.md
 docs/MetaMessageExtensionsInner.md
@@ -7846,6 +7847,7 @@ src/main/java/dev/zernio/model/MetaLeadFormPlatformData.java
 src/main/java/dev/zernio/model/MetaLeadFormPlatformDataContextCard.java
 src/main/java/dev/zernio/model/MetaLeadFormPlatformDataCustomDisclaimer.java
 src/main/java/dev/zernio/model/MetaLeadFormPlatformDataCustomDisclaimerCheckboxesInner.java
+src/main/java/dev/zernio/model/MetaLeadFormPrivacyPolicy.java
 src/main/java/dev/zernio/model/MetaLeadFormQuestionsInner.java
 src/main/java/dev/zernio/model/MetaLeadFormThankYouPage.java
 src/main/java/dev/zernio/model/MetaMessageExtensionsInner.java
@@ -9425,3 +9427,4 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/MetaLeadFormPrivacyPolicyTest.java
