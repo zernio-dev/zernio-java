@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   MetricsFreshness.JSON_PROPERTY_STALE,
   MetricsFreshness.JSON_PROPERTY_STALE_SINCE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T07:46:43.059773704Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T07:59:57.172314933Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class MetricsFreshness {
   public static final String JSON_PROPERTY_STALE = "stale";
   @javax.annotation.Nonnull

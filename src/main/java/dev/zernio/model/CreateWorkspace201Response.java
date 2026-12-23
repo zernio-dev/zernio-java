@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   CreateWorkspace201Response.JSON_PROPERTY_API_KEY,
   CreateWorkspace201Response.JSON_PROPERTY_API_KEY_ERROR
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T07:46:43.059773704Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T07:59:57.172314933Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateWorkspace201Response {
   public static final String JSON_PROPERTY_WORKSPACE = "workspace";
   @javax.annotation.Nullable

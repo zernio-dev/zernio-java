@@ -75,7 +75,7 @@ import dev.zernio.ApiClient;
   TrackingSite.JSON_PROPERTY_CREATED_AT,
   TrackingSite.JSON_PROPERTY_UPDATED_AT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T07:46:43.059773704Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T07:59:57.172314933Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class TrackingSite {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable
