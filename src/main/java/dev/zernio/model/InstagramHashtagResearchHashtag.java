@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   InstagramHashtagResearchHashtag.JSON_PROPERTY_ID,
   InstagramHashtagResearchHashtag.JSON_PROPERTY_NAME
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T22:44:27.782442647Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T22:53:27.884379821Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class InstagramHashtagResearchHashtag {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull

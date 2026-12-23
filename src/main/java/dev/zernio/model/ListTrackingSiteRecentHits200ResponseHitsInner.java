@@ -45,7 +45,7 @@ import dev.zernio.ApiClient;
   ListTrackingSiteRecentHits200ResponseHitsInner.JSON_PROPERTY_BOT,
   ListTrackingSiteRecentHits200ResponseHitsInner.JSON_PROPERTY_UNMAPPED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T22:44:27.782442647Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T22:53:27.884379821Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListTrackingSiteRecentHits200ResponseHitsInner {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull
