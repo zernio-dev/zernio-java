@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   GoogleRecommendationMetrics.JSON_PROPERTY_CONVERSIONS_VALUE,
   GoogleRecommendationMetrics.JSON_PROPERTY_VIDEO_VIEWS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T19:23:56.909141809Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T20:11:14.743801379Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GoogleRecommendationMetrics {
   public static final String JSON_PROPERTY_IMPRESSIONS = "impressions";
   @javax.annotation.Nullable

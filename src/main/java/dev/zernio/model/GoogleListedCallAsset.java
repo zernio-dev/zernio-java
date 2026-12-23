@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   GoogleListedCallAsset.JSON_PROPERTY_CONVERSION_ACTION,
   GoogleListedCallAsset.JSON_PROPERTY_AD_SCHEDULE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T19:23:56.909141809Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T20:11:14.743801379Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GoogleListedCallAsset {
   public static final String JSON_PROPERTY_COUNTRY_CODE = "countryCode";
   @javax.annotation.Nullable

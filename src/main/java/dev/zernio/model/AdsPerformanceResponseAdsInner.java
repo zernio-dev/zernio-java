@@ -50,7 +50,7 @@ import dev.zernio.ApiClient;
   AdsPerformanceResponseAdsInner.JSON_PROPERTY_CREATIVE,
   AdsPerformanceResponseAdsInner.JSON_PROPERTY_METRICS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T19:23:56.909141809Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T20:11:14.743801379Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdsPerformanceResponseAdsInner {
   public static final String JSON_PROPERTY_AD_ID = "adId";
   @javax.annotation.Nullable

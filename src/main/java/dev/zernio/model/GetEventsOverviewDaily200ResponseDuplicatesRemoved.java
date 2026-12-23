@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   GetEventsOverviewDaily200ResponseDuplicatesRemoved.JSON_PROPERTY_REPEATS_NOT_SENT,
   GetEventsOverviewDaily200ResponseDuplicatesRemoved.JSON_PROPERTY_PIXEL_COPIES_MERGED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T19:23:56.909141809Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T20:11:14.743801379Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetEventsOverviewDaily200ResponseDuplicatesRemoved {
   public static final String JSON_PROPERTY_REPEATS_NOT_SENT = "repeatsNotSent";
   @javax.annotation.Nullable

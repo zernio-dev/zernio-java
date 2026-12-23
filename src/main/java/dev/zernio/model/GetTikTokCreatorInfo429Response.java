@@ -55,7 +55,7 @@ import com.fasterxml.jackson.databind.ser.std.StdSerializer;
 import dev.zernio.ApiClient;
 import dev.zernio.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T19:23:56.909141809Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T20:11:14.743801379Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 @JsonDeserialize(using = GetTikTokCreatorInfo429Response.GetTikTokCreatorInfo429ResponseDeserializer.class)
 @JsonSerialize(using = GetTikTokCreatorInfo429Response.GetTikTokCreatorInfo429ResponseSerializer.class)
 public class GetTikTokCreatorInfo429Response extends AbstractOpenApiSchema {

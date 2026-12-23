@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   StartManagedMerchantCenterRequest.JSON_PROPERTY_CONTENT_LANGUAGE,
   StartManagedMerchantCenterRequest.JSON_PROPERTY_TARGET_COUNTRIES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T19:23:56.909141809Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T20:11:14.743801379Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class StartManagedMerchantCenterRequest {
   public static final String JSON_PROPERTY_WEBSITE_URL = "websiteUrl";
   @javax.annotation.Nonnull

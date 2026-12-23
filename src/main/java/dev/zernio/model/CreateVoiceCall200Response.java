@@ -50,7 +50,7 @@ import dev.zernio.ApiClient;
   CreateVoiceCall200Response.JSON_PROPERTY_TRANSCRIPTION_ENABLED,
   CreateVoiceCall200Response.JSON_PROPERTY_TRANSCRIPTION_LANGUAGE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T19:23:56.909141809Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T20:11:14.743801379Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateVoiceCall200Response {
   public static final String JSON_PROPERTY_SUCCESS = "success";
   @javax.annotation.Nullable

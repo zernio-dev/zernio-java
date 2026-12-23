@@ -45,7 +45,7 @@ import dev.zernio.ApiClient;
   CreateTrackingTagEventRequest.JSON_PROPERTY_VIEW_WINDOW_DAYS,
   CreateTrackingTagEventRequest.JSON_PROPERTY_URL_CONTAINS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T19:23:56.909141809Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T20:11:14.743801379Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateTrackingTagEventRequest {
   public static final String JSON_PROPERTY_AD_ACCOUNT_ID = "adAccountId";
   @javax.annotation.Nullable
