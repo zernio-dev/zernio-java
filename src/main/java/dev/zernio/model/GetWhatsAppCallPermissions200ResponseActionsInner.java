@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   GetWhatsAppCallPermissions200ResponseActionsInner.JSON_PROPERTY_ACTION_NAME,
   GetWhatsAppCallPermissions200ResponseActionsInner.JSON_PROPERTY_CAN_PERFORM_ACTION
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T03:06:01.346444882Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T03:20:30.866767364Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetWhatsAppCallPermissions200ResponseActionsInner {
   /**
    * Gets or Sets actionName

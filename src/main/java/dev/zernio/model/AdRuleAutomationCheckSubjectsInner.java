@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   AdRuleAutomationCheckSubjectsInner.JSON_PROPERTY_MATCHED,
   AdRuleAutomationCheckSubjectsInner.JSON_PROPERTY_CONDITIONS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T03:06:01.346444882Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T03:20:30.866767364Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdRuleAutomationCheckSubjectsInner {
   public static final String JSON_PROPERTY_SUBJECT = "subject";
   @javax.annotation.Nullable

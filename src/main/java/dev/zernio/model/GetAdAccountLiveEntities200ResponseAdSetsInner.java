@@ -65,7 +65,7 @@ import dev.zernio.ApiClient;
   GetAdAccountLiveEntities200ResponseAdSetsInner.JSON_PROPERTY_SCHEDULE,
   GetAdAccountLiveEntities200ResponseAdSetsInner.JSON_PROPERTY_AD_SCHEDULE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T03:06:01.346444882Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T03:20:30.866767364Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAdAccountLiveEntities200ResponseAdSetsInner {
   public static final String JSON_PROPERTY_PLATFORM_AD_SET_ID = "platformAdSetId";
   @javax.annotation.Nullable

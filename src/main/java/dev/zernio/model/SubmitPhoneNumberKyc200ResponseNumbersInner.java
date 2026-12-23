@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   SubmitPhoneNumberKyc200ResponseNumbersInner.JSON_PROPERTY_PHONE_NUMBER,
   SubmitPhoneNumberKyc200ResponseNumbersInner.JSON_PROPERTY_COUNTRY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T03:06:01.346444882Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T03:20:30.866767364Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SubmitPhoneNumberKyc200ResponseNumbersInner {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable

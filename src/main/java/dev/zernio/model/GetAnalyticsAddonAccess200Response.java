@@ -47,7 +47,7 @@ import dev.zernio.ApiClient;
   GetAnalyticsAddonAccess200Response.JSON_PROPERTY_ANALYTICS,
   GetAnalyticsAddonAccess200Response.JSON_PROPERTY_INHERITED_FROM_ROOT_USER
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T03:06:01.346444882Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T03:20:30.866767364Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAnalyticsAddonAccess200Response {
   public static final String JSON_PROPERTY_HAS_ACCESS = "hasAccess";
   @javax.annotation.Nonnull
