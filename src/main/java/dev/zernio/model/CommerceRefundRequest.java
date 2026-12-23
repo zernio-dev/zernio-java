@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   CommerceRefundRequest.JSON_PROPERTY_AMOUNT,
   CommerceRefundRequest.JSON_PROPERTY_CURRENCY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T19:13:04.123020326Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T19:23:56.909141809Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CommerceRefundRequest {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nonnull

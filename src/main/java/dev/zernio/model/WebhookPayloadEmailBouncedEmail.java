@@ -48,7 +48,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadEmailBouncedEmail.JSON_PROPERTY_SUBJECT,
   WebhookPayloadEmailBouncedEmail.JSON_PROPERTY_SENT_AT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T19:13:04.123020326Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T19:23:56.909141809Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadEmailBouncedEmail {
   public static final String JSON_PROPERTY_MESSAGE_ID = "messageId";
   private JsonNullable<String> messageId = JsonNullable.<String>undefined();
