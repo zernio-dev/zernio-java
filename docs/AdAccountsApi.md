@@ -12757,7 +12757,7 @@ ApiResponse<[**ListPageUsers200Response**](ListPageUsers200Response.md)>
 
 List TikTok ad pixels
 
-Lists pixels and their supported optimization events for a connected TikTok Ads account. The advertiser defaults to the first advertiser on the connection. Reconnect if Pixel Management permission has not been granted.
+Lists pixels and their supported optimization events for a connected TikTok Ads account. The advertiser defaults to the first advertiser on the connection. Reconnect if Pixel Management permission has not been granted.  For Meta pixels, use &#x60;GET /v1/accounts/{accountId}/tracking-tags&#x60; with the &#x60;accountId&#x60; of the Meta Ads connection (platform &#x60;metaads&#x60;).
 
 ### Example
 
@@ -12841,7 +12841,7 @@ public class Example {
 
 List TikTok ad pixels
 
-Lists pixels and their supported optimization events for a connected TikTok Ads account. The advertiser defaults to the first advertiser on the connection. Reconnect if Pixel Management permission has not been granted.
+Lists pixels and their supported optimization events for a connected TikTok Ads account. The advertiser defaults to the first advertiser on the connection. Reconnect if Pixel Management permission has not been granted.  For Meta pixels, use &#x60;GET /v1/accounts/{accountId}/tracking-tags&#x60; with the &#x60;accountId&#x60; of the Meta Ads connection (platform &#x60;metaads&#x60;).
 
 ### Example
 

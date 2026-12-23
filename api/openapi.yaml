@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261223.105251
+  version: 1.20261223.111027
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -119449,9 +119449,10 @@ paths:
       - application/json
   /v1/ads/pixels:
     get:
-      description: Lists pixels and their supported optimization events for a connected
-        TikTok Ads account. The advertiser defaults to the first advertiser on the
-        connection. Reconnect if Pixel Management permission has not been granted.
+      description: |-
+        Lists pixels and their supported optimization events for a connected TikTok Ads account. The advertiser defaults to the first advertiser on the connection. Reconnect if Pixel Management permission has not been granted.
+
+        For Meta pixels, use `GET /v1/accounts/{accountId}/tracking-tags` with the `accountId` of the Meta Ads connection (platform `metaads`).
       operationId: listTikTokAdPixels
       parameters:
       - description: Zernio SocialAccount ID.
