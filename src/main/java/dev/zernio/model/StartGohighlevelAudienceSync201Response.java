@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   StartGohighlevelAudienceSync201Response.JSON_PROPERTY_SYNC,
   StartGohighlevelAudienceSync201Response.JSON_PROPERTY_FAILED_TARGETS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T13:31:31.079509939Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T13:42:12.403236306Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class StartGohighlevelAudienceSync201Response {
   public static final String JSON_PROPERTY_SYNC = "sync";
   @javax.annotation.Nullable

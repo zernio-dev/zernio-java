@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   ExchangeOAuthTokenRequest.JSON_PROPERTY_SCOPE,
   ExchangeOAuthTokenRequest.JSON_PROPERTY_RESOURCE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T13:31:31.079509939Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T13:42:12.403236306Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ExchangeOAuthTokenRequest {
   /**
    * Gets or Sets grantType

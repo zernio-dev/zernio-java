@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   AutomationApprovalStep.JSON_PROPERTY_TO,
   AutomationApprovalStep.JSON_PROPERTY_EXPIRES_IN
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T13:31:31.079509939Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T13:42:12.403236306Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AutomationApprovalStep {
   /**
    * Gets or Sets id

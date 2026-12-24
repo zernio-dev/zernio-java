@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   ManagedMerchantCenterVerification.JSON_PROPERTY_META_TAG,
   ManagedMerchantCenterVerification.JSON_PROPERTY_DNS_TXT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T13:31:31.079509939Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T13:42:12.403236306Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ManagedMerchantCenterVerification {
   public static final String JSON_PROPERTY_META_TAG = "metaTag";
   private JsonNullable<String> metaTag = JsonNullable.<String>undefined();
