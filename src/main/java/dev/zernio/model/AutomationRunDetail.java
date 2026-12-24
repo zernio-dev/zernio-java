@@ -51,7 +51,7 @@ import dev.zernio.ApiClient;
   AutomationRunDetail.JSON_PROPERTY_STEPS,
   AutomationRunDetail.JSON_PROPERTY_TRACE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T12:37:04.146124051Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T12:59:06.464679566Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AutomationRunDetail {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull
