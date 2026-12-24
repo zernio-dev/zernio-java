@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   CommerceDiscountMinimum.JSON_PROPERTY_AMOUNT,
   CommerceDiscountMinimum.JSON_PROPERTY_QUANTITY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T01:02:23.264417194Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T01:13:50.891984657Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CommerceDiscountMinimum {
   /**
    * Gets or Sets type

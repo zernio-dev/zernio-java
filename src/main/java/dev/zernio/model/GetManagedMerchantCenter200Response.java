@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   GetManagedMerchantCenter200Response.JSON_PROPERTY_MERCHANT_CENTER
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T01:02:23.264417194Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T01:13:50.891984657Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetManagedMerchantCenter200Response {
   public static final String JSON_PROPERTY_MERCHANT_CENTER = "merchantCenter";
   @javax.annotation.Nullable

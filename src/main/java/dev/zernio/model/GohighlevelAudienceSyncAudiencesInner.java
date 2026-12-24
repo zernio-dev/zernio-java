@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   GohighlevelAudienceSyncAudiencesInner.JSON_PROPERTY_AD_ACCOUNT_ID,
   GohighlevelAudienceSyncAudiencesInner.JSON_PROPERTY_ERROR
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T01:02:23.264417194Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T01:13:50.891984657Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GohighlevelAudienceSyncAudiencesInner {
   public static final String JSON_PROPERTY_NAME = "name";
   @javax.annotation.Nullable
