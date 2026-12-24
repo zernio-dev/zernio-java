@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261224.24614
+  version: 1.20261224.25927
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -20795,6 +20795,8 @@ paths:
           - Headless mode: OAuth data params for platforms requiring selection (e.g. LinkedIn orgs, Facebook pages). If no selection is needed, the account is created directly and the redirect includes accountId.
 
           **Failure params:** the browser goes to the same redirect_url with `error` and `platform` appended (always present). `error_message`, `is_user_fixable`, `reason`, `dashboard_url`, `missing_scopes`, `error_reason` and the `platform_error*` params are conditional: treat them as optional.
+
+          An error Instagram shows on its own page never reaches redirect_url, for example when the user cancels the switch to a professional account. If no redirect arrives in time, offer a retry with a new connect URL.
 
           Your own query params are kept on every redirect, but ours overwrite one of yours with the same name. On an error redirect we remove the internal `headless`, `adsConnect`, `adsScope`, `reconnectAccountId`, `expectedPlatformUserId` and `expectedUsername` markers added during the flow.
 
