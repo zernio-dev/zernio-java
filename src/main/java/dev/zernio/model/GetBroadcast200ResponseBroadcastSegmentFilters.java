@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   GetBroadcast200ResponseBroadcastSegmentFilters.JSON_PROPERTY_IS_SUBSCRIBED,
   GetBroadcast200ResponseBroadcastSegmentFilters.JSON_PROPERTY_CUSTOM_FIELDS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T11:23:44.276162449Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T11:34:04.267445073Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetBroadcast200ResponseBroadcastSegmentFilters {
   public static final String JSON_PROPERTY_TAGS = "tags";
   @javax.annotation.Nullable

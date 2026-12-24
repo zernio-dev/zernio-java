@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   ListInboxReviews200ResponseDataInnerRepliesInnerAuthor.JSON_PROPERTY_ID,
   ListInboxReviews200ResponseDataInnerRepliesInnerAuthor.JSON_PROPERTY_NAME
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T11:23:44.276162449Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T11:34:04.267445073Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListInboxReviews200ResponseDataInnerRepliesInnerAuthor {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable
