@@ -63,7 +63,7 @@ import dev.zernio.ApiClient;
   AdRule.JSON_PROPERTY_CREATED_AT,
   AdRule.JSON_PROPERTY_UPDATED_AT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T22:32:19.341083407Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T22:41:45.947272911Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdRule {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull

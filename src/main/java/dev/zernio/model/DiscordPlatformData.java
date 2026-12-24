@@ -49,7 +49,7 @@ import dev.zernio.ApiClient;
   DiscordPlatformData.JSON_PROPERTY_WEBHOOK_USERNAME,
   DiscordPlatformData.JSON_PROPERTY_WEBHOOK_AVATAR_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T22:32:19.341083407Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T22:41:45.947272911Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class DiscordPlatformData {
   public static final String JSON_PROPERTY_CHANNEL_ID = "channelId";
   @javax.annotation.Nonnull
