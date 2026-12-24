@@ -19453,7 +19453,7 @@ ApiResponse<[**ConnectWelcomeScreen**](ConnectWelcomeScreen.md)>
 
 Update Facebook page
 
-Switch which Facebook Page is active for a connected account.  - &#x60;facebook&#x60; account: changes the Page posts publish to. - Facebook Login for Business &#x60;metaads&#x60; connection: changes the default Page ads run as (and the Page whose leads are ingested). - Classic &#x60;metaads&#x60; connection: has no default Page and answers 400. Pass &#x60;pageId&#x60; per ad on POST /v1/ads/create instead.  The Page must be in the list returned by GET (use refresh&#x3D;true to pick up newly granted Pages). 
+Switch which Facebook Page is active for a connected account.  - &#x60;facebook&#x60; account: changes the Page posts publish to. - Facebook Login for Business &#x60;metaads&#x60; connection: changes the default Page ads run as (and the Page whose leads are ingested). - Classic &#x60;metaads&#x60; connection: has no default Page and answers 400. Pass &#x60;pageId&#x60; per ad on POST /v1/ads/create instead.  The Page must be in the list returned by GET (use refresh&#x3D;true to pick up newly granted Pages).  Switching a &#x60;facebook&#x60; account to another Page permanently deletes what Zernio stored for the previous Page:  - Conversations and messages, and the contacts only this account had. - Synced posts and the follower history. - The account&#39;s place in its account groups. A group left empty is deleted.  Scheduled posts are kept, and publish to the new Page unless they set &#x60;pageId&#x60;.  Switching back does not restore it: Zernio can only import again what Facebook still returns. To keep both Pages, connect the second one as its own account ([pricing](https://docs.zernio.com/pricing/social#connected-accounts)). 
 
 ### Example
 
@@ -19532,7 +19532,7 @@ public class Example {
 
 Update Facebook page
 
-Switch which Facebook Page is active for a connected account.  - &#x60;facebook&#x60; account: changes the Page posts publish to. - Facebook Login for Business &#x60;metaads&#x60; connection: changes the default Page ads run as (and the Page whose leads are ingested). - Classic &#x60;metaads&#x60; connection: has no default Page and answers 400. Pass &#x60;pageId&#x60; per ad on POST /v1/ads/create instead.  The Page must be in the list returned by GET (use refresh&#x3D;true to pick up newly granted Pages). 
+Switch which Facebook Page is active for a connected account.  - &#x60;facebook&#x60; account: changes the Page posts publish to. - Facebook Login for Business &#x60;metaads&#x60; connection: changes the default Page ads run as (and the Page whose leads are ingested). - Classic &#x60;metaads&#x60; connection: has no default Page and answers 400. Pass &#x60;pageId&#x60; per ad on POST /v1/ads/create instead.  The Page must be in the list returned by GET (use refresh&#x3D;true to pick up newly granted Pages).  Switching a &#x60;facebook&#x60; account to another Page permanently deletes what Zernio stored for the previous Page:  - Conversations and messages, and the contacts only this account had. - Synced posts and the follower history. - The account&#39;s place in its account groups. A group left empty is deleted.  Scheduled posts are kept, and publish to the new Page unless they set &#x60;pageId&#x60;.  Switching back does not restore it: Zernio can only import again what Facebook still returns. To keep both Pages, connect the second one as its own account ([pricing](https://docs.zernio.com/pricing/social#connected-accounts)). 
 
 ### Example
 
