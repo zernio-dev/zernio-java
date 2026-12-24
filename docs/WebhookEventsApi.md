@@ -27379,7 +27379,7 @@ ApiResponse<Void>
 
 Workflow run completed event
 
-A workflow run ended, with &#x60;execution.status&#x60; &#x60;completed&#x60;, or &#x60;exited&#x60; when it ended on purpose before its last node.  ### Exits  An exit is a handoff, or a button that switched the contact to another workflow. 
+A workflow run ended, with &#x60;execution.status&#x60; &#x60;completed&#x60;, or &#x60;exited&#x60; when it ended on purpose before its last node.  ### Exits  An exit is a handoff, a human reply when the trigger has &#x60;exitOnHumanReply&#x60;, or a button that switched the contact to another workflow. 
 
 ### Example
 
@@ -27448,7 +27448,7 @@ null (empty response body)
 
 Workflow run completed event
 
-A workflow run ended, with &#x60;execution.status&#x60; &#x60;completed&#x60;, or &#x60;exited&#x60; when it ended on purpose before its last node.  ### Exits  An exit is a handoff, or a button that switched the contact to another workflow. 
+A workflow run ended, with &#x60;execution.status&#x60; &#x60;completed&#x60;, or &#x60;exited&#x60; when it ended on purpose before its last node.  ### Exits  An exit is a handoff, a human reply when the trigger has &#x60;exitOnHumanReply&#x60;, or a button that switched the contact to another workflow. 
 
 ### Example
 
