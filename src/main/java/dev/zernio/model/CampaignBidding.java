@@ -47,7 +47,7 @@ import dev.zernio.ApiClient;
   CampaignBidding.JSON_PROPERTY_CACHED_AT,
   CampaignBidding.JSON_PROPERTY_STALE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T00:42:51.743419303Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T00:52:53.485165477Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CampaignBidding {
   /**
    * campaign.advertising_channel_type. COST_CAP&#39;s underlying Google field differs by channel; see bidStrategy on PUT.

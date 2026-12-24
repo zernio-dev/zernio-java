@@ -60,7 +60,7 @@ import dev.zernio.ApiClient;
   StartSmsRegistrationRequestTollFree.JSON_PROPERTY_BUSINESS_REGISTRATION_COUNTRY,
   StartSmsRegistrationRequestTollFree.JSON_PROPERTY_ENTITY_TYPE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T00:42:51.743419303Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T00:52:53.485165477Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class StartSmsRegistrationRequestTollFree {
   public static final String JSON_PROPERTY_BUSINESS_NAME = "businessName";
   @javax.annotation.Nonnull
