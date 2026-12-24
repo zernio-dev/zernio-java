@@ -5853,7 +5853,7 @@ ApiResponse<[**UpdateAiProviderFallback200Response**](UpdateAiProviderFallback20
 
 Edit an automation
 
-Replaces the top-level fields you send and keeps the rest: to change one step, send all of &#x60;steps&#x60;. The result is checked as a whole automation, so problems carry the same paths as on create.  An automation keeps its kind, and an ad rule stays on its ad account. Send &#x60;alert: null&#x60; to remove an ad rule&#39;s alert.  Send the &#x60;version&#x60; you read as &#x60;If-Match&#x60;: if the automation was saved since, the edit is refused with a 409 (&#x60;automation_stale&#x60;). An edit is also refused with a 409 when another save lands while it is being applied. 
+Replaces the top-level fields you send and keeps the rest: to change one step, send all of &#x60;steps&#x60;. The result is checked as a whole automation, so problems carry the same paths as on create.  An automation keeps its kind, and an ad rule stays on its ad account. Send &#x60;alert: null&#x60; to remove an ad rule&#39;s alert.  Send the &#x60;version&#x60; you read as &#x60;If-Match&#x60;: if the automation was saved since, the edit is refused with a 409 (&#x60;automation_stale&#x60;). An edit is also refused with a 409 when another save lands while it is being applied.  An edit to a flow or a comment to DM automation also applies to runs already in progress: their next step uses the saved version. 
 
 ### Example
 
@@ -5934,7 +5934,7 @@ public class Example {
 
 Edit an automation
 
-Replaces the top-level fields you send and keeps the rest: to change one step, send all of &#x60;steps&#x60;. The result is checked as a whole automation, so problems carry the same paths as on create.  An automation keeps its kind, and an ad rule stays on its ad account. Send &#x60;alert: null&#x60; to remove an ad rule&#39;s alert.  Send the &#x60;version&#x60; you read as &#x60;If-Match&#x60;: if the automation was saved since, the edit is refused with a 409 (&#x60;automation_stale&#x60;). An edit is also refused with a 409 when another save lands while it is being applied. 
+Replaces the top-level fields you send and keeps the rest: to change one step, send all of &#x60;steps&#x60;. The result is checked as a whole automation, so problems carry the same paths as on create.  An automation keeps its kind, and an ad rule stays on its ad account. Send &#x60;alert: null&#x60; to remove an ad rule&#39;s alert.  Send the &#x60;version&#x60; you read as &#x60;If-Match&#x60;: if the automation was saved since, the edit is refused with a 409 (&#x60;automation_stale&#x60;). An edit is also refused with a 409 when another save lands while it is being applied.  An edit to a flow or a comment to DM automation also applies to runs already in progress: their next step uses the saved version. 
 
 ### Example
 

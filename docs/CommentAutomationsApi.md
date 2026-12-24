@@ -969,7 +969,7 @@ ApiResponse<[**ListCommentAutomations200Response**](ListCommentAutomations200Res
 
 Update automation settings
 
-Update an automation&#39;s keywords, DM message, inline buttons, comment reply, post binding, or active status.  ### Buttons  - Pass &#x60;buttons: []&#x60; to clear all buttons. - When &#x60;buttons&#x60; is non-empty, &#x60;dmMessage&#x60; (the new one if you&#39;re changing it, otherwise the stored one) must be 640 characters or less.  ### Public-reply-only platforms  On a TikTok, Threads, LinkedIn or YouTube automation (public reply only):  - The DM fields are rejected with a 400 naming the field (&#x60;code&#x60; invalid_field_value, &#x60;param&#x60; the field). - &#x60;commentReply&#x60; cannot be cleared. 
+Update an automation&#39;s keywords, DM message, inline buttons, comment reply, post binding, or active status.  An edit also applies to people already waiting for their DM: their next step uses the new settings. A DM delay already started keeps its length, and an added &#x60;audience&#x60; may not be checked.  ### Buttons  - Pass &#x60;buttons: []&#x60; to clear all buttons. - When &#x60;buttons&#x60; is non-empty, &#x60;dmMessage&#x60; (the new one if you&#39;re changing it, otherwise the stored one) must be 640 characters or less.  ### Public-reply-only platforms  On a TikTok, Threads, LinkedIn or YouTube automation (public reply only):  - The DM fields are rejected with a 400 naming the field (&#x60;code&#x60; invalid_field_value, &#x60;param&#x60; the field). - &#x60;commentReply&#x60; cannot be cleared. 
 
 ### Example
 
@@ -1048,7 +1048,7 @@ public class Example {
 
 Update automation settings
 
-Update an automation&#39;s keywords, DM message, inline buttons, comment reply, post binding, or active status.  ### Buttons  - Pass &#x60;buttons: []&#x60; to clear all buttons. - When &#x60;buttons&#x60; is non-empty, &#x60;dmMessage&#x60; (the new one if you&#39;re changing it, otherwise the stored one) must be 640 characters or less.  ### Public-reply-only platforms  On a TikTok, Threads, LinkedIn or YouTube automation (public reply only):  - The DM fields are rejected with a 400 naming the field (&#x60;code&#x60; invalid_field_value, &#x60;param&#x60; the field). - &#x60;commentReply&#x60; cannot be cleared. 
+Update an automation&#39;s keywords, DM message, inline buttons, comment reply, post binding, or active status.  An edit also applies to people already waiting for their DM: their next step uses the new settings. A DM delay already started keeps its length, and an added &#x60;audience&#x60; may not be checked.  ### Buttons  - Pass &#x60;buttons: []&#x60; to clear all buttons. - When &#x60;buttons&#x60; is non-empty, &#x60;dmMessage&#x60; (the new one if you&#39;re changing it, otherwise the stored one) must be 640 characters or less.  ### Public-reply-only platforms  On a TikTok, Threads, LinkedIn or YouTube automation (public reply only):  - The DM fields are rejected with a 400 naming the field (&#x60;code&#x60; invalid_field_value, &#x60;param&#x60; the field). - &#x60;commentReply&#x60; cannot be cleared. 
 
 ### Example
 
