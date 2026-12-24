@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   DeleteAccount200Response.JSON_PROPERTY_GRACE_PERIOD_ENDS_AT,
   DeleteAccount200Response.JSON_PROPERTY_WARNING
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T20:03:16.765519561Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T20:17:46.634061551Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class DeleteAccount200Response {
   public static final String JSON_PROPERTY_MESSAGE = "message";
   @javax.annotation.Nullable

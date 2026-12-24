@@ -47,7 +47,7 @@ import dev.zernio.ApiClient;
   GetGoogleBusinessLocationDetails200ResponseStorefrontAddress.JSON_PROPERTY_ORGANIZATION,
   GetGoogleBusinessLocationDetails200ResponseStorefrontAddress.JSON_PROPERTY_REVISION
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T20:03:16.765519561Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T20:17:46.634061551Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetGoogleBusinessLocationDetails200ResponseStorefrontAddress {
   public static final String JSON_PROPERTY_REGION_CODE = "regionCode";
   @javax.annotation.Nullable
