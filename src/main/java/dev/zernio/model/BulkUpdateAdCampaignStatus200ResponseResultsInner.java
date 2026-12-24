@@ -46,7 +46,7 @@ import dev.zernio.ApiClient;
   BulkUpdateAdCampaignStatus200ResponseResultsInner.JSON_PROPERTY_ERROR_CODE,
   BulkUpdateAdCampaignStatus200ResponseResultsInner.JSON_PROPERTY_RETRY_AFTER_SECONDS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T02:11:24.412073680Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T02:46:01.705914177Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class BulkUpdateAdCampaignStatus200ResponseResultsInner {
   public static final String JSON_PROPERTY_PLATFORM_CAMPAIGN_ID = "platformCampaignId";
   @javax.annotation.Nullable

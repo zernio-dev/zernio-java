@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   AudienceUploadUserConsent.JSON_PROPERTY_AD_USER_DATA,
   AudienceUploadUserConsent.JSON_PROPERTY_AD_PERSONALIZATION
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T02:11:24.412073680Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T02:46:01.705914177Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AudienceUploadUserConsent {
   /**
    * Gets or Sets adUserData

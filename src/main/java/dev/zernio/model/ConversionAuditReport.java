@@ -69,7 +69,7 @@ import dev.zernio.ApiClient;
   ConversionAuditReport.JSON_PROPERTY_FAVICON_DATA,
   ConversionAuditReport.JSON_PROPERTY_SUMMARY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T02:11:24.412073680Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T02:46:01.705914177Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ConversionAuditReport {
   public static final String JSON_PROPERTY_URL = "url";
   @javax.annotation.Nonnull

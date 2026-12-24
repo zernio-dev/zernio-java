@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   ListTikTokSmartPlusReviews200ResponseCounts.JSON_PROPERTY_PENDING,
   ListTikTokSmartPlusReviews200ResponseCounts.JSON_PROPERTY_FAILED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T02:11:24.412073680Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T02:46:01.705914177Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListTikTokSmartPlusReviews200ResponseCounts {
   public static final String JSON_PROPERTY_FRESH = "fresh";
   @javax.annotation.Nullable

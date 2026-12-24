@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   ListInboxReviews200ResponseSummary.JSON_PROPERTY_TOTAL_REVIEWS,
   ListInboxReviews200ResponseSummary.JSON_PROPERTY_AVERAGE_RATING
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T02:11:24.412073680Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T02:46:01.705914177Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListInboxReviews200ResponseSummary {
   public static final String JSON_PROPERTY_TOTAL_REVIEWS = "totalReviews";
   @javax.annotation.Nullable

@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   GetGmbAttributeMetadata200ResponseAttributeMetadataInnerValueMetadataInner.JSON_PROPERTY_VALUE,
   GetGmbAttributeMetadata200ResponseAttributeMetadataInnerValueMetadataInner.JSON_PROPERTY_DISPLAY_NAME
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T02:11:24.412073680Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T02:46:01.705914177Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetGmbAttributeMetadata200ResponseAttributeMetadataInnerValueMetadataInner {
   public static final String JSON_PROPERTY_VALUE = "value";
   @javax.annotation.Nullable
