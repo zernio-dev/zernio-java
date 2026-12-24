@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   CommerceOrderEditPreviewLineItemsInner.JSON_PROPERTY_QUANTITY,
   CommerceOrderEditPreviewLineItemsInner.JSON_PROPERTY_UNIT_PRICE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T00:52:53.485165477Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T01:02:23.264417194Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CommerceOrderEditPreviewLineItemsInner {
   public static final String JSON_PROPERTY_LINE_ITEM_ID = "lineItemId";
   private JsonNullable<String> lineItemId = JsonNullable.<String>undefined();

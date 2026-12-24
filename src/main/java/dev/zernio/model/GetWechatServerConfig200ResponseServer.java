@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   GetWechatServerConfig200ResponseServer.JSON_PROPERTY_ENCODING_A_E_S_KEY,
   GetWechatServerConfig200ResponseServer.JSON_PROPERTY_ENCRYPTION_MODE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T00:52:53.485165477Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T01:02:23.264417194Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetWechatServerConfig200ResponseServer {
   public static final String JSON_PROPERTY_URL = "url";
   @javax.annotation.Nullable
