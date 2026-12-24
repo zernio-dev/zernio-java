@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   GetWhatsAppFlowPreview200Response.JSON_PROPERTY_PREVIEW_URL,
   GetWhatsAppFlowPreview200Response.JSON_PROPERTY_EXPIRES_AT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T01:56:03.492563599Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T02:11:24.412073680Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetWhatsAppFlowPreview200Response {
   public static final String JSON_PROPERTY_PREVIEW_URL = "preview_url";
   private JsonNullable<String> previewUrl = JsonNullable.<String>undefined();

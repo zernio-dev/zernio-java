@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   AnalyticsShareCardTopPost.JSON_PROPERTY_VIEWS,
   AnalyticsShareCardTopPost.JSON_PROPERTY_PUBLISHED_AT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T01:56:03.492563599Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T02:11:24.412073680Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AnalyticsShareCardTopPost {
   public static final String JSON_PROPERTY_PLATFORM = "platform";
   @javax.annotation.Nonnull

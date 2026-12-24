@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   AdRuleActionOneOf1.JSON_PROPERTY_MAX_CHANGES_PER_DAY,
   AdRuleActionOneOf1.JSON_PROPERTY_MAX_CHANGES_PER_OBJECT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T01:56:03.492563599Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T02:11:24.412073680Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdRuleActionOneOf1 {
   /**
    * Pause the campaign, ad set, ad or Google keyword.

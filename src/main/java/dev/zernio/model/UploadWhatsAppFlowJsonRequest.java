@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   UploadWhatsAppFlowJsonRequest.JSON_PROPERTY_ACCOUNT_ID,
   UploadWhatsAppFlowJsonRequest.JSON_PROPERTY_FLOW_JSON
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T01:56:03.492563599Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T02:11:24.412073680Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UploadWhatsAppFlowJsonRequest {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nonnull
