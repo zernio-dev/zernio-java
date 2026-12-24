@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   GetWhatsAppNumberInfo200ResponseWaba.JSON_PROPERTY_CURRENCY,
   GetWhatsAppNumberInfo200ResponseWaba.JSON_PROPERTY_HEALTH_STATUS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T04:28:01.028651920Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T09:05:27.016307280Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetWhatsAppNumberInfo200ResponseWaba {
   public static final String JSON_PROPERTY_NAME = "name";
   @javax.annotation.Nullable
