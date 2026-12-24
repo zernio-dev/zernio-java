@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   GrantBusinessPartner200ResponsePartner.JSON_PROPERTY_BUSINESS_ID,
   GrantBusinessPartner200ResponsePartner.JSON_PROPERTY_PERMITTED_TASKS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T09:49:06.442937979Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T09:59:31.628622220Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GrantBusinessPartner200ResponsePartner {
   public static final String JSON_PROPERTY_BUSINESS_ID = "businessId";
   @javax.annotation.Nullable

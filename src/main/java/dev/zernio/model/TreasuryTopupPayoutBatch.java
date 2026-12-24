@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   TreasuryTopupPayoutBatch.JSON_PROPERTY_ID,
   TreasuryTopupPayoutBatch.JSON_PROPERTY_CAMPAIGN_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T09:49:06.442937979Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T09:59:31.628622220Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class TreasuryTopupPayoutBatch {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable
