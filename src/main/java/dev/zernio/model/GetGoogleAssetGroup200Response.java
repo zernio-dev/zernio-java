@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   GetGoogleAssetGroup200Response.JSON_PROPERTY_CACHED_AT,
   GetGoogleAssetGroup200Response.JSON_PROPERTY_STALE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T00:32:32.801633794Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T00:42:51.743419303Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetGoogleAssetGroup200Response {
   public static final String JSON_PROPERTY_ASSET_GROUP = "assetGroup";
   @javax.annotation.Nonnull

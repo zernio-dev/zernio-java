@@ -49,7 +49,7 @@ import dev.zernio.ApiClient;
   GetEventsOverview200ResponseSitesInner.JSON_PROPERTY_TOTALS,
   GetEventsOverview200ResponseSitesInner.JSON_PROPERTY_SENDS_NOWHERE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T00:32:32.801633794Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T00:42:51.743419303Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetEventsOverview200ResponseSitesInner {
   public static final String JSON_PROPERTY_SITE_ID = "siteId";
   @javax.annotation.Nullable

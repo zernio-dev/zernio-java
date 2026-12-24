@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   SetAiProviderKey200Response.JSON_PROPERTY_PROVIDER,
   SetAiProviderKey200Response.JSON_PROPERTY_CONFIGURED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T00:32:32.801633794Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T00:42:51.743419303Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SetAiProviderKey200Response {
   public static final String JSON_PROPERTY_PROVIDER = "provider";
   @javax.annotation.Nonnull

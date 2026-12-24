@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   ListBlogArticles200Response.JSON_PROPERTY_ARTICLES,
   ListBlogArticles200Response.JSON_PROPERTY_NEXT_CURSOR
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T00:32:32.801633794Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T00:42:51.743419303Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListBlogArticles200Response {
   /**
    * Gets or Sets platform
