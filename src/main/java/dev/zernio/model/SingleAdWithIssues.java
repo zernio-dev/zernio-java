@@ -118,7 +118,7 @@ import dev.zernio.ApiClient;
   SingleAdWithIssues.JSON_PROPERTY_ISSUES_INFO,
   SingleAdWithIssues.JSON_PROPERTY_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T03:49:45.155741286Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T04:28:01.028651920Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SingleAdWithIssues {
   public static final String JSON_PROPERTY_NAME = "name";
   @javax.annotation.Nullable

@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   PurchasePhoneNumber200ResponseOneOf1PhoneNumber.JSON_PROPERTY_META_VERIFICATION_STATUS,
   PurchasePhoneNumber200ResponseOneOf1PhoneNumber.JSON_PROPERTY_PROFILE_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T03:49:45.155741286Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T04:28:01.028651920Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class PurchasePhoneNumber200ResponseOneOf1PhoneNumber {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable
