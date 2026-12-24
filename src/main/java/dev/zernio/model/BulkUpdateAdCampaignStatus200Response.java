@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   BulkUpdateAdCampaignStatus200Response.JSON_PROPERTY_TOTALS,
   BulkUpdateAdCampaignStatus200Response.JSON_PROPERTY_RESULTS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T00:22:24.033200284Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T00:32:32.801633794Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class BulkUpdateAdCampaignStatus200Response {
   /**
    * Gets or Sets status
