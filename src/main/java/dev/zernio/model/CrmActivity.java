@@ -45,7 +45,7 @@ import dev.zernio.ApiClient;
   CrmActivity.JSON_PROPERTY_OCCURRED_AT,
   CrmActivity.JSON_PROPERTY_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T09:59:31.628622220Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T10:39:03.631846609Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CrmActivity {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull

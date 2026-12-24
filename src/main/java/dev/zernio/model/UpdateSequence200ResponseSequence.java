@@ -49,7 +49,7 @@ import dev.zernio.ApiClient;
   UpdateSequence200ResponseSequence.JSON_PROPERTY_EXIT_ON_UNSUBSCRIBE,
   UpdateSequence200ResponseSequence.JSON_PROPERTY_UPDATED_AT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T09:59:31.628622220Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T10:39:03.631846609Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateSequence200ResponseSequence {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable
