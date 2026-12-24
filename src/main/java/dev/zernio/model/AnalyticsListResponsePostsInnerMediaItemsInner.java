@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   AnalyticsListResponsePostsInnerMediaItemsInner.JSON_PROPERTY_THUMBNAIL,
   AnalyticsListResponsePostsInnerMediaItemsInner.JSON_PROPERTY_ALT_TEXT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T03:30:18.566756446Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T03:40:20.004775383Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AnalyticsListResponsePostsInnerMediaItemsInner {
   /**
    * Gets or Sets type

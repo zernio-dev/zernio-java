@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   ConnectWechatCredentials200Response.JSON_PROPERTY_NEXT_STEPS,
   ConnectWechatCredentials200Response.JSON_PROPERTY_REDIRECT_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T03:30:18.566756446Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T03:40:20.004775383Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ConnectWechatCredentials200Response {
   public static final String JSON_PROPERTY_MESSAGE = "message";
   @javax.annotation.Nullable

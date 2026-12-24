@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   ChangeManagedAdsContactEmail200Response.JSON_PROPERTY_SENT,
   ChangeManagedAdsContactEmail200Response.JSON_PROPERTY_MESSAGE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T03:30:18.566756446Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T03:40:20.004775383Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ChangeManagedAdsContactEmail200Response {
   public static final String JSON_PROPERTY_ENROLLMENT = "enrollment";
   @javax.annotation.Nonnull

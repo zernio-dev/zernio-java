@@ -47,7 +47,7 @@ import dev.zernio.ApiClient;
   GoogleListingGroupDimension.JSON_PROPERTY_PRODUCT_CHANNEL,
   GoogleListingGroupDimension.JSON_PROPERTY_PRODUCT_CUSTOM_ATTRIBUTE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T03:30:18.566756446Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T03:40:20.004775383Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GoogleListingGroupDimension {
   public static final String JSON_PROPERTY_PRODUCT_BRAND = "productBrand";
   @javax.annotation.Nullable

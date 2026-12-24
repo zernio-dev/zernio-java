@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   DismissGoogleRecommendationsRequest.JSON_PROPERTY_AD_ACCOUNT_ID,
   DismissGoogleRecommendationsRequest.JSON_PROPERTY_RESOURCE_NAMES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T03:30:18.566756446Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T03:40:20.004775383Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class DismissGoogleRecommendationsRequest {
   public static final String JSON_PROPERTY_STAGE = "stage";
   @javax.annotation.Nullable
