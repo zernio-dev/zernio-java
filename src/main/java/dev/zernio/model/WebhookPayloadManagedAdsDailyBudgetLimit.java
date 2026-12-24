@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadManagedAdsDailyBudgetLimit.JSON_PROPERTY_APPLIED_CENTS,
   WebhookPayloadManagedAdsDailyBudgetLimit.JSON_PROPERTY_REQUESTED_CENTS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T03:40:20.004775383Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T03:49:45.155741286Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadManagedAdsDailyBudgetLimit {
   public static final String JSON_PROPERTY_APPLIED_CENTS = "appliedCents";
   @javax.annotation.Nullable
