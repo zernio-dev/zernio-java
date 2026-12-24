@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   GetPhoneNumberKycForm200Response.JSON_PROPERTY_REUSABLE,
   GetPhoneNumberKycForm200Response.JSON_PROPERTY_PENDING_REVIEW
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T01:33:08.397891091Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T01:45:21.761084641Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetPhoneNumberKycForm200Response {
   public static final String JSON_PROPERTY_COUNTRY = "country";
   @javax.annotation.Nullable

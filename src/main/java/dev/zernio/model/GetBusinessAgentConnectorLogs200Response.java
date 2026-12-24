@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   GetBusinessAgentConnectorLogs200Response.JSON_PROPERTY_DATA,
   GetBusinessAgentConnectorLogs200Response.JSON_PROPERTY_STATS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T01:33:08.397891091Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T01:45:21.761084641Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetBusinessAgentConnectorLogs200Response {
   public static final String JSON_PROPERTY_DATA = "data";
   @javax.annotation.Nullable
