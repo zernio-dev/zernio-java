@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadMessageSentMetadataUnsupported.JSON_PROPERTY_DETAILS,
   WebhookPayloadMessageSentMetadataUnsupported.JSON_PROPERTY_TYPE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T15:16:18.985763287Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T15:28:30.834329656Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadMessageSentMetadataUnsupported {
   public static final String JSON_PROPERTY_CODE = "code";
   @javax.annotation.Nullable
