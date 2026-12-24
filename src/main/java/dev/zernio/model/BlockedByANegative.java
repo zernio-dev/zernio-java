@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   BlockedByANegative.JSON_PROPERTY_OP,
   BlockedByANegative.JSON_PROPERTY_VALUE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T23:43:18.547359056Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T00:02:23.010626438Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class BlockedByANegative {
   /**
    * Gets or Sets field

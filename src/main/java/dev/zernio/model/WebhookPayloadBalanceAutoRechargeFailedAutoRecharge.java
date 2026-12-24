@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadBalanceAutoRechargeFailedAutoRecharge.JSON_PROPERTY_NEXT_RETRY_AT,
   WebhookPayloadBalanceAutoRechargeFailedAutoRecharge.JSON_PROPERTY_DISABLED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T23:43:18.547359056Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T00:02:23.010626438Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadBalanceAutoRechargeFailedAutoRecharge {
   public static final String JSON_PROPERTY_ATTEMPT = "attempt";
   @javax.annotation.Nonnull
