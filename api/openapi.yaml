@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261224.111146
+  version: 1.20261224.131152
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -33632,10 +33632,10 @@ paths:
       summary: Search public Instagram media by hashtag
       tags:
       - Instagram
-      x-resource-group: accounts
+      x-resource-group: analytics
       x-oauth-scopes:
-      - accounts:read
-      - accounts:write
+      - analytics:read
+      - analytics:write
       x-accepts:
       - application/json
   /v1/accounts/{accountId}/instagram/media/{mediaId}/collaborators:
