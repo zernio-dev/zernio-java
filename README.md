@@ -2,9 +2,9 @@
 
 Zernio API
 
-- API version: 1.20261223.213319
+- API version: 1.20261224.24614
 
-- Build date: 2026-12-24T02:46:01.705914177Z[Etc/UTC]
+- Build date: 2026-12-24T02:59:01.398214557Z[Etc/UTC]
 
 - Generator version: 7.19.0
 
@@ -70,7 +70,7 @@ Add the JitPack repository and dependency to your `pom.xml`:
 <dependency>
   <groupId>com.github.zernio-dev</groupId>
   <artifactId>zernio-java</artifactId>
-  <version>v0.1.645</version>
+  <version>v0.1.646</version>
 </dependency>
 ```
 
@@ -84,7 +84,7 @@ repositories {
 }
 
 dependencies {
-  implementation 'com.github.zernio-dev:zernio-java:v0.1.645'
+  implementation 'com.github.zernio-dev:zernio-java:v0.1.646'
 }
 ```
 
@@ -5170,14 +5170,28 @@ Class | Method | HTTP request | Description
  - [GetGoogleBusinessAttributes200ResponseAttributesInnerRepeatedEnumValue](docs/GetGoogleBusinessAttributes200ResponseAttributesInnerRepeatedEnumValue.md)
  - [GetGoogleBusinessFoodMenus200Response](docs/GetGoogleBusinessFoodMenus200Response.md)
  - [GetGoogleBusinessLocationDetails200Response](docs/GetGoogleBusinessLocationDetails200Response.md)
+ - [GetGoogleBusinessLocationDetails200ResponseAdWordsLocationExtensions](docs/GetGoogleBusinessLocationDetails200ResponseAdWordsLocationExtensions.md)
  - [GetGoogleBusinessLocationDetails200ResponseCategories](docs/GetGoogleBusinessLocationDetails200ResponseCategories.md)
  - [GetGoogleBusinessLocationDetails200ResponseCategoriesAdditionalCategoriesInner](docs/GetGoogleBusinessLocationDetails200ResponseCategoriesAdditionalCategoriesInner.md)
  - [GetGoogleBusinessLocationDetails200ResponseCategoriesPrimaryCategory](docs/GetGoogleBusinessLocationDetails200ResponseCategoriesPrimaryCategory.md)
+ - [GetGoogleBusinessLocationDetails200ResponseCategoriesPrimaryCategoryMoreHoursTypesInner](docs/GetGoogleBusinessLocationDetails200ResponseCategoriesPrimaryCategoryMoreHoursTypesInner.md)
+ - [GetGoogleBusinessLocationDetails200ResponseCategoriesPrimaryCategoryServiceTypesInner](docs/GetGoogleBusinessLocationDetails200ResponseCategoriesPrimaryCategoryServiceTypesInner.md)
+ - [GetGoogleBusinessLocationDetails200ResponseLatlng](docs/GetGoogleBusinessLocationDetails200ResponseLatlng.md)
  - [GetGoogleBusinessLocationDetails200ResponseLocation](docs/GetGoogleBusinessLocationDetails200ResponseLocation.md)
+ - [GetGoogleBusinessLocationDetails200ResponseMetadata](docs/GetGoogleBusinessLocationDetails200ResponseMetadata.md)
+ - [GetGoogleBusinessLocationDetails200ResponseMoreHoursInner](docs/GetGoogleBusinessLocationDetails200ResponseMoreHoursInner.md)
+ - [GetGoogleBusinessLocationDetails200ResponseMoreHoursInnerPeriodsInner](docs/GetGoogleBusinessLocationDetails200ResponseMoreHoursInnerPeriodsInner.md)
+ - [GetGoogleBusinessLocationDetails200ResponseMoreHoursInnerPeriodsInnerOpenTime](docs/GetGoogleBusinessLocationDetails200ResponseMoreHoursInnerPeriodsInnerOpenTime.md)
+ - [GetGoogleBusinessLocationDetails200ResponseOpenInfo](docs/GetGoogleBusinessLocationDetails200ResponseOpenInfo.md)
  - [GetGoogleBusinessLocationDetails200ResponsePhoneNumbers](docs/GetGoogleBusinessLocationDetails200ResponsePhoneNumbers.md)
  - [GetGoogleBusinessLocationDetails200ResponseProfile](docs/GetGoogleBusinessLocationDetails200ResponseProfile.md)
  - [GetGoogleBusinessLocationDetails200ResponseRegularHours](docs/GetGoogleBusinessLocationDetails200ResponseRegularHours.md)
  - [GetGoogleBusinessLocationDetails200ResponseRegularHoursPeriodsInner](docs/GetGoogleBusinessLocationDetails200ResponseRegularHoursPeriodsInner.md)
+ - [GetGoogleBusinessLocationDetails200ResponseRelationshipData](docs/GetGoogleBusinessLocationDetails200ResponseRelationshipData.md)
+ - [GetGoogleBusinessLocationDetails200ResponseRelationshipDataParentLocation](docs/GetGoogleBusinessLocationDetails200ResponseRelationshipDataParentLocation.md)
+ - [GetGoogleBusinessLocationDetails200ResponseServiceArea](docs/GetGoogleBusinessLocationDetails200ResponseServiceArea.md)
+ - [GetGoogleBusinessLocationDetails200ResponseServiceAreaPlaces](docs/GetGoogleBusinessLocationDetails200ResponseServiceAreaPlaces.md)
+ - [GetGoogleBusinessLocationDetails200ResponseServiceAreaPlacesPlaceInfosInner](docs/GetGoogleBusinessLocationDetails200ResponseServiceAreaPlacesPlaceInfosInner.md)
  - [GetGoogleBusinessLocationDetails200ResponseServiceItemsInner](docs/GetGoogleBusinessLocationDetails200ResponseServiceItemsInner.md)
  - [GetGoogleBusinessLocationDetails200ResponseServiceItemsInnerFreeFormServiceItem](docs/GetGoogleBusinessLocationDetails200ResponseServiceItemsInnerFreeFormServiceItem.md)
  - [GetGoogleBusinessLocationDetails200ResponseServiceItemsInnerFreeFormServiceItemLabel](docs/GetGoogleBusinessLocationDetails200ResponseServiceItemsInnerFreeFormServiceItemLabel.md)
@@ -5186,6 +5200,7 @@ Class | Method | HTTP request | Description
  - [GetGoogleBusinessLocationDetails200ResponseSpecialHours](docs/GetGoogleBusinessLocationDetails200ResponseSpecialHours.md)
  - [GetGoogleBusinessLocationDetails200ResponseSpecialHoursSpecialHourPeriodsInner](docs/GetGoogleBusinessLocationDetails200ResponseSpecialHoursSpecialHourPeriodsInner.md)
  - [GetGoogleBusinessLocationDetails200ResponseSpecialHoursSpecialHourPeriodsInnerStartDate](docs/GetGoogleBusinessLocationDetails200ResponseSpecialHoursSpecialHourPeriodsInnerStartDate.md)
+ - [GetGoogleBusinessLocationDetails200ResponseStorefrontAddress](docs/GetGoogleBusinessLocationDetails200ResponseStorefrontAddress.md)
  - [GetGoogleBusinessPerformance200Response](docs/GetGoogleBusinessPerformance200Response.md)
  - [GetGoogleBusinessPerformance200ResponseDateRange](docs/GetGoogleBusinessPerformance200ResponseDateRange.md)
  - [GetGoogleBusinessPerformance200ResponseMetricsValue](docs/GetGoogleBusinessPerformance200ResponseMetricsValue.md)
@@ -7313,6 +7328,7 @@ Class | Method | HTTP request | Description
  - [UpdateGoogleBusinessLocationDetailsRequestServiceItemsInnerFreeFormServiceItemLabel](docs/UpdateGoogleBusinessLocationDetailsRequestServiceItemsInnerFreeFormServiceItemLabel.md)
  - [UpdateGoogleBusinessLocationDetailsRequestServiceItemsInnerPrice](docs/UpdateGoogleBusinessLocationDetailsRequestServiceItemsInnerPrice.md)
  - [UpdateGoogleBusinessLocationDetailsRequestServiceItemsInnerStructuredServiceItem](docs/UpdateGoogleBusinessLocationDetailsRequestServiceItemsInnerStructuredServiceItem.md)
+ - [UpdateGoogleBusinessLocationDetailsRequestSpecialHours](docs/UpdateGoogleBusinessLocationDetailsRequestSpecialHours.md)
  - [UpdateGoogleBusinessLocationDetailsRequestStorefrontAddress](docs/UpdateGoogleBusinessLocationDetailsRequestStorefrontAddress.md)
  - [UpdateGoogleBusinessPlaceAction200Response](docs/UpdateGoogleBusinessPlaceAction200Response.md)
  - [UpdateGoogleBusinessPlaceActionRequest](docs/UpdateGoogleBusinessPlaceActionRequest.md)

@@ -8,7 +8,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**openDay** | [**OpenDayEnum**](#OpenDayEnum) |  |  [optional] |
-|**openTime** | **String** | Opening time in HH:MM format |  [optional] |
+|**openTime** | **String** | Sent as an object, see &#x60;regularHours&#x60; |  [optional] |
 |**closeDay** | **String** |  |  [optional] |
 |**closeTime** | **String** |  |  [optional] |
 

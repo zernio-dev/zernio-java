@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261223.213319
+  version: 1.20261224.24614
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -25881,7 +25881,9 @@ paths:
           type: string
         style: form
       - description: |
-          Comma-separated fields to return. Available: name, title, phoneNumbers, categories, storefrontAddress, websiteUri, regularHours, specialHours, serviceArea, serviceItems, profile, openInfo, metadata, moreHours.
+          Comma-separated fields to return. Available: name, title, phoneNumbers, categories, storefrontAddress, websiteUri, regularHours, specialHours, serviceArea, serviceItems, latlng, profile, openInfo, metadata, moreHours, storeCode, languageCode, labels, relationshipData, adWordsLocationExtensions.
+
+          If omitted: name, title, phoneNumbers, categories, storefrontAddress, websiteUri, regularHours, specialHours, serviceArea, profile, openInfo, metadata, moreHours. Request any other field, such as `latlng` or `serviceItems`, by name.
 
           `title` and `metadata` are always included in the response so the `location` summary block can be populated, even if you omit them here.
 
@@ -25911,13 +25913,17 @@ paths:
                 regularHours:
                   periods:
                   - openDay: MONDAY
-                    openTime: 11:00
+                    openTime:
+                      hours: 11
                     closeDay: MONDAY
-                    closeTime: 22:00
+                    closeTime:
+                      hours: 22
                   - openDay: TUESDAY
-                    openTime: 11:00
+                    openTime:
+                      hours: 11
                     closeDay: TUESDAY
-                    closeTime: 22:00
+                    closeTime:
+                      hours: 22
                 specialHours:
                   specialHourPeriods:
                   - startDate:
@@ -202888,13 +202894,16 @@ components:
           - SUNDAY
           type: string
         openTime:
-          description: Opening time in HH:MM format
+          description: "Sent as an object, see `regularHours`"
           type: string
         closeDay:
           type: string
         closeTime:
           type: string
     getGoogleBusinessLocationDetails_200_response_regularHours:
+      description: "Google sends `openTime` and `closeTime` as objects, not strings:\
+        \ `{ \"hours\": 9, \"minutes\": 30 }` is 09:30. A zero part is omitted, so\
+        \ midnight is `{}`."
       example:
         periods:
         - openDay: MONDAY
@@ -202947,6 +202956,9 @@ components:
         closed:
           type: boolean
     getGoogleBusinessLocationDetails_200_response_specialHours:
+      description: "Google sends `openTime` and `closeTime` as objects, not strings:\
+        \ `{ \"hours\": 9, \"minutes\": 30 }` is 09:30. A zero part is omitted, so\
+        \ midnight is `{}`."
       example:
         specialHourPeriods:
         - endDate:
@@ -202996,10 +203008,43 @@ components:
           items:
             type: string
           type: array
-    getGoogleBusinessLocationDetails_200_response_categories_primaryCategory:
+    getGoogleBusinessLocationDetails_200_response_categories_primaryCategory_serviceTypes_inner:
       example:
         displayName: displayName
+        serviceTypeId: serviceTypeId
+      properties:
+        serviceTypeId:
+          type: string
+        displayName:
+          type: string
+    getGoogleBusinessLocationDetails_200_response_categories_primaryCategory_moreHoursTypes_inner:
+      example:
+        displayName: displayName
+        localizedDisplayName: localizedDisplayName
+        hoursTypeId: hoursTypeId
+      properties:
+        hoursTypeId:
+          type: string
+        displayName:
+          type: string
+        localizedDisplayName:
+          type: string
+    getGoogleBusinessLocationDetails_200_response_categories_primaryCategory:
+      example:
+        moreHoursTypes:
+        - displayName: displayName
+          localizedDisplayName: localizedDisplayName
+          hoursTypeId: hoursTypeId
+        - displayName: displayName
+          localizedDisplayName: localizedDisplayName
+          hoursTypeId: hoursTypeId
+        displayName: displayName
         name: name
+        serviceTypes:
+        - displayName: displayName
+          serviceTypeId: serviceTypeId
+        - displayName: displayName
+          serviceTypeId: serviceTypeId
       properties:
         name:
           description: Category resource name
@@ -203007,26 +203052,92 @@ components:
         displayName:
           description: Human-readable category name
           type: string
+        serviceTypes:
+          description: Service types available for this category
+          items:
+            $ref: "#/components/schemas/getGoogleBusinessLocationDetails_200_response_categories_primaryCategory_serviceTypes_inner"
+          type: array
+        moreHoursTypes:
+          description: Values `moreHours` accepts for this category
+          items:
+            $ref: "#/components/schemas/getGoogleBusinessLocationDetails_200_response_categories_primaryCategory_moreHoursTypes_inner"
+          type: array
     getGoogleBusinessLocationDetails_200_response_categories_additionalCategories_inner:
       example:
+        moreHoursTypes:
+        - displayName: displayName
+          localizedDisplayName: localizedDisplayName
+          hoursTypeId: hoursTypeId
+        - displayName: displayName
+          localizedDisplayName: localizedDisplayName
+          hoursTypeId: hoursTypeId
         displayName: displayName
         name: name
+        serviceTypes:
+        - displayName: displayName
+          serviceTypeId: serviceTypeId
+        - displayName: displayName
+          serviceTypeId: serviceTypeId
       properties:
         name:
           type: string
         displayName:
           type: string
+        serviceTypes:
+          items:
+            $ref: "#/components/schemas/getGoogleBusinessLocationDetails_200_response_categories_primaryCategory_serviceTypes_inner"
+          type: array
+        moreHoursTypes:
+          items:
+            $ref: "#/components/schemas/getGoogleBusinessLocationDetails_200_response_categories_primaryCategory_moreHoursTypes_inner"
+          type: array
     getGoogleBusinessLocationDetails_200_response_categories:
       description: Business categories (returned when readMask includes 'categories')
       example:
         primaryCategory:
+          moreHoursTypes:
+          - displayName: displayName
+            localizedDisplayName: localizedDisplayName
+            hoursTypeId: hoursTypeId
+          - displayName: displayName
+            localizedDisplayName: localizedDisplayName
+            hoursTypeId: hoursTypeId
           displayName: displayName
           name: name
+          serviceTypes:
+          - displayName: displayName
+            serviceTypeId: serviceTypeId
+          - displayName: displayName
+            serviceTypeId: serviceTypeId
         additionalCategories:
-        - displayName: displayName
+        - moreHoursTypes:
+          - displayName: displayName
+            localizedDisplayName: localizedDisplayName
+            hoursTypeId: hoursTypeId
+          - displayName: displayName
+            localizedDisplayName: localizedDisplayName
+            hoursTypeId: hoursTypeId
+          displayName: displayName
           name: name
-        - displayName: displayName
+          serviceTypes:
+          - displayName: displayName
+            serviceTypeId: serviceTypeId
+          - displayName: displayName
+            serviceTypeId: serviceTypeId
+        - moreHoursTypes:
+          - displayName: displayName
+            localizedDisplayName: localizedDisplayName
+            hoursTypeId: hoursTypeId
+          - displayName: displayName
+            localizedDisplayName: localizedDisplayName
+            hoursTypeId: hoursTypeId
+          displayName: displayName
           name: name
+          serviceTypes:
+          - displayName: displayName
+            serviceTypeId: serviceTypeId
+          - displayName: displayName
+            serviceTypeId: serviceTypeId
       properties:
         primaryCategory:
           $ref: "#/components/schemas/getGoogleBusinessLocationDetails_200_response_categories_primaryCategory"
@@ -203046,9 +203157,12 @@ components:
     getGoogleBusinessLocationDetails_200_response_serviceItems_inner_freeFormServiceItem_label:
       example:
         displayName: displayName
+        description: description
         languageCode: languageCode
       properties:
         displayName:
+          type: string
+        description:
           type: string
         languageCode:
           type: string
@@ -203056,6 +203170,7 @@ components:
       example:
         label:
           displayName: displayName
+          description: description
           languageCode: languageCode
         category: category
       properties:
@@ -203087,6 +203202,7 @@ components:
         freeFormServiceItem:
           label:
             displayName: displayName
+            description: description
             languageCode: languageCode
           category: category
       properties:
@@ -203096,20 +203212,337 @@ components:
           $ref: "#/components/schemas/getGoogleBusinessLocationDetails_200_response_serviceItems_inner_freeFormServiceItem"
         price:
           $ref: "#/components/schemas/getGoogleBusinessLocationDetails_200_response_serviceItems_inner_price"
-    getGoogleBusinessLocationDetails_200_response:
+    getGoogleBusinessLocationDetails_200_response_latlng:
+      description: "Coordinates the business provided, returned when readMask includes\
+        \ 'latlng'. Google sends them only if it accepted them when the location was\
+        \ created, or they were set on the Google Business Profile website."
       example:
-        websiteUri: websiteUri
-        accountId: accountId
-        success: true
-        locationId: locationId
+        latitude: 5.637376656633329
+        longitude: 2.3021358869347655
+      properties:
+        latitude:
+          type: number
+        longitude:
+          type: number
+    getGoogleBusinessLocationDetails_200_response_storefrontAddress:
+      description: "Business address, only for a business with a storefront"
+      example:
+        regionCode: regionCode
+        sortingCode: sortingCode
+        recipients:
+        - recipients
+        - recipients
+        postalCode: postalCode
+        organization: organization
+        locality: locality
+        sublocality: sublocality
+        addressLines:
+        - addressLines
+        - addressLines
+        languageCode: languageCode
+        administrativeArea: administrativeArea
+        revision: 7
+      properties:
+        regionCode:
+          description: "CLDR country or region code, such as US"
+          type: string
+        languageCode:
+          type: string
+        postalCode:
+          type: string
+        sortingCode:
+          type: string
+        administrativeArea:
+          description: State or province
+          type: string
+        locality:
+          description: City or town
+          type: string
+        sublocality:
+          type: string
+        addressLines:
+          items:
+            type: string
+          type: array
+        recipients:
+          items:
+            type: string
+          type: array
+        organization:
+          type: string
+        revision:
+          type: integer
+    getGoogleBusinessLocationDetails_200_response_serviceArea_places_placeInfos_inner:
+      example:
+        placeId: placeId
+        placeName: placeName
+      properties:
+        placeId:
+          type: string
+        placeName:
+          description: "Localized name, such as Scottsdale, AZ"
+          type: string
+    getGoogleBusinessLocationDetails_200_response_serviceArea_places:
+      example:
+        placeInfos:
+        - placeId: placeId
+          placeName: placeName
+        - placeId: placeId
+          placeName: placeName
+      properties:
+        placeInfos:
+          items:
+            $ref: "#/components/schemas/getGoogleBusinessLocationDetails_200_response_serviceArea_places_placeInfos_inner"
+          type: array
+    getGoogleBusinessLocationDetails_200_response_serviceArea:
+      description: Where a business that travels to its customers works
+      example:
+        regionCode: regionCode
+        places:
+          placeInfos:
+          - placeId: placeId
+            placeName: placeName
+          - placeId: placeId
+            placeName: placeName
+        businessType: BUSINESS_TYPE_UNSPECIFIED
+      properties:
+        businessType:
+          enum:
+          - BUSINESS_TYPE_UNSPECIFIED
+          - CUSTOMER_LOCATION_ONLY
+          - CUSTOMER_AND_BUSINESS_LOCATION
+          type: string
+        regionCode:
+          type: string
+        places:
+          $ref: "#/components/schemas/getGoogleBusinessLocationDetails_200_response_serviceArea_places"
+    getGoogleBusinessLocationDetails_200_response_openInfo:
+      example:
+        canReopen: true
+        openingDate:
+          month: 6
+          year: 0
+          day: 1
+        status: OPEN_FOR_BUSINESS_UNSPECIFIED
+      properties:
+        status:
+          enum:
+          - OPEN_FOR_BUSINESS_UNSPECIFIED
+          - OPEN
+          - CLOSED_PERMANENTLY
+          - CLOSED_TEMPORARILY
+          type: string
+        canReopen:
+          type: boolean
+        openingDate:
+          $ref: "#/components/schemas/getGoogleBusinessLocationDetails_200_response_specialHours_specialHourPeriods_inner_startDate"
+    getGoogleBusinessLocationDetails_200_response_metadata:
+      description: "Read-only Google data, the source of the `location` block"
+      example:
+        isParticularlyPersonalPlace: true
+        hasGoogleUpdated: true
+        placeId: placeId
+        hasVoiceOfMerchant: true
+        canModifyServiceList: true
+        canOperateHealthData: true
+        hasPendingEdits: true
+        canOperateLodgingData: true
+        mapsUri: mapsUri
+        canDelete: true
+        newReviewUri: newReviewUri
+        canHaveFoodMenus: true
+        duplicateLocation: duplicateLocation
+      properties:
+        placeId:
+          description: Same as `location.placeId`
+          type: string
+        mapsUri:
+          description: Same as `location.mapsUri`
+          type: string
+        newReviewUri:
+          description: Same as `location.reviewUrl`
+          type: string
+        hasVoiceOfMerchant:
+          description: Same as `location.isVerified`
+          type: boolean
+        hasGoogleUpdated:
+          description: Google has updates for this location to review
+          type: boolean
+        hasPendingEdits:
+          type: boolean
+        canDelete:
+          type: boolean
+        canModifyServiceList:
+          type: boolean
+        canHaveFoodMenus:
+          type: boolean
+        canOperateHealthData:
+          type: boolean
+        canOperateLodgingData:
+          type: boolean
+        isParticularlyPersonalPlace:
+          type: boolean
+        duplicateLocation:
+          description: Resource name of the location this one duplicates
+          type: string
+    getGoogleBusinessLocationDetails_200_response_moreHours_inner_periods_inner_openTime:
+      example:
+        hours: 9
+        minutes: 3
+      properties:
+        hours:
+          type: integer
+        minutes:
+          type: integer
+    getGoogleBusinessLocationDetails_200_response_moreHours_inner_periods_inner:
+      example:
+        openDay: openDay
+        closeDay: closeDay
+        closeTime:
+          hours: 9
+          minutes: 3
+        openTime:
+          hours: 9
+          minutes: 3
+      properties:
+        openDay:
+          type: string
+        openTime:
+          $ref: "#/components/schemas/getGoogleBusinessLocationDetails_200_response_moreHours_inner_periods_inner_openTime"
+        closeDay:
+          type: string
+        closeTime:
+          $ref: "#/components/schemas/getGoogleBusinessLocationDetails_200_response_moreHours_inner_periods_inner_openTime"
+    getGoogleBusinessLocationDetails_200_response_moreHours_inner:
+      example:
+        periods:
+        - openDay: openDay
+          closeDay: closeDay
+          closeTime:
+            hours: 9
+            minutes: 3
+          openTime:
+            hours: 9
+            minutes: 3
+        - openDay: openDay
+          closeDay: closeDay
+          closeTime:
+            hours: 9
+            minutes: 3
+          openTime:
+            hours: 9
+            minutes: 3
+        hoursTypeId: hoursTypeId
+      properties:
+        hoursTypeId:
+          type: string
+        periods:
+          items:
+            $ref: "#/components/schemas/getGoogleBusinessLocationDetails_200_response_moreHours_inner_periods_inner"
+          type: array
+    getGoogleBusinessLocationDetails_200_response_relationshipData_parentLocation:
+      example:
+        relationType: relationType
+        placeId: placeId
+      properties:
+        placeId:
+          type: string
+        relationType:
+          type: string
+    getGoogleBusinessLocationDetails_200_response_relationshipData:
+      description: Related locations and chain (returned when readMask includes 'relationshipData')
+      example:
+        parentLocation:
+          relationType: relationType
+          placeId: placeId
+        childrenLocations:
+        - relationType: relationType
+          placeId: placeId
+        - relationType: relationType
+          placeId: placeId
+        parentChain: parentChain
+      properties:
+        parentLocation:
+          $ref: "#/components/schemas/getGoogleBusinessLocationDetails_200_response_relationshipData_parentLocation"
+        childrenLocations:
+          items:
+            $ref: "#/components/schemas/getGoogleBusinessLocationDetails_200_response_relationshipData_parentLocation"
+          type: array
+        parentChain:
+          type: string
+    getGoogleBusinessLocationDetails_200_response_adWordsLocationExtensions:
+      description: Google Ads location data (returned when readMask includes 'adWordsLocationExtensions')
+      example:
+        adPhone: adPhone
+      properties:
+        adPhone:
+          type: string
+    getGoogleBusinessLocationDetails_200_response:
+      description: |
+        `success`, `accountId`, `locationId` and `location` are always present. Every other field is Google's own location data, limited to `readMask`. Google omits a field that has no value, so treat those as optional.
+      example:
+        metadata:
+          isParticularlyPersonalPlace: true
+          hasGoogleUpdated: true
+          placeId: placeId
+          hasVoiceOfMerchant: true
+          canModifyServiceList: true
+          canOperateHealthData: true
+          hasPendingEdits: true
+          canOperateLodgingData: true
+          mapsUri: mapsUri
+          canDelete: true
+          newReviewUri: newReviewUri
+          canHaveFoodMenus: true
+          duplicateLocation: duplicateLocation
+        serviceArea:
+          regionCode: regionCode
+          places:
+            placeInfos:
+            - placeId: placeId
+              placeName: placeName
+            - placeId: placeId
+              placeName: placeName
+          businessType: BUSINESS_TYPE_UNSPECIFIED
         profile:
           description: description
-        location:
-          reviewUrl: reviewUrl
-          isVerified: true
-          name: name
-          placeId: placeId
-          mapsUri: mapsUri
+        moreHours:
+        - periods:
+          - openDay: openDay
+            closeDay: closeDay
+            closeTime:
+              hours: 9
+              minutes: 3
+            openTime:
+              hours: 9
+              minutes: 3
+          - openDay: openDay
+            closeDay: closeDay
+            closeTime:
+              hours: 9
+              minutes: 3
+            openTime:
+              hours: 9
+              minutes: 3
+          hoursTypeId: hoursTypeId
+        - periods:
+          - openDay: openDay
+            closeDay: closeDay
+            closeTime:
+              hours: 9
+              minutes: 3
+            openTime:
+              hours: 9
+              minutes: 3
+          - openDay: openDay
+            closeDay: closeDay
+            closeTime:
+              hours: 9
+              minutes: 3
+            openTime:
+              hours: 9
+              minutes: 3
+          hoursTypeId: hoursTypeId
         regularHours:
           periods:
           - openDay: MONDAY
@@ -203120,15 +203553,6 @@ components:
             closeDay: closeDay
             closeTime: closeTime
             openTime: openTime
-        categories:
-          primaryCategory:
-            displayName: displayName
-            name: name
-          additionalCategories:
-          - displayName: displayName
-            name: name
-          - displayName: displayName
-            name: name
         serviceItems:
         - structuredServiceItem:
             serviceTypeId: serviceTypeId
@@ -203140,6 +203564,7 @@ components:
           freeFormServiceItem:
             label:
               displayName: displayName
+              description: description
               languageCode: languageCode
             category: category
         - structuredServiceItem:
@@ -203152,6 +203577,7 @@ components:
           freeFormServiceItem:
             label:
               displayName: displayName
+              description: description
               languageCode: languageCode
             category: category
         title: title
@@ -203179,11 +203605,110 @@ components:
               month: 6
               year: 0
               day: 1
+        languageCode: languageCode
+        relationshipData:
+          parentLocation:
+            relationType: relationType
+            placeId: placeId
+          childrenLocations:
+          - relationType: relationType
+            placeId: placeId
+          - relationType: relationType
+            placeId: placeId
+          parentChain: parentChain
+        adWordsLocationExtensions:
+          adPhone: adPhone
         phoneNumbers:
           primaryPhone: primaryPhone
           additionalPhones:
           - additionalPhones
           - additionalPhones
+        labels:
+        - labels
+        - labels
+        websiteUri: websiteUri
+        accountId: accountId
+        success: true
+        locationId: locationId
+        name: name
+        location:
+          reviewUrl: reviewUrl
+          isVerified: true
+          name: name
+          placeId: placeId
+          mapsUri: mapsUri
+        categories:
+          primaryCategory:
+            moreHoursTypes:
+            - displayName: displayName
+              localizedDisplayName: localizedDisplayName
+              hoursTypeId: hoursTypeId
+            - displayName: displayName
+              localizedDisplayName: localizedDisplayName
+              hoursTypeId: hoursTypeId
+            displayName: displayName
+            name: name
+            serviceTypes:
+            - displayName: displayName
+              serviceTypeId: serviceTypeId
+            - displayName: displayName
+              serviceTypeId: serviceTypeId
+          additionalCategories:
+          - moreHoursTypes:
+            - displayName: displayName
+              localizedDisplayName: localizedDisplayName
+              hoursTypeId: hoursTypeId
+            - displayName: displayName
+              localizedDisplayName: localizedDisplayName
+              hoursTypeId: hoursTypeId
+            displayName: displayName
+            name: name
+            serviceTypes:
+            - displayName: displayName
+              serviceTypeId: serviceTypeId
+            - displayName: displayName
+              serviceTypeId: serviceTypeId
+          - moreHoursTypes:
+            - displayName: displayName
+              localizedDisplayName: localizedDisplayName
+              hoursTypeId: hoursTypeId
+            - displayName: displayName
+              localizedDisplayName: localizedDisplayName
+              hoursTypeId: hoursTypeId
+            displayName: displayName
+            name: name
+            serviceTypes:
+            - displayName: displayName
+              serviceTypeId: serviceTypeId
+            - displayName: displayName
+              serviceTypeId: serviceTypeId
+        storefrontAddress:
+          regionCode: regionCode
+          sortingCode: sortingCode
+          recipients:
+          - recipients
+          - recipients
+          postalCode: postalCode
+          organization: organization
+          locality: locality
+          sublocality: sublocality
+          addressLines:
+          - addressLines
+          - addressLines
+          languageCode: languageCode
+          administrativeArea: administrativeArea
+          revision: 7
+        latlng:
+          latitude: 5.637376656633329
+          longitude: 2.3021358869347655
+        openInfo:
+          canReopen: true
+          openingDate:
+            month: 6
+            year: 0
+            day: 1
+          status: OPEN_FOR_BUSINESS_UNSPECIFIED
+        storeCode: storeCode
       properties:
         success:
           type: boolean
@@ -203213,6 +203738,45 @@ components:
           items:
             $ref: "#/components/schemas/getGoogleBusinessLocationDetails_200_response_serviceItems_inner"
           type: array
+        name:
+          description: "Google resource name, `locations/{locationId}`"
+          type: string
+        latlng:
+          $ref: "#/components/schemas/getGoogleBusinessLocationDetails_200_response_latlng"
+        storefrontAddress:
+          $ref: "#/components/schemas/getGoogleBusinessLocationDetails_200_response_storefrontAddress"
+        serviceArea:
+          $ref: "#/components/schemas/getGoogleBusinessLocationDetails_200_response_serviceArea"
+        openInfo:
+          $ref: "#/components/schemas/getGoogleBusinessLocationDetails_200_response_openInfo"
+        metadata:
+          $ref: "#/components/schemas/getGoogleBusinessLocationDetails_200_response_metadata"
+        moreHours:
+          description: Extra hours for a department or a type of customer
+          items:
+            $ref: "#/components/schemas/getGoogleBusinessLocationDetails_200_response_moreHours_inner"
+          type: array
+        storeCode:
+          description: Your own identifier for the location (returned when readMask
+            includes 'storeCode')
+          type: string
+        languageCode:
+          description: Language of the location (returned when readMask includes 'languageCode')
+          type: string
+        labels:
+          description: Your private tags (returned when readMask includes 'labels')
+          items:
+            type: string
+          type: array
+        relationshipData:
+          $ref: "#/components/schemas/getGoogleBusinessLocationDetails_200_response_relationshipData"
+        adWordsLocationExtensions:
+          $ref: "#/components/schemas/getGoogleBusinessLocationDetails_200_response_adWordsLocationExtensions"
+      required:
+      - accountId
+      - location
+      - locationId
+      - success
     updateGoogleBusinessLocationDetails_request_regularHours_periods_inner:
       properties:
         openDay:
@@ -203228,6 +203792,12 @@ components:
         periods:
           items:
             $ref: "#/components/schemas/updateGoogleBusinessLocationDetails_request_regularHours_periods_inner"
+          type: array
+    updateGoogleBusinessLocationDetails_request_specialHours:
+      properties:
+        specialHourPeriods:
+          items:
+            $ref: "#/components/schemas/getGoogleBusinessLocationDetails_200_response_specialHours_specialHourPeriods_inner"
           type: array
     updateGoogleBusinessLocationDetails_request_profile:
       properties:
@@ -203394,7 +203964,7 @@ components:
         regularHours:
           $ref: "#/components/schemas/updateGoogleBusinessLocationDetails_request_regularHours"
         specialHours:
-          $ref: "#/components/schemas/getGoogleBusinessLocationDetails_200_response_specialHours"
+          $ref: "#/components/schemas/updateGoogleBusinessLocationDetails_request_specialHours"
         profile:
           $ref: "#/components/schemas/updateGoogleBusinessLocationDetails_request_profile"
         websiteUri:
