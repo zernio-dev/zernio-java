@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   BusinessAgentConnectorToolInput.JSON_PROPERTY_USER_AUTH_ACTION_CONFIG,
   BusinessAgentConnectorToolInput.JSON_PROPERTY_TRANSFORMATION_SPEC
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T11:56:18.382128775Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T12:37:04.146124051Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class BusinessAgentConnectorToolInput {
   public static final String JSON_PROPERTY_NAME = "name";
   @javax.annotation.Nonnull

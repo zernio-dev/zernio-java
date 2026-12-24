@@ -53,7 +53,7 @@ import dev.zernio.ApiClient;
   CreateManagedAdsEnrollmentRequest.JSON_PROPERTY_ACCEPT_FEE,
   CreateManagedAdsEnrollmentRequest.JSON_PROPERTY_SWITCH_BILLING
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T11:56:18.382128775Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T12:37:04.146124051Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateManagedAdsEnrollmentRequest {
   /**
    * Optional: inferred from &#x60;legalName&#x60; and &#x60;contactName&#x60; when omitted (&#x60;business&#x60; by default).

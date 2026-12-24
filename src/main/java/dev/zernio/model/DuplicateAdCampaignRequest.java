@@ -45,7 +45,7 @@ import dev.zernio.ApiClient;
   DuplicateAdCampaignRequest.JSON_PROPERTY_RENAME_SUFFIX,
   DuplicateAdCampaignRequest.JSON_PROPERTY_SYNC_AFTER
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T11:56:18.382128775Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T12:37:04.146124051Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class DuplicateAdCampaignRequest {
   public static final String JSON_PROPERTY_STAGE = "stage";
   @javax.annotation.Nullable
