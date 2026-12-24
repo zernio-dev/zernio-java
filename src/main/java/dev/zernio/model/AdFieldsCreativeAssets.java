@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   AdFieldsCreativeAssets.JSON_PROPERTY_MARKETING_IMAGES,
   AdFieldsCreativeAssets.JSON_PROPERTY_SQUARE_MARKETING_IMAGES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T01:13:50.891984657Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T01:22:52.955302945Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdFieldsCreativeAssets {
   public static final String JSON_PROPERTY_MARKETING_IMAGES = "marketingImages";
   @javax.annotation.Nullable

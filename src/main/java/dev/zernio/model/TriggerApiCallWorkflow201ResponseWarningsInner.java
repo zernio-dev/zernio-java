@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   TriggerApiCallWorkflow201ResponseWarningsInner.JSON_PROPERTY_MESSAGE,
   TriggerApiCallWorkflow201ResponseWarningsInner.JSON_PROPERTY_LAST_INCOMING_AT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T01:13:50.891984657Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T01:22:52.955302945Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class TriggerApiCallWorkflow201ResponseWarningsInner {
   /**
    * Gets or Sets code

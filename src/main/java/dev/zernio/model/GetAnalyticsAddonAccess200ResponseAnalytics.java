@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   GetAnalyticsAddonAccess200ResponseAnalytics.JSON_PROPERTY_PRICE_ID,
   GetAnalyticsAddonAccess200ResponseAnalytics.JSON_PROPERTY_MONTHLY_PRICE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T01:13:50.891984657Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T01:22:52.955302945Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAnalyticsAddonAccess200ResponseAnalytics {
   public static final String JSON_PROPERTY_PRICE = "price";
   @javax.annotation.Nullable
