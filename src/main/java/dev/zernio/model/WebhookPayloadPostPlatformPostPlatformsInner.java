@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadPostPlatformPostPlatformsInner.JSON_PROPERTY_ERROR_SOURCE,
   WebhookPayloadPostPlatformPostPlatformsInner.JSON_PROPERTY_PLATFORM_ERROR
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T21:05:34.727638322Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T21:17:27.450928655Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadPostPlatformPostPlatformsInner {
   public static final String JSON_PROPERTY_PLATFORM = "platform";
   @javax.annotation.Nonnull

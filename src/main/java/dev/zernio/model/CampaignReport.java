@@ -47,7 +47,7 @@ import dev.zernio.ApiClient;
   CampaignReport.JSON_PROPERTY_PARTICIPANTS,
   CampaignReport.JSON_PROPERTY_AUTHENTICITY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T21:05:34.727638322Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T21:17:27.450928655Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CampaignReport {
   public static final String JSON_PROPERTY_SPEND = "spend";
   @javax.annotation.Nonnull
