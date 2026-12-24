@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   CampaignResultMetric.JSON_PROPERTY_FORMULA,
   CampaignResultMetric.JSON_PROPERTY_BUILT_IN
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T12:59:06.464679566Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T13:10:00.784674017Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CampaignResultMetric {
   public static final String JSON_PROPERTY_KEY = "key";
   @javax.annotation.Nonnull
