@@ -61,7 +61,7 @@ import dev.zernio.ApiClient;
   AdsTimelineResponseRowsInner.JSON_PROPERTY_PURCHASE_VALUE,
   AdsTimelineResponseRowsInner.JSON_PROPERTY_ROAS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T01:45:21.761084641Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T01:56:03.492563599Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdsTimelineResponseRowsInner {
   public static final String JSON_PROPERTY_DATE = "date";
   @javax.annotation.Nullable

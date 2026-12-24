@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   GetAdsTimeline202Response.JSON_PROPERTY_PREVIOUS_RANGE,
   GetAdsTimeline202Response.JSON_PROPERTY_ROWS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T01:45:21.761084641Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T01:56:03.492563599Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAdsTimeline202Response {
   public static final String JSON_PROPERTY_BACKFILL_PENDING = "backfillPending";
   @javax.annotation.Nonnull
