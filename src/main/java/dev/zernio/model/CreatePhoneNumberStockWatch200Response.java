@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   CreatePhoneNumberStockWatch200Response.JSON_PROPERTY_CREATED_AT,
   CreatePhoneNumberStockWatch200Response.JSON_PROPERTY_PRE_ORDERABLE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T09:05:27.016307280Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T09:15:49.418961514Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreatePhoneNumberStockWatch200Response {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull

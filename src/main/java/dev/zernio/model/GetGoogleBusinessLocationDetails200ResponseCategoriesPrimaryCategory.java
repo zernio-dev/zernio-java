@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   GetGoogleBusinessLocationDetails200ResponseCategoriesPrimaryCategory.JSON_PROPERTY_SERVICE_TYPES,
   GetGoogleBusinessLocationDetails200ResponseCategoriesPrimaryCategory.JSON_PROPERTY_MORE_HOURS_TYPES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T09:05:27.016307280Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T09:15:49.418961514Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetGoogleBusinessLocationDetails200ResponseCategoriesPrimaryCategory {
   public static final String JSON_PROPERTY_NAME = "name";
   @javax.annotation.Nullable
