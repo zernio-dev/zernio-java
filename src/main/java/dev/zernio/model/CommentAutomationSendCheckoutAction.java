@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   CommentAutomationSendCheckoutAction.JSON_PROPERTY_QUANTITY,
   CommentAutomationSendCheckoutAction.JSON_PROPERTY_BUTTON_LABEL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T01:22:52.955302945Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T01:33:08.397891091Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CommentAutomationSendCheckoutAction {
   public static final String JSON_PROPERTY_STORE_ACCOUNT_ID = "storeAccountId";
   @javax.annotation.Nonnull
