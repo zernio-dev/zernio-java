@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   CreatorPortalPayoutSetup.JSON_PROPERTY_SUGGESTED_COUNTRY,
   CreatorPortalPayoutSetup.JSON_PROPERTY_TRANSFERS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T11:42:21.001545527Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T11:56:18.382128775Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreatorPortalPayoutSetup {
   /**
    * How the campaign pays: treasury means through Zernio, so the creator onboards for payouts, which they can do from the moment they join. Earnings wait until it is done.
