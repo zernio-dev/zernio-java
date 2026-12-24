@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   RequestWhatsAppVerificationCode200Response.JSON_PROPERTY_ACCOUNT_ID,
   RequestWhatsAppVerificationCode200Response.JSON_PROPERTY_PHONE_NUMBER_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T15:28:30.834329656Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T16:53:52.218398851Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class RequestWhatsAppVerificationCode200Response {
   public static final String JSON_PROPERTY_REQUESTED = "requested";
   @javax.annotation.Nullable

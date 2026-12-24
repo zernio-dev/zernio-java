@@ -55,7 +55,7 @@ import dev.zernio.ApiClient;
   LinkTrackingSiteAdAccountRequest.JSON_PROPERTY_EVENT_VALUES,
   LinkTrackingSiteAdAccountRequest.JSON_PROPERTY_EXCLUDED_USER_FIELDS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T15:28:30.834329656Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T16:53:52.218398851Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class LinkTrackingSiteAdAccountRequest {
   public static final String JSON_PROPERTY_PROFILE_ID = "profileId";
   @javax.annotation.Nonnull

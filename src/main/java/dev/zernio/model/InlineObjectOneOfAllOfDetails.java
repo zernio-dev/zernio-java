@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   InlineObjectOneOfAllOfDetails.JSON_PROPERTY_WINDOW,
   InlineObjectOneOfAllOfDetails.JSON_PROPERTY_RETRY_AFTER_SECONDS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T15:28:30.834329656Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T16:53:52.218398851Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class InlineObjectOneOfAllOfDetails {
   /**
    * Gets or Sets scope

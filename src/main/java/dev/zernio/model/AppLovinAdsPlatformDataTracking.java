@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   AppLovinAdsPlatformDataTracking.JSON_PROPERTY_IMPRESSION_URL,
   AppLovinAdsPlatformDataTracking.JSON_PROPERTY_CLICK_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T15:28:30.834329656Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T16:53:52.218398851Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AppLovinAdsPlatformDataTracking {
   /**
    * Gets or Sets method
