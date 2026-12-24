@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   EventConsent.JSON_PROPERTY_AD_PERSONALIZATION,
   EventConsent.JSON_PROPERTY_ANALYTICS_STORAGE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T00:13:11.142807574Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T00:22:24.033200284Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class EventConsent {
   /**
    * Ad cookies and click ids (&#x60;ad_storage&#x60;).

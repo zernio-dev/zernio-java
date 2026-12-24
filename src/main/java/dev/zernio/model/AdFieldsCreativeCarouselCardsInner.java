@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   AdFieldsCreativeCarouselCardsInner.JSON_PROPERTY_CALL_TO_ACTION,
   AdFieldsCreativeCarouselCardsInner.JSON_PROPERTY_VIDEO_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T00:13:11.142807574Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T00:22:24.033200284Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdFieldsCreativeCarouselCardsInner {
   public static final String JSON_PROPERTY_IMAGE_URL = "imageUrl";
   @javax.annotation.Nullable
