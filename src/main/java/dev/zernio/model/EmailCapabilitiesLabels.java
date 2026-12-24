@@ -35,7 +35,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   EmailCapabilitiesLabels.JSON_PROPERTY_MODEL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T00:02:23.010626438Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-24T00:13:11.142807574Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class EmailCapabilitiesLabels {
   /**
    * Gets or Sets model
