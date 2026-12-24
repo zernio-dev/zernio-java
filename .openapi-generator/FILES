@@ -3058,6 +3058,7 @@ docs/ManagedAdAccountStatus.md
 docs/ManagedAdReview.md
 docs/ManagedAdReviewState.md
 docs/ManagedAdsEnrollment.md
+docs/ManagedAdsEnrollmentDnsProof.md
 docs/ManagedAdsEnrollmentInfoRequest.md
 docs/ManagedConversions.md
 docs/ManagedConversionsDestinationsInner.md
@@ -7843,6 +7844,7 @@ src/main/java/dev/zernio/model/ManagedAdAccountStatus.java
 src/main/java/dev/zernio/model/ManagedAdReview.java
 src/main/java/dev/zernio/model/ManagedAdReviewState.java
 src/main/java/dev/zernio/model/ManagedAdsEnrollment.java
+src/main/java/dev/zernio/model/ManagedAdsEnrollmentDnsProof.java
 src/main/java/dev/zernio/model/ManagedAdsEnrollmentInfoRequest.java
 src/main/java/dev/zernio/model/ManagedConversions.java
 src/main/java/dev/zernio/model/ManagedConversionsDestinationsInner.java
@@ -9477,3 +9479,4 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/ManagedAdsEnrollmentDnsProofTest.java

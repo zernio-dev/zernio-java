@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261224.205329
+  version: 1.20261224.222252
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -189137,6 +189137,13 @@ components:
         contactEmail: contactEmail
         entityType: business
         contactName: contactName
+        dnsProof:
+          checkedAt: 2000-01-23T04:56:07.000+00:00
+          domain: domain
+          verifiedAt: 2000-01-23T04:56:07.000+00:00
+          lookupFailed: true
+          expiresAt: 2000-01-23T04:56:07.000+00:00
+          token: token
         contactEmailVerificationExpiresAt: contactEmailVerificationExpiresAt
         clientNote: clientNote
         feeBps: 6
@@ -189260,6 +189267,8 @@ components:
           type: string
         infoRequest:
           $ref: "#/components/schemas/ManagedAdsEnrollment_infoRequest"
+        dnsProof:
+          $ref: "#/components/schemas/ManagedAdsEnrollment_dnsProof"
         feeBps:
           description: "The Zernio fee on media spend the applicant accepted, in basis\
             \ points. Current managed ad spend has no platform fee."
@@ -263450,6 +263459,13 @@ components:
           contactEmail: contactEmail
           entityType: business
           contactName: contactName
+          dnsProof:
+            checkedAt: 2000-01-23T04:56:07.000+00:00
+            domain: domain
+            verifiedAt: 2000-01-23T04:56:07.000+00:00
+            lookupFailed: true
+            expiresAt: 2000-01-23T04:56:07.000+00:00
+            token: token
           contactEmailVerificationExpiresAt: contactEmailVerificationExpiresAt
           clientNote: clientNote
           feeBps: 6
@@ -263487,6 +263503,13 @@ components:
           contactEmail: contactEmail
           entityType: business
           contactName: contactName
+          dnsProof:
+            checkedAt: 2000-01-23T04:56:07.000+00:00
+            domain: domain
+            verifiedAt: 2000-01-23T04:56:07.000+00:00
+            lookupFailed: true
+            expiresAt: 2000-01-23T04:56:07.000+00:00
+            token: token
           contactEmailVerificationExpiresAt: contactEmailVerificationExpiresAt
           clientNote: clientNote
           feeBps: 6
@@ -263777,6 +263800,13 @@ components:
           contactEmail: contactEmail
           entityType: business
           contactName: contactName
+          dnsProof:
+            checkedAt: 2000-01-23T04:56:07.000+00:00
+            domain: domain
+            verifiedAt: 2000-01-23T04:56:07.000+00:00
+            lookupFailed: true
+            expiresAt: 2000-01-23T04:56:07.000+00:00
+            token: token
           contactEmailVerificationExpiresAt: contactEmailVerificationExpiresAt
           clientNote: clientNote
           feeBps: 6
@@ -263912,6 +263942,13 @@ components:
           contactEmail: contactEmail
           entityType: business
           contactName: contactName
+          dnsProof:
+            checkedAt: 2000-01-23T04:56:07.000+00:00
+            domain: domain
+            verifiedAt: 2000-01-23T04:56:07.000+00:00
+            lookupFailed: true
+            expiresAt: 2000-01-23T04:56:07.000+00:00
+            token: token
           contactEmailVerificationExpiresAt: contactEmailVerificationExpiresAt
           clientNote: clientNote
           feeBps: 6
@@ -264012,6 +264049,13 @@ components:
           contactEmail: contactEmail
           entityType: business
           contactName: contactName
+          dnsProof:
+            checkedAt: 2000-01-23T04:56:07.000+00:00
+            domain: domain
+            verifiedAt: 2000-01-23T04:56:07.000+00:00
+            lookupFailed: true
+            expiresAt: 2000-01-23T04:56:07.000+00:00
+            token: token
           contactEmailVerificationExpiresAt: contactEmailVerificationExpiresAt
           clientNote: clientNote
           feeBps: 6
@@ -316505,6 +316549,50 @@ components:
       - id
       - request
       - requestedAt
+    ManagedAdsEnrollment_dnsProof:
+      description: "Active or verified DNS TXT domain-ownership check for this application.\
+        \ Add the TXT record and trigger an immediate check with `POST /v2/ads/managed-businesses/{enrollmentId}/verify-dns`.\
+        \ Null when none is active."
+      example:
+        checkedAt: 2000-01-23T04:56:07.000+00:00
+        domain: domain
+        verifiedAt: 2000-01-23T04:56:07.000+00:00
+        lookupFailed: true
+        expiresAt: 2000-01-23T04:56:07.000+00:00
+        token: token
+      properties:
+        domain:
+          description: The business domain to add the TXT record to.
+          type: string
+        token:
+          description: The exact DNS TXT record value to add.
+          type: string
+        expiresAt:
+          description: When the 72-hour verification window ends.
+          format: date-time
+          type: string
+        verifiedAt:
+          description: "When the TXT record was verified, or null while waiting."
+          format: date-time
+          nullable: true
+          type: string
+        checkedAt:
+          description: "When Zernio last checked DNS for this record, or null before\
+            \ the first check."
+          format: date-time
+          nullable: true
+          type: string
+        lookupFailed:
+          description: True when the last DNS lookup hit a temporary resolver error
+            instead of a missing record.
+          type: boolean
+      required:
+      - checkedAt
+      - domain
+      - expiresAt
+      - lookupFailed
+      - token
+      - verifiedAt
     ManagedConversions_destinations_inner:
       example:
         eventNames:
