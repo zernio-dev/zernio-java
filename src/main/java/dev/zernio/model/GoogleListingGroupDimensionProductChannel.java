@@ -35,7 +35,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   GoogleListingGroupDimensionProductChannel.JSON_PROPERTY_CHANNEL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T19:07:30.235839374Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T19:20:18.958159645Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GoogleListingGroupDimensionProductChannel {
   /**
    * Gets or Sets channel

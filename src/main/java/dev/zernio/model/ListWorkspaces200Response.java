@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   ListWorkspaces200Response.JSON_PROPERTY_WORKSPACES,
   ListWorkspaces200Response.JSON_PROPERTY_PAGINATION
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T19:07:30.235839374Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T19:20:18.958159645Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListWorkspaces200Response {
   public static final String JSON_PROPERTY_WORKSPACES = "workspaces";
   @javax.annotation.Nullable
