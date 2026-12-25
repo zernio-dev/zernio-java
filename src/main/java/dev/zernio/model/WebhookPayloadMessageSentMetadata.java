@@ -57,7 +57,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadMessageSentMetadata.JSON_PROPERTY_THREAD_TS,
   WebhookPayloadMessageSentMetadata.JSON_PROPERTY_TIKTOK_MESSAGE_TYPE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T19:31:28.583051603Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T19:58:28.947644772Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadMessageSentMetadata {
   public static final String JSON_PROPERTY_TEMPLATE_NAME = "templateName";
   @javax.annotation.Nullable

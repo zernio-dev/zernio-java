@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   Supported.JSON_PROPERTY_APPLY_URL,
   Supported.JSON_PROPERTY_PROVIDER_NAME
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T19:31:28.583051603Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T19:58:28.947644772Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class Supported {
   public static final String JSON_PROPERTY_SUPPORTED = "supported";
   @javax.annotation.Nonnull
