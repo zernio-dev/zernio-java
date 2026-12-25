@@ -3,7 +3,7 @@ apply plugin: 'eclipse'
 apply plugin: 'com.diffplug.spotless'
 
 group = 'dev.zernio'
-version = '1.20261225.41436'
+version = '1.20261225.54510'
 
 buildscript {
     repositories {
