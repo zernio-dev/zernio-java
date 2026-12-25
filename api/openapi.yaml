@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261224.222252
+  version: 1.20261225.41436
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -218896,7 +218896,8 @@ components:
           description: Account ID
           type: string
         message:
-          description: Message text
+          description: "Message text. Instagram takes up to 1,000 characters (640\
+            \ with `buttons`); split a longer text into several messages."
           type: string
         attachmentUrl:
           description: |-
@@ -219048,8 +219049,8 @@ components:
         replyMarkup:
           $ref: "#/components/schemas/sendInboxMessage_request_replyMarkup"
         messagingType:
-          description: Facebook messaging type. Send MESSAGE_TAG with messageTag on
-            Facebook. Instagram ignores it and needs only messageTag.
+          description: "Facebook and Instagram. Send MESSAGE_TAG whenever you send\
+            \ messageTag: either one without the other is a 400."
           enum:
           - RESPONSE
           - UPDATE
@@ -219122,8 +219123,8 @@ components:
             body)
           type: string
         messagingType:
-          description: Facebook messaging type. Send MESSAGE_TAG with messageTag on
-            Facebook. Instagram ignores it and needs only messageTag.
+          description: "Facebook and Instagram. Send MESSAGE_TAG whenever you send\
+            \ messageTag: either one without the other is a 400."
           enum:
           - RESPONSE
           - UPDATE
