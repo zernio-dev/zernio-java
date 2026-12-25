@@ -48,7 +48,7 @@ import dev.zernio.ApiClient;
   CommerceOrderFulfillmentsInner.JSON_PROPERTY_IN_TRANSIT_AT,
   CommerceOrderFulfillmentsInner.JSON_PROPERTY_DELIVERED_AT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T19:58:28.947644772Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T21:09:00.427700016Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CommerceOrderFulfillmentsInner {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable

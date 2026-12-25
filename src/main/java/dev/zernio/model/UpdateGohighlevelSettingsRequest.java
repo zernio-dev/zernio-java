@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   UpdateGohighlevelSettingsRequest.JSON_PROPERTY_SYNC_AD_LEADS,
   UpdateGohighlevelSettingsRequest.JSON_PROPERTY_MIRROR_CONVERSATIONS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T19:58:28.947644772Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T21:09:00.427700016Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateGohighlevelSettingsRequest {
   public static final String JSON_PROPERTY_RELAY_CONVERSIONS = "relayConversions";
   @javax.annotation.Nullable

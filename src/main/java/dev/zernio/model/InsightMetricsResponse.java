@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   InsightMetricsResponse.JSON_PROPERTY_META,
   InsightMetricsResponse.JSON_PROPERTY_RETENTION_CURVE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T19:58:28.947644772Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T21:09:00.427700016Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class InsightMetricsResponse {
   public static final String JSON_PROPERTY_DATA = "data";
   @javax.annotation.Nonnull
