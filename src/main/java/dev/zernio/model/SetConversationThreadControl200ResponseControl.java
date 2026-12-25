@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   SetConversationThreadControl200ResponseControl.JSON_PROPERTY_OWNER,
   SetConversationThreadControl200ResponseControl.JSON_PROPERTY_OWNER_APP_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T04:35:51.416963361Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T04:48:45.146075071Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SetConversationThreadControl200ResponseControl {
   /**
    * Gets or Sets owner

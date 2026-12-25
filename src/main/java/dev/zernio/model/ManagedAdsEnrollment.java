@@ -73,7 +73,7 @@ import dev.zernio.ApiClient;
   ManagedAdsEnrollment.JSON_PROPERTY_CREATED_AT,
   ManagedAdsEnrollment.JSON_PROPERTY_PROFILE_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T04:35:51.416963361Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T04:48:45.146075071Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ManagedAdsEnrollment {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull

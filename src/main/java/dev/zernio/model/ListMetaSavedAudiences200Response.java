@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   ListMetaSavedAudiences200Response.JSON_PROPERTY_DATA,
   ListMetaSavedAudiences200Response.JSON_PROPERTY_PAGING
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T04:35:51.416963361Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T04:48:45.146075071Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListMetaSavedAudiences200Response {
   public static final String JSON_PROPERTY_AD_ACCOUNT_ID = "adAccountId";
   @javax.annotation.Nullable

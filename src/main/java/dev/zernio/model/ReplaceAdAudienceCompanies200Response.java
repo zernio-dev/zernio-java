@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   ReplaceAdAudienceCompanies200Response.JSON_PROPERTY_MESSAGE,
   ReplaceAdAudienceCompanies200Response.JSON_PROPERTY_NUM_RECEIVED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T04:35:51.416963361Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T04:48:45.146075071Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ReplaceAdAudienceCompanies200Response {
   public static final String JSON_PROPERTY_MESSAGE = "message";
   @javax.annotation.Nullable

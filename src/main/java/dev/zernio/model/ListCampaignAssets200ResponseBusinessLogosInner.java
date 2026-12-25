@@ -46,7 +46,7 @@ import dev.zernio.ApiClient;
   ListCampaignAssets200ResponseBusinessLogosInner.JSON_PROPERTY_WIDTH,
   ListCampaignAssets200ResponseBusinessLogosInner.JSON_PROPERTY_HEIGHT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T04:35:51.416963361Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T04:48:45.146075071Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListCampaignAssets200ResponseBusinessLogosInner {
   public static final String JSON_PROPERTY_PRIMARY_STATUS = "primaryStatus";
   @javax.annotation.Nullable
