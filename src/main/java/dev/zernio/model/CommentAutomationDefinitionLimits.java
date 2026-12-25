@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   CommentAutomationDefinitionLimits.JSON_PROPERTY_REPEAT,
   CommentAutomationDefinitionLimits.JSON_PROPERTY_SAME_TEXT_DEDUPE_HOURS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T04:23:50.241973346Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T04:35:51.416963361Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CommentAutomationDefinitionLimits {
   public static final String JSON_PROPERTY_REPEAT = "repeat";
   @javax.annotation.Nonnull

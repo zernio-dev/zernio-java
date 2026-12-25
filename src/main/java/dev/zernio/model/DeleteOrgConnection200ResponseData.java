@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   DeleteOrgConnection200ResponseData.JSON_PROPERTY_DELETED,
   DeleteOrgConnection200ResponseData.JSON_PROPERTY_MAILBOX_ACCOUNT_IDS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T04:23:50.241973346Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-25T04:35:51.416963361Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class DeleteOrgConnection200ResponseData {
   public static final String JSON_PROPERTY_DELETED = "deleted";
   @javax.annotation.Nullable
