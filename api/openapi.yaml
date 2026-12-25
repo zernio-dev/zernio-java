@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261225.175101
+  version: 1.20261225.184448
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -77197,6 +77197,13 @@ paths:
           description: Campaign not found
         "409":
           $ref: "#/components/responses/AccountParked"
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: The campaign does not support a requested device or the edit
+            would switch off every device.
         "429":
           $ref: "#/components/responses/ApiKeyRateLimited"
         "501":
