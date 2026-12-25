@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261225.80845
+  version: 1.20261225.161651
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -75005,7 +75005,9 @@ paths:
           type: boolean
         style: form
       - $ref: "#/components/parameters/PageParam"
-      - explode: true
+      - description: "Campaigns per page, at most 100. With `live=true` at most 20:\
+          \ a higher value answers 400, so use `page` for more."
+        explode: true
         in: query
         name: limit
         required: false
@@ -77295,7 +77297,8 @@ paths:
         schema:
           type: string
         style: form
-      - description: "Platform ad set ID, or up to 100 comma-separated (`?adSetId=123,456`)."
+      - description: "Platform ad set ID, or up to 100 comma-separated (`?adSetId=123,456`).\
+          \ With `live=true` at most 20: more answer 400."
         explode: true
         in: query
         name: adSetId
@@ -77362,7 +77365,10 @@ paths:
           minimum: 1
           type: integer
         style: form
-      - explode: true
+      - description: "Ad sets per page, at most 500. With `live=true` only the first\
+          \ 20 of each page are read live: use `limit=20` and `page` to reach the\
+          \ rest."
+        explode: true
         in: query
         name: limit
         required: false
