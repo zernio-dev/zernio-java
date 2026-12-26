@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   ListAdSets200ResponseAdSetsInnerBudget.JSON_PROPERTY_LIFETIME,
   ListAdSets200ResponseAdSetsInnerBudget.JSON_PROPERTY_PACING
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T15:34:58.358748433Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T15:57:37.919829598Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListAdSets200ResponseAdSetsInnerBudget {
   public static final String JSON_PROPERTY_AMOUNT = "amount";
   @javax.annotation.Nullable

@@ -45,7 +45,7 @@ import dev.zernio.ApiClient;
   GetWhatsAppPricingAnalytics200Response.JSON_PROPERTY_CURRENCY,
   GetWhatsAppPricingAnalytics200Response.JSON_PROPERTY_DATA_POINTS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T15:34:58.358748433Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T15:57:37.919829598Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetWhatsAppPricingAnalytics200Response {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nonnull

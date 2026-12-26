@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   PrefillManagedAdsEnrollment200ResponsePrefill.JSON_PROPERTY_SOURCE,
   PrefillManagedAdsEnrollment200ResponsePrefill.JSON_PROPERTY_WEBSITE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T15:34:58.358748433Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T15:57:37.919829598Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class PrefillManagedAdsEnrollment200ResponsePrefill {
   public static final String JSON_PROPERTY_LEGAL_NAME = "legalName";
   @javax.annotation.Nullable

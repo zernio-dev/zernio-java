@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   ValidatePhoneNumberKycAddress200Response.JSON_PROPERTY_OK,
   ValidatePhoneNumberKycAddress200Response.JSON_PROPERTY_SKIPPED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T15:34:58.358748433Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T15:57:37.919829598Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ValidatePhoneNumberKycAddress200Response {
   public static final String JSON_PROPERTY_OK = "ok";
   @javax.annotation.Nullable
