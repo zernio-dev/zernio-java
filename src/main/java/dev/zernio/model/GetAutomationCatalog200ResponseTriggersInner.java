@@ -55,7 +55,7 @@ import dev.zernio.ApiClient;
   GetAutomationCatalog200ResponseTriggersInner.JSON_PROPERTY_BOOST,
   GetAutomationCatalog200ResponseTriggersInner.JSON_PROPERTY_LIMITS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T04:13:25.520139351Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T05:35:41.443345207Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAutomationCatalog200ResponseTriggersInner {
   /**
    * Gets or Sets kind

@@ -49,7 +49,7 @@ import dev.zernio.ApiClient;
   TikTokAdsPlatformQueryBody.JSON_PROPERTY_PAGE_SIZE,
   TikTokAdsPlatformQueryBody.JSON_PROPERTY_CURSOR
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T04:13:25.520139351Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T05:35:41.443345207Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class TikTokAdsPlatformQueryBody {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nonnull

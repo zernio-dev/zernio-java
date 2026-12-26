@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   ReplaceCampaignNegativeKeywords200Response.JSON_PROPERTY_REMOVED,
   ReplaceCampaignNegativeKeywords200Response.JSON_PROPERTY_KEYWORDS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T04:13:25.520139351Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T05:35:41.443345207Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ReplaceCampaignNegativeKeywords200Response {
   public static final String JSON_PROPERTY_CREATED = "created";
   @javax.annotation.Nullable

@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   GoogleStructuredSnippet.JSON_PROPERTY_HEADER,
   GoogleStructuredSnippet.JSON_PROPERTY_VALUES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T04:13:25.520139351Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T05:35:41.443345207Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GoogleStructuredSnippet {
   /**
    * Gets or Sets header
