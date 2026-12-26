@@ -2,16 +2,6 @@
 
 Version 0.1.0 adds a client for the Zernio API v2 (`https://api.zernio.com/v2`) in the packages `dev.zernio.v2.*`. The v1 classes in `dev.zernio.api` and `dev.zernio.model` do not change, and both use the same API key.
 
-### Install
-
-```xml
-<dependency>
-  <groupId>com.zernio</groupId>
-  <artifactId>zernio-sdk</artifactId>
-  <version>0.1.0</version>
-</dependency>
-```
-
 ### Create the client
 
 ```java
@@ -42,12 +32,14 @@ Pages.items(cursor -> accounts.listAccounts(50, cursor, null, null, null, null, 
 
 ### Writes and idempotency keys
 
+Set `ZERNIO_PROFILE_ID` to a profile you own to save a draft without destinations.
+
 ```java
 import dev.zernio.v2.api.PostsApi;
 import dev.zernio.v2.model.CreatePostRequest;
 import dev.zernio.v2.model.Post;
 
-Post post = zernio.api(PostsApi::new).createPost(new CreatePostRequest().content("Hello").isDraft(true), null);
+Post post = zernio.api(PostsApi::new).createPost(new CreatePostRequest().content("Hello").profileId(System.getenv("ZERNIO_PROFILE_ID")).isDraft(true), null);
 ```
 
 Operations that require an `Idempotency-Key` get a UUID v4 automatically when you pass `null`. Pass your own key when you retry a call yourself, so every attempt carries the same key.

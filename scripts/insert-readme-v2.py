@@ -69,6 +69,11 @@ def render_installation(tag: str) -> str:
 
 def update_readme(readme_text: str, v2_section: str, tag: str) -> str:
     readme = re.sub(r"^## v2\n.*?(?=^## )", "", readme_text, flags=re.DOTALL | re.MULTILINE)
+    # The upstream generator writes the v1 spec description and example.
+    if "## Requirements" in readme:
+        readme = "# zernio-sdk\n\nUse [API v2](https://api.zernio.com/v2) for new integrations. See the [v2 operations](https://zernio.com/openapi-v2.json).\n\n" + readme[readme.index("## Requirements"):]
+    readme = readme.replace("## Getting Started\n", "## Getting Started with the legacy v1 client\n")
+    readme = readme.replace("## Documentation for API Endpoints\n", "## API v1 endpoints\n")
     match = re.search(r"^## Installation\n.*?(?=^## )", readme, flags=re.DOTALL | re.MULTILINE)
     if match is None:
         sys.exit("README.md has no Installation section followed by another section")
