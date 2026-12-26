@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261226.75626
+  version: 1.20261226.91310
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -18057,6 +18057,8 @@ paths:
 
         2. Call `DELETE /v1/accounts/{accountId}?purge=true` with the same account ID. Check that `purged` is true. The response omits `gracePeriodEndsAt`.
 
+        If the connection changes before the disconnect starts, the purge can return 409. Check the current connection before retrying.
+
         A true `purged` value confirms removal of the connection. A reconnect or another deletion can prevent this request from removing it. Pending post deliveries can already be cancelled in that case.
 
         Connection cleanup removes messages, conversations and account-specific contact channels. Contacts stay if they have another channel. Otherwise, cleanup deletes them. It also removes forwarding rules, provider subscriptions and account blog articles. Some analytics are deleted asynchronously with no fixed completion time.
@@ -18065,9 +18067,19 @@ paths:
 
         If you skip the conversation purge, Zernio only attempts attachment cleanup for Google Chat. Files can remain indefinitely, even after a successful conversation purge or account deletion. Neither operation removes messages or posts from the social platform.
 
-        Legacy comment automation logs can retain comment text, names, email addresses, phone numbers and tracked links indefinitely. Newer comment runs can keep comment IDs and recipient details beyond 90 days. Older runs are eligible for removal in monthly batches, with no guaranteed removal date.
+        Only a successful `purge=true` deletion queues redaction of legacy comment automation logs created before deletion with this account ID. This includes direct messages and story replies. Ordinary disconnect and grace period cleanup leave these logs unchanged. You cannot select one person.
 
-        WhatsApp removal records can keep the business account ID, phone number ID and phone number indefinitely. Comment automations can keep recipient identifiers to prevent repeat sends until you delete the automation.
+        Redaction clears names, usernames, comment and reply text, follower details, collected email addresses and phone numbers, and free text in errors and skip reasons. Exports keep recipients but lose these values from redacted logs. Other records may still supply contact details.
+
+        We erase most content within about an hour. We check daily for finished conversations and clear all eligible content within 7 days, even for open conversations. Logs without the original account ID can keep personal details indefinitely.
+
+        If you moved an automation to another account, a later interaction can add new data to the same log.
+
+        Legacy logs keep log, automation, account, commenter, comment, post, incoming and outgoing message IDs and platform error trace IDs indefinitely. Message hashes, tracked URLs, statuses, timestamps, billing, click and receipt records also have no fixed deletion date. URLs may contain personal details.
+
+        Newer comment runs can keep comment IDs and recipient details beyond 90 days. Older runs are eligible for removal in monthly batches, with no guaranteed removal date.
+
+        WhatsApp removal records can keep the business account ID, phone number ID and phone number indefinitely. Separate repeat protection records can retain recipient identifiers until you delete the automation. Your repeat settings determine when another message can be sent.
 
         These retention periods run independently of account deletion. Expired records may remain until cleanup runs.
 
@@ -18084,8 +18096,9 @@ paths:
           type: string
         style: simple
       - description: "Skip the grace period and delete the connection and inbox history,\
-          \ including WhatsApp chats. Workspace posts and some other data remain.\
-          \ Also applies during the grace period. Only true or false is accepted."
+          \ including WhatsApp chats. Also queues redaction of eligible comment automation\
+          \ logs. Identifiers, workspace posts and other records remain. Accepts true\
+          \ or false, including during the grace period."
         explode: true
         in: query
         name: purge
@@ -197323,7 +197336,8 @@ components:
         Observed from Meta's own errors on our sends, not a live probe. It lags reality by one message in each direction.
 
         - Facebook/Instagram: error subcodes 2534122, 1893063, 2534029. Set on the first refused send, cleared when a later send succeeds.
-        - WhatsApp: Cloud API error codes 131042 (payment or eligibility issue), 131031 (Business Account restricted or disabled), 368 (policy block) and 131005 (access denied: Meta reports a missing permission, not always the case). Set when a send or delivery status fails with one, cleared when a later message is delivered.
+        - WhatsApp: codes 131042 (payment or eligibility), 131031 (account restricted or disabled), 368 (policy block), 131005 (access denied) and 10 with subcode 2593184 (a previous provider still bills the number). Set when a send or delivery status fails with one, cleared when a later message is delivered.
+        - Zernio does not record 131031 or 368 when Meta refuses to send a conversation's first message or an automation template. A later delivery failure is still recorded.
         - WhatsApp display name: code 131037 (not approved by Meta). Some messages may still go out. It clears once Meta sends a template again, or when a reply is delivered a week after the last refusal.
 
         After subcode 1893063 (Meta refusing the Page's messages), comment automation DMs are held and one is retried at `pausedUntil`: 30 minutes, doubling per refused retry up to 4 hours. Held DMs stay pending and are sent once Meta accepts again, within the 7-day private-reply window.
@@ -197340,7 +197354,8 @@ components:
           nullable: true
           type: integer
         subcode:
-          description: Meta error subcode (Facebook and Instagram). Null on WhatsApp.
+          description: "Meta error subcode. On WhatsApp usually null, except 2593184\
+            \ with code 10."
           nullable: true
           type: integer
         message:
@@ -197857,7 +197872,8 @@ components:
         Observed from Meta's own errors on our sends, not a live probe. It lags reality by one message in each direction.
 
         - **Facebook/Instagram:** error subcodes 2534122, 1893063, 2534029. Set on the first refused send, cleared when a later send succeeds.
-        - **WhatsApp:** Cloud API error codes 131042 (payment or eligibility issue), 131031 (Business Account restricted or disabled), 368 (policy block) and 131005 (access denied: Meta reports a missing permission, not always the case). Set when a send or delivery status fails with one, cleared when a later message is delivered.
+        - **WhatsApp:** codes 131042 (payment or eligibility), 131031 (account restricted or disabled), 368 (policy block), 131005 (access denied) and 10 with subcode 2593184 (a previous provider still bills the number). Set when a send or delivery status fails with one, cleared when a later message is delivered.
+        - Zernio does not record 131031 or 368 when Meta refuses to send a conversation's first message or an automation template. A later delivery failure is still recorded.
         - **WhatsApp display name:** code 131037 (not approved by Meta). Some messages may still go out. It clears once Meta sends a template again, or when a reply is delivered a week after the last refusal.
 
         After subcode 1893063 (Meta refusing the Page's messages), comment automation DMs are held and one is retried at `pausedUntil`: 30 minutes, doubling per refused retry up to 4 hours. Held DMs stay pending and are sent once Meta accepts again, within the 7-day private-reply window.
@@ -197874,7 +197890,8 @@ components:
           nullable: true
           type: integer
         subcode:
-          description: Meta error subcode (Facebook and Instagram). Null on WhatsApp.
+          description: "Meta error subcode. On WhatsApp usually null, except 2593184\
+            \ with code 10."
           nullable: true
           type: integer
         message:
