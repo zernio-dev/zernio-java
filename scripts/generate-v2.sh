@@ -27,6 +27,34 @@ rm -rf "$target/api" "$target/model"
 find "$target" -maxdepth 1 -name '*.java' -delete
 cp -R "$work/out/src/main/java/dev/zernio/v2/." "$target/"
 
+# Retain the original listAccounts call when the spec adds optional filters.
+# Forward by parameter name so new filters cannot shift existing arguments.
+"$python_bin" - "$target/api/AccountsApi.java" <<'PYTHON'
+import re
+import sys
+from pathlib import Path
+
+api = Path(sys.argv[1])
+source = api.read_text()
+method = re.search(r"  public ListAccounts200Response listAccounts\(([^)]*)\)", source)
+if not method:
+    raise SystemExit("Cannot locate the generated listAccounts method")
+params = [arg.split()[-1] for arg in method[1].split(",")]
+original = ["limit", "cursor", "profileId", "platform", "status", "includeOverLimit", "include"]
+if params != original:
+    if not set(original).issubset(params):
+        raise SystemExit("listAccounts lost a parameter from the original Java SDK")
+    args = ", ".join(name if name in original else "null" for name in params)
+    overload = f"""  public ListAccounts200Response listAccounts(Integer limit, String cursor, String profileId,
+      String platform, String status, Boolean includeOverLimit, String include) throws ApiException {{
+    return listAccounts({args});
+  }}
+
+"""
+    end = source.rindex("}")
+    api.write_text(source[:end] + overload + source[end:])
+PYTHON
+
 table="$repo_root/src/main/resources/dev/zernio/v2/client/operations.tsv"
 mkdir -p "$(dirname "$table")"
 jq -r -f "$repo_root/scripts/operation-table.jq" "$spec" > "$table"

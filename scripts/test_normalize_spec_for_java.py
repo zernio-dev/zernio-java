@@ -39,6 +39,32 @@ class MapUnionTest(unittest.TestCase):
         self.assertIn('anyOf', schema)
 
 
+class NullableUnionTest(unittest.TestCase):
+    def test_standalone_null_keeps_metadata_and_nullable_branches_stay_typed(self):
+        schema = {'properties': {
+            'ad': {'type': 'null', 'description': 'No matching ad'},
+            'name': {'anyOf': [{'type': 'string'}, {'type': 'null'}]},
+        }}
+        normalize.collapse_unexpressible_unions(schema, '$', [])
+        self.assertEqual(schema['properties']['ad'], {'nullable': True, 'description': 'No matching ad'})
+        self.assertEqual(schema['properties']['name']['anyOf'], [{'type': 'string'}, {'type': 'null'}])
+
+    def test_nullable_string_or_array_has_no_empty_union_wrapper(self):
+        schema = {'description': 'URL rules', 'anyOf': [
+            {'anyOf': [{'type': 'string'}, {'type': 'array', 'items': {'type': 'string'}}]},
+            {'type': 'null'},
+        ]}
+        normalize.collapse_unexpressible_unions(schema, '$', [])
+        self.assertEqual(schema, {'description': 'URL rules', 'type': ['object', 'null']})
+
+    def test_default_for_literal_or_id_is_a_string(self):
+        schema = {'default': 'NONE', 'anyOf': [
+            {'type': 'string', 'const': 'NONE'}, {'type': 'string', 'pattern': '^[1-9][0-9]*$'},
+        ]}
+        normalize.collapse_unexpressible_unions(schema, '$', [])
+        self.assertEqual(schema, {'type': 'string', 'default': 'NONE'})
+
+
 class NumberLiteralTest(unittest.TestCase):
     def test_integral_number_consts_and_enums_become_integers(self):
         schema = {'anyOf': [{'type': 'number', 'const': 18},

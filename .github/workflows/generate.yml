@@ -81,37 +81,23 @@ jobs:
         run: python3 scripts/insert-readme-v2.py
 
       - name: Fetch v2 SDK spec
-        id: v2spec
         env:
           V2_SPEC_URL: ${{ github.event.client_payload.sdkV2Url || 'https://zernio.com/openapi-v2.sdk.json' }}
         run: |
-          if curl -f --retry 5 --retry-delay 2 --retry-all-errors --max-time 60 -o "$RUNNER_TEMP/openapi-v2.sdk.json" "$V2_SPEC_URL" \
-            && jq -e '.openapi and .paths' "$RUNNER_TEMP/openapi-v2.sdk.json" > /dev/null; then
-            echo "available=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "::warning::Could not fetch the v2 SDK spec from $V2_SPEC_URL; keeping the committed v2 client."
-            echo "available=false" >> "$GITHUB_OUTPUT"
-          fi
+          curl -f --retry 5 --retry-delay 2 --retry-all-errors --max-time 60 -o openapi-v2.sdk.json "$V2_SPEC_URL"
+          jq -e '.openapi and (.paths | type == "object" and length > 0)' openapi-v2.sdk.json > /dev/null
 
       - name: Generate SDK v2
-        if: steps.v2spec.outputs.available == 'true'
         env:
           OPENAPI_GENERATOR_JAR: ${{ runner.temp }}/openapi-generator-cli-7.23.0.jar
         run: |
-          v2_paths="src/main/java/dev/zernio/v2 src/main/resources/dev/zernio/v2 openapi-v2.sdk.json"
-          if ! (curl -fsSL --retry 6 --retry-delay 10 --retry-all-errors --retry-max-time 600 --max-time 180 \
-                  -o "$OPENAPI_GENERATOR_JAR" \
-                  "https://repo1.maven.org/maven2/org/openapitools/openapi-generator-cli/7.23.0/openapi-generator-cli-7.23.0.jar" \
-                && cp "$RUNNER_TEMP/openapi-v2.sdk.json" openapi-v2.sdk.json \
-                && scripts/generate-v2.sh \
-                && mvn -B -q test); then
-            echo "::warning::v2 download, generation, build or tests failed; keeping the committed v2 client."
-            git checkout -- $v2_paths
-            git clean -fdq -- $v2_paths
-          fi
+          curl -fsSL --retry 6 --retry-delay 10 --retry-all-errors --retry-max-time 600 --max-time 180 \
+            -o "$OPENAPI_GENERATOR_JAR" \
+            "https://repo1.maven.org/maven2/org/openapitools/openapi-generator-cli/7.23.0/openapi-generator-cli-7.23.0.jar"
+          scripts/generate-v2.sh
 
       - name: Build and test
-        run: mvn -B -q test
+        run: mvn -B -q clean test
 
       - name: Check for changes
         id: changes
