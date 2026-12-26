@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   GetTikTokCreatorInfo200ResponsePostingLimitsInteractionSettings.JSON_PROPERTY_ALLOW_DUET,
   GetTikTokCreatorInfo200ResponsePostingLimitsInteractionSettings.JSON_PROPERTY_ALLOW_STITCH
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T14:50:52.414831417Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T15:34:58.358748433Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetTikTokCreatorInfo200ResponsePostingLimitsInteractionSettings {
   public static final String JSON_PROPERTY_ALLOW_COMMENT = "allow_comment";
   @javax.annotation.Nullable
