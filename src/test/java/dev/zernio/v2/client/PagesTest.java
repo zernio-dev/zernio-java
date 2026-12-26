@@ -3,11 +3,12 @@ package dev.zernio.v2.client;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import dev.zernio.v2.ApiClient;
 import dev.zernio.v2.ApiException;
 import dev.zernio.v2.model.ListAccounts200Response;
-import dev.zernio.v2.model.ListEmailMessages200ResponsePagination;
 import java.net.http.HttpHeaders;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -15,12 +16,12 @@ import org.junit.jupiter.api.Test;
 
 class PagesTest {
   private static ListAccounts200Response page(String nextCursor) {
-    return new ListAccounts200Response()
-        .data(new ArrayList<>())
-        .pagination(
-            new ListEmailMessages200ResponsePagination()
-                .hasMore(nextCursor != null)
-                .nextCursor(nextCursor));
+    // The generator can rename shared inline pagination models between specs.
+    Map<String, Object> pagination = new HashMap<>();
+    pagination.put("hasMore", nextCursor != null);
+    pagination.put("nextCursor", nextCursor);
+    return ApiClient.createDefaultObjectMapper().convertValue(
+        Map.of("data", List.of(), "pagination", pagination), ListAccounts200Response.class);
   }
 
   @Test

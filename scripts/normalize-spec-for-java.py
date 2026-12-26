@@ -47,11 +47,19 @@ def type_integral_number_literals_as_integer(node):
 def collapse_unexpressible_unions(node, path, collapsed):
     if isinstance(node, list):
         for index, item in enumerate(node):
+            # Keep null branches so the generator recognizes nullable unions.
+            if is_null_branch(item):
+                continue
             collapse_unexpressible_unions(item, f"{path}[{index}]", collapsed)
         return
 
     if not isinstance(node, dict):
         return
+
+    if is_null_branch(node):
+        # A standalone null would reference a nonexistent ModelNull class.
+        del node["type"]
+        node["nullable"] = True
 
     items = node.get("items")
     if node.get("uniqueItems") and isinstance(items, dict) and "enum" in items:
@@ -61,22 +69,35 @@ def collapse_unexpressible_unions(node, path, collapsed):
 
     type_integral_number_literals_as_integer(node)
 
+    # Normalize inside out so a collapsed union inside a nullable wrapper
+    # does not leave anyOf: [{}, {type: null}] referencing a missing AnyOf.
+    for key, value in node.items():
+        collapse_unexpressible_unions(value, f"{path}.{key}", collapsed)
+
     for keyword in COMPOSED_KEYWORDS:
         branches = node.get(keyword)
         if not isinstance(branches, list):
             continue
         typed = [b for b in branches if not is_null_branch(b)]
-        if len(typed) > 1 and any(maps_to_generic_java_type(b) for b in typed):
+        if len(typed) < len(branches) and typed == [{}]:
+            del node[keyword]
+            # Native Java maps this to JsonNullable<Object>. An untyped
+            # nullable schema defaults to explicit null, clearing PATCH fields.
+            node["type"] = ["object", "null"]
+        elif (len(typed) > 1 and isinstance(node.get("default"), str)
+              and all(b.get("type") == "string" and "format" not in b for b in branches)):
+            # Use a Java String so literal defaults like NONE are quoted.
+            del node[keyword]
+            node["type"] = "string"
+        elif len(typed) > 1 and any(maps_to_generic_java_type(b) for b in typed):
             del node[keyword]
             collapsed.append(f"{path}.{keyword}")
-
-    for key, value in node.items():
-        collapse_unexpressible_unions(value, f"{path}.{key}", collapsed)
 
 
 def main():
     source, destination = sys.argv[1], sys.argv[2]
-    spec = yaml.safe_load(open(source))
+    with open(source) as stream:
+        spec = json.load(stream) if source.endswith(".json") else yaml.safe_load(stream)
 
     collapsed = []
     collapse_unexpressible_unions(spec, "$", collapsed)
