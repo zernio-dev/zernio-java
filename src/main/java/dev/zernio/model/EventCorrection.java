@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   EventCorrection.JSON_PROPERTY_STATUS,
   EventCorrection.JSON_PROPERTY_ERROR
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T13:58:37.952513853Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T14:15:40.619468403Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class EventCorrection {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nullable

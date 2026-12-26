@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   UpdateImessageSenderRequest.JSON_PROPERTY_CALL_FORWARDING_NUMBER,
   UpdateImessageSenderRequest.JSON_PROPERTY_AUTO_PRESENCE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T13:58:37.952513853Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T14:15:40.619468403Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateImessageSenderRequest {
   public static final String JSON_PROPERTY_DISPLAY_NAME = "displayName";
   @javax.annotation.Nullable

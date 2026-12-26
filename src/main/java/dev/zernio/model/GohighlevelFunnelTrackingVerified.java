@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   GohighlevelFunnelTrackingVerified.JSON_PROPERTY_URL,
   GohighlevelFunnelTrackingVerified.JSON_PROPERTY_RESULT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T13:58:37.952513853Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T14:15:40.619468403Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GohighlevelFunnelTrackingVerified {
   public static final String JSON_PROPERTY_URL = "url";
   @javax.annotation.Nullable

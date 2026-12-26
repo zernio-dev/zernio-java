@@ -48,7 +48,7 @@ import dev.zernio.ApiClient;
   GetCampaignResultsUpload200Response.JSON_PROPERTY_CREATED_AT,
   GetCampaignResultsUpload200Response.JSON_PROPERTY_COMPLETED_AT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T13:58:37.952513853Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T14:15:40.619468403Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetCampaignResultsUpload200Response {
   public static final String JSON_PROPERTY_UPLOAD_ID = "uploadId";
   @javax.annotation.Nonnull
