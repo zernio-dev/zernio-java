@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   CreateCommerceProductRequestImagesInner.JSON_PROPERTY_URL,
   CreateCommerceProductRequestImagesInner.JSON_PROPERTY_ALT_TEXT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T10:53:04.957538434Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T12:25:44.018085140Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateCommerceProductRequestImagesInner {
   public static final String JSON_PROPERTY_URL = "url";
   @javax.annotation.Nonnull

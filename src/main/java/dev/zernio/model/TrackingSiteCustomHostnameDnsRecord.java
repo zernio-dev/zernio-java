@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   TrackingSiteCustomHostnameDnsRecord.JSON_PROPERTY_NAME,
   TrackingSiteCustomHostnameDnsRecord.JSON_PROPERTY_TARGET
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T10:53:04.957538434Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T12:25:44.018085140Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class TrackingSiteCustomHostnameDnsRecord {
   /**
    * Gets or Sets type
