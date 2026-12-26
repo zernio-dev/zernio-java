@@ -54,6 +54,30 @@ class InsertReadmeV2Test(unittest.TestCase):
         twice = insert_readme.update_readme(once, V2_SECTION, "v0.1.234")
         self.assertEqual(once, twice)
 
+    def test_preserves_v1_links_and_supplies_required_group_fields(self):
+        source = GENERATED_README + """
+ApiClient defaultClient = Configuration.getDefaultApiClient();
+CreateAccountGroupRequest request = new CreateAccountGroupRequest();
+
+## Documentation for API Endpoints
+
+AccountGroupsApi
+"""
+        result = insert_readme.update_readme(source, V2_SECTION, "v0.1.234")
+        for fragment in ("getting-started", "documentation-for-api-endpoints"):
+            self.assertIn(f'<a name="{fragment}"></a>', result)
+        self.assertIn('"Authorization", "Bearer " + System.getenv("ZERNIO_API_KEY")', result)
+        self.assertIn('.name("Example group")', result)
+        self.assertIn('.addAccountIdsItem(System.getenv("ZERNIO_ACCOUNT_ID"))', result)
+        self.assertIn("AccountGroupsApi", result)
+        self.assertEqual(result, insert_readme.update_readme(result, V2_SECTION, "v0.1.234"))
+
+    def test_draft_omits_empty_platforms_and_supplies_profile(self):
+        template = pathlib.Path(__file__).with_name("readme-v2.md").read_text()
+        self.assertIn('.profileId(System.getenv("ZERNIO_PROFILE_ID"))', template)
+        self.assertIn(".platforms(null)", template)
+        self.assertIn(".isDraft(true)", template)
+
     def test_read_pom_version_reads_project_version(self):
         root = pathlib.Path(__file__).resolve().parent.parent
         version = insert_readme.read_pom_version(root / "pom.xml")
