@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   ListAdGroupAssets200ResponseStructuredSnippetsInner.JSON_PROPERTY_HEADER,
   ListAdGroupAssets200ResponseStructuredSnippetsInner.JSON_PROPERTY_VALUES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T18:44:52.247932020Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T21:53:55.151942482Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListAdGroupAssets200ResponseStructuredSnippetsInner {
   public static final String JSON_PROPERTY_ASSET_RESOURCE_NAME = "assetResourceName";
   @javax.annotation.Nullable

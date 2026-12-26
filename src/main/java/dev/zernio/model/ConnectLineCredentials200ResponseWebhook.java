@@ -45,7 +45,7 @@ import dev.zernio.ApiClient;
   ConnectLineCredentials200ResponseWebhook.JSON_PROPERTY_DETAIL,
   ConnectLineCredentials200ResponseWebhook.JSON_PROPERTY_PREVIOUS_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T18:44:52.247932020Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T21:53:55.151942482Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ConnectLineCredentials200ResponseWebhook {
   public static final String JSON_PROPERTY_URL = "url";
   @javax.annotation.Nullable

@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   CommerceMenu.JSON_PROPERTY_TITLE,
   CommerceMenu.JSON_PROPERTY_ITEMS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T18:44:52.247932020Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T21:53:55.151942482Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CommerceMenu {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable

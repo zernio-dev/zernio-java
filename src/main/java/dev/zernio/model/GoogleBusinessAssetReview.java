@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   GoogleBusinessAssetReview.JSON_PROPERTY_APPROVAL_STATUS,
   GoogleBusinessAssetReview.JSON_PROPERTY_REVIEW_STATUS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T18:44:52.247932020Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T21:53:55.151942482Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GoogleBusinessAssetReview {
   public static final String JSON_PROPERTY_PRIMARY_STATUS = "primaryStatus";
   private JsonNullable<String> primaryStatus = JsonNullable.<String>undefined();

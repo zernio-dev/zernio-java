@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   UpdateBroadcastRequestTemplateVariableMappingValue.JSON_PROPERTY_FIELD,
   UpdateBroadcastRequestTemplateVariableMappingValue.JSON_PROPERTY_CUSTOM_VALUE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T18:44:52.247932020Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T21:53:55.151942482Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateBroadcastRequestTemplateVariableMappingValue {
   /**
    * Gets or Sets field
