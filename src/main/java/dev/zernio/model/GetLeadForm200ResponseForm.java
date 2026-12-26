@@ -64,7 +64,7 @@ import com.fasterxml.jackson.databind.ser.std.StdSerializer;
 import dev.zernio.ApiClient;
 import dev.zernio.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T21:53:55.151942482Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T23:07:51.016579264Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 @JsonDeserialize(using=GetLeadForm200ResponseForm.GetLeadForm200ResponseFormDeserializer.class)
 @JsonSerialize(using = GetLeadForm200ResponseForm.GetLeadForm200ResponseFormSerializer.class)
 public class GetLeadForm200ResponseForm extends AbstractOpenApiSchema {

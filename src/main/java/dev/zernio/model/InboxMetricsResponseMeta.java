@@ -45,7 +45,7 @@ import dev.zernio.ApiClient;
   InboxMetricsResponseMeta.JSON_PROPERTY_TOTAL,
   InboxMetricsResponseMeta.JSON_PROPERTY_TOTAL_IS_CAPPED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T21:53:55.151942482Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T23:07:51.016579264Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class InboxMetricsResponseMeta {
   public static final String JSON_PROPERTY_STALE = "stale";
   @javax.annotation.Nonnull

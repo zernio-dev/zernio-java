@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   CommentAutomationActions.JSON_PROPERTY_HIDE_COMMENT,
   CommentAutomationActions.JSON_PROPERTY_SEND_CHECKOUT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T21:53:55.151942482Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T23:07:51.016579264Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CommentAutomationActions {
   public static final String JSON_PROPERTY_LIKE_COMMENT = "likeComment";
   @javax.annotation.Nullable

@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   GetGoogleBusinessLocationDetails200ResponseMoreHoursInnerPeriodsInner.JSON_PROPERTY_CLOSE_DAY,
   GetGoogleBusinessLocationDetails200ResponseMoreHoursInnerPeriodsInner.JSON_PROPERTY_CLOSE_TIME
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T21:53:55.151942482Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T23:07:51.016579264Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetGoogleBusinessLocationDetails200ResponseMoreHoursInnerPeriodsInner {
   public static final String JSON_PROPERTY_OPEN_DAY = "openDay";
   @javax.annotation.Nullable
