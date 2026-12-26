@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   CreatePlatformInviteRequest.JSON_PROPERTY_LOGIN_METHOD,
   CreatePlatformInviteRequest.JSON_PROPERTY_EXPIRES_IN_DAYS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T14:15:40.619468403Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T14:31:38.662546810Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreatePlatformInviteRequest {
   public static final String JSON_PROPERTY_PROFILE_ID = "profileId";
   @javax.annotation.Nonnull

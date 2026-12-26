@@ -51,7 +51,7 @@ import dev.zernio.ApiClient;
   CreateCommentAutomation409Response.JSON_PROPERTY_DOCS_URL,
   CreateCommentAutomation409Response.JSON_PROPERTY_DETAILS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T14:15:40.619468403Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T14:31:38.662546810Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateCommentAutomation409Response {
   public static final String JSON_PROPERTY_ERROR = "error";
   @javax.annotation.Nullable
