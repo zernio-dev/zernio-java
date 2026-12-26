@@ -2,7 +2,7 @@
 
 # DeleteAccount200ResponseWarning
 
-Present for a WhatsApp Business app number, whose synced chat history is kept 30 days and comes back only on a reconnect in the same workspace.
+Present when the chat history of a WhatsApp Business app number is kept for 30 days, with how to get it back or delete it now. Never present with purge=true.
 
 ## Properties
 
