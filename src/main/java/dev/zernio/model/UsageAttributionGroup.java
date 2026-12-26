@@ -45,7 +45,7 @@ import dev.zernio.ApiClient;
   UsageAttributionGroup.JSON_PROPERTY_PROFILE_ID,
   UsageAttributionGroup.JSON_PROPERTY_EXTERNAL_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T12:54:45.975032673Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T13:58:37.952513853Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UsageAttributionGroup {
   public static final String JSON_PROPERTY_BY_PRODUCT = "byProduct";
   @javax.annotation.Nullable

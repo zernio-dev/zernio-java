@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   CreateWorkspaceApiKeyRequest.JSON_PROPERTY_EXPIRES_IN,
   CreateWorkspaceApiKeyRequest.JSON_PROPERTY_DISABLED_RESOURCE_GROUPS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T12:54:45.975032673Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T13:58:37.952513853Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateWorkspaceApiKeyRequest {
   public static final String JSON_PROPERTY_NAME = "name";
   @javax.annotation.Nonnull

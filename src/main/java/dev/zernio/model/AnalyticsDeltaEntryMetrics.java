@@ -59,7 +59,7 @@ import dev.zernio.ApiClient;
   AnalyticsDeltaEntryMetrics.JSON_PROPERTY_REPLAYS,
   AnalyticsDeltaEntryMetrics.JSON_PROPERTY_RETENTION_CURVE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T12:54:45.975032673Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T13:58:37.952513853Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AnalyticsDeltaEntryMetrics {
   public static final String JSON_PROPERTY_IMPRESSIONS = "impressions";
   @javax.annotation.Nonnull
