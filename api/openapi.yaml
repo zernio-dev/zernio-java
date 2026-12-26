@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261226.103957
+  version: 1.20261226.123654
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -93915,6 +93915,8 @@ paths:
         Turns an already published post into a paid ad that keeps the post's likes and comments, creating the campaign around it.
 
         By default it provisions the whole hierarchy (campaign, ad set, ad).
+
+        A top-level field this endpoint does not accept does not fail the request: the response lists it in `ignoredFields`, with a `warnings` entry, and nothing is applied from it.
 
         ### Attach shape (Meta)
 
@@ -266520,6 +266522,12 @@ components:
     boostPost_200_response:
       example:
         validateOnly: true
+        ignoredFields:
+        - ignoredFields
+        - ignoredFields
+        warnings:
+        - warnings
+        - warnings
         message: message
         results:
         - node: campaign
@@ -266538,6 +266546,17 @@ components:
           type: array
         message:
           type: string
+        ignoredFields:
+          description: Top-level request fields this endpoint does not accept. Nothing
+            is applied from them.
+          items:
+            type: string
+          type: array
+        warnings:
+          description: Present with `ignoredFields` and names the ignored fields.
+          items:
+            type: string
+          type: array
     boostPost_201_response:
       example:
         ad:
@@ -266789,6 +266808,9 @@ components:
           - "{}"
           - "{}"
         managedReview: ""
+        ignoredFields:
+        - ignoredFields
+        - ignoredFields
         warnings:
         - warnings
         - warnings
@@ -266832,6 +266854,12 @@ components:
           description: "Only on an ad account opened with `POST /v1/connect/{platform}/zernio-managed`:\
             \ the boost is created paused and waits for the Zernio check. The decision\
             \ arrives as `ad.review.approved` or `ad.review.rejected`."
+        ignoredFields:
+          description: Top-level request fields this endpoint does not accept. Nothing
+            is applied from them.
+          items:
+            type: string
+          type: array
         warnings:
           description: |
             Human-readable notes about the boost.
@@ -266840,6 +266868,7 @@ components:
             - **`activation_failed:` (Meta):** Meta refused the final switch to ACTIVE of the campaign, ad set or ad this boost created. Nothing was deleted and `message` says not everything is ACTIVE.
             - **`activation_failed:` content:** names what was kept PAUSED and what was switched ACTIVE, and quotes Meta's error and the status calls that switch the PAUSED ones on later.
             - **`replayed_paused:`:** a retry without Idempotency-Key inside the 10-minute dedup window found the stored ad PAUSED although it asks for ACTIVE. Carries the same status calls.
+            - **`Ignored fields`:** names the request fields this endpoint does not accept, listed in `ignoredFields`.
           items:
             type: string
           type: array
