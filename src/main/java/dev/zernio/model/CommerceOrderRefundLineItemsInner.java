@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   CommerceOrderRefundLineItemsInner.JSON_PROPERTY_QUANTITY,
   CommerceOrderRefundLineItemsInner.JSON_PROPERTY_AMOUNT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T09:32:15.346812355Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T09:43:04.666727751Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CommerceOrderRefundLineItemsInner {
   public static final String JSON_PROPERTY_LINE_ITEM_ID = "lineItemId";
   @javax.annotation.Nullable

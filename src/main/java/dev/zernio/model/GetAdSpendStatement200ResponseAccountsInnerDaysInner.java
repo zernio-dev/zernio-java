@@ -45,7 +45,7 @@ import dev.zernio.ApiClient;
   GetAdSpendStatement200ResponseAccountsInnerDaysInner.JSON_PROPERTY_FX_RATE,
   GetAdSpendStatement200ResponseAccountsInnerDaysInner.JSON_PROPERTY_FX_RATE_DATE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T09:32:15.346812355Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T09:43:04.666727751Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAdSpendStatement200ResponseAccountsInnerDaysInner {
   public static final String JSON_PROPERTY_DAY = "day";
   @javax.annotation.Nonnull

@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   SendTrackingSiteInstallEmailRequest.JSON_PROPERTY_TO,
   SendTrackingSiteInstallEmailRequest.JSON_PROPERTY_PLATFORM
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T09:32:15.346812355Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T09:43:04.666727751Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SendTrackingSiteInstallEmailRequest {
   public static final String JSON_PROPERTY_TO = "to";
   @javax.annotation.Nonnull

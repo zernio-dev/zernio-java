@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   UpdateAdAccount200ResponseUrlTracking.JSON_PROPERTY_TRACKING_URL_TEMPLATE,
   UpdateAdAccount200ResponseUrlTracking.JSON_PROPERTY_FINAL_URL_SUFFIX
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T09:32:15.346812355Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T09:43:04.666727751Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateAdAccount200ResponseUrlTracking {
   public static final String JSON_PROPERTY_TRACKING_URL_TEMPLATE = "trackingUrlTemplate";
   @javax.annotation.Nullable

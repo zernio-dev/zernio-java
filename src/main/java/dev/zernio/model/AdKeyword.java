@@ -64,7 +64,7 @@ import dev.zernio.ApiClient;
   AdKeyword.JSON_PROPERTY_SYNCED_AT,
   AdKeyword.JSON_PROPERTY_METRICS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T09:32:15.346812355Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T09:43:04.666727751Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdKeyword {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable

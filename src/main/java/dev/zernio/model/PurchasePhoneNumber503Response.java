@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   PurchasePhoneNumber503Response.JSON_PROPERTY_ERROR,
   PurchasePhoneNumber503Response.JSON_PROPERTY_CODE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T09:32:15.346812355Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T09:43:04.666727751Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class PurchasePhoneNumber503Response {
   public static final String JSON_PROPERTY_ERROR = "error";
   @javax.annotation.Nullable

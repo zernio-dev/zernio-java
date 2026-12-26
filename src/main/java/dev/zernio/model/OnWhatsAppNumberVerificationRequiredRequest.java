@@ -47,7 +47,7 @@ import dev.zernio.ApiClient;
   OnWhatsAppNumberVerificationRequiredRequest.JSON_PROPERTY_NUMBER,
   OnWhatsAppNumberVerificationRequiredRequest.JSON_PROPERTY_VERIFICATION_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T09:32:15.346812355Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T09:43:04.666727751Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class OnWhatsAppNumberVerificationRequiredRequest {
   public static final String JSON_PROPERTY_TEST = "test";
   @javax.annotation.Nullable

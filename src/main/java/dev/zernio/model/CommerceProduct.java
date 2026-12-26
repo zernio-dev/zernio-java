@@ -70,7 +70,7 @@ import dev.zernio.ApiClient;
   CommerceProduct.JSON_PROPERTY_PUBLISHED_AT,
   CommerceProduct.JSON_PROPERTY_PLATFORM_DATA
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T09:32:15.346812355Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-26T09:43:04.666727751Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CommerceProduct {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable
