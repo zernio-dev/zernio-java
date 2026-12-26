@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261225.191104
+  version: 1.20261226.14503
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -296455,7 +296455,8 @@ components:
           type: string
         reconnectUrl:
           description: "IMAP mailboxes only: a hosted link, valid seven days, that\
-            \ reconnects the same account in place. Send it to the user."
+            \ reconnects the same account in place. An unreachable server can recover\
+            \ automatically."
           format: uri
           type: string
         providerError:

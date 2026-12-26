@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261225.191104"
+  version: "1.20261226.14503"
   description: |
     Marketing infrastructure for products and agents: posting, DMs and comments inbox,
     ads, analytics, white-label creator campaigns, SMS/WhatsApp/calls and conversions,
@@ -10310,7 +10310,7 @@ components:
             reconnectUrl:
               type: string
               format: uri
-              description: 'IMAP mailboxes only: a hosted link, valid seven days, that reconnects the same account in place. Send it to the user.'
+              description: 'IMAP mailboxes only: a hosted link, valid seven days, that reconnects the same account in place. An unreachable server can recover automatically.'
             providerError:
               $ref: '#/components/schemas/AuthProviderError'
         timestamp:
@@ -33299,7 +33299,13 @@ webhooks:
 
         ### Unintentional
 
-        The connection broke (token expired or revoked, access lost). The account stays inactive until reconnected, keeping its `accountId`. Removing it instead sends a second event with `intentional`.
+        The connection broke (token expired or revoked, access lost, or mail server unreachable). The account stays inactive until reconnected, keeping its `accountId`. Removing it instead sends a second event with `intentional`.
+
+        ### IMAP outages
+
+        After 30 minutes without reaching the mail server, `reasonCode` is `unreachable`. Email calls return 409 `account_reconnect_required` with `details.reason` set to `imap_unreachable`. Zernio checks the server about every 30 minutes for up to seven days and tries to sign in only when it answers.
+
+        On success, Zernio sends `account.connected` and syncs missed mail automatically. A rejected login ends retries. Paused and intentionally disconnected accounts stay inactive.
 
         ### Immediate paths
 
