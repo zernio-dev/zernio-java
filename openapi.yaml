@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261227.92120"
+  version: "1.20261227.94236"
   description: |
     Marketing infrastructure for products and agents: posting, DMs and comments inbox,
     ads, analytics, white-label creator campaigns, SMS/WhatsApp/calls and conversions,
@@ -248,7 +248,7 @@ x-documentation:
     - `managed_ads.application.approved` - An application for ad accounts by Zernio is approved.
     - `managed_ads.application.rejected` - An application for ad accounts by Zernio is rejected, with the reason.
     - `managed_ads.account.opened` - Google or Meta created an ad account Zernio owns for the business.
-    - `managed_ads.account.ready` - An ad account by Zernio can run ads: connected, billing set up, nothing waiting on verification.
+    - `managed_ads.account.ready` - The ad account is open and billing is set up. Google may still request advertiser verification.
     - `managed_ads.account.failed` - An ad account by Zernio could not be created at the network (`failureReason: provisioning_failed`).
     - `managed_ads.account.paused` - An ad account by Zernio stopped delivering; `pauseReason` is `balance`, `cap`, `instant_ramp`, `fleet_limit`, `guard`, `policy`, `customer` or `suspended`.
     - `managed_ads.account.resumed` - A paused ad account by Zernio delivers again.
@@ -35909,7 +35909,7 @@ webhooks:
       operationId: onManagedAdsAccountOpened
       summary: Ad account opened event
       description: |
-        Google or Meta created an ad account Zernio owns for the business. It runs ads once `managed_ads.account.ready` fires.
+        Google or Meta created an ad account Zernio owns for the business. Billing may still be in progress.
 
         ### When it fires
 
@@ -35951,11 +35951,11 @@ webhooks:
       operationId: onManagedAdsAccountReady
       summary: Ad account ready event
       description: |
-        An ad account by Zernio can run ads: it is connected (`accountId`), billing is set up, and on Google no advertiser verification waits on the business.
+        The ad account is connected (`accountId`) and billing is set up. Google may still request advertiser verification.
 
         ### When it fires
 
-        Once per ad account, from whichever of those steps finishes last (often `managed_ads.verification.verified` on Google). Each event comes from the one place its state changes, and is sent once per state.
+        Once per account when the connection and billing are ready and no known verification request blocks opening. If the business needs to take action later, we send `managed_ads.verification.action_needed`.
 
         ### Deduplication
 
@@ -35978,7 +35978,7 @@ webhooks:
                 accountId: 507f1f77bcf86cd799439011
                 profileId: 507f1f77bcf86cd799439012
                 reasonCode: account_ready
-                reason: 'The ad account is ready: billing is set up and nothing waits on verification. Ads can run.'
+                reason: 'The ad account is open and billing is set up. Google may still ask you to verify the advertiser. We will notify you through managed_ads.verification.action_needed if you need to act.'
                 account:
                   name: Acme Coffee Ltd
                   status: active
@@ -56325,7 +56325,7 @@ paths:
         - When that default page cuts the list, the response also carries a `warning` and the headers `X-Result-Truncated: true` and `X-Result-Limit: 25`.
         - At most 1 year between `fromDate` and `toDate`. A longer range is cut to the year before `toDate`: `dateRange.from` shows where the data starts and the response carries a `warning`.
 
-        The newer way to read this is `GET /v1/metrics/accounts` with `metrics=followers,followersGrowth` and the granularity you need.
+        The newer way to read this is `GET /v1/metrics/accounts` with `metrics=followers` and the granularity you need. `followersGrowth` works with `granularity=total` only.
       parameters:
         - name: accountIds
           in: query

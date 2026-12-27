@@ -16161,7 +16161,7 @@ ApiResponse<Void>
 
 Ad account opened event
 
-Google or Meta created an ad account Zernio owns for the business. It runs ads once &#x60;managed_ads.account.ready&#x60; fires.  ### When it fires  Once per ad account, when the network returns its id (&#x60;platformAdAccountId&#x60;). Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event &#x60;id&#x60; follows the ad account. Deduplicate on it. 
+Google or Meta created an ad account Zernio owns for the business. Billing may still be in progress.  ### When it fires  Once per ad account, when the network returns its id (&#x60;platformAdAccountId&#x60;). Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event &#x60;id&#x60; follows the ad account. Deduplicate on it. 
 
 ### Example
 
@@ -16230,7 +16230,7 @@ null (empty response body)
 
 Ad account opened event
 
-Google or Meta created an ad account Zernio owns for the business. It runs ads once &#x60;managed_ads.account.ready&#x60; fires.  ### When it fires  Once per ad account, when the network returns its id (&#x60;platformAdAccountId&#x60;). Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event &#x60;id&#x60; follows the ad account. Deduplicate on it. 
+Google or Meta created an ad account Zernio owns for the business. Billing may still be in progress.  ### When it fires  Once per ad account, when the network returns its id (&#x60;platformAdAccountId&#x60;). Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event &#x60;id&#x60; follows the ad account. Deduplicate on it. 
 
 ### Example
 
@@ -16445,7 +16445,7 @@ ApiResponse<Void>
 
 Ad account ready event
 
-An ad account by Zernio can run ads: it is connected (&#x60;accountId&#x60;), billing is set up, and on Google no advertiser verification waits on the business.  ### When it fires  Once per ad account, from whichever of those steps finishes last (often &#x60;managed_ads.verification.verified&#x60; on Google). Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event &#x60;id&#x60; follows the ad account. Deduplicate on it. 
+The ad account is connected (&#x60;accountId&#x60;) and billing is set up. Google may still request advertiser verification.  ### When it fires  Once per account when the connection and billing are ready and no known verification request blocks opening. If the business needs to take action later, we send &#x60;managed_ads.verification.action_needed&#x60;.  ### Deduplication  The event &#x60;id&#x60; follows the ad account. Deduplicate on it. 
 
 ### Example
 
@@ -16514,7 +16514,7 @@ null (empty response body)
 
 Ad account ready event
 
-An ad account by Zernio can run ads: it is connected (&#x60;accountId&#x60;), billing is set up, and on Google no advertiser verification waits on the business.  ### When it fires  Once per ad account, from whichever of those steps finishes last (often &#x60;managed_ads.verification.verified&#x60; on Google). Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event &#x60;id&#x60; follows the ad account. Deduplicate on it. 
+The ad account is connected (&#x60;accountId&#x60;) and billing is set up. Google may still request advertiser verification.  ### When it fires  Once per account when the connection and billing are ready and no known verification request blocks opening. If the business needs to take action later, we send &#x60;managed_ads.verification.action_needed&#x60;.  ### Deduplication  The event &#x60;id&#x60; follows the ad account. Deduplicate on it. 
 
 ### Example
 

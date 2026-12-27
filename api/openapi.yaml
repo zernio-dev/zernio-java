@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261227.92120
+  version: 1.20261227.94236
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -17881,7 +17881,7 @@ paths:
         - When that default page cuts the list, the response also carries a `warning` and the headers `X-Result-Truncated: true` and `X-Result-Limit: 25`.
         - At most 1 year between `fromDate` and `toDate`. A longer range is cut to the year before `toDate`: `dateRange.from` shows where the data starts and the response carries a `warning`.
 
-        The newer way to read this is `GET /v1/metrics/accounts` with `metrics=followers,followersGrowth` and the granularity you need.
+        The newer way to read this is `GET /v1/metrics/accounts` with `metrics=followers` and the granularity you need. `followersGrowth` works with `granularity=total` only.
       operationId: getFollowerStats
       parameters:
       - description: "Comma-separated list of up to 25 account IDs. Optional: without\
@@ -317565,7 +317565,7 @@ x-documentation:
     - `managed_ads.application.approved` - An application for ad accounts by Zernio is approved.
     - `managed_ads.application.rejected` - An application for ad accounts by Zernio is rejected, with the reason.
     - `managed_ads.account.opened` - Google or Meta created an ad account Zernio owns for the business.
-    - `managed_ads.account.ready` - An ad account by Zernio can run ads: connected, billing set up, nothing waiting on verification.
+    - `managed_ads.account.ready` - The ad account is open and billing is set up. Google may still request advertiser verification.
     - `managed_ads.account.failed` - An ad account by Zernio could not be created at the network (`failureReason: provisioning_failed`).
     - `managed_ads.account.paused` - An ad account by Zernio stopped delivering; `pauseReason` is `balance`, `cap`, `instant_ramp`, `fleet_limit`, `guard`, `policy`, `customer` or `suspended`.
     - `managed_ads.account.resumed` - A paused ad account by Zernio delivers again.
