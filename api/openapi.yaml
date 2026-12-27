@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261227.94236
+  version: 1.20261227.94704
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -53310,7 +53310,7 @@ paths:
   /v1/whatsapp/calls/estimate:
     get:
       description: |
-        Estimates an outbound WhatsApp call. Use `breakdown.billableCostUSD` for the Zernio charge, including optional recording at $0.004 per minute. Meta bills its outbound minutes separately.
+        Estimate an outbound WhatsApp call. Each amount shows your price. Read `breakdown.billableCostUSD` for the Zernio charge, including optional recording at $0.004 per minute. Meta bills its outbound minutes separately.
       operationId: getWhatsAppCallEstimate
       parameters:
       - explode: true
@@ -54015,7 +54015,7 @@ paths:
   /v1/voice/calls/estimate:
     get:
       description: |
-        Quote an outbound call with `to` and `from` or `fromNumberId`. Voice API calls include $0.004 per minute per leg for call control. SIP trunks skip this fee. Check `trunk.wouldBlock` for restrictions. The final price depends on the destination network.
+        Quote an outbound call with `to` and `from` or `fromNumberId`. Each amount shows your price. Voice API calls include $0.004 per minute per leg for call control. SIP trunks skip this fee. Check `trunk.wouldBlock` for restrictions. The final price depends on the destination network.
       operationId: getVoiceCallEstimate
       parameters:
       - description: "Destination number, E.164 (leading + optional)."
@@ -54131,7 +54131,7 @@ paths:
         "429":
           $ref: "#/components/responses/ApiKeyRateLimited"
         "503":
-          description: The carrier price list is unavailable. Retry shortly.
+          description: Call estimates are unavailable. Retry shortly.
       security:
       - bearerAuth: []
       summary: Estimate call cost
@@ -148376,7 +148376,7 @@ components:
     WebhookPayloadCallEnded:
       description: |
         Webhook payload for the `call.ended` event. Fires on call hangup
-        with the duration and a breakdown of call charges.
+        with the duration and a breakdown of what you pay.
       example:
         call:
           durationSeconds: 0
@@ -222910,10 +222910,10 @@ components:
             \ Display only; not billed by Zernio."
           type: number
         telnyxCostUSD:
-          description: Component amount. Read billableCostUSD for the Zernio charge.
+          description: Your price for the connection.
           type: number
         recordingCostUSD:
-          description: Component amount. Read billableCostUSD for the Zernio charge.
+          description: Your price for recording.
           type: number
         billableCostUSD:
           description: The amount Zernio charges you. Meta bills its fees separately.
@@ -223132,14 +223132,14 @@ components:
         metaMinutes:
           type: integer
         metaCostUSD:
-          description: "Estimated Meta per-minute charge, billed by Meta directly\
-            \ to your WABA. Display only; not billed by Zernio."
+          description: Estimated amount Meta bills separately to your WhatsApp Business
+            Account.
           type: number
         telnyxCostUSD:
-          description: Component amount. Read billableCostUSD for the Zernio charge.
+          description: Your price for the connection.
           type: number
         recordingCostUSD:
-          description: Component amount. Read billableCostUSD for the Zernio charge.
+          description: Your price for recording.
           type: number
         billableCostUSD:
           description: Estimated Zernio charge for the requested minutes. Meta bills
@@ -223704,8 +223704,8 @@ components:
         next:
           type: integer
     getVoiceCallEstimate_200_response_rates:
-      description: Billed per-minute rates for each line type at this destination.
-        Null where the carrier publishes none.
+      description: Your price per minute for each line type at this destination. Null
+        when unavailable.
       example:
         mobile:
           maxPerMinuteUsd: 7.061401241503109
@@ -223762,8 +223762,8 @@ components:
           - default
           type: string
         maxDestinationRateUsd:
-          description: "Route limit in USD per minute. Default 0.30, null for no cap.\
-            \ Check `rateCheck` for the result and `perMinuteUsd` for the price."
+          description: Your route limit in USD per minute. Null for no cap. Check
+            rateCheck for the result.
           nullable: true
           type: number
         destinationWhitelisted:
@@ -223805,22 +223805,21 @@ components:
         telnyxCostUSD: 2.027123023002322
       properties:
         telnyxCostUSD:
-          description: Connection subtotal for reference. Use billableCostUSD for
-            the quoted charge.
+          description: "Your connection subtotal, including routing and call control.\
+            \ Count it once."
           type: number
         carrierCostUSD:
-          description: "Routing component of the connection subtotal, excluding call\
-            \ control."
+          description: "Your routing charge, included in telnyxCostUSD."
           type: number
         callControlCostUSD:
-          description: Call control component of the connection subtotal. Zero on
-            SIP trunks.
+          description: "Your call control charge, included in telnyxCostUSD. Zero\
+            \ on SIP trunks."
           type: number
         recordingCostUSD:
-          description: Component amount. Read billableCostUSD for the Zernio charge.
+          description: Your price for recording.
           type: number
         transcriptionCostUSD:
-          description: Component amount. Read billableCostUSD for the Zernio charge.
+          description: Your price for transcription.
           type: number
         brandedCallUSD:
           description: "Branded Calling surcharge, 0 unless `from` is a verified branded\
@@ -300731,17 +300730,17 @@ components:
         transcriptionSeconds:
           type: number
         transcriptionCostUSD:
-          description: Component amount. Read billableCostUSD for the Zernio charge.
+          description: Your price for transcription.
           type: number
         metaCostUSD:
           description: "WhatsApp channel only. Meta per-minute charge, billed by Meta\
             \ directly to your WABA. Display only; not billed by Zernio."
           type: number
         telnyxCostUSD:
-          description: Component amount. Read billableCostUSD for the Zernio charge.
+          description: Your price for the connection.
           type: number
         recordingCostUSD:
-          description: Component amount. Read billableCostUSD for the Zernio charge.
+          description: Your price for recording.
           type: number
         billableCostUSD:
           description: The amount Zernio charges you. Meta bills its fees separately.
@@ -300823,10 +300822,11 @@ components:
             NOT charge this. Display only.
           type: number
         telnyxCostUSD:
-          description: Component amount. Read billableCostUSD for the Zernio charge.
+          description: Your charge for everything except recording and separate Meta
+            fees.
           type: number
         recordingCostUSD:
-          description: Component amount. Read billableCostUSD for the Zernio charge.
+          description: Your price for recording.
           type: number
         billableCostUSD:
           description: The amount Zernio charges you. Meta bills its fees separately.

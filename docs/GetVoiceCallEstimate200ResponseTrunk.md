@@ -10,7 +10,7 @@ Trunk calls only. Whether the trunk's limits would refuse this call.
 |------------ | ------------- | ------------- | -------------|
 |**id** | **String** | Trunk the limits were read from. Null when none was resolved and the defaults apply. |  [optional] |
 |**limitsSource** | [**LimitsSourceEnum**](#LimitsSourceEnum) |  |  [optional] |
-|**maxDestinationRateUsd** | **BigDecimal** | Route limit in USD per minute. Default 0.30, null for no cap. Check &#x60;rateCheck&#x60; for the result and &#x60;perMinuteUsd&#x60; for the price. |  [optional] |
+|**maxDestinationRateUsd** | **BigDecimal** | Your route limit in USD per minute. Null for no cap. Check rateCheck for the result. |  [optional] |
 |**destinationWhitelisted** | **Boolean** | Whether destinationCountry is on the trunk&#39;s whitelist. The default whitelist is every country Zernio sells numbers in. |  [optional] |
 |**rateCheck** | [**RateCheckEnum**](#RateCheckEnum) | &#x60;partial&#x60; means some of the destination&#39;s networks are above the cap and calls to them are refused. |  [optional] |
 |**outboundEnabled** | **Boolean** | False while outbound is paused for an unfunded balance. Null with default limits. |  [optional] |

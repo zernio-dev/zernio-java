@@ -847,7 +847,7 @@ ApiResponse<[**GetWhatsAppCall200Response**](GetWhatsAppCall200Response.md)>
 
 Estimate per-minute cost
 
-Estimates an outbound WhatsApp call. Use &#x60;breakdown.billableCostUSD&#x60; for the Zernio charge, including optional recording at $0.004 per minute. Meta bills its outbound minutes separately. 
+Estimate an outbound WhatsApp call. Each amount shows your price. Read &#x60;breakdown.billableCostUSD&#x60; for the Zernio charge, including optional recording at $0.004 per minute. Meta bills its outbound minutes separately. 
 
 ### Example
 
@@ -928,7 +928,7 @@ public class Example {
 
 Estimate per-minute cost
 
-Estimates an outbound WhatsApp call. Use &#x60;breakdown.billableCostUSD&#x60; for the Zernio charge, including optional recording at $0.004 per minute. Meta bills its outbound minutes separately. 
+Estimate an outbound WhatsApp call. Each amount shows your price. Read &#x60;breakdown.billableCostUSD&#x60; for the Zernio charge, including optional recording at $0.004 per minute. Meta bills its outbound minutes separately. 
 
 ### Example
 

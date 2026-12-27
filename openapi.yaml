@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261227.94236"
+  version: "1.20261227.94704"
   description: |
     Marketing infrastructure for products and agents: posting, DMs and comments inbox,
     ads, analytics, white-label creator campaigns, SMS/WhatsApp/calls and conversions,
@@ -15084,10 +15084,10 @@ components:
             metaMinutes: { type: number }
             telnyxSeconds: { type: number }
             transcriptionSeconds: { type: number }
-            transcriptionCostUSD: { type: number, description: 'Component amount. Read billableCostUSD for the Zernio charge.' }
+            transcriptionCostUSD: { type: number, description: 'Your price for transcription.' }
             metaCostUSD: { type: number, description: 'WhatsApp channel only. Meta per-minute charge, billed by Meta directly to your WABA. Display only; not billed by Zernio.' }
-            telnyxCostUSD: { type: number, description: 'Component amount. Read billableCostUSD for the Zernio charge.' }
-            recordingCostUSD: { type: number, description: 'Component amount. Read billableCostUSD for the Zernio charge.' }
+            telnyxCostUSD: { type: number, description: 'Your price for the connection.' }
+            recordingCostUSD: { type: number, description: 'Your price for recording.' }
             billableCostUSD: { type: number, description: 'The amount Zernio charges you. Meta bills its fees separately.' }
             totalCostUSD: { type: number, description: 'Full cost incl. any Meta portion you pay directly. Display only.' }
             currency: { type: string }
@@ -15137,7 +15137,7 @@ components:
       type: object
       description: |
         Webhook payload for the `call.ended` event. Fires on call hangup
-        with the duration and a breakdown of call charges.
+        with the duration and a breakdown of what you pay.
       required: [id, event, call, account, timestamp]
       properties:
         test:
@@ -15188,8 +15188,8 @@ components:
               type: object
               properties:
                 metaCostUSD: { type: number, description: 'Meta per-minute charge. Billed by Meta DIRECTLY to your WhatsApp Business Account payment method (your separate Meta invoice). Zernio does NOT charge this. Display only.' }
-                telnyxCostUSD: { type: number, description: 'Component amount. Read billableCostUSD for the Zernio charge.' }
-                recordingCostUSD: { type: number, description: 'Component amount. Read billableCostUSD for the Zernio charge.' }
+                telnyxCostUSD: { type: number, description: 'Your charge for everything except recording and separate Meta fees.' }
+                recordingCostUSD: { type: number, description: 'Your price for recording.' }
                 billableCostUSD: { type: number, description: 'The amount Zernio charges you. Meta bills its fees separately.' }
                 totalCostUSD: { type: number, description: 'Combined total of the Zernio charge and any fees billed directly by Meta.' }
         account: { $ref: '#/components/schemas/InboxWebhookAccount' }
@@ -89727,8 +89727,8 @@ paths:
                           type: object
                           properties:
                             metaCostUSD: { type: number, description: 'Meta per-minute charge, billed by Meta directly to your WABA. Display only; not billed by Zernio.' }
-                            telnyxCostUSD: { type: number, description: 'Component amount. Read billableCostUSD for the Zernio charge.' }
-                            recordingCostUSD: { type: number, description: 'Component amount. Read billableCostUSD for the Zernio charge.' }
+                            telnyxCostUSD: { type: number, description: 'Your price for the connection.' }
+                            recordingCostUSD: { type: number, description: 'Your price for recording.' }
                             billableCostUSD: { type: number, description: 'The amount Zernio charges you. Meta bills its fees separately.' }
                             totalCostUSD: { type: number, description: 'Full cost incl. the Meta portion you pay directly. Display only.' }
                             currency: { type: string }
@@ -89815,7 +89815,7 @@ paths:
       tags: [WhatsApp Calling]
       summary: Estimate per-minute cost
       description: |
-        Estimates an outbound WhatsApp call. Use `breakdown.billableCostUSD` for the Zernio charge, including optional recording at $0.004 per minute. Meta bills its outbound minutes separately.
+        Estimate an outbound WhatsApp call. Each amount shows your price. Read `breakdown.billableCostUSD` for the Zernio charge, including optional recording at $0.004 per minute. Meta bills its outbound minutes separately.
       security:
         - bearerAuth: []
       parameters:
@@ -89841,9 +89841,9 @@ paths:
                     type: object
                     properties:
                       metaMinutes: { type: integer }
-                      metaCostUSD: { type: number, description: 'Estimated Meta per-minute charge, billed by Meta directly to your WABA. Display only; not billed by Zernio.' }
-                      telnyxCostUSD: { type: number, description: 'Component amount. Read billableCostUSD for the Zernio charge.' }
-                      recordingCostUSD: { type: number, description: 'Component amount. Read billableCostUSD for the Zernio charge.' }
+                      metaCostUSD: { type: number, description: 'Estimated amount Meta bills separately to your WhatsApp Business Account.' }
+                      telnyxCostUSD: { type: number, description: 'Your price for the connection.' }
+                      recordingCostUSD: { type: number, description: 'Your price for recording.' }
                       billableCostUSD: { type: number, description: 'Estimated Zernio charge for the requested minutes. Meta bills its fees separately.' }
                       totalCostUSD: { type: number, description: 'Estimated full cost incl. the Meta portion you pay directly. Display only.' }
         '401': { $ref: '#/components/responses/Unauthorized' }
@@ -90266,7 +90266,7 @@ paths:
       tags: [Voice]
       summary: Estimate call cost
       description: |
-        Quote an outbound call with `to` and `from` or `fromNumberId`. Voice API calls include $0.004 per minute per leg for call control. SIP trunks skip this fee. Check `trunk.wouldBlock` for restrictions. The final price depends on the destination network.
+        Quote an outbound call with `to` and `from` or `fromNumberId`. Each amount shows your price. Voice API calls include $0.004 per minute per leg for call control. SIP trunks skip this fee. Check `trunk.wouldBlock` for restrictions. The final price depends on the destination network.
       security:
         - bearerAuth: []
       parameters:
@@ -90308,7 +90308,7 @@ paths:
                       next: { type: integer }
                   rates:
                     type: object
-                    description: "Billed per-minute rates for each line type at this destination. Null where the carrier publishes none."
+                    description: "Your price per minute for each line type at this destination. Null when unavailable."
                     properties:
                       mobile: { $ref: '#/components/schemas/VoiceCallLineRates' }
                       landline: { $ref: '#/components/schemas/VoiceCallLineRates' }
@@ -90318,7 +90318,7 @@ paths:
                     properties:
                       id: { type: [string, "null"], description: "Trunk the limits were read from. Null when none was resolved and the defaults apply." }
                       limitsSource: { type: string, enum: [trunk, default] }
-                      maxDestinationRateUsd: { type: [number, "null"], description: "Route limit in USD per minute. Default 0.30, null for no cap. Check `rateCheck` for the result and `perMinuteUsd` for the price." }
+                      maxDestinationRateUsd: { type: [number, "null"], description: "Your route limit in USD per minute. Null for no cap. Check rateCheck for the result." }
                       destinationWhitelisted: { type: boolean, description: "Whether destinationCountry is on the trunk's whitelist. The default whitelist is every country Zernio sells numbers in." }
                       rateCheck: { type: string, enum: [under, partial, over], description: "`partial` means some of the destination's networks are above the cap and calls to them are refused." }
                       outboundEnabled: { type: [boolean, "null"], description: "False while outbound is paused for an unfunded balance. Null with default limits." }
@@ -90329,11 +90329,11 @@ paths:
                   breakdown:
                     type: object
                     properties:
-                      telnyxCostUSD: { type: number, description: "Connection subtotal for reference. Use billableCostUSD for the quoted charge." }
-                      carrierCostUSD: { type: number, description: "Routing component of the connection subtotal, excluding call control." }
-                      callControlCostUSD: { type: number, description: "Call control component of the connection subtotal. Zero on SIP trunks." }
-                      recordingCostUSD: { type: number, description: 'Component amount. Read billableCostUSD for the Zernio charge.' }
-                      transcriptionCostUSD: { type: number, description: 'Component amount. Read billableCostUSD for the Zernio charge.' }
+                      telnyxCostUSD: { type: number, description: "Your connection subtotal, including routing and call control. Count it once." }
+                      carrierCostUSD: { type: number, description: "Your routing charge, included in telnyxCostUSD." }
+                      callControlCostUSD: { type: number, description: "Your call control charge, included in telnyxCostUSD. Zero on SIP trunks." }
+                      recordingCostUSD: { type: number, description: 'Your price for recording.' }
+                      transcriptionCostUSD: { type: number, description: 'Your price for transcription.' }
                       brandedCallUSD: { type: number, description: 'Branded Calling surcharge, 0 unless `from` is a verified branded number calling a US destination.' }
                       billableCostUSD: { type: number, description: What Zernio bills for the call. }
                       totalCostUSD: { type: number, description: Equals billableCostUSD (no separate Meta bill on PSTN); kept for shape parity with the WhatsApp estimate. }
@@ -90343,7 +90343,7 @@ paths:
         '403': { $ref: '#/components/responses/ResourceGroupForbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
         '429': { $ref: '#/components/responses/ApiKeyRateLimited' }
-        '503': { description: The carrier price list is unavailable. Retry shortly. }
+        '503': { description: Call estimates are unavailable. Retry shortly. }
 
   /v1/voice/calls/web:
     post:

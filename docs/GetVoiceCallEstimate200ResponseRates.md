@@ -2,7 +2,7 @@
 
 # GetVoiceCallEstimate200ResponseRates
 
-Billed per-minute rates for each line type at this destination. Null where the carrier publishes none.
+Your price per minute for each line type at this destination. Null when unavailable.
 
 ## Properties
 
