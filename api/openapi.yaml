@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261227.10344
+  version: 1.20261227.15540
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -13672,8 +13672,7 @@ paths:
         total message counts, with an optional breakdown by UTC day or by
         number. Defaults to the last 30 days.
 
-        Volumes only, deliberately: SMS cost is carrier-rated asynchronously
-        and billed to your invoice, so per-message cost is not available here.
+        This endpoint returns message counts only.
         Calling usage (GET /v1/usage/calls) does include billable cost.
 
         ### Per profile
@@ -56076,10 +56075,8 @@ paths:
     get:
       description: |
         Carrier name and line type (mobile / landline / voip / toll-free) for a
-        number, plus `smsReachable`. Use it to
-        validate recipients before sending. Each lookup is billed by the
-        carrier-data provider, so call it explicitly (e.g. pre-validating an
-        opt-in list), not on every send.
+        number, plus `smsReachable`. Zernio does not charge for lookups.
+        Use this endpoint to validate an opt-in list before sending.
       operationId: lookupSmsNumber
       parameters:
       - description: Number to look up (E.164; formatting is normalized).
@@ -222913,12 +222910,13 @@ components:
             \ Display only; not billed by Zernio."
           type: number
         telnyxCostUSD:
+          description: Component amount. Read billableCostUSD for the Zernio charge.
           type: number
         recordingCostUSD:
+          description: Component amount. Read billableCostUSD for the Zernio charge.
           type: number
         billableCostUSD:
-          description: Amount Zernio bills you = Telnyx leg + recording (excludes
-            Meta).
+          description: The amount Zernio charges you. Meta bills its fees separately.
           type: number
         totalCostUSD:
           description: Full cost incl. the Meta portion you pay directly. Display
@@ -223138,12 +223136,14 @@ components:
             \ to your WABA. Display only; not billed by Zernio."
           type: number
         telnyxCostUSD:
+          description: Component amount. Read billableCostUSD for the Zernio charge.
           type: number
         recordingCostUSD:
+          description: Component amount. Read billableCostUSD for the Zernio charge.
           type: number
         billableCostUSD:
-          description: Estimated amount Zernio bills you = Telnyx leg + recording
-            (excludes Meta).
+          description: Estimated Zernio charge for the requested minutes. Meta bills
+            its fees separately.
           type: number
         totalCostUSD:
           description: Estimated full cost incl. the Meta portion you pay directly.
@@ -223817,8 +223817,10 @@ components:
             SIP trunks.
           type: number
         recordingCostUSD:
+          description: Component amount. Read billableCostUSD for the Zernio charge.
           type: number
         transcriptionCostUSD:
+          description: Component amount. Read billableCostUSD for the Zernio charge.
           type: number
         brandedCallUSD:
           description: "Branded Calling surcharge, 0 unless `from` is a verified branded\
@@ -300729,18 +300731,20 @@ components:
         transcriptionSeconds:
           type: number
         transcriptionCostUSD:
+          description: Component amount. Read billableCostUSD for the Zernio charge.
           type: number
         metaCostUSD:
           description: "WhatsApp channel only. Meta per-minute charge, billed by Meta\
             \ directly to your WABA. Display only; not billed by Zernio."
           type: number
         telnyxCostUSD:
+          description: Component amount. Read billableCostUSD for the Zernio charge.
           type: number
         recordingCostUSD:
+          description: Component amount. Read billableCostUSD for the Zernio charge.
           type: number
         billableCostUSD:
-          description: Amount Zernio bills you = telephony leg + recording + transcription
-            (excludes any Meta portion).
+          description: The amount Zernio charges you. Meta bills its fees separately.
           type: number
         totalCostUSD:
           description: Full cost incl. any Meta portion you pay directly. Display
@@ -300819,16 +300823,17 @@ components:
             NOT charge this. Display only.
           type: number
         telnyxCostUSD:
+          description: Component amount. Read billableCostUSD for the Zernio charge.
           type: number
         recordingCostUSD:
+          description: Component amount. Read billableCostUSD for the Zernio charge.
           type: number
         billableCostUSD:
-          description: The amount Zernio bills you = Telnyx leg + recording. Excludes
-            Meta (billed by Meta directly).
+          description: The amount Zernio charges you. Meta bills its fees separately.
           type: number
         totalCostUSD:
-          description: "Full economic cost incl. the Meta portion you pay directly\
-            \ (Meta + Telnyx + recording). Display only, not the Zernio-billed amount."
+          description: Combined total of the Zernio charge and any fees billed directly
+            by Meta.
           type: number
     WebhookPayloadCallEnded_call:
       example:
