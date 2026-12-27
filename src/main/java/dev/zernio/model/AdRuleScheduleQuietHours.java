@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   AdRuleScheduleQuietHours.JSON_PROPERTY_FROM,
   AdRuleScheduleQuietHours.JSON_PROPERTY_TO
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T05:03:43.336012201Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T06:25:28.000792031Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdRuleScheduleQuietHours {
   public static final String JSON_PROPERTY_FROM = "from";
   @javax.annotation.Nonnull

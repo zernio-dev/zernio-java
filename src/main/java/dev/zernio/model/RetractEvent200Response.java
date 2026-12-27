@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   RetractEvent200Response.JSON_PROPERTY_DELETED,
   RetractEvent200Response.JSON_PROPERTY_DESTINATIONS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T05:03:43.336012201Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T06:25:28.000792031Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class RetractEvent200Response {
   public static final String JSON_PROPERTY_EVENT_ID = "eventId";
   @javax.annotation.Nullable

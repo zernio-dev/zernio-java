@@ -50,7 +50,7 @@ import dev.zernio.ApiClient;
   RunGoogleAnalyticsReportRequest.JSON_PROPERTY_KEEP_EMPTY_ROWS,
   RunGoogleAnalyticsReportRequest.JSON_PROPERTY_CURRENCY_CODE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T05:03:43.336012201Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T06:25:28.000792031Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class RunGoogleAnalyticsReportRequest {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nonnull
