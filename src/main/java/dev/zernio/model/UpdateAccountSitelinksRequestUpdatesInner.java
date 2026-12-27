@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   UpdateAccountSitelinksRequestUpdatesInner.JSON_PROPERTY_SITELINK_ASSET,
   UpdateAccountSitelinksRequestUpdatesInner.JSON_PROPERTY_FINAL_URLS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T01:19:18.451259720Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T02:05:11.248051174Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateAccountSitelinksRequestUpdatesInner {
   public static final String JSON_PROPERTY_ASSET_RESOURCE_NAME = "assetResourceName";
   @javax.annotation.Nonnull

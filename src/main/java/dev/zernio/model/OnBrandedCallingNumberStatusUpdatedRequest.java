@@ -45,7 +45,7 @@ import dev.zernio.ApiClient;
   OnBrandedCallingNumberStatusUpdatedRequest.JSON_PROPERTY_NUMBER,
   OnBrandedCallingNumberStatusUpdatedRequest.JSON_PROPERTY_REASON
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T01:19:18.451259720Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T02:05:11.248051174Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class OnBrandedCallingNumberStatusUpdatedRequest {
   public static final String JSON_PROPERTY_TEST = "test";
   @javax.annotation.Nullable
