@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   SlackPlatformData.JSON_PROPERTY_USERNAME,
   SlackPlatformData.JSON_PROPERTY_ICON_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T02:17:39.585266629Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T05:03:43.336012201Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SlackPlatformData {
   public static final String JSON_PROPERTY_THREAD_TS = "threadTs";
   @javax.annotation.Nullable

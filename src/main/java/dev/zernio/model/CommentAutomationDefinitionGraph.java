@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   CommentAutomationDefinitionGraph.JSON_PROPERTY_NODES,
   CommentAutomationDefinitionGraph.JSON_PROPERTY_EDGES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T02:17:39.585266629Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T05:03:43.336012201Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CommentAutomationDefinitionGraph {
   public static final String JSON_PROPERTY_NODES = "nodes";
   @javax.annotation.Nonnull
