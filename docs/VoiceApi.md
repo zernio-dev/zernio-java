@@ -2087,7 +2087,7 @@ ApiResponse<[**GetVoiceCall200Response**](GetVoiceCall200Response.md)>
 
 Estimate call cost
 
-Pre-call cost estimate for an outbound phone call, placed through the Voice API or through a [SIP trunk](/platforms/voice/integrations/elevenlabs).  Rates come from the carrier&#39;s live price list. The carrier prices a route by the caller ID, so pass the number you will call from (&#x60;from&#x60; or &#x60;fromNumberId&#x60;).  - **Caller-ID rates.** A caller in the destination country gets local rates. EEA callers get cheaper rates to EEA destinations, and some caller prefixes pay a surcharge. &#x60;rates.*.origination&#x60; names the band used. - **Mobile and landline.** &#x60;rates.mobile&#x60; and &#x60;rates.landline&#x60; are quoted separately, with every network the carrier lists. &#x60;lineType&#x60; says which one &#x60;to&#x60; is, and &#x60;perMinuteUsd&#x60; follows it. - **Trunk or Voice API.** Trunk calls bill twice the carrier rate. Voice API calls add a $0.002/min call-control fee before the markup, plus optional forward, recording and transcription legs.  &#x60;via&#x60; defaults to &#x60;trunk&#x60; when the caller number is attached to a SIP trunk (or &#x60;trunkId&#x60; is passed), and to &#x60;voice&#x60; otherwise. For trunk calls, &#x60;trunk&#x60; reports whether the trunk&#39;s limits would refuse the call.  &#x60;trunk.maxDestinationRateUsd&#x60; is compared with the carrier&#39;s rate for the route, which is half the billed rate. Isle of Man, Jersey and Guernsey numbers on +44 count as their own countries for the whitelist.  The dialed network cannot be known from the number, so the invoice can differ within the &#x60;minPerMinuteUsd&#x60; to &#x60;maxPerMinuteUsd&#x60; range. The real cost comes from the settled carrier record after the call.  PSTN calls have no separate Meta bill, so &#x60;totalCostUSD&#x60; equals &#x60;billableCostUSD&#x60;. 
+Quote an outbound call with &#x60;to&#x60; and &#x60;from&#x60; or &#x60;fromNumberId&#x60;. Voice API calls include $0.004 per minute per leg for call control. SIP trunks skip this fee. Check &#x60;trunk.wouldBlock&#x60; for restrictions. The final price depends on the destination network. 
 
 ### Example
 
@@ -2111,11 +2111,11 @@ public class Example {
 
         VoiceApi apiInstance = new VoiceApi(defaultClient);
         String to = "to_example"; // String | Destination number, E.164 (leading + optional).
-        String from = "from_example"; // String | Caller ID the call would present, E.164. Picks the carrier's caller-ID rates, and prices a trunk call when the number is attached to a SIP trunk. A verified Branded Calling number calling the US adds the per-call surcharge.
+        String from = "from_example"; // String | Caller ID in E.164 format. Determines the route price and selects trunk pricing when attached to a SIP trunk. A verified Branded Calling number calling the US adds the per-call surcharge.
         String fromNumberId = "fromNumberId_example"; // String | Id of one of your numbers to use as the caller ID, instead of `from`.
         String trunkId = "trunkId_example"; // String | SIP trunk the call goes through. Prices it as a trunk call and checks that trunk's limits. Without `from`, a number attached to the trunk is the caller ID.
         String via = "trunk"; // String | Force trunk or Voice API pricing. Defaults from the caller number, see above. `trunk` without a caller ID quotes the dearest caller band.
-        String forwardTo = "forwardTo_example"; // String | Voice API only. Destination the call bridges to: `tel:+E164`, `sip:...` or `wss://...`. Defaults to the dialing number's configured forward. A `tel:` destination adds a second carrier leg to the quote. Encode the `+` as `%2B`.
+        String forwardTo = "forwardTo_example"; // String | Voice API only. Overrides the number's forwarding setting. A `sip:` leg adds $0.004 per minute. A `tel:` leg adds its route rate plus $0.004 per minute. A `wss://` stream adds no leg. Encode `+` as `%2B`.
         Integer minutes = 1; // Integer | 
         Boolean recording = true; // Boolean | Voice API only.
         Boolean transcription = true; // Boolean | Voice API only.
@@ -2139,11 +2139,11 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **to** | **String**| Destination number, E.164 (leading + optional). | |
-| **from** | **String**| Caller ID the call would present, E.164. Picks the carrier&#39;s caller-ID rates, and prices a trunk call when the number is attached to a SIP trunk. A verified Branded Calling number calling the US adds the per-call surcharge. | [optional] |
+| **from** | **String**| Caller ID in E.164 format. Determines the route price and selects trunk pricing when attached to a SIP trunk. A verified Branded Calling number calling the US adds the per-call surcharge. | [optional] |
 | **fromNumberId** | **String**| Id of one of your numbers to use as the caller ID, instead of &#x60;from&#x60;. | [optional] |
 | **trunkId** | **String**| SIP trunk the call goes through. Prices it as a trunk call and checks that trunk&#39;s limits. Without &#x60;from&#x60;, a number attached to the trunk is the caller ID. | [optional] |
 | **via** | **String**| Force trunk or Voice API pricing. Defaults from the caller number, see above. &#x60;trunk&#x60; without a caller ID quotes the dearest caller band. | [optional] [enum: trunk, voice] |
-| **forwardTo** | **String**| Voice API only. Destination the call bridges to: &#x60;tel:+E164&#x60;, &#x60;sip:...&#x60; or &#x60;wss://...&#x60;. Defaults to the dialing number&#39;s configured forward. A &#x60;tel:&#x60; destination adds a second carrier leg to the quote. Encode the &#x60;+&#x60; as &#x60;%2B&#x60;. | [optional] |
+| **forwardTo** | **String**| Voice API only. Overrides the number&#39;s forwarding setting. A &#x60;sip:&#x60; leg adds $0.004 per minute. A &#x60;tel:&#x60; leg adds its route rate plus $0.004 per minute. A &#x60;wss://&#x60; stream adds no leg. Encode &#x60;+&#x60; as &#x60;%2B&#x60;. | [optional] |
 | **minutes** | **Integer**|  | [optional] [default to 1] |
 | **recording** | **Boolean**| Voice API only. | [optional] |
 | **transcription** | **Boolean**| Voice API only. | [optional] |
@@ -2180,7 +2180,7 @@ public class Example {
 
 Estimate call cost
 
-Pre-call cost estimate for an outbound phone call, placed through the Voice API or through a [SIP trunk](/platforms/voice/integrations/elevenlabs).  Rates come from the carrier&#39;s live price list. The carrier prices a route by the caller ID, so pass the number you will call from (&#x60;from&#x60; or &#x60;fromNumberId&#x60;).  - **Caller-ID rates.** A caller in the destination country gets local rates. EEA callers get cheaper rates to EEA destinations, and some caller prefixes pay a surcharge. &#x60;rates.*.origination&#x60; names the band used. - **Mobile and landline.** &#x60;rates.mobile&#x60; and &#x60;rates.landline&#x60; are quoted separately, with every network the carrier lists. &#x60;lineType&#x60; says which one &#x60;to&#x60; is, and &#x60;perMinuteUsd&#x60; follows it. - **Trunk or Voice API.** Trunk calls bill twice the carrier rate. Voice API calls add a $0.002/min call-control fee before the markup, plus optional forward, recording and transcription legs.  &#x60;via&#x60; defaults to &#x60;trunk&#x60; when the caller number is attached to a SIP trunk (or &#x60;trunkId&#x60; is passed), and to &#x60;voice&#x60; otherwise. For trunk calls, &#x60;trunk&#x60; reports whether the trunk&#39;s limits would refuse the call.  &#x60;trunk.maxDestinationRateUsd&#x60; is compared with the carrier&#39;s rate for the route, which is half the billed rate. Isle of Man, Jersey and Guernsey numbers on +44 count as their own countries for the whitelist.  The dialed network cannot be known from the number, so the invoice can differ within the &#x60;minPerMinuteUsd&#x60; to &#x60;maxPerMinuteUsd&#x60; range. The real cost comes from the settled carrier record after the call.  PSTN calls have no separate Meta bill, so &#x60;totalCostUSD&#x60; equals &#x60;billableCostUSD&#x60;. 
+Quote an outbound call with &#x60;to&#x60; and &#x60;from&#x60; or &#x60;fromNumberId&#x60;. Voice API calls include $0.004 per minute per leg for call control. SIP trunks skip this fee. Check &#x60;trunk.wouldBlock&#x60; for restrictions. The final price depends on the destination network. 
 
 ### Example
 
@@ -2205,11 +2205,11 @@ public class Example {
 
         VoiceApi apiInstance = new VoiceApi(defaultClient);
         String to = "to_example"; // String | Destination number, E.164 (leading + optional).
-        String from = "from_example"; // String | Caller ID the call would present, E.164. Picks the carrier's caller-ID rates, and prices a trunk call when the number is attached to a SIP trunk. A verified Branded Calling number calling the US adds the per-call surcharge.
+        String from = "from_example"; // String | Caller ID in E.164 format. Determines the route price and selects trunk pricing when attached to a SIP trunk. A verified Branded Calling number calling the US adds the per-call surcharge.
         String fromNumberId = "fromNumberId_example"; // String | Id of one of your numbers to use as the caller ID, instead of `from`.
         String trunkId = "trunkId_example"; // String | SIP trunk the call goes through. Prices it as a trunk call and checks that trunk's limits. Without `from`, a number attached to the trunk is the caller ID.
         String via = "trunk"; // String | Force trunk or Voice API pricing. Defaults from the caller number, see above. `trunk` without a caller ID quotes the dearest caller band.
-        String forwardTo = "forwardTo_example"; // String | Voice API only. Destination the call bridges to: `tel:+E164`, `sip:...` or `wss://...`. Defaults to the dialing number's configured forward. A `tel:` destination adds a second carrier leg to the quote. Encode the `+` as `%2B`.
+        String forwardTo = "forwardTo_example"; // String | Voice API only. Overrides the number's forwarding setting. A `sip:` leg adds $0.004 per minute. A `tel:` leg adds its route rate plus $0.004 per minute. A `wss://` stream adds no leg. Encode `+` as `%2B`.
         Integer minutes = 1; // Integer | 
         Boolean recording = true; // Boolean | Voice API only.
         Boolean transcription = true; // Boolean | Voice API only.
@@ -2235,11 +2235,11 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **to** | **String**| Destination number, E.164 (leading + optional). | |
-| **from** | **String**| Caller ID the call would present, E.164. Picks the carrier&#39;s caller-ID rates, and prices a trunk call when the number is attached to a SIP trunk. A verified Branded Calling number calling the US adds the per-call surcharge. | [optional] |
+| **from** | **String**| Caller ID in E.164 format. Determines the route price and selects trunk pricing when attached to a SIP trunk. A verified Branded Calling number calling the US adds the per-call surcharge. | [optional] |
 | **fromNumberId** | **String**| Id of one of your numbers to use as the caller ID, instead of &#x60;from&#x60;. | [optional] |
 | **trunkId** | **String**| SIP trunk the call goes through. Prices it as a trunk call and checks that trunk&#39;s limits. Without &#x60;from&#x60;, a number attached to the trunk is the caller ID. | [optional] |
 | **via** | **String**| Force trunk or Voice API pricing. Defaults from the caller number, see above. &#x60;trunk&#x60; without a caller ID quotes the dearest caller band. | [optional] [enum: trunk, voice] |
-| **forwardTo** | **String**| Voice API only. Destination the call bridges to: &#x60;tel:+E164&#x60;, &#x60;sip:...&#x60; or &#x60;wss://...&#x60;. Defaults to the dialing number&#39;s configured forward. A &#x60;tel:&#x60; destination adds a second carrier leg to the quote. Encode the &#x60;+&#x60; as &#x60;%2B&#x60;. | [optional] |
+| **forwardTo** | **String**| Voice API only. Overrides the number&#39;s forwarding setting. A &#x60;sip:&#x60; leg adds $0.004 per minute. A &#x60;tel:&#x60; leg adds its route rate plus $0.004 per minute. A &#x60;wss://&#x60; stream adds no leg. Encode &#x60;+&#x60; as &#x60;%2B&#x60;. | [optional] |
 | **minutes** | **Integer**|  | [optional] [default to 1] |
 | **recording** | **Boolean**| Voice API only. | [optional] |
 | **transcription** | **Boolean**| Voice API only. | [optional] |

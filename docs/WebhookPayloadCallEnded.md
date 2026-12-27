@@ -2,7 +2,7 @@
 
 # WebhookPayloadCallEnded
 
-Webhook payload for the `call.ended` event. Fires on call hangup with the duration and a zero-markup billing breakdown. 
+Webhook payload for the `call.ended` event. Fires on call hangup with the duration and a breakdown of call charges. 
 
 ## Properties
 
