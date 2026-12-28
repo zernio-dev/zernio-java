@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   GetAdAccountHealth200ResponseChecksInner.JSON_PROPERTY_HINT,
   GetAdAccountHealth200ResponseChecksInner.JSON_PROPERTY_FIX
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T16:55:01.355870755Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T20:57:45.084974247Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAdAccountHealth200ResponseChecksInner {
   /**
    * Gets or Sets id

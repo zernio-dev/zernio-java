@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   UpdateBusinessAgentSettingsRequestFollowup.JSON_PROPERTY_FOLLOWUP_INTERVAL_IN_SECONDS,
   UpdateBusinessAgentSettingsRequestFollowup.JSON_PROPERTY_MESSAGE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T16:55:01.355870755Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T20:57:45.084974247Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateBusinessAgentSettingsRequestFollowup {
   public static final String JSON_PROPERTY_ENABLED = "enabled";
   @javax.annotation.Nonnull

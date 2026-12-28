@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   AppleAdsInvoiceDetail.JSON_PROPERTY_CLIENT_NAME,
   AppleAdsInvoiceDetail.JSON_PROPERTY_ORDER_NUMBER
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T16:55:01.355870755Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T20:57:45.084974247Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AppleAdsInvoiceDetail {
   public static final String JSON_PROPERTY_PRIMARY_BUYER_NAME = "primaryBuyerName";
   @javax.annotation.Nonnull

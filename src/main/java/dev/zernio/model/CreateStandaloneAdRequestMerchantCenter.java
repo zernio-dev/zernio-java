@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   CreateStandaloneAdRequestMerchantCenter.JSON_PROPERTY_FEED_LABEL,
   CreateStandaloneAdRequestMerchantCenter.JSON_PROPERTY_LISTING_TYPE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T16:55:01.355870755Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T20:57:45.084974247Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateStandaloneAdRequestMerchantCenter {
   public static final String JSON_PROPERTY_MERCHANT_ID = "merchantId";
   @javax.annotation.Nonnull
