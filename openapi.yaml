@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261228.110337"
+  version: "1.20261228.112300"
   description: |
     Marketing infrastructure for products and agents: posting, DMs and comments inbox,
     ads, analytics, white-label creator campaigns, SMS/WhatsApp/calls and conversions,
@@ -7418,12 +7418,11 @@ components:
           minLength: 3
           maxLength: 3
           description: |
-            ISO 4217 currency code matching the ad account's currency
-            (e.g. `USD`). Optional: Zernio resolves it from the ad account
-            when omitted. The value selects the minor-unit exponent Zernio
-            converts budget/bid amounts by before calling Meta (most
-            currencies are cents; zero-decimal currencies like JPY/KRW are
-            sent as-is).
+            ISO 4217 currency code of the ad account. Optional. Amounts are
+            always read in the ad account's currency, taken from Meta; a
+            currency that would convert them differently (one zero-decimal
+            like JPY, the other not) is a 400. Ignored with `adSetId`, which
+            sends no amount.
         startDate:
           type: string
           description: |
@@ -124439,7 +124438,7 @@ paths:
                 destinationType: { type: string, enum: [INSTAGRAM_PROFILE, WEBSITE, ON_AD, MESSENGER, WHATSAPP, INSTAGRAM_DIRECT], description: "Meta only. Ad-set destination_type: where the click LANDS, as opposed to instagramAccountId which is who the ad runs as. Independent of plain link CTAs and their goal. A messaging callToAction selects its destination automatically; an explicit destinationType must then match. Lead ads use ON_AD." }
                 whatsappPhoneNumber: { type: string, pattern: '^\+[1-9]\d{6,14}$', description: 'Meta WhatsApp only. E.164 number already paired with the Page. Omit to use the default pairing. Requires WHATSAPP_MESSAGE callToAction. Stored as creative.whatsappPhoneNumber on the ad.' }
                 workflowId: { type: string, pattern: '^[a-fA-F0-9]{24}$', description: 'Meta messaging boosts only (callToAction MESSAGE_PAGE, WHATSAPP_MESSAGE or INSTAGRAM_MESSAGE). A workflow in the account''s profile, started in the conversation a click on the ad opens. Stored on the ad. 400 without a messaging callToAction or on another platform, 404 when no such workflow exists in the profile.' }
-                currency: { type: string, minLength: 3, maxLength: 3, example: USD, description: "ISO 4217 currency code matching the ad account's currency. Meta only. Optional: Zernio resolves it from the ad account when omitted. The value selects the minor-unit exponent Zernio converts budget/bid amounts by before calling Meta (most currencies are cents; zero-decimal currencies like JPY/KRW are sent as-is)." }
+                currency: { type: string, minLength: 3, maxLength: 3, example: USD, description: "ISO 4217 currency code of the ad account. Optional. On Meta, amounts are always read in the ad account's currency, taken from Meta; a currency that would convert them differently (one zero-decimal like JPY, the other not) is a 400. Ignored on Meta with `adSetId`, which sends no amount." }
                 startDate:
                   type: string
                   format: date-time
@@ -125931,7 +125930,7 @@ paths:
                     Google Demand Gen also reads it. A new Demand Gen campaign accepts only `campaign` or no value. With `existingCampaignId` or `adSetId`, omit it: the budget stays on the existing campaign.
 
                     TikTok reads it with `smartPlus: true`, where omitted means `campaign`. Other platforms ignore it.
-                currency: { type: string, minLength: 3, maxLength: 3, description: "ISO 4217 currency code matching the ad account's currency (e.g. `USD`). Meta only. Optional: Zernio resolves it from the ad account when omitted. The value selects the minor-unit exponent Zernio converts budget/bid amounts by before calling Meta (most currencies are cents; zero-decimal currencies like JPY/KRW are sent as-is)." }
+                currency: { type: string, minLength: 3, maxLength: 3, description: "ISO 4217 currency code of the ad account. Optional. On Meta, amounts are always read in the ad account's currency, taken from Meta; a currency that would convert them differently (one zero-decimal like JPY, the other not) is a 400. Ignored on Meta with `adSetId`, which sends no amount." }
                 headline: { type: string, description: "Ad headline. Required for Meta, Google, Pinterest, LinkedIn, OpenAI Ads and Reddit Ads on legacy + attach shapes (for multi-creative, skip it and use `creatives[].headline`). Ignored for TikTok.\n\nMax length: Meta=255, Google=30, Pinterest=100, LinkedIn=400, OpenAI=50 (min 3), Reddit=300.\n\n- LinkedIn: the ad's headline (the bold text on the creative); for traffic ads, the link card title.\n- OpenAI Ads: the chat card's title.\n- Reddit: the promoted post's title.\n- X: the website card title (needs imageUrl and linkUrl, max 70)." }
                 longHeadline: { type: string, maxLength: 90, description: "Google Display only. Defaults to `headline` if omitted. On LinkedIn, reused as the optional secondary description text on traffic (link) ads; omitted if not provided." }
                 body: { type: string, description: "Required on legacy + attach shapes.\n\n- X: the tweet text (max 280 chars including a ~24-char URL when `linkUrl` is set).\n- LinkedIn: the post commentary (the intro text shown above the ad).\n- OpenAI Ads: the chat card's body text.\n- Reddit: the promoted post's body. Optional on image, video and carousel ads, required on text ads.\n\nMax: Google=90, Pinterest=500, OpenAI=100." }
