@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   UploadedFile.JSON_PROPERTY_SIZE,
   UploadedFile.JSON_PROPERTY_MIME_TYPE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T13:27:04.997769921Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T13:45:45.588430037Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UploadedFile {
   /**
    * Gets or Sets type
