@@ -663,6 +663,7 @@ getAccountMetrics	GET	/metrics/accounts	false	QUERY
 getInsightsMetrics	GET	/metrics/insights	false	QUERY
 getInboxMetrics	GET	/metrics/inbox	false	QUERY
 getAppMetrics	GET	/metrics/apps	false	NONE
+getAttributionMetrics	GET	/metrics/attribution	false	NONE
 queryGoogleAnalytics	POST	/metrics/platform-queries/google-analytics	false	BODY
 querySearchConsole	POST	/metrics/platform-queries/google-search-console	false	BODY
 getGoogleAnalyticsMetadata	GET	/metrics/platform-queries/google-analytics/metadata	false	NONE
