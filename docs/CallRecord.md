@@ -27,7 +27,9 @@ One call on a number you own, either channel. `channel` tells you which lane it 
 |**transcriptionEnabled** | **Boolean** |  |  [optional] |
 |**transcriptionLanguage** | [**TranscriptionLanguageEnum**](#TranscriptionLanguageEnum) |  |  [optional] |
 |**startedAt** | **OffsetDateTime** |  |  [optional] |
-|**answeredAt** | **OffsetDateTime** |  |  [optional] |
+|**answeredAt** | **OffsetDateTime** | Outbound calls: when the person answered. With &#x60;amd&#x60;, when the detection result arrived, so it is later than the pickup, and null if the call ended first. Always null on inbound calls. |  [optional] |
+|**bridgeStartedAt** | **OffsetDateTime** | When Zernio started connecting the two sides, after any greeting or recording notice. Null if the call ended before that, and on inbound WhatsApp calls without a notice. It can be set on a call whose connection failed, whose forward destination did not pick up, or that went to voicemail.  Outbound calls without a greeting or notice: set once the connection request succeeds, null if it fails. Browser calls: when the person answered, or when the greeting or notice ended; null if the call ended before that. |  [optional] |
+|**transferStartedAt** | **OffsetDateTime** | Internal marker, not a transfer you asked for (that is &#x60;transferredAt&#x60;). Outbound calls: the same moment as &#x60;answeredAt&#x60;, or when your browser joined on a browser call. Inbound calls: set only when one of several ringing browsers picks up. Use &#x60;bridgeStartedAt&#x60; for when the bridge started. |  [optional] |
 |**endedAt** | **OffsetDateTime** |  |  [optional] |
 |**transferredAt** | **OffsetDateTime** | When the call was blind-transferred (POST /v1/voice/calls/{id}/transfer). |  [optional] |
 |**durationSeconds** | **Integer** |  |  [optional] |

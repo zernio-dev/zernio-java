@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261228.112300"
+  version: "1.20261228.121251"
   description: |
     Marketing infrastructure for products and agents: posting, DMs and comments inbox,
     ads, analytics, white-label creator campaigns, SMS/WhatsApp/calls and conversions,
@@ -15047,7 +15047,9 @@ components:
         transcriptionEnabled: { type: boolean }
         transcriptionLanguage: { type: string, enum: [auto, en, es] }
         startedAt: { type: string, format: date-time }
-        answeredAt: { type: [string, "null"], format: date-time }
+        answeredAt: { type: [string, "null"], format: date-time, description: 'Outbound calls: when the person answered. With `amd`, when the detection result arrived, so it is later than the pickup, and null if the call ended first. Always null on inbound calls.' }
+        bridgeStartedAt: { type: [string, "null"], format: date-time, description: "When Zernio started connecting the two sides, after any greeting or recording notice. Null if the call ended before that, and on inbound WhatsApp calls without a notice. It can be set on a call whose connection failed, whose forward destination did not pick up, or that went to voicemail.\n\nOutbound calls without a greeting or notice: set once the connection request succeeds, null if it fails. Browser calls: when the person answered, or when the greeting or notice ended; null if the call ended before that." }
+        transferStartedAt: { type: [string, "null"], format: date-time, description: 'Internal marker, not a transfer you asked for (that is `transferredAt`). Outbound calls: the same moment as `answeredAt`, or when your browser joined on a browser call. Inbound calls: set only when one of several ringing browsers picks up. Use `bridgeStartedAt` for when the bridge started.' }
         endedAt: { type: [string, "null"], format: date-time }
         transferredAt: { type: [string, "null"], format: date-time, description: "When the call was blind-transferred (POST /v1/voice/calls/{id}/transfer)." }
         durationSeconds: { type: integer }
@@ -23359,7 +23361,7 @@ components:
           type: string
     PostRetryRequest:
       type: object
-      description: 'Optional. Omit the body to retry every failed or pending platform of the post.'
+      description: 'Optional. Omit the body to retry every failed or pending platform of the post, or only the failed ones while the post is `publishing`.'
       properties:
         platforms:
           type: array
@@ -54471,6 +54473,7 @@ paths:
         Immediately retries publishing a failed or partial post and returns the updated post with a per-platform result.
 
         - Without a body, every failed or pending platform is retried.
+        - On a `publishing` post, only the failed platforms are retried, and the waiting ones are left alone. Listing a waiting one in `platforms` answers 400 `invalid_resource_state` and retries nothing.
         - Pass `platforms` to retry only some of them, for example the one platform that failed on a partial post. Platforms not listed are left alone.
         - Prefer this over creating the post again, which posts a second time to the platforms that already published.
         - If a platform's error says the post may already be live, check the profile before retrying: a retry sends the post again and can publish it twice.
@@ -54543,7 +54546,7 @@ paths:
 
             - `ACCOUNT_NOTIFICATION_ONLY`: the account of a platform is connected for notifications only (`purpose=notifications`) and cannot publish. Reconnect it without the purpose, then retry.
             - `invalid_field_value`: the post has no platform matching an entry of `platforms`.
-            - `invalid_resource_state`: the matching platform is not failed or pending (for example it already published).
+            - `invalid_resource_state`: the matching platform is not failed or pending (for example it already published), or it is still waiting on a `publishing` post, where only failed platforms can be retried. Nothing is retried, even if a failed platform is listed too.
           content:
             application/json:
               schema: { $ref: '#/components/schemas/ErrorResponse' }
@@ -54578,6 +54581,8 @@ paths:
         '409':
           description: |-
             The post is currently publishing, or another post with identical content is already active for the account within 24 hours (`details` carries `platform`, `accountId` and `existingPostId`). The post was not changed.
+
+            Failed platforms of a publishing post are retried, without this 409, when the others are only waiting for a later time, or for their account to be reconnected or unparked.
 
             `account_parked`: the account is parked. Unpark it in the dashboard or with `POST /v2/accounts/unpark`, then retry (https://docs.zernio.com/guides/connecting-accounts#parking).
           content:
@@ -81945,9 +81950,9 @@ paths:
 
         ### X limitation
 
-        X has replaced traditional DMs with encrypted "X Chat" for many accounts. Messages sent or received through encrypted X Chat are not accessible via X's API (the /2/dm_events endpoint only returns legacy unencrypted DMs).
+        X has replaced traditional DMs with encrypted "X Chat" for many accounts. Zernio does not return encrypted X Chat messages: it reads X's legacy DM endpoints, which only return unencrypted DMs.
 
-        This means some X conversations may show only outgoing messages or appear empty. This is an X platform limitation that affects all third-party applications. See X's docs on encrypted messaging for more details.
+        This means some X conversations may show only outgoing messages or appear empty. X serves encrypted chats through its separate X Chat API, which Zernio does not use.
 
         ### Instagram and Facebook pre-connect history
 
@@ -83132,7 +83137,7 @@ paths:
 
         - **Reddit**: threads are paginated client-side because Reddit's API has no per-thread cursor. Very long threads may be upstream-truncated by Reddit's inbox/sent windows (~100 most-recent items each); this is a Reddit platform limitation.
         - **Instagram and Facebook**: conversations include history from before the account was connected, replayed from Meta. See below.
-        - **X**: X's encrypted "X Chat" messages are not accessible via the API. Conversations where the other participant uses encrypted X Chat may only show your outgoing messages. See the list conversations endpoint for more details.
+        - **X**: Zernio does not return encrypted "X Chat" messages. Conversations where the other participant uses encrypted X Chat may only show your outgoing messages. See the list conversations endpoint for more details.
 
         The Meta replay covers the 500 most recent messages per conversation: a longer thread keeps its newest 500 and older messages are not retrievable. Messages that arrived after the account was connected are unaffected. Replayed messages are stored as already read and emit no webhooks.
 
@@ -102825,7 +102830,8 @@ paths:
         - The tap starts that workflow directly, without matching its keyword or first-message condition.
         - A tap on a workflow that is waiting on `wait_for_reply` in that conversation answers that wait and resumes the run.
         - A tap on a different active workflow starts it and exits the other live runs.
-        - Stale or invalid targets still do nothing.
+        - A tap for a paused or invalid target does nothing.
+        - A tap after the workflow was deleted can start another active workflow whose keywords match the button title.
 
         The initial comment DM alone does not start the workflow: the recipient must tap.
 
