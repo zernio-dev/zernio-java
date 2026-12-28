@@ -49,7 +49,7 @@ import dev.zernio.ApiClient;
   GetInboxAddonAccess200Response.JSON_PROPERTY_INBOX,
   GetInboxAddonAccess200Response.JSON_PROPERTY_INHERITED_FROM_ROOT_USER
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T12:04:48.831075690Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T12:14:29.184501330Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetInboxAddonAccess200Response {
   public static final String JSON_PROPERTY_HAS_ACCESS = "hasAccess";
   @javax.annotation.Nonnull

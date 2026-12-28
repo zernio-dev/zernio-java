@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   ConversionAuditReportScoreRange.JSON_PROPERTY_LOW,
   ConversionAuditReportScoreRange.JSON_PROPERTY_HIGH
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T12:04:48.831075690Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T12:14:29.184501330Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ConversionAuditReportScoreRange {
   public static final String JSON_PROPERTY_LOW = "low";
   @javax.annotation.Nonnull

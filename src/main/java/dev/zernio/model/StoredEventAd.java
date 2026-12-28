@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   StoredEventAd.JSON_PROPERTY_AD_SET_ID,
   StoredEventAd.JSON_PROPERTY_AD_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T12:04:48.831075690Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T12:14:29.184501330Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class StoredEventAd {
   /**
    * Gets or Sets platform

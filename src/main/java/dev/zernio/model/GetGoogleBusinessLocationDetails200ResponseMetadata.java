@@ -47,7 +47,7 @@ import dev.zernio.ApiClient;
   GetGoogleBusinessLocationDetails200ResponseMetadata.JSON_PROPERTY_IS_PARTICULARLY_PERSONAL_PLACE,
   GetGoogleBusinessLocationDetails200ResponseMetadata.JSON_PROPERTY_DUPLICATE_LOCATION
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T12:04:48.831075690Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T12:14:29.184501330Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetGoogleBusinessLocationDetails200ResponseMetadata {
   public static final String JSON_PROPERTY_PLACE_ID = "placeId";
   @javax.annotation.Nullable

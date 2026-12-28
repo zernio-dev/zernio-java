@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   CreatorCampaignViewBonuses.JSON_PROPERTY_TIERS,
   CreatorCampaignViewBonuses.JSON_PROPERTY_MAX_CENTS_PER_POST
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T12:04:48.831075690Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T12:14:29.184501330Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreatorCampaignViewBonuses {
   public static final String JSON_PROPERTY_TIERS = "tiers";
   @javax.annotation.Nonnull

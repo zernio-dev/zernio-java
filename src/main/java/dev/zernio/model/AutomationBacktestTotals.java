@@ -46,7 +46,7 @@ import dev.zernio.ApiClient;
   AutomationBacktestTotals.JSON_PROPERTY_HELD_BACK,
   AutomationBacktestTotals.JSON_PROPERTY_DAYS_WITH_ACTIONS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T12:04:48.831075690Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T12:14:29.184501330Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AutomationBacktestTotals {
   public static final String JSON_PROPERTY_ACTIONS = "actions";
   @javax.annotation.Nonnull
