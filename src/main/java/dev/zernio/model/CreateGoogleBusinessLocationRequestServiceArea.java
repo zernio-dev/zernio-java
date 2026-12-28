@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   CreateGoogleBusinessLocationRequestServiceArea.JSON_PROPERTY_REGION_CODE,
   CreateGoogleBusinessLocationRequestServiceArea.JSON_PROPERTY_PLACES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T12:22:08.877617400Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T12:31:58.049413968Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateGoogleBusinessLocationRequestServiceArea {
   /**
    * Gets or Sets businessType

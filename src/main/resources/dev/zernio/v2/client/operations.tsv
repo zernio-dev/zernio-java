@@ -139,6 +139,7 @@ createAccountDestinationValidation	POST	/accounts/{accountId}/destinations/valid
 listAccountDestinations	GET	/accounts/{accountId}/destinations	false	QUERY
 createAccountDestination	POST	/accounts/{accountId}/destinations	true	NONE
 updateDefaultAccountDestination	PATCH	/accounts/{accountId}/destinations/default	false	NONE
+updateAccountDestination	PATCH	/accounts/{accountId}/destinations/{destinationId}	false	NONE
 listBusinessAgentFaqs	GET	/accounts/{accountId}/business-agent/faqs	false	NONE
 createBusinessAgentFaq	POST	/accounts/{accountId}/business-agent/faqs	true	NONE
 getBusinessAgentFaq	GET	/accounts/{accountId}/business-agent/faqs/{itemId}	false	NONE

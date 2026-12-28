@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   CommerceInventoryItemLevelsInner.JSON_PROPERTY_COMMITTED,
   CommerceInventoryItemLevelsInner.JSON_PROPERTY_INCOMING
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T12:22:08.877617400Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T12:31:58.049413968Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CommerceInventoryItemLevelsInner {
   public static final String JSON_PROPERTY_LOCATION_ID = "locationId";
   @javax.annotation.Nullable

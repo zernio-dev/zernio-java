@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   EmailCleanRemoved.JSON_PROPERTY_FORWARD_HEADER,
   EmailCleanRemoved.JSON_PROPERTY_BOILERPLATE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T12:22:08.877617400Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T12:31:58.049413968Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class EmailCleanRemoved {
   public static final String JSON_PROPERTY_QUOTED = "quoted";
   @javax.annotation.Nullable
