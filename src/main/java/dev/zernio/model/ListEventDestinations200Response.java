@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   ListEventDestinations200Response.JSON_PROPERTY_DESTINATIONS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T11:15:31.874274719Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T11:27:41.540170795Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListEventDestinations200Response {
   public static final String JSON_PROPERTY_DESTINATIONS = "destinations";
   @javax.annotation.Nullable
