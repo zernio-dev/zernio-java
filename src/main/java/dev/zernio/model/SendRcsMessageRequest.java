@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   SendRcsMessageRequest.JSON_PROPERTY_FALLBACK_TEXT,
   SendRcsMessageRequest.JSON_PROPERTY_TTL_SECONDS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T11:54:12.517007124Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T12:04:48.831075690Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SendRcsMessageRequest {
   public static final String JSON_PROPERTY_AGENT_ID = "agentId";
   @javax.annotation.Nonnull

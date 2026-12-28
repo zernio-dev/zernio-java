@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   ListScheduledEmails200Response.JSON_PROPERTY_DATA,
   ListScheduledEmails200Response.JSON_PROPERTY_PAGINATION
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T11:54:12.517007124Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T12:04:48.831075690Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListScheduledEmails200Response {
   public static final String JSON_PROPERTY_DATA = "data";
   @javax.annotation.Nullable

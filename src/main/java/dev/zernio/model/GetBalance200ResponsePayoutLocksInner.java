@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   GetBalance200ResponsePayoutLocksInner.JSON_PROPERTY_CHARGED_AT,
   GetBalance200ResponsePayoutLocksInner.JSON_PROPERTY_UNLOCKS_AT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T11:54:12.517007124Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T12:04:48.831075690Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetBalance200ResponsePayoutLocksInner {
   public static final String JSON_PROPERTY_TOPUP_ID = "topupId";
   @javax.annotation.Nonnull
