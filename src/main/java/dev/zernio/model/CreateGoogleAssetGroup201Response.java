@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   CreateGoogleAssetGroup201Response.JSON_PROPERTY_ASSET_GROUP
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-27T11:54:40.155599169Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T07:05:15.025627975Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateGoogleAssetGroup201Response {
   public static final String JSON_PROPERTY_ASSET_GROUP = "assetGroup";
   @javax.annotation.Nonnull
