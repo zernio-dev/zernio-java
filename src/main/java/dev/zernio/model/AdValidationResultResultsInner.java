@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   AdValidationResultResultsInner.JSON_PROPERTY_STATUS,
   AdValidationResultResultsInner.JSON_PROPERTY_REASON
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T16:40:24.564419504Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T16:55:01.355870755Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdValidationResultResultsInner {
   /**
    * Gets or Sets node

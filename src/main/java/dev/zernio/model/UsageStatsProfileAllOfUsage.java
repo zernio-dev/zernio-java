@@ -35,7 +35,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   UsageStatsProfileAllOfUsage.JSON_PROPERTY_CONNECTED_ACCOUNTS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T16:40:24.564419504Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T16:55:01.355870755Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UsageStatsProfileAllOfUsage {
   public static final String JSON_PROPERTY_CONNECTED_ACCOUNTS = "connectedAccounts";
   @javax.annotation.Nullable
