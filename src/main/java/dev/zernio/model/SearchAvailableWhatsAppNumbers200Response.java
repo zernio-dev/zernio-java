@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   SearchAvailableWhatsAppNumbers200Response.JSON_PROPERTY_NUMBER_TYPE,
   SearchAvailableWhatsAppNumbers200Response.JSON_PROPERTY_NUMBERS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T21:31:34.152709222Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T22:13:17.530498120Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SearchAvailableWhatsAppNumbers200Response {
   public static final String JSON_PROPERTY_COUNTRY = "country";
   @javax.annotation.Nullable

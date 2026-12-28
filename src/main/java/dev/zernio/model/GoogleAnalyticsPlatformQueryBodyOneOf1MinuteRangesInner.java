@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   GoogleAnalyticsPlatformQueryBodyOneOf1MinuteRangesInner.JSON_PROPERTY_END_MINUTES_AGO,
   GoogleAnalyticsPlatformQueryBodyOneOf1MinuteRangesInner.JSON_PROPERTY_NAME
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T21:31:34.152709222Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T22:13:17.530498120Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GoogleAnalyticsPlatformQueryBodyOneOf1MinuteRangesInner {
   public static final String JSON_PROPERTY_START_MINUTES_AGO = "startMinutesAgo";
   @javax.annotation.Nullable

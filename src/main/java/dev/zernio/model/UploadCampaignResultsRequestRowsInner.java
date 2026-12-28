@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   UploadCampaignResultsRequestRowsInner.JSON_PROPERTY_AD_ACCOUNT_ID,
   UploadCampaignResultsRequestRowsInner.JSON_PROPERTY_VALUES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T21:31:34.152709222Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T22:13:17.530498120Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UploadCampaignResultsRequestRowsInner {
   public static final String JSON_PROPERTY_DATE = "date";
   @javax.annotation.Nonnull
