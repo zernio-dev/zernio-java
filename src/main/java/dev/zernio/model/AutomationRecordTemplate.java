@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   AutomationRecordTemplate.JSON_PROPERTY_VERSION,
   AutomationRecordTemplate.JSON_PROPERTY_LATEST_VERSION
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T12:44:08.765903424Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T12:55:19.301640234Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AutomationRecordTemplate {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull

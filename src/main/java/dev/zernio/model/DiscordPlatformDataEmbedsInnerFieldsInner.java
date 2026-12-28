@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   DiscordPlatformDataEmbedsInnerFieldsInner.JSON_PROPERTY_VALUE,
   DiscordPlatformDataEmbedsInnerFieldsInner.JSON_PROPERTY_INLINE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T12:44:08.765903424Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T12:55:19.301640234Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class DiscordPlatformDataEmbedsInnerFieldsInner {
   public static final String JSON_PROPERTY_NAME = "name";
   @javax.annotation.Nonnull

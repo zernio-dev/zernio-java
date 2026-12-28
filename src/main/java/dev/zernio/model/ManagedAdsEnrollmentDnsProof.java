@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   ManagedAdsEnrollmentDnsProof.JSON_PROPERTY_CHECKED_AT,
   ManagedAdsEnrollmentDnsProof.JSON_PROPERTY_LOOKUP_FAILED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T12:44:08.765903424Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T12:55:19.301640234Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ManagedAdsEnrollmentDnsProof {
   public static final String JSON_PROPERTY_DOMAIN = "domain";
   @javax.annotation.Nonnull
