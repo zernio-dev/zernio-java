@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   GoogleAdLabelAssignments.JSON_PROPERTY_AD_IDS,
   GoogleAdLabelAssignments.JSON_PROPERTY_KEYWORD_IDS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T13:14:26.776880875Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T13:27:04.997769921Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GoogleAdLabelAssignments {
   public static final String JSON_PROPERTY_STAGE = "stage";
   @javax.annotation.Nullable

@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadWhatsAppTemplateCategoryUpdatedTemplate.JSON_PROPERTY_SCHEDULED_CATEGORY,
   WebhookPayloadWhatsAppTemplateCategoryUpdatedTemplate.JSON_PROPERTY_EFFECTIVE_AT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T13:14:26.776880875Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T13:27:04.997769921Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadWhatsAppTemplateCategoryUpdatedTemplate {
   public static final String JSON_PROPERTY_TEMPLATE_ID = "templateId";
   @javax.annotation.Nonnull

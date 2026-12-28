@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   GetAdAccountLiveEntities200ResponseCampaignsInnerSchedule.JSON_PROPERTY_START_DATE,
   GetAdAccountLiveEntities200ResponseCampaignsInnerSchedule.JSON_PROPERTY_END_DATE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T13:14:26.776880875Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T13:27:04.997769921Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAdAccountLiveEntities200ResponseCampaignsInnerSchedule {
   public static final String JSON_PROPERTY_START_DATE = "startDate";
   @javax.annotation.Nullable
