@@ -52,7 +52,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadReferral.JSON_PROPERTY_ACCOUNT,
   WebhookPayloadReferral.JSON_PROPERTY_TIMESTAMP
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T12:55:19.301640234Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T13:03:52.949366150Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadReferral {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull
