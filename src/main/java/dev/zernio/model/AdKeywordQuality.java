@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   AdKeywordQuality.JSON_PROPERTY_AD_RELEVANCE,
   AdKeywordQuality.JSON_PROPERTY_LANDING_PAGE_EXPERIENCE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T12:31:58.049413968Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T12:44:08.765903424Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdKeywordQuality {
   public static final String JSON_PROPERTY_SCORE = "score";
   private JsonNullable<Integer> score = JsonNullable.<Integer>undefined();

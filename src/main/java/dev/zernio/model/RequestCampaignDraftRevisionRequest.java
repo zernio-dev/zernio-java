@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   RequestCampaignDraftRevisionRequest.JSON_PROPERTY_NOTE,
   RequestCampaignDraftRevisionRequest.JSON_PROPERTY_COMMENTS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T12:31:58.049413968Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T12:44:08.765903424Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class RequestCampaignDraftRevisionRequest {
   public static final String JSON_PROPERTY_NOTE = "note";
   @javax.annotation.Nullable

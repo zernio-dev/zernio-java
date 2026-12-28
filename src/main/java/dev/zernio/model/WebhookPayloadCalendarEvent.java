@@ -48,7 +48,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadCalendarEvent.JSON_PROPERTY_CALENDAR_EVENT,
   WebhookPayloadCalendarEvent.JSON_PROPERTY_TIMESTAMP
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T12:31:58.049413968Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T12:44:08.765903424Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadCalendarEvent {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull
