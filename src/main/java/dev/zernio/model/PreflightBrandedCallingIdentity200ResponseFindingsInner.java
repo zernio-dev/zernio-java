@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   PreflightBrandedCallingIdentity200ResponseFindingsInner.JSON_PROPERTY_FIELD,
   PreflightBrandedCallingIdentity200ResponseFindingsInner.JSON_PROPERTY_MESSAGE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T14:49:03.330886106Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T15:47:56.555147505Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class PreflightBrandedCallingIdentity200ResponseFindingsInner {
   /**
    * Gets or Sets code

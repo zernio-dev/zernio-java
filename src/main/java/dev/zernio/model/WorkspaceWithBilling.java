@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   WorkspaceWithBilling.JSON_PROPERTY_DELETION_SCHEDULED_AT,
   WorkspaceWithBilling.JSON_PROPERTY_BILLING
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T14:49:03.330886106Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T15:47:56.555147505Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WorkspaceWithBilling {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable

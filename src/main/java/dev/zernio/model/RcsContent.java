@@ -61,7 +61,7 @@ import com.fasterxml.jackson.databind.ser.std.StdSerializer;
 import dev.zernio.ApiClient;
 import dev.zernio.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T14:49:03.330886106Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T15:47:56.555147505Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 @JsonDeserialize(using = RcsContent.RcsContentDeserializer.class)
 @JsonSerialize(using = RcsContent.RcsContentSerializer.class)
 public class RcsContent extends AbstractOpenApiSchema {

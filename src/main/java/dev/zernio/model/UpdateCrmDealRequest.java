@@ -50,7 +50,7 @@ import dev.zernio.ApiClient;
   UpdateCrmDealRequest.JSON_PROPERTY_OWNER_ID,
   UpdateCrmDealRequest.JSON_PROPERTY_PROPERTIES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T14:49:03.330886106Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T15:47:56.555147505Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateCrmDealRequest {
   public static final String JSON_PROPERTY_NAME = "name";
   @javax.annotation.Nullable
