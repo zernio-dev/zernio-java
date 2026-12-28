@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261228.94003"
+  version: "1.20261228.101551"
   description: |
     Marketing infrastructure for products and agents: posting, DMs and comments inbox,
     ads, analytics, white-label creator campaigns, SMS/WhatsApp/calls and conversions,
@@ -71823,6 +71823,8 @@ paths:
         `likeCount` is null when the owner hides like counts.
 
         Media URLs are temporary, and fields Meta does not return come back as null, never omitted.
+
+        Lookups count toward your workspace's [rate limit](https://docs.zernio.com/guides/rate-limits). Meta's [Platform Rate Limits](https://developers.facebook.com/docs/graph-api/overview/rate-limiting/) also apply.
       parameters:
         - name: accountId
           in: path

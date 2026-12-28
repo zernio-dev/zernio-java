@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261228.94003
+  version: 1.20261228.101551
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -33507,6 +33507,8 @@ paths:
         `likeCount` is null when the owner hides like counts.
 
         Media URLs are temporary, and fields Meta does not return come back as null, never omitted.
+
+        Lookups count toward your workspace's [rate limit](https://docs.zernio.com/guides/rate-limits). Meta's [Platform Rate Limits](https://developers.facebook.com/docs/graph-api/overview/rate-limiting/) also apply.
       operationId: getInstagramBusinessDiscovery
       parameters:
       - description: The ID of a connected Instagram account (Facebook Login).
