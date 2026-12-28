@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   GetYouTubeDailyViews500Response.JSON_PROPERTY_SUCCESS,
   GetYouTubeDailyViews500Response.JSON_PROPERTY_ERROR
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T13:45:45.588430037Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T13:59:50.853030720Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetYouTubeDailyViews500Response {
   public static final String JSON_PROPERTY_SUCCESS = "success";
   @javax.annotation.Nullable

@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   GetAdAccountHierarchy200ResponseDirectCustomersInner.JSON_PROPERTY_MANAGER,
   GetAdAccountHierarchy200ResponseDirectCustomersInner.JSON_PROPERTY_PENDING_INVITATIONS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T13:45:45.588430037Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T13:59:50.853030720Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAdAccountHierarchy200ResponseDirectCustomersInner {
   public static final String JSON_PROPERTY_CUSTOMER_ID = "customerId";
   @javax.annotation.Nullable

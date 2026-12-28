@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   OnRcsAgentStatusUpdatedRequestAgent.JSON_PROPERTY_PROFILE_ID,
   OnRcsAgentStatusUpdatedRequestAgent.JSON_PROPERTY_ACCOUNT_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T13:45:45.588430037Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T13:59:50.853030720Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class OnRcsAgentStatusUpdatedRequestAgent {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable

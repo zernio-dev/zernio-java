@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   AddAdConversionAssociations200Response.JSON_PROPERTY_SUCCEEDED,
   AddAdConversionAssociations200Response.JSON_PROPERTY_FAILED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T13:45:45.588430037Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T13:59:50.853030720Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AddAdConversionAssociations200Response {
   /**
    * Gets or Sets platform
