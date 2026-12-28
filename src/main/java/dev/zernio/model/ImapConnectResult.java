@@ -46,7 +46,7 @@ import dev.zernio.ApiClient;
   ImapConnectResult.JSON_PROPERTY_SETTINGS,
   ImapConnectResult.JSON_PROPERTY_REDIRECT_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T11:38:07.520384104Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T11:54:12.517007124Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ImapConnectResult {
   public static final String JSON_PROPERTY_DRY_RUN = "dryRun";
   @javax.annotation.Nullable

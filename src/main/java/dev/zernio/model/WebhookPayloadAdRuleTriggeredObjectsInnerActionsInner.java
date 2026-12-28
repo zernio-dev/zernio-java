@@ -47,7 +47,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadAdRuleTriggeredObjectsInnerActionsInner.JSON_PROPERTY_PREVIOUS_TARGET,
   WebhookPayloadAdRuleTriggeredObjectsInnerActionsInner.JSON_PROPERTY_NEW_TARGET
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T11:38:07.520384104Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T11:54:12.517007124Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadAdRuleTriggeredObjectsInnerActionsInner {
   /**
    * Gets or Sets type

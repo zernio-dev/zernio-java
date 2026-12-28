@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   AmazonSponsoredBrandsAdDataAllOfAdOneOf1.JSON_PROPERTY_STORE_URL,
   AmazonSponsoredBrandsAdDataAllOfAdOneOf1.JSON_PROPERTY_SUBPAGES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T11:38:07.520384104Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T11:54:12.517007124Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AmazonSponsoredBrandsAdDataAllOfAdOneOf1 {
   /**
    * Gets or Sets format

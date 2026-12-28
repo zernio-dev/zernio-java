@@ -48,7 +48,7 @@ import dev.zernio.ApiClient;
   ListWhatsAppFlowResponses200ResponseResponsesInner.JSON_PROPERTY_RAW,
   ListWhatsAppFlowResponses200ResponseResponsesInner.JSON_PROPERTY_CONTENT_NOT_RETAINED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T11:38:07.520384104Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T11:54:12.517007124Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListWhatsAppFlowResponses200ResponseResponsesInner {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable

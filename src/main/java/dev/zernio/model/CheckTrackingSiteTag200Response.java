@@ -45,7 +45,7 @@ import dev.zernio.ApiClient;
   CheckTrackingSiteTag200Response.JSON_PROPERTY_PUBLISHED_CONTAINERS,
   CheckTrackingSiteTag200Response.JSON_PROPERTY_PLATFORM
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T11:38:07.520384104Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T11:54:12.517007124Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CheckTrackingSiteTag200Response {
   /**
    * What the page shows:  - &#x60;tag&#x60;: the site&#39;s tag is in the page. - &#x60;tag-manager&#x60;: the page loads Google Tag Manager and the tag is not visible. It may be inside the container, which the page does not show. - &#x60;store-pixel&#x60;: a Shopify store whose tag runs in the app&#39;s web pixel, which the page does not show. - &#x60;missing&#x60;: none of these. - &#x60;unreachable&#x60;: the page did not load (see &#x60;failure&#x60;). 

@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   GetEventsOverviewDaily200ResponseBreakdownAssistantsInner.JSON_PROPERTY_CONVERSIONS,
   GetEventsOverviewDaily200ResponseBreakdownAssistantsInner.JSON_PROPERTY_CREDIT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T11:38:07.520384104Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T11:54:12.517007124Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetEventsOverviewDaily200ResponseBreakdownAssistantsInner {
   public static final String JSON_PROPERTY_ASSISTANT = "assistant";
   @javax.annotation.Nullable

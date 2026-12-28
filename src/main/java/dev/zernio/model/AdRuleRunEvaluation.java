@@ -57,7 +57,7 @@ import dev.zernio.ApiClient;
   AdRuleRunEvaluation.JSON_PROPERTY_ACTIONS,
   AdRuleRunEvaluation.JSON_PROPERTY_NOTIFICATION
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T11:38:07.520384104Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T11:54:12.517007124Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdRuleRunEvaluation {
   public static final String JSON_PROPERTY_UNREAD_OBJECTS = "unreadObjects";
   @javax.annotation.Nullable
