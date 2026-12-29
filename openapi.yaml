@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261229.105512"
+  version: "1.20261229.111218"
   description: |
     Marketing infrastructure for products and agents: posting, DMs and comments inbox,
     ads, analytics, white-label creator campaigns, SMS/WhatsApp/calls and conversions,
@@ -84136,7 +84136,11 @@ paths:
                       - DIRECT_SEND_NOT_ELIGIBLE and DIRECT_SEND_BLOCKED: the WhatsApp Business Account needs Meta to grant or restore Direct Send access.
                       - DIRECT_SEND_LIMITED: temporary; Meta lifts it on its own.
                       - platform_api_error: the platform itself rejected the send (see platformError).
-                    enum: [PLATFORM_LIMITATION, MISSING_PARTICIPANT, INVALID_TEMPLATE_HEADER, DIRECT_SEND_NOT_ELIGIBLE, DIRECT_SEND_LIMITED, DIRECT_SEND_BLOCKED, platform_api_error]
+                      - invalid_field_value: a field of the request is not valid (see param), such as a TikTok image whose attachmentUrl cannot be downloaded. Nothing was sent.
+                    enum: [invalid_field_value, PLATFORM_LIMITATION, MISSING_PARTICIPANT, INVALID_TEMPLATE_HEADER, DIRECT_SEND_NOT_ELIGIBLE, DIRECT_SEND_LIMITED, DIRECT_SEND_BLOCKED, platform_api_error]
+                  param:
+                    type: string
+                    description: "The request field at fault, when one is (e.g. attachmentUrl)."
                   platform:
                     type: string
                     description: "Present alongside code platform_api_error. The platform that rejected the send (e.g. instagram, facebook, whatsapp, tiktok)."
@@ -84215,10 +84219,11 @@ paths:
                 - $ref: '#/components/schemas/ApiKeyRateLimitError'
         '503': { $ref: '#/components/responses/TemporarilyUnavailable' }
         '502':
-          x-summary: "The WhatsApp template could not be looked up (nothing sent), the platform failed upstream, or Meta answered a WhatsApp, Facebook or Instagram send with a server error and the message may have been delivered."
+          x-summary: "The WhatsApp template could not be looked up (nothing sent), the platform failed upstream, or Meta (WhatsApp, Facebook, Instagram) or TikTok did not confirm the send and the message may have been delivered."
           description: |
             - The WhatsApp account has no Business Account ID, or the platform returned an upstream failure (a template with no approved variant in that language is a 400). No WhatsApp template message is sent when definition lookup fails.
             - A WhatsApp, Facebook or Instagram send that Meta answers with a server error (5xx, e.g. WhatsApp code 131000) is a `502` `platform_api_error` that may have reached the recipient: Meta did not say whether it was delivered.
+            - A TikTok send that TikTok does not confirm, or answers with a server error, is also a `502` `platform_api_error` that may have reached the recipient. When TikTok did not get the message, the answer is a `503` instead.
             - Sending it again can deliver it twice, so retry only if a duplicate is acceptable. A retry with the same Idempotency-Key replays this `502` without sending, so a resend needs a new key.
           content:
             application/json:
