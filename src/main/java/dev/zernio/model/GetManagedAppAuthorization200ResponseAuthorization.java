@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   GetManagedAppAuthorization200ResponseAuthorization.JSON_PROPERTY_SETTINGS_URL,
   GetManagedAppAuthorization200ResponseAuthorization.JSON_PROPERTY_STEPS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T18:14:34.280902150Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T18:34:46.128894036Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetManagedAppAuthorization200ResponseAuthorization {
   public static final String JSON_PROPERTY_READY = "ready";
   @javax.annotation.Nonnull
