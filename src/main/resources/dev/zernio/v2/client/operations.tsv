@@ -1279,6 +1279,7 @@ getBillingDetails	GET	/billing/details	false	NONE
 updateBillingDetails	PATCH	/billing/details	true	NONE
 getBillingInvoiceReceipt	GET	/billing/invoices/{invoiceId}/receipt	false	NONE
 createFeedback	POST	/feedback	false	NONE
+getFeedback	GET	/feedback/{feedbackId}	false	NONE
 listConnectedApps	GET	/connected-apps	false	NONE
 deleteConnectedApp	DELETE	/connected-apps/{clientId}	false	NONE
 listSupportRuns	GET	/support/runs	false	QUERY

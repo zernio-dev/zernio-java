@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   GetManagedAdsEnrollment200ResponsePagination.JSON_PROPERTY_NEXT_CURSOR,
   GetManagedAdsEnrollment200ResponsePagination.JSON_PROPERTY_HAS_MORE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T20:34:04.932043467Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T20:46:17.760237838Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetManagedAdsEnrollment200ResponsePagination {
   public static final String JSON_PROPERTY_NEXT_CURSOR = "nextCursor";
   @javax.annotation.Nullable

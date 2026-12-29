@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   ListAdCatalogProducts200Response.JSON_PROPERTY_PRODUCTS,
   ListAdCatalogProducts200Response.JSON_PROPERTY_NEXT_CURSOR
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T20:34:04.932043467Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T20:46:17.760237838Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListAdCatalogProducts200Response {
   public static final String JSON_PROPERTY_PRODUCTS = "products";
   @javax.annotation.Nullable

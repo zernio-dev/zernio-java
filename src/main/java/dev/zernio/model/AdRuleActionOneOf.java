@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   AdRuleActionOneOf.JSON_PROPERTY_TYPE,
   AdRuleActionOneOf.JSON_PROPERTY_SEND
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T20:34:04.932043467Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T20:46:17.760237838Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdRuleActionOneOf {
   /**
    * Send the &#x60;ad_rule.triggered&#x60; webhook, and the alert to every &#x60;send&#x60; destination.
