@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   RegisterOAuthClientRequest.JSON_PROPERTY_SCOPE,
   RegisterOAuthClientRequest.JSON_PROPERTY_LOGO_URI
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T18:34:46.128894036Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T18:54:26.354315286Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class RegisterOAuthClientRequest {
   public static final String JSON_PROPERTY_CLIENT_NAME = "client_name";
   @javax.annotation.Nonnull

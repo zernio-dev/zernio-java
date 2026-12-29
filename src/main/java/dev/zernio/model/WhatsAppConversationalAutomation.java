@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   WhatsAppConversationalAutomation.JSON_PROPERTY_PROMPTS,
   WhatsAppConversationalAutomation.JSON_PROPERTY_COMMANDS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T18:34:46.128894036Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T18:54:26.354315286Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WhatsAppConversationalAutomation {
   public static final String JSON_PROPERTY_ENABLE_WELCOME_MESSAGE = "enable_welcome_message";
   @javax.annotation.Nullable

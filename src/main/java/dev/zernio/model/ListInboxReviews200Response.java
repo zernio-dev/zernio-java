@@ -45,7 +45,7 @@ import dev.zernio.ApiClient;
   ListInboxReviews200Response.JSON_PROPERTY_META,
   ListInboxReviews200Response.JSON_PROPERTY_SUMMARY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T18:34:46.128894036Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T18:54:26.354315286Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListInboxReviews200Response {
   public static final String JSON_PROPERTY_STATUS = "status";
   @javax.annotation.Nullable

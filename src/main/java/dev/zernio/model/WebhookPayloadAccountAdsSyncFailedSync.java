@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadAccountAdsSyncFailedSync.JSON_PROPERTY_ERROR_CATEGORY,
   WebhookPayloadAccountAdsSyncFailedSync.JSON_PROPERTY_ERROR
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T18:34:46.128894036Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T18:54:26.354315286Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadAccountAdsSyncFailedSync {
   public static final String JSON_PROPERTY_LAST_SUCCESSFUL_SYNC_AT = "lastSuccessfulSyncAt";
   @javax.annotation.Nonnull
