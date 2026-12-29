@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   UpdateAdKeywordRequest.JSON_PROPERTY_STATUS,
   UpdateAdKeywordRequest.JSON_PROPERTY_CPC_BID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T13:21:06.057864978Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T16:54:45.083895182Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateAdKeywordRequest {
   public static final String JSON_PROPERTY_STAGE = "stage";
   @javax.annotation.Nullable
