@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   UpdateAccountStructuredSnippetsRequestUpdatesInner.JSON_PROPERTY_ASSET_RESOURCE_NAME,
   UpdateAccountStructuredSnippetsRequestUpdatesInner.JSON_PROPERTY_STRUCTURED_SNIPPET_ASSET
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T21:07:39.894041171Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T21:15:27.420648123Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateAccountStructuredSnippetsRequestUpdatesInner {
   public static final String JSON_PROPERTY_ASSET_RESOURCE_NAME = "assetResourceName";
   @javax.annotation.Nonnull
