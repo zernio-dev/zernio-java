@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261229.101243"
+  version: "1.20261229.105512"
   description: |
     Marketing infrastructure for products and agents: posting, DMs and comments inbox,
     ads, analytics, white-label creator campaigns, SMS/WhatsApp/calls and conversions,
@@ -109615,7 +109615,7 @@ paths:
                     source status per-entity. Duplicating an ACTIVE
                     campaign this way starts a second front of spend.
                 startTime: { type: string, format: date-time, description: "Reschedule the copied hierarchy's start (ISO 8601). TikTok defaults to a start a few minutes after the copy.\n\n- Meta and TikTok: a value without an offset (`YYYY-MM-DD`, `YYYY-MM-DD HH:MM:SS` or `YYYY-MM-DDTHH:MM:SS`) is read in the ad account timezone.\n- LinkedIn: ad accounts carry no timezone, so it is read as UTC.\n- Google: the date is used as a whole day in the customer timezone." }
-                endTime: { type: string, format: date-time, description: "Reschedule the copied hierarchy's end, read like `startTime`; a date-only end runs to 23:59:59 local. Defaults to the source's end." }
+                endTime: { type: string, format: date-time, description: "Reschedule the copied hierarchy's end, read like `startTime`; a date-only end runs to 23:59:59 local. Defaults to the source's end.\n\nOn LinkedIn each copied campaign keeps the end date of its original. If the original has none, or it is before the copy starts, the copy gets the group's end date, or none if the group has none.\n\nIf the group's end date is before the start too, send `endTime`, otherwise the copy is refused." }
                 renameStrategy:
                   type: string
                   enum: [DEEP_RENAME, ONLY_TOP_LEVEL_RENAME, NO_RENAME]
