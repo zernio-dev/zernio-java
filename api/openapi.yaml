@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261229.91153
+  version: 1.20261229.94532
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -14766,7 +14766,7 @@ paths:
             - `code`: `duplicate_content`, or `idempotency_conflict` for the `Idempotency-Key` case above
             - `details.accountId`: the account that already has this content
             - `details.platform`: the platform that already has this content
-            - `details.existingPostId`: Zernio `_id` of the original post
+            - `details.existingPostId`: Zernio `_id` of the original post. Missing while an identical request is still being saved
 
             To intentionally re-post identical content within 24h, vary the content fingerprint (change the caption, swap a media item, or use a different account). To avoid 409s caused by retry loops, set a unique `x-request-id` per logical request. See `parameters.x-request-id` above.
 
