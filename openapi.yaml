@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261229.22129"
+  version: "1.20261229.83952"
   description: |
     Marketing infrastructure for products and agents: posting, DMs and comments inbox,
     ads, analytics, white-label creator campaigns, SMS/WhatsApp/calls and conversions,
@@ -95156,7 +95156,7 @@ paths:
                   description: |
                     One exact number to buy, in E.164, taken from GET /v1/phone-numbers/available.
 
-                    Hard constraint: when it is no longer available (bought by someone else, or WhatsApp's buy-time check rejects it), the purchase fails with 409 code PHONE_NUMBER_UNAVAILABLE instead of assigning another number. Search again and pick another.
+                    If the number is gone, the purchase fails with 409 PHONE_NUMBER_UNAVAILABLE. On instant usage-based orders, the same code applies if you requested WhatsApp now or later and WhatsApp refuses your pick before activation. Nothing was bought. Pick another number.
 
                     Only for countries and types that activate instantly: a regulated one (202 kyc_required) returns 400 when phoneNumber is set.
                 connectWhatsapp:
@@ -95181,7 +95181,7 @@ paths:
                   description: |
                     Declare WhatsApp intent on a STANDALONE purchase (connectWhatsapp:false). The number still activates and bills immediately.
 
-                    If WhatsApp's buy-time check rejects the assigned number, it is automatically swapped for a WhatsApp-eligible one during the purchase, instead of being delivered with WhatsApp unavailable.
+                    If WhatsApp refuses an auto-assigned number, we try another. On instant usage-based orders with an exact phoneNumber, refusal before activation returns 409 PHONE_NUMBER_UNAVAILABLE.
 
                     Ignored on the WhatsApp provisioning path (connectWhatsapp omitted or true), which always delivers a WhatsApp-verified number.
                 purchaseIntentId:
@@ -95769,7 +95769,7 @@ paths:
                   description: >
                     One exact number to buy, in E.164, taken from GET
                     /v1/phone-numbers/available. Fails with 409 code
-                    PHONE_NUMBER_UNAVAILABLE when it is no longer available.
+                    PHONE_NUMBER_UNAVAILABLE when it is no longer available or when WhatsApp refuses your pick before activation on an instant usage-based WhatsApp order.
                 purchaseIntentId:
                   type: string
                   maxLength: 100
