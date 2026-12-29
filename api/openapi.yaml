@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261229.94532
+  version: 1.20261229.101243
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -247519,8 +247519,9 @@ components:
             \ readable even when a daily budget is also set."
           type: number
         pacing:
-          description: "LinkedIn only. The campaign's `pacingStrategy`: how fast LinkedIn\
-            \ may spend the budget. Typically LINEAR or ACCELERATED; the list is open."
+          description: "LinkedIn only. The campaign's `pacingStrategy`: how LinkedIn\
+            \ spreads the budget. `LIFETIME` optimizes delivery over the campaign's\
+            \ whole run. Absent when LinkedIn reports none; the list is open."
           type: string
     listAdSets_200_response_adSets_inner_schedule:
       description: "The ad set's own flight dates, as synced from the platform. On\
@@ -309550,8 +309551,9 @@ components:
             \ budget is also set."
           type: number
         pacing:
-          description: "LinkedIn only. The campaign's `pacingStrategy`: how fast LinkedIn\
-            \ may spend the budget. Typically LINEAR or ACCELERATED; the list is open."
+          description: "LinkedIn only. The campaign's `pacingStrategy`: how LinkedIn\
+            \ spreads the budget. `LIFETIME` optimizes delivery over the campaign's\
+            \ whole run. Absent when LinkedIn reports none; the list is open."
           type: string
     AdFields_promotedObject:
       description: Meta promoted object containing conversion event details. Structure
@@ -310340,8 +310342,9 @@ components:
             \ readable even when a daily budget is also set."
           type: number
         pacing:
-          description: "LinkedIn only. The campaign's `pacingStrategy`: how fast LinkedIn\
-            \ may spend the budget. Typically LINEAR or ACCELERATED; the list is open."
+          description: "LinkedIn only. The campaign's `pacingStrategy`: how LinkedIn\
+            \ spreads the budget. `LIFETIME` optimizes delivery over the campaign's\
+            \ whole run. Absent when LinkedIn reports none; the list is open."
           type: string
     AdTreeAdSet_adSetBudget:
       description: Ad-set-level budget (ABO). Null for CBO campaigns where the budget

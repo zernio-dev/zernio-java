@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261229.94532"
+  version: "1.20261229.101243"
   description: |
     Marketing infrastructure for products and agents: posting, DMs and comments inbox,
     ads, analytics, white-label creator campaigns, SMS/WhatsApp/calls and conversions,
@@ -26040,7 +26040,7 @@ components:
             type: { type: string, enum: [daily, lifetime] }
             daily: { type: number, description: "LinkedIn and X only. The daily budget (LinkedIn: the parent campaign's `dailyBudget`; X: the line item's, or the campaign's when the line item has none). Both allow a daily AND a lifetime budget together, which `amount`/`type` cannot express (daily wins there); read `daily` and `lifetime` to see both." }
             lifetime: { type: number, description: "LinkedIn and X only. The lifetime total (LinkedIn: the parent campaign's `totalBudget`; X: `total_budget_amount_local_micro`, for example the `lifetimeBudgetCap` of a boost), readable even when a daily budget is also set." }
-            pacing: { type: string, description: "LinkedIn only. The campaign's `pacingStrategy`: how fast LinkedIn may spend the budget. Typically LINEAR or ACCELERATED; the list is open." }
+            pacing: { type: string, description: "LinkedIn only. The campaign's `pacingStrategy`: how LinkedIn spreads the budget. `LIFETIME` optimizes delivery over the campaign's whole run. Absent when LinkedIn reports none; the list is open." }
         metrics:
           anyOf:
             - $ref: '#/components/schemas/AdMetrics'
@@ -26450,7 +26450,7 @@ components:
             type: { type: string, enum: [daily, lifetime] }
             daily: { type: number, description: "LinkedIn and X only. The daily budget (LinkedIn: the campaign's `dailyBudget`; X: the line item's `daily_budget_amount_local_micro`). Both allow a daily AND a lifetime budget together, which `amount`/`type` cannot express (daily wins there); read `daily` and `lifetime` to see both." }
             lifetime: { type: number, description: "LinkedIn and X only. The lifetime total (LinkedIn: the campaign's `totalBudget`; X: the line item's `total_budget_amount_local_micro`), readable even when a daily budget is also set." }
-            pacing: { type: string, description: "LinkedIn only. The campaign's `pacingStrategy`: how fast LinkedIn may spend the budget. Typically LINEAR or ACCELERATED; the list is open." }
+            pacing: { type: string, description: "LinkedIn only. The campaign's `pacingStrategy`: how LinkedIn spreads the budget. `LIFETIME` optimizes delivery over the campaign's whole run. Absent when LinkedIn reports none; the list is open." }
         adSetBudget:
           type: [object, "null"]
           description: Ad-set-level budget (ABO). Null for CBO campaigns where the budget is set on the campaign.
@@ -110158,7 +110158,7 @@ paths:
                             type: { type: string, enum: [daily, lifetime] }
                             daily: { type: number, description: "LinkedIn and X only. The daily budget (LinkedIn: the campaign's `dailyBudget`; X: the line item's `daily_budget_amount_local_micro`). Both allow a daily AND a lifetime budget together, which `amount`/`type` cannot express (daily wins there); read `daily` and `lifetime` to see both." }
                             lifetime: { type: number, description: "LinkedIn and X only. The lifetime total (LinkedIn: the campaign's `totalBudget`; X: the line item's `total_budget_amount_local_micro`), readable even when a daily budget is also set." }
-                            pacing: { type: string, description: "LinkedIn only. The campaign's `pacingStrategy`: how fast LinkedIn may spend the budget. Typically LINEAR or ACCELERATED; the list is open." }
+                            pacing: { type: string, description: "LinkedIn only. The campaign's `pacingStrategy`: how LinkedIn spreads the budget. `LIFETIME` optimizes delivery over the campaign's whole run. Absent when LinkedIn reports none; the list is open." }
                         schedule:
                           type: [object, "null"]
                           description: "The ad set's own flight dates, as synced from the platform. On LinkedIn this is the campaign's `runSchedule`. Null when the platform reports none."
