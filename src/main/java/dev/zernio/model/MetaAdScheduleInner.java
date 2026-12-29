@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   MetaAdScheduleInner.JSON_PROPERTY_END_HOUR,
   MetaAdScheduleInner.JSON_PROPERTY_TIMEZONE_TYPE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T19:51:06.063804550Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T20:34:04.932043467Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class MetaAdScheduleInner {
   /**
    * Gets or Sets dayOfWeek

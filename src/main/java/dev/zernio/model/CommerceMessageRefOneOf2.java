@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   CommerceMessageRefOneOf2.JSON_PROPERTY_IMAGE_URL,
   CommerceMessageRefOneOf2.JSON_PROPERTY_CTA_LABEL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T19:51:06.063804550Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T20:34:04.932043467Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CommerceMessageRefOneOf2 {
   /**
    * Gets or Sets type

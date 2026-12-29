@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   SendInboxMessage200ResponseDataAttachmentsInner.JSON_PROPERTY_TYPE,
   SendInboxMessage200ResponseDataAttachmentsInner.JSON_PROPERTY_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T19:51:06.063804550Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T20:34:04.932043467Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SendInboxMessage200ResponseDataAttachmentsInner {
   public static final String JSON_PROPERTY_TYPE = "type";
   @javax.annotation.Nullable
