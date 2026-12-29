@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261229.111218
+  version: 1.20261229.120943
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -49818,6 +49818,7 @@ paths:
 
             - `postId` is the literal `null` or `undefined` (code invalid_field_value, param postId);
             - on TikTok, `postId` does not resolve to a numeric TikTok video ID, e.g. a draft or still-processing post that only has a publish ID (code invalid_field_value, param postId);
+            - on Instagram, `postId` (or `commentId`) is not an id, e.g. a link or a path (code invalid_field_value, param postId or commentId);
             - the postId belongs to a Meta ad creative / ad ID rather than an organic post (code USE_AD_COMMENTS_ENDPOINT; the response includes `adId` and `adCommentsUrl`);
             - the upstream platform rejected the request (type platform_error, code platform_api_error; the provider's payload is in platformError).
 
