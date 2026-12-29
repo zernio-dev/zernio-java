@@ -2529,7 +2529,7 @@ ApiResponse<[**ShareBrandedCallingIdentityForm200Response**](ShareBrandedCalling
 
 Edit or resubmit a caller identity
 
-Allowed while the identity is &#x60;requested&#x60;, &#x60;changes_requested&#x60; or &#x60;rejected&#x60;. Answering a change request (send &#x60;reviewAnswers&#x60; keyed by point id, and any edited fields) puts it back in review. On a carrier rejection the edits are applied at the carrier and the identity is resubmitted straight away. 
+Edit the identity while it is &#x60;requested&#x60;, &#x60;changes_requested&#x60; or &#x60;rejected&#x60;. Answering a change request (send &#x60;reviewAnswers&#x60; keyed by point id, and any edited fields) puts it back in review. On a carrier rejection the edits are applied at the carrier and the identity is resubmitted straight away.  If the identity is &#x60;expired&#x60;, send only &#x60;{\&quot;resubmit\&quot;: true}&#x60;. The carrier reviews the same identity and eligible attached numbers again. The identity returns to &#x60;in_review&#x60;. You cannot edit it during resubmission. 
 
 ### Example
 
@@ -2609,7 +2609,7 @@ public class Example {
 
 Edit or resubmit a caller identity
 
-Allowed while the identity is &#x60;requested&#x60;, &#x60;changes_requested&#x60; or &#x60;rejected&#x60;. Answering a change request (send &#x60;reviewAnswers&#x60; keyed by point id, and any edited fields) puts it back in review. On a carrier rejection the edits are applied at the carrier and the identity is resubmitted straight away. 
+Edit the identity while it is &#x60;requested&#x60;, &#x60;changes_requested&#x60; or &#x60;rejected&#x60;. Answering a change request (send &#x60;reviewAnswers&#x60; keyed by point id, and any edited fields) puts it back in review. On a carrier rejection the edits are applied at the carrier and the identity is resubmitted straight away.  If the identity is &#x60;expired&#x60;, send only &#x60;{\&quot;resubmit\&quot;: true}&#x60;. The carrier reviews the same identity and eligible attached numbers again. The identity returns to &#x60;in_review&#x60;. You cannot edit it during resubmission. 
 
 ### Example
 
