@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261229.205117"
+  version: "1.20261229.205454"
   description: |
     Marketing infrastructure for products and agents: posting, DMs and comments inbox,
     ads, analytics, white-label creator campaigns, SMS/WhatsApp/calls and conversions,
@@ -31694,8 +31694,8 @@ components:
           description: '`requested` while it opens (see `waitingFor`), `open` once ads can run, `failed` when it could not be opened, `paused` while you paused it, `suspended` while the network disabled it, `settling` from a close until its final charge, `closed` after.'
         waitingFor:
           type: [string, "null"]
-          enum: [enrollment, capacity, provisioning, null]
-          description: 'While `requested`: `enrollment` (the workspace''s application is not approved yet), `capacity` (the network has no room for a new account yet) or `provisioning` (being created, usually minutes). Null otherwise.'
+          enum: [enrollment, capacity, provisioning, funding, null]
+          description: 'While `requested`: `enrollment` (the workspace''s application is not approved yet), `funding` (add the amount in `message` to open the saved request), `capacity` (the network has no room for a new account yet) or `provisioning` (being created, usually minutes). Null otherwise.'
         reason: { type: [string, "null"], description: 'The sentence to show. Null while open with nothing to say.' }
         message: { type: [string, "null"], description: 'Same as `reason`.' }
         takingLonger: { type: boolean, description: 'True when opening takes longer than usual; `message` says so.' }
@@ -31853,7 +31853,7 @@ components:
                   eventName: { type: string }
                   reason: { type: string }
             reason: { type: string, description: 'With `not_connected`: why.' }
-        waitingFor: { type: string, enum: [enrollment, capacity, provisioning], description: '`enrollment`: the workspace''s application is not approved yet. `capacity`: the network has no room for a new account yet. `provisioning`: being created, usually minutes.' }
+        waitingFor: { type: string, enum: [enrollment, capacity, provisioning, funding], description: '`enrollment`: the workspace''s application is not approved yet. `funding`: the request is saved. Add the amount in `message` to open the account automatically. `capacity`: the network has no room for a new account yet. `provisioning`: being created, usually minutes.' }
         takingLonger: { type: boolean, description: 'True when opening takes longer than usual; `message` says so.' }
         message: { type: string, description: 'The sentence to show.' }
         enrollment:
@@ -60181,14 +60181,16 @@ paths:
       x-platforms: [meta, google]
       summary: Open an ad account by Zernio
       description: |
-        "Create an ad account with Zernio": opens a Meta or Google ad account that Zernio owns and pays for, in the profile, funded from your USD balance. Every call opens another account: send an `Idempotency-Key` to retry one safely.
+        "Create an ad account with Zernio": opens a Meta or Google ad account that Zernio owns and pays for, in the profile, funded from your USD balance. Reuse your `Idempotency-Key` for retries.
+
+        For 24 hours after a funding wait, a keyless retry for the same workspace, business, profile, platform and account name returns the same account, even after it opens. Use a new key or a different name to request another account.
 
         Accounts default to `USD`. Workspaces enabled for multi-currency can also open `EUR` or `GBP` accounts (immutable after creation, settled against your USD balance at 0% pass-through using the locked daily ECB reference rate).
 
         Google Ads (`googleads`) is available to every workspace. Meta (`metaads`) is not offered yet and answers 404.
 
         - 201 `state: open`: the account is open. `account.accountId` is the ads account id to use with the other ads endpoints.
-        - 202 `state: requested`: it opens on its own. `waitingFor` says why: `enrollment` (the business's application, `POST /v1/ads/managed/enrollment`, is not approved yet), `capacity` (the network has no room yet) or `provisioning` (being created, usually minutes). Follow it with `GET /v1/ads/budget` until its `state` is `open`.
+        - 202 `state: requested`: check `waitingFor` for `enrollment` (pending approval), `funding` (add the amount in `message`), `capacity` (waiting for room) or `provisioning` (being created). Follow the saved account with `GET /v1/ads/budget` until its `state` is `open`.
 
         On Meta, ads run as one of your Facebook Pages shared with Zernio's portfolio: `account.pageConnection` is that step (see `POST /v1/connect/metaads/zernio-managed/{managedAdAccountId}/page`).
 
@@ -60236,7 +60238,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/OpenedManagedAdAccount'
         '202':
-          description: The account was requested and opens on its own
+          description: 'The request is saved. When `waitingFor` is `funding`, add the amount in `message`. The account opens automatically without another request.'
           content:
             application/json:
               schema:

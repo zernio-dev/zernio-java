@@ -9,7 +9,7 @@ Where an ad account by Zernio stands, with the sentence to show.
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**state** | [**StateEnum**](#StateEnum) | &#x60;requested&#x60; while it opens (see &#x60;waitingFor&#x60;), &#x60;open&#x60; once ads can run, &#x60;failed&#x60; when it could not be opened, &#x60;paused&#x60; while you paused it, &#x60;suspended&#x60; while the network disabled it, &#x60;settling&#x60; from a close until its final charge, &#x60;closed&#x60; after. |  |
-|**waitingFor** | [**WaitingForEnum**](#WaitingForEnum) | While &#x60;requested&#x60;: &#x60;enrollment&#x60; (the workspace&#39;s application is not approved yet), &#x60;capacity&#x60; (the network has no room for a new account yet) or &#x60;provisioning&#x60; (being created, usually minutes). Null otherwise. |  |
+|**waitingFor** | [**WaitingForEnum**](#WaitingForEnum) | While &#x60;requested&#x60;: &#x60;enrollment&#x60; (the workspace&#39;s application is not approved yet), &#x60;funding&#x60; (add the amount in &#x60;message&#x60; to open the saved request), &#x60;capacity&#x60; (the network has no room for a new account yet) or &#x60;provisioning&#x60; (being created, usually minutes). Null otherwise. |  |
 |**reason** | **String** | The sentence to show. Null while open with nothing to say. |  |
 |**message** | **String** | Same as &#x60;reason&#x60;. |  |
 |**takingLonger** | **Boolean** | True when opening takes longer than usual; &#x60;message&#x60; says so. |  |
@@ -43,6 +43,7 @@ Where an ad account by Zernio stands, with the sentence to show.
 | ENROLLMENT | &quot;enrollment&quot; |
 | CAPACITY | &quot;capacity&quot; |
 | PROVISIONING | &quot;provisioning&quot; |
+| FUNDING | &quot;funding&quot; |
 
 
 
