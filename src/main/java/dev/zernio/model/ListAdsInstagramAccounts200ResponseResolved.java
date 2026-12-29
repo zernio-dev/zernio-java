@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   ListAdsInstagramAccounts200ResponseResolved.JSON_PROPERTY_IG_USER_ID,
   ListAdsInstagramAccounts200ResponseResolved.JSON_PROPERTY_SOURCE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T13:04:56.542318885Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T13:21:06.057864978Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListAdsInstagramAccounts200ResponseResolved {
   public static final String JSON_PROPERTY_PAGE_ID = "pageId";
   @javax.annotation.Nullable

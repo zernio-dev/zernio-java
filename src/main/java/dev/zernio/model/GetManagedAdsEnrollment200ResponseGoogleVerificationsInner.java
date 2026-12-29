@@ -51,7 +51,7 @@ import dev.zernio.ApiClient;
   GetManagedAdsEnrollment200ResponseGoogleVerificationsInner.JSON_PROPERTY_NEEDS,
   GetManagedAdsEnrollment200ResponseGoogleVerificationsInner.JSON_PROPERTY_DEADLINE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T13:04:56.542318885Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T13:21:06.057864978Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetManagedAdsEnrollment200ResponseGoogleVerificationsInner {
   public static final String JSON_PROPERTY_MANAGED_AD_ACCOUNT_ID = "managedAdAccountId";
   @javax.annotation.Nonnull
