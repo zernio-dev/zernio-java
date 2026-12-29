@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   AutomationBacktestDayActionsInnerSubject.JSON_PROPERTY_NAME,
   AutomationBacktestDayActionsInnerSubject.JSON_PROPERTY_CAMPAIGN_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T21:15:27.420648123Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T22:44:40.455747032Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AutomationBacktestDayActionsInnerSubject {
   /**
    * Gets or Sets kind

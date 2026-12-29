@@ -45,7 +45,7 @@ import dev.zernio.ApiClient;
   PostMetricGroup.JSON_PROPERTY_PUBLICATIONS,
   PostMetricGroup.JSON_PROPERTY_METRICS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T21:15:27.420648123Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T22:44:40.455747032Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class PostMetricGroup {
   public static final String JSON_PROPERTY_POST_ID = "postId";
   @javax.annotation.Nullable

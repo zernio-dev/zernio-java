@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   StagedAdChangeRequest.JSON_PROPERTY_PARAMS,
   StagedAdChangeRequest.JSON_PROPERTY_QUERY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T21:15:27.420648123Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T22:44:40.455747032Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class StagedAdChangeRequest {
   /**
    * The operationId of the staged write. Every write in this list accepts &#x60;stage: true&#x60; in its body, or &#x60;?stage&#x3D;true&#x60; when it has no body.
