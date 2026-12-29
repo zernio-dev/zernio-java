@@ -60,7 +60,7 @@ import dev.zernio.ApiClient;
   AppLovinAdsPlatformData.JSON_PROPERTY_LANGUAGES,
   AppLovinAdsPlatformData.JSON_PROPERTY_BRAND_INFO
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T10:29:41.146554653Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T10:56:57.460103272Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AppLovinAdsPlatformData {
   /**
    * Required for a new campaign.
