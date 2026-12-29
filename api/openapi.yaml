@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261228.211405
+  version: 1.20261229.22129
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -151249,12 +151249,13 @@ components:
           type: array
         title:
           description: "The change in a few words, for example `Delete inbox conversations`.\
-            \ Null on older entries."
+            \ Null on any entry published without one, recent entries included: read\
+            \ `message` when it is null."
           nullable: true
           type: string
         summary:
-          description: One or two plain sentences on what changed and why it matters.
-            Null when `title` is.
+          description: "One or two plain sentences on what changed and why it matters.\
+            \ Null on any entry published without one, normally together with `title`."
           nullable: true
           type: string
         message:

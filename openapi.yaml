@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261228.211405"
+  version: "1.20261229.22129"
   description: |
     Marketing infrastructure for products and agents: posting, DMs and comments inbox,
     ads, analytics, white-label creator campaigns, SMS/WhatsApp/calls and conversions,
@@ -16844,8 +16844,8 @@ components:
             - Ads platform: `meta-ads`, `google-ads`, `tiktok-ads`, `linkedin-ads`, `pinterest-ads`, `x-ads`.
             - Area: `ads`, `publishing`, `inbox`, `telephony`, `commerce`, `analytics`, `webhooks`, `general`.
           example: [whatsapp, inbox]
-        title: { type: [string, "null"], description: 'The change in a few words, for example `Delete inbox conversations`. Null on older entries.' }
-        summary: { type: [string, "null"], description: 'One or two plain sentences on what changed and why it matters. Null when `title` is.' }
+        title: { type: [string, "null"], description: 'The change in a few words, for example `Delete inbox conversations`. Null on any entry published without one, recent entries included: read `message` when it is null.' }
+        summary: { type: [string, "null"], description: 'One or two plain sentences on what changed and why it matters. Null on any entry published without one, normally together with `title`.' }
         message: { type: string, description: 'The details in Markdown: endpoints, fields and how to use them.' }
         publishedAt: { type: string, format: date-time }
         specVersion: { type: [string, "null"], description: 'The `info.version` of the OpenAPI spec the entry describes, when known.' }
