@@ -50,7 +50,7 @@ import dev.zernio.ApiClient;
   UpdateAdAudienceRequest.JSON_PROPERTY_COMBINED_LIST_RULES,
   UpdateAdAudienceRequest.JSON_PROPERTY_MEMBERSHIP_STATUS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T12:26:32.700380805Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T13:04:56.542318885Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateAdAudienceRequest {
   public static final String JSON_PROPERTY_STAGE = "stage";
   @javax.annotation.Nullable

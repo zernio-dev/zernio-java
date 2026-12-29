@@ -106,7 +106,7 @@ import dev.zernio.ApiClient;
   AdFieldsCreative.JSON_PROPERTY_PINTEREST_TITLE,
   AdFieldsCreative.JSON_PROPERTY_PINTEREST_DESCRIPTION
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T12:26:32.700380805Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T13:04:56.542318885Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdFieldsCreative {
   public static final String JSON_PROPERTY_ASSET_GROUP = "assetGroup";
   @javax.annotation.Nullable

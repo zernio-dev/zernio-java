@@ -48,7 +48,7 @@ import dev.zernio.ApiClient;
   CommerceMessageRefOneOf.JSON_PROPERTY_CATALOG_ID,
   CommerceMessageRefOneOf.JSON_PROPERTY_PREFER_NATIVE_CATALOG
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T12:26:32.700380805Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T13:04:56.542318885Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CommerceMessageRefOneOf {
   /**
    * Gets or Sets type

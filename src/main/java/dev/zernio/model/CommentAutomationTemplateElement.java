@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   CommentAutomationTemplateElement.JSON_PROPERTY_IMAGE_URL,
   CommentAutomationTemplateElement.JSON_PROPERTY_BUTTONS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T12:26:32.700380805Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-29T13:04:56.542318885Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CommentAutomationTemplateElement {
   public static final String JSON_PROPERTY_TITLE = "title";
   @javax.annotation.Nonnull
