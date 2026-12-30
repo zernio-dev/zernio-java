@@ -50,7 +50,7 @@ import dev.zernio.ApiClient;
   GoogleDemandGenUpdate.JSON_PROPERTY_AUDIENCE,
   GoogleDemandGenUpdate.JSON_PROPERTY_AUDIENCE_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T09:29:47.238999686Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T09:39:12.157505427Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GoogleDemandGenUpdate {
   public static final String JSON_PROPERTY_FINAL_URL = "finalUrl";
   @javax.annotation.Nullable

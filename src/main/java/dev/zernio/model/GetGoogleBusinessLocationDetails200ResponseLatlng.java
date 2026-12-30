@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   GetGoogleBusinessLocationDetails200ResponseLatlng.JSON_PROPERTY_LATITUDE,
   GetGoogleBusinessLocationDetails200ResponseLatlng.JSON_PROPERTY_LONGITUDE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T09:29:47.238999686Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T09:39:12.157505427Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetGoogleBusinessLocationDetails200ResponseLatlng {
   public static final String JSON_PROPERTY_LATITUDE = "latitude";
   @javax.annotation.Nullable

@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   BusinessAgentConnectorConnectionStatus.JSON_PROPERTY_STATUS,
   BusinessAgentConnectorConnectionStatus.JSON_PROPERTY_ERROR_MESSAGE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T09:29:47.238999686Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T09:39:12.157505427Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class BusinessAgentConnectorConnectionStatus {
   public static final String JSON_PROPERTY_STATUS = "status";
   @javax.annotation.Nullable
