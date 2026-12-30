@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   GoogleAnalyticsReportMetricHeadersInner.JSON_PROPERTY_NAME,
   GoogleAnalyticsReportMetricHeadersInner.JSON_PROPERTY_TYPE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T16:29:42.338783449Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T17:02:48.812102323Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GoogleAnalyticsReportMetricHeadersInner {
   public static final String JSON_PROPERTY_NAME = "name";
   @javax.annotation.Nullable
