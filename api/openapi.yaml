@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261230.120216
+  version: 1.20261230.124716
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -97388,6 +97388,7 @@ paths:
         - `industry`, `jobFunction`, `jobTitle`, `seniority`, `companySize`, `skill`: the LinkedIn-only B2B facets, whose URNs feed `TargetingSpec.industries`/`jobFunctions`/`jobTitles`/`seniorities`/`companySizes`/`skills`
         - `community`: Reddit only. Subreddits matching `q`. The id is the subreddit name for `TargetingSpec.communities` / `excludedCommunities`, `platformId` is Reddit's own id, and `audienceSize` its subscriber count when Reddit reports it
         - `conversationKeyword`: Reddit only. Reddit's keyword suggestions for the seed `q`. The id is the keyword for `TargetingSpec.conversationKeywords` / `excludedConversationKeywords`
+        - `adCategory`: Spotify only. Spotify's ad categories matching `q` (e.g. `apps` returns `Technology - Apps`, id `ADV_32_266`). The id goes in `platformSpecificData.category` of an ad that creates a Spotify ad set
 
         Availability of each dimension varies by platform. A dimension a platform cannot search returns a 400 naming `dimension`. It never falls back to another dimension, and every result's `type` is the requested dimension (or the geo level for `geo`).
 
@@ -97576,6 +97577,7 @@ paths:
           - `language`: resolves Google's targetable language_constant table (Google only).
           - `workPosition`/`workEmployer`/`workIndustry`: resolve Meta work demographics.
           - `industry`/`jobFunction`/`jobTitle`/`seniority`/`companySize`/`skill`: resolve LinkedIn B2B facets (LinkedIn only). `jobTitle` returns `urn:li:title:*` URNs for `targeting.jobTitles`.
+          - `adCategory`: resolves Spotify's ad categories for `platformSpecificData.category` (Spotify only).
         explode: true
         in: query
         name: dimension
@@ -97602,6 +97604,7 @@ paths:
           - skill
           - community
           - conversationKeyword
+          - adCategory
           type: string
         style: form
       - description: Only used when `dimension=geo`. The kind of location to resolve.
@@ -171921,8 +171924,8 @@ components:
           description: "What the result is. Equals the requested dimension (interest,\
             \ interestSuggestion, interestKeyword, behavior, hashtag, income, language,\
             \ workPosition, workEmployer, workIndustry, industry, jobFunction, jobTitle,\
-            \ seniority, companySize, skill, community, conversationKeyword), or the\
-            \ location level for geo (country, region, city, zip, metro, ...)."
+            \ seniority, companySize, skill, community, conversationKeyword, adCategory),\
+            \ or the location level for geo (country, region, city, zip, metro, ...)."
           type: string
         path:
           description: "Optional breadcrumb of parent labels (e.g. ['United States',\
