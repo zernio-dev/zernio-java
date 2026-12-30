@@ -91,7 +91,7 @@ import dev.zernio.ApiClient;
   CampaignAnalyticsResponseAnalyticsSummary.JSON_PROPERTY_SEARCH_TOP_IMPRESSION_SHARE,
   CampaignAnalyticsResponseAnalyticsSummary.JSON_PROPERTY_SEARCH_ABSOLUTE_TOP_IMPRESSION_SHARE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T15:13:51.991752273Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T16:18:07.738303117Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CampaignAnalyticsResponseAnalyticsSummary {
   public static final String JSON_PROPERTY_SPEND = "spend";
   @javax.annotation.Nullable

@@ -35,7 +35,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   AttachNumberToSipTrunkRequest.JSON_PROPERTY_TRUNK_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T15:13:51.991752273Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T16:18:07.738303117Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AttachNumberToSipTrunkRequest {
   public static final String JSON_PROPERTY_TRUNK_ID = "trunkId";
   @javax.annotation.Nonnull
