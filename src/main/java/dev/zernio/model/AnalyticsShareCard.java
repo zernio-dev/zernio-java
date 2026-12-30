@@ -51,7 +51,7 @@ import dev.zernio.ApiClient;
   AnalyticsShareCard.JSON_PROPERTY_TOP_POST,
   AnalyticsShareCard.JSON_PROPERTY_DATA_AS_OF
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T13:30:27.407670738Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T13:39:06.563775144Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AnalyticsShareCard {
   public static final String JSON_PROPERTY_SUBJECT = "subject";
   @javax.annotation.Nonnull

@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   AutomationPostSubjects.JSON_PROPERTY_ACCOUNT_IDS,
   AutomationPostSubjects.JSON_PROPERTY_PUBLISHED_WITHIN
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T13:30:27.407670738Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T13:39:06.563775144Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AutomationPostSubjects {
   /**
    * Gets or Sets each

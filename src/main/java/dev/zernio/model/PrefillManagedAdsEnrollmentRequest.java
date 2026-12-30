@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   PrefillManagedAdsEnrollmentRequest.JSON_PROPERTY_COMPANY_NUMBER,
   PrefillManagedAdsEnrollmentRequest.JSON_PROPERTY_WEBSITE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T13:30:27.407670738Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T13:39:06.563775144Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class PrefillManagedAdsEnrollmentRequest {
   public static final String JSON_PROPERTY_COUNTRY = "country";
   @javax.annotation.Nonnull

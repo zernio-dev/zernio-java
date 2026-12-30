@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadPostTrackingCompletedWindow.JSON_PROPERTY_FINAL_READ_AT,
   WebhookPayloadPostTrackingCompletedWindow.JSON_PROPERTY_COMPLETION_REASON
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T13:30:27.407670738Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T13:39:06.563775144Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadPostTrackingCompletedWindow {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull
