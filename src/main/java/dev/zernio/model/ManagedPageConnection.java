@@ -45,7 +45,7 @@ import dev.zernio.ApiClient;
   ManagedPageConnection.JSON_PROPERTY_CHECKED_AT,
   ManagedPageConnection.JSON_PROPERTY_PICKED_AUTOMATICALLY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T10:39:01.776648317Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T10:52:46.568942370Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ManagedPageConnection {
   /**
    * &#x60;approved&#x60; once ads can run as the Page; &#x60;pending&#x60; with the step left in &#x60;nextAction&#x60;.

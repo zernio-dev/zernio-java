@@ -47,7 +47,7 @@ import dev.zernio.ApiClient;
   RunGoogleAnalyticsRealtimeReportRequest.JSON_PROPERTY_LIMIT,
   RunGoogleAnalyticsRealtimeReportRequest.JSON_PROPERTY_MINUTE_RANGES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T10:39:01.776648317Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T10:52:46.568942370Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class RunGoogleAnalyticsRealtimeReportRequest {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nonnull
