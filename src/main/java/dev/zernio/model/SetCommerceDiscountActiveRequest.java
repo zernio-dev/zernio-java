@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   SetCommerceDiscountActiveRequest.JSON_PROPERTY_ACCOUNT_ID,
   SetCommerceDiscountActiveRequest.JSON_PROPERTY_ACTIVE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T15:00:04.728338368Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T15:13:51.991752273Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SetCommerceDiscountActiveRequest {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nonnull
