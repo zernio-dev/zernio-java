@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   GetIosFourteenCampaignLimits200Response.JSON_PROPERTY_LIMITS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T17:02:48.812102323Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T17:56:44.564449349Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetIosFourteenCampaignLimits200Response {
   public static final String JSON_PROPERTY_LIMITS = "limits";
   @javax.annotation.Nonnull

@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   MetaAdsPlatformQueryBodyFilteringInner.JSON_PROPERTY_OPERATOR,
   MetaAdsPlatformQueryBodyFilteringInner.JSON_PROPERTY_VALUE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T17:02:48.812102323Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T17:56:44.564449349Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class MetaAdsPlatformQueryBodyFilteringInner {
   public static final String JSON_PROPERTY_FIELD = "field";
   @javax.annotation.Nonnull
