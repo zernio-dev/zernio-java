@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   AddAdKeywordsRequest.JSON_PROPERTY_KEYWORDS,
   AddAdKeywordsRequest.JSON_PROPERTY_NEGATIVE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T16:18:07.738303117Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T16:29:42.338783449Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AddAdKeywordsRequest {
   public static final String JSON_PROPERTY_STAGE = "stage";
   @javax.annotation.Nullable
