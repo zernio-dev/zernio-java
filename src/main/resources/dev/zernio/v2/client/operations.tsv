@@ -961,6 +961,8 @@ updateComment	PATCH	/comments/{commentId}	false	NONE
 deleteComment	DELETE	/comments/{commentId}	false	NONE
 likePost	POST	/accounts/{accountId}/posts/{postId}/like	false	NONE
 unlikePost	DELETE	/accounts/{accountId}/posts/{postId}/like	false	NONE
+reportComment	POST	/comments/{commentId}/reports	true	NONE
+reportPost	POST	/accounts/{accountId}/posts/{postId}/reports	true	NONE
 listMentions	GET	/mentions	false	QUERY
 syncMentions	POST	/mentions/syncs	true	NONE
 createMentionReply	POST	/mentions/{mentionId}/replies	true	NONE

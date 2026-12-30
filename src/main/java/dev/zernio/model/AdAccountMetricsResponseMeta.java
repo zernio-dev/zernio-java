@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   AdAccountMetricsResponseMeta.JSON_PROPERTY_FROM_DATE,
   AdAccountMetricsResponseMeta.JSON_PROPERTY_TO_DATE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T19:33:09.777652939Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T21:14:16.264635837Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdAccountMetricsResponseMeta {
   public static final String JSON_PROPERTY_STALE = "stale";
   @javax.annotation.Nonnull

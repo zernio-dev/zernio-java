@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   EmailAttachmentInput.JSON_PROPERTY_BASE64,
   EmailAttachmentInput.JSON_PROPERTY_CONTENT_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T19:33:09.777652939Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T21:14:16.264635837Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class EmailAttachmentInput {
   public static final String JSON_PROPERTY_FILENAME = "filename";
   @javax.annotation.Nonnull

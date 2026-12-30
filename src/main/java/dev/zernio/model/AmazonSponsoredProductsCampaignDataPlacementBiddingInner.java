@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   AmazonSponsoredProductsCampaignDataPlacementBiddingInner.JSON_PROPERTY_PLACEMENT,
   AmazonSponsoredProductsCampaignDataPlacementBiddingInner.JSON_PROPERTY_PERCENTAGE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T19:33:09.777652939Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T21:14:16.264635837Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AmazonSponsoredProductsCampaignDataPlacementBiddingInner {
   /**
    * Gets or Sets placement

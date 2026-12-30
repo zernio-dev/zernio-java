@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   ListEmailDrafts200Response.JSON_PROPERTY_PAGINATION,
   ListEmailDrafts200Response.JSON_PROPERTY_META
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T19:33:09.777652939Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T21:14:16.264635837Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListEmailDrafts200Response {
   public static final String JSON_PROPERTY_DATA = "data";
   @javax.annotation.Nullable
