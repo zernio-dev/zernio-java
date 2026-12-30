@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   AdRuleActionOneOf9.JSON_PROPERTY_MAX_CHANGES_PER_DAY,
   AdRuleActionOneOf9.JSON_PROPERTY_MAX_CHANGES_PER_OBJECT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T10:52:46.568942370Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T11:11:53.162654459Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdRuleActionOneOf9 {
   /**
    * Change the daily budget. Not on ad-level rules (an ad has no budget), and on Google it needs a campaign-level rule (ad groups have no budget of their own).

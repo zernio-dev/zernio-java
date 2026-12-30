@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   GoogleManualCpc.JSON_PROPERTY_MAX_CPC
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T10:52:46.568942370Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T11:11:53.162654459Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GoogleManualCpc {
   public static final String JSON_PROPERTY_MAX_CPC = "maxCpc";
   @javax.annotation.Nonnull
