@@ -49,7 +49,7 @@ import dev.zernio.ApiClient;
   UpdateAdAccount200ResponseSettings.JSON_PROPERTY_FUNDING_SOURCE,
   UpdateAdAccount200ResponseSettings.JSON_PROPERTY_UNAVAILABLE_FIELDS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T12:34:48.981796741Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T12:45:02.084436496Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateAdAccount200ResponseSettings {
   public static final String JSON_PROPERTY_NAME = "name";
   @javax.annotation.Nullable

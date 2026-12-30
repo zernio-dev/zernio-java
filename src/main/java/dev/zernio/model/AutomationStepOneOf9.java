@@ -46,7 +46,7 @@ import dev.zernio.ApiClient;
   AutomationStepOneOf9.JSON_PROPERTY_MIN,
   AutomationStepOneOf9.JSON_PROPERTY_MAX
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T12:34:48.981796741Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T12:45:02.084436496Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AutomationStepOneOf9 {
   /**
    * Gets or Sets id

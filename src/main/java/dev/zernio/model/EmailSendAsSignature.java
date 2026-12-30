@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   EmailSendAsSignature.JSON_PROPERTY_HTML,
   EmailSendAsSignature.JSON_PROPERTY_TEXT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T12:34:48.981796741Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T12:45:02.084436496Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class EmailSendAsSignature {
   /**
    * Gets or Sets source
