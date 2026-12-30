@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   CreateGoogleAssetGroup200Response.JSON_PROPERTY_VALIDATE_ONLY,
   CreateGoogleAssetGroup200Response.JSON_PROPERTY_MESSAGE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T13:49:23.067910897Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T14:01:24.847716522Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateGoogleAssetGroup200Response {
   public static final String JSON_PROPERTY_VALIDATE_ONLY = "validateOnly";
   @javax.annotation.Nullable

@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   UpdateAdAccount200ResponseDsaDefaults.JSON_PROPERTY_BENEFICIARY,
   UpdateAdAccount200ResponseDsaDefaults.JSON_PROPERTY_PAYOR
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T13:49:23.067910897Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T14:01:24.847716522Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateAdAccount200ResponseDsaDefaults {
   public static final String JSON_PROPERTY_BENEFICIARY = "beneficiary";
   @javax.annotation.Nullable

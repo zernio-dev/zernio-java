@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   GetWhatsAppFlowJson200ResponseAssetsInner.JSON_PROPERTY_ASSET_TYPE,
   GetWhatsAppFlowJson200ResponseAssetsInner.JSON_PROPERTY_DOWNLOAD_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T13:49:23.067910897Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T14:01:24.847716522Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetWhatsAppFlowJson200ResponseAssetsInner {
   public static final String JSON_PROPERTY_NAME = "name";
   @javax.annotation.Nullable

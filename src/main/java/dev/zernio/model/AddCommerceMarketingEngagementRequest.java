@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   AddCommerceMarketingEngagementRequest.JSON_PROPERTY_COMMENTS,
   AddCommerceMarketingEngagementRequest.JSON_PROPERTY_AD_SPEND
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T13:49:23.067910897Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T14:01:24.847716522Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AddCommerceMarketingEngagementRequest {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nonnull
