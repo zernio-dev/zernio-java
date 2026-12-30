@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261230.61427"
+  version: "1.20261230.82543"
   description: |
     Marketing infrastructure for products and agents: posting, DMs and comments inbox,
     ads, analytics, white-label creator campaigns, SMS/WhatsApp/calls and conversions,
@@ -27909,7 +27909,7 @@ components:
             type: { type: string, enum: [comment.keyword, comment.live, story.reply, story.mention], description: '`comment.keyword` for a comment on a post or reel. The `comment.received` event starts an event automation, not comment to DM.' }
             profileId: { type: string }
             accountId: { type: string, description: 'The account it answers on, on the profile. It cannot change once saved.' }
-            platformPostId: { type: [string, 'null'], description: 'The platform post or story it answers, or the Meta ad id when targetType is ad. Null answers every one. One active automation per post.' }
+            platformPostId: { type: [string, 'null'], description: 'The platform post or story it answers, or the Meta ad id when targetType is ad. With platformPostId and postId both null, it answers every one on the account. Null with a postId: it answers nothing until that post publishes. One active automation per post.' }
             targetType: { type: string, enum: [post, ad], default: post, description: 'ad: platformPostId is a Meta ad id, an ad of the profile ad accounts running on this account, and a comment on any post of that ad answers: its placement and dynamic creative variants, its story and its Instagram media. comment.keyword on Instagram and Facebook only.' }
             postId: { type: [string, 'null'], description: A Zernio post. A scheduled one is answered once it publishes. }
             postTitle: { type: [string, 'null'] }

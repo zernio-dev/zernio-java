@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261230.61427
+  version: 1.20261230.82543
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -312619,8 +312619,9 @@ components:
           type: string
         platformPostId:
           description: "The platform post or story it answers, or the Meta ad id when\
-            \ targetType is ad. Null answers every one. One active automation per\
-            \ post."
+            \ targetType is ad. With platformPostId and postId both null, it answers\
+            \ every one on the account. Null with a postId: it answers nothing until\
+            \ that post publishes. One active automation per post."
           nullable: true
           type: string
         targetType:
