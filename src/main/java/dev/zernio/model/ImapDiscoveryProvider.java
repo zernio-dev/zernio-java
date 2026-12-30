@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   ImapDiscoveryProvider.JSON_PROPERTY_ID,
   ImapDiscoveryProvider.JSON_PROPERTY_NAME
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T12:12:43.816111339Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T12:23:33.734083378Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ImapDiscoveryProvider {
   public static final String JSON_PROPERTY_ID = "id";
   private JsonNullable<String> id = JsonNullable.<String>undefined();
