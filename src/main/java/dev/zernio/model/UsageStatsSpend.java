@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   UsageStatsSpend.JSON_PROPERTY_X_SPEND_CENTS,
   UsageStatsSpend.JSON_PROPERTY_X_SPEND_LIMIT_CENTS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T21:14:16.264635837Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T22:00:16.422157986Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UsageStatsSpend {
   public static final String JSON_PROPERTY_CURRENT_PERIOD_CENTS = "currentPeriodCents";
   @javax.annotation.Nullable

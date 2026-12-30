@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   ListFacebookBlockedUsers200Response.JSON_PROPERTY_DATA,
   ListFacebookBlockedUsers200Response.JSON_PROPERTY_NEXT_CURSOR
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T21:14:16.264635837Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T22:00:16.422157986Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListFacebookBlockedUsers200Response {
   public static final String JSON_PROPERTY_DATA = "data";
   @javax.annotation.Nonnull
