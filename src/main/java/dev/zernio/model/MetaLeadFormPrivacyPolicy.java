@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   MetaLeadFormPrivacyPolicy.JSON_PROPERTY_URL,
   MetaLeadFormPrivacyPolicy.JSON_PROPERTY_LINK_TEXT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T08:43:57.196172009Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T09:12:42.788134653Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class MetaLeadFormPrivacyPolicy {
   public static final String JSON_PROPERTY_URL = "url";
   @javax.annotation.Nullable

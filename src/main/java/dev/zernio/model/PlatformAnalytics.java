@@ -51,7 +51,7 @@ import dev.zernio.ApiClient;
   PlatformAnalytics.JSON_PROPERTY_ERROR_CODE,
   PlatformAnalytics.JSON_PROPERTY_IS_OWNER
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T08:43:57.196172009Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T09:12:42.788134653Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class PlatformAnalytics {
   public static final String JSON_PROPERTY_PLATFORM = "platform";
   @javax.annotation.Nullable

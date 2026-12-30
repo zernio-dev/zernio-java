@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   ListAiProviderKeys200ResponseProviders.JSON_PROPERTY_GROQ,
   ListAiProviderKeys200ResponseProviders.JSON_PROPERTY_OPENROUTER
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T08:43:57.196172009Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T09:12:42.788134653Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListAiProviderKeys200ResponseProviders {
   public static final String JSON_PROPERTY_ANTHROPIC = "anthropic";
   @javax.annotation.Nullable
