@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   GetPostingFrequency200ResponseFrequencyInner.JSON_PROPERTY_AVG_ENGAGEMENT,
   GetPostingFrequency200ResponseFrequencyInner.JSON_PROPERTY_WEEKS_COUNT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T14:01:24.847716522Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T14:49:12.019209767Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetPostingFrequency200ResponseFrequencyInner {
   public static final String JSON_PROPERTY_PLATFORM = "platform";
   @javax.annotation.Nullable

@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   SendInboxMessage200ResponseWarningsInner.JSON_PROPERTY_PARAM,
   SendInboxMessage200ResponseWarningsInner.JSON_PROPERTY_MESSAGE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T14:01:24.847716522Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T14:49:12.019209767Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SendInboxMessage200ResponseWarningsInner {
   /**
    * Gets or Sets code
