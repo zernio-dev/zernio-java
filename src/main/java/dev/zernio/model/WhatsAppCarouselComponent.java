@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   WhatsAppCarouselComponent.JSON_PROPERTY_TYPE,
   WhatsAppCarouselComponent.JSON_PROPERTY_CARDS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T06:32:27.087528019Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T06:50:05.456116166Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WhatsAppCarouselComponent {
   /**
    * Gets or Sets type

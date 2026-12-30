@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   GetWhatsAppLibraryTemplate200ResponseTemplateButtonsInner.JSON_PROPERTY_TYPE,
   GetWhatsAppLibraryTemplate200ResponseTemplateButtonsInner.JSON_PROPERTY_TEXT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T06:32:27.087528019Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T06:50:05.456116166Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetWhatsAppLibraryTemplate200ResponseTemplateButtonsInner {
   public static final String JSON_PROPERTY_TYPE = "type";
   @javax.annotation.Nullable

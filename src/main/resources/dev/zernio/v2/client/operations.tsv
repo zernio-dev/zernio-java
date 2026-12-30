@@ -424,6 +424,7 @@ createAdAccountHighDemandPeriod	POST	/ad-accounts/{adAccountId}/high-demand-peri
 listAdAccountLiveCampaigns	GET	/ad-accounts/{adAccountId}/live-campaigns	false	QUERY
 listAdAccountLiveAdSets	GET	/ad-accounts/{adAccountId}/live-ad-sets	false	QUERY
 listAdAccountActivity	GET	/ad-accounts/{adAccountId}/activity	false	QUERY
+listAdAccountCharges	GET	/ad-accounts/{adAccountId}/charges	false	QUERY
 listAdAccountValueRuleSets	GET	/ad-accounts/{adAccountId}/value-rule-sets	false	QUERY
 createAdAccountValueRuleSet	POST	/ad-accounts/{adAccountId}/value-rule-sets	true	NONE
 getAdAccountValueRuleSet	GET	/ad-accounts/{adAccountId}/value-rule-sets/{valueRuleSetId}	false	NONE
