@@ -770,6 +770,10 @@ deleteDiscordMessage	DELETE	/channels/discord/{accountId}/channels/{channelId}/m
 crosspostDiscordMessage	POST	/channels/discord/{accountId}/channels/{channelId}/messages/{messageId}/crosspost	false	NONE
 createDiscordThread	POST	/channels/discord/{accountId}/channels/{channelId}/threads	false	NONE
 sendDiscordDirectMessage	POST	/channels/discord/{accountId}/dms	false	NONE
+listRedditPosts	GET	/channels/reddit/{accountId}/posts	false	QUERY
+listRedditPostComments	GET	/channels/reddit/{accountId}/posts/{postId}/comments	false	NONE
+voteOnReddit	POST	/channels/reddit/{accountId}/votes	false	NONE
+updateRedditPostFlair	PATCH	/channels/reddit/{accountId}/posts/{postId}/flair	false	NONE
 searchXTweets	GET	/channels/x/{accountId}/search	false	QUERY
 getXTweet	GET	/channels/x/{accountId}/tweets/{tweetId}	false	NONE
 retweetXTweet	POST	/channels/x/{accountId}/retweets	false	NONE
