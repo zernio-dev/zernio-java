@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261230.133033
+  version: 1.20261230.223324
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -264578,6 +264578,18 @@ components:
             type: string
           managedAdAccountId:
             type: string
+          pauseReason:
+            description: "Set when a vehicle ad is paused for something you fix in\
+              \ Merchant Center: `merchant_link_gone`, `vehicle_store_changed`, `vehicle_store_unreadable`\
+              \ or `vehicle_store_empty`. Null for any other pause and stage."
+            enum:
+            - merchant_link_gone
+            - vehicle_store_changed
+            - vehicle_store_unreadable
+            - vehicle_store_empty
+            - null
+            nullable: true
+            type: string
           canEdit:
             description: Whether customer edits to reviewed fields are allowed on
               this ad.
@@ -264630,6 +264642,7 @@ components:
         createdAt: 2000-01-23T04:56:07.000+00:00
         adId: adId
         stage: checking
+        pauseReason: merchant_link_gone
         decidedAt: 2000-01-23T04:56:07.000+00:00
         name: name
         status: pending
@@ -264654,6 +264667,7 @@ components:
           createdAt: 2000-01-23T04:56:07.000+00:00
           adId: adId
           stage: checking
+          pauseReason: merchant_link_gone
           decidedAt: 2000-01-23T04:56:07.000+00:00
           name: name
           status: pending
@@ -264672,6 +264686,7 @@ components:
           createdAt: 2000-01-23T04:56:07.000+00:00
           adId: adId
           stage: checking
+          pauseReason: merchant_link_gone
           decidedAt: 2000-01-23T04:56:07.000+00:00
           name: name
           status: pending

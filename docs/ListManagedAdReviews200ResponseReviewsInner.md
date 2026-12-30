@@ -16,6 +16,7 @@
 |**name** | **String** | The ad&#39;s name. |  |
 |**platform** | [**PlatformEnum**](#PlatformEnum) |  |  |
 |**managedAdAccountId** | **String** |  |  |
+|**pauseReason** | [**PauseReasonEnum**](#PauseReasonEnum) | Set when a vehicle ad is paused for something you fix in Merchant Center: &#x60;merchant_link_gone&#x60;, &#x60;vehicle_store_changed&#x60;, &#x60;vehicle_store_unreadable&#x60; or &#x60;vehicle_store_empty&#x60;. Null for any other pause and stage. |  [optional] |
 |**canEdit** | **Boolean** | Whether customer edits to reviewed fields are allowed on this ad. |  [optional] |
 |**createdAt** | **OffsetDateTime** |  |  |
 |**decidedAt** | **OffsetDateTime** |  |  |
@@ -54,6 +55,17 @@
 |---- | -----|
 | METAADS | &quot;metaads&quot; |
 | GOOGLEADS | &quot;googleads&quot; |
+
+
+
+## Enum: PauseReasonEnum
+
+| Name | Value |
+|---- | -----|
+| MERCHANT_LINK_GONE | &quot;merchant_link_gone&quot; |
+| VEHICLE_STORE_CHANGED | &quot;vehicle_store_changed&quot; |
+| VEHICLE_STORE_UNREADABLE | &quot;vehicle_store_unreadable&quot; |
+| VEHICLE_STORE_EMPTY | &quot;vehicle_store_empty&quot; |
 
 
 

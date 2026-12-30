@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261230.133033"
+  version: "1.20261230.223324"
   description: |
     Marketing infrastructure for products and agents: posting, DMs and comments inbox,
     ads, analytics, white-label creator campaigns, SMS/WhatsApp/calls and conversions,
@@ -123443,6 +123443,7 @@ paths:
                             name: { type: [string, "null"], description: 'The ad''s name.' }
                             platform: { type: string, enum: [metaads, googleads] }
                             managedAdAccountId: { type: string }
+                            pauseReason: { type: [string, "null"], enum: [merchant_link_gone, vehicle_store_changed, vehicle_store_unreadable, vehicle_store_empty, null], description: 'Set when a vehicle ad is paused for something you fix in Merchant Center: `merchant_link_gone`, `vehicle_store_changed`, `vehicle_store_unreadable` or `vehicle_store_empty`. Null for any other pause and stage.' }
                             canEdit: { type: boolean, description: 'Whether customer edits to reviewed fields are allowed on this ad.' }
                             createdAt: { type: string, format: date-time }
                             decidedAt: { type: [string, "null"], format: date-time }
