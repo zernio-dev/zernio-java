@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   UpdateWhatsAppDisplayNameRequest.JSON_PROPERTY_ACCOUNT_ID,
   UpdateWhatsAppDisplayNameRequest.JSON_PROPERTY_DISPLAY_NAME
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T18:43:42.723440242Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T19:33:09.777652939Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateWhatsAppDisplayNameRequest {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nonnull

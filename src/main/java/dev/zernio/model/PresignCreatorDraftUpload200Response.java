@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   PresignCreatorDraftUpload200Response.JSON_PROPERTY_KEY,
   PresignCreatorDraftUpload200Response.JSON_PROPERTY_EXPIRES_IN
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T18:43:42.723440242Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T19:33:09.777652939Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class PresignCreatorDraftUpload200Response {
   public static final String JSON_PROPERTY_UPLOAD_URL = "uploadUrl";
   @javax.annotation.Nonnull
