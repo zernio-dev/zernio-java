@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261230.124716"
+  version: "1.20261230.131735"
   description: |
     Marketing infrastructure for products and agents: posting, DMs and comments inbox,
     ads, analytics, white-label creator campaigns, SMS/WhatsApp/calls and conversions,
@@ -31695,7 +31695,7 @@ components:
         waitingFor:
           type: [string, "null"]
           enum: [enrollment, capacity, provisioning, funding, null]
-          description: 'While `requested`: `enrollment` (the workspace''s application is not approved yet), `funding` (add the amount in `message` to open the saved request), `capacity` (the network has no room for a new account yet) or `provisioning` (being created, usually minutes). Null otherwise.'
+          description: "While `requested`: `enrollment` (the workspace's application is not approved yet), `funding` (add the amount in `message` to open the saved request), `capacity` (queued, nothing needed now) or `provisioning` (being created, usually minutes). Null otherwise.\n\nWithout enough balance, `capacity` can change to `funding` when its turn comes."
         reason: { type: [string, "null"], description: 'The sentence to show. Null while open with nothing to say.' }
         message: { type: [string, "null"], description: 'Same as `reason`.' }
         takingLonger: { type: boolean, description: 'True when opening takes longer than usual; `message` says so.' }
@@ -31853,7 +31853,7 @@ components:
                   eventName: { type: string }
                   reason: { type: string }
             reason: { type: string, description: 'With `not_connected`: why.' }
-        waitingFor: { type: string, enum: [enrollment, capacity, provisioning, funding], description: '`enrollment`: the workspace''s application is not approved yet. `funding`: the request is saved. Add the amount in `message` to open the account automatically. `capacity`: the network has no room for a new account yet. `provisioning`: being created, usually minutes.' }
+        waitingFor: { type: string, enum: [enrollment, capacity, provisioning, funding], description: "`enrollment`: the workspace's application is not approved yet. `funding`: the request is saved. Add the amount in `message` to open the account automatically. `capacity`: queued, nothing needed now. `provisioning`: being created, usually minutes.\n\nWithout enough balance, `capacity` can change to `funding` when its turn comes." }
         takingLonger: { type: boolean, description: 'True when opening takes longer than usual; `message` says so.' }
         message: { type: string, description: 'The sentence to show.' }
         enrollment:
@@ -60190,7 +60190,7 @@ paths:
         Google Ads (`googleads`) is available to every workspace. Meta (`metaads`) is not offered yet and answers 404.
 
         - 201 `state: open`: the account is open. `account.accountId` is the ads account id to use with the other ads endpoints.
-        - 202 `state: requested`: check `waitingFor` for `enrollment` (pending approval), `funding` (add the amount in `message`), `capacity` (waiting for room) or `provisioning` (being created). Follow the saved account with `GET /v1/ads/budget` until its `state` is `open`.
+        - 202 `state: requested`: check `waitingFor` for `enrollment` (pending approval), `funding` (add the amount in `message`), `capacity` (queued, nothing needed now) or `provisioning` (being created). Follow the saved account with `GET /v1/ads/budget` until its `state` is `open`.
 
         On Meta, ads run as one of your Facebook Pages shared with Zernio's portfolio: `account.pageConnection` is that step (see `POST /v1/connect/metaads/zernio-managed/{managedAdAccountId}/page`).
 
@@ -122682,7 +122682,7 @@ paths:
                       pricing: { type: [object, "null"], additionalProperties: true, description: 'The plan paid today compared with usage-based billing. Null when it cannot be read.' }
                   next_action:
                     type: object
-                    description: 'Returned when funding is needed before the approved account can open. Omitted for already-funded owners, internal-billing workspaces, and rejected applications. The one-day link is bound to the enrollment and billing owner; one top-up is accepted, with same-payment retries safe.'
+                    description: "Returned when funding is needed before the approved account can open. Omitted for already-funded owners, internal-billing workspaces, and rejected applications. The one-day link is bound to the enrollment and billing owner; one top-up is accepted, with same-payment retries safe.\n\nAlso omitted while new accounts are paused on every network the business asked for. The ad account's `message` then says it waits."
                     required: [type, url, reason]
                     properties:
                       type:
@@ -124870,10 +124870,7 @@ paths:
                 budgetLevel:
                   type: string
                   enum: [adset, campaign]
-                  description: |
-                    Meta, and TikTok on Smart+ campaigns. Same semantics as POST /v1/ads/create: campaign = Advantage campaign budget (CBO), the budget and bid strategy sit on the campaign and the ad set inherits them. Default adset on Meta. Not allowed with adSetId.
-
-                    On TikTok, omitted means campaign with `smartPlus: true`, and adset when Zernio builds the boost as Smart+ on its own.
+                  description: 'Meta, and TikTok with `smartPlus` (where omitted means campaign). Same semantics as POST /v1/ads/create: campaign = Advantage campaign budget (CBO), the budget and bid strategy sit on the campaign and the ad set inherits them. Default adset on Meta. Not allowed with adSetId.'
                 attributionSpec:
                   type: array
                   minItems: 1
@@ -125972,7 +125969,7 @@ paths:
 
                     Google Demand Gen also reads it. A new Demand Gen campaign accepts only `campaign` or no value. With `existingCampaignId` or `adSetId`, omit it: the budget stays on the existing campaign.
 
-                    TikTok reads it on Smart+ campaigns. Omitted means `campaign` with `smartPlus: true`, and `adset` when Zernio builds the ad as Smart+ on its own. Other platforms ignore it.
+                    TikTok reads it with `smartPlus: true`, where omitted means `campaign`. Other platforms ignore it.
                 currency: { type: string, minLength: 3, maxLength: 3, description: "ISO 4217 currency code of the ad account. Optional. On Meta, amounts are always read in the ad account's currency, taken from Meta; a currency that would convert them differently (one zero-decimal like JPY, the other not) is a 400. Ignored on Meta with `adSetId`, which sends no amount." }
                 headline: { type: string, description: "Ad headline. Required for Meta, Google, Pinterest, LinkedIn, OpenAI Ads and Reddit Ads on legacy + attach shapes (for multi-creative, skip it and use `creatives[].headline`). Ignored for TikTok.\n\nMax length: Meta=255, Google=30, Pinterest=100, LinkedIn=400, OpenAI=50 (min 3), Reddit=300.\n\n- LinkedIn: the ad's headline (the bold text on the creative); for traffic ads, the link card title.\n- OpenAI Ads: the chat card's title.\n- Reddit: the promoted post's title.\n- X: the website card title (needs imageUrl and linkUrl, max 70)." }
                 longHeadline: { type: string, maxLength: 90, description: "Google Display only. Defaults to `headline` if omitted. On LinkedIn, reused as the optional secondary description text on traffic (link) ads; omitted if not provided." }

@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261230.124716
+  version: 1.20261230.131735
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -21953,7 +21953,7 @@ paths:
         Google Ads (`googleads`) is available to every workspace. Meta (`metaads`) is not offered yet and answers 404.
 
         - 201 `state: open`: the account is open. `account.accountId` is the ads account id to use with the other ads endpoints.
-        - 202 `state: requested`: check `waitingFor` for `enrollment` (pending approval), `funding` (add the amount in `message`), `capacity` (waiting for room) or `provisioning` (being created). Follow the saved account with `GET /v1/ads/budget` until its `state` is `open`.
+        - 202 `state: requested`: check `waitingFor` for `enrollment` (pending approval), `funding` (add the amount in `message`), `capacity` (queued, nothing needed now) or `provisioning` (being created). Follow the saved account with `GET /v1/ads/budget` until its `state` is `open`.
 
         On Meta, ads run as one of your Facebook Pages shared with Zernio's portfolio: `account.pageConnection` is that step (see `POST /v1/connect/metaads/zernio-managed/{managedAdAccountId}/page`).
 
@@ -189436,10 +189436,10 @@ components:
           - closed
           type: string
         waitingFor:
-          description: "While `requested`: `enrollment` (the workspace's application\
-            \ is not approved yet), `funding` (add the amount in `message` to open\
-            \ the saved request), `capacity` (the network has no room for a new account\
-            \ yet) or `provisioning` (being created, usually minutes). Null otherwise."
+          description: |-
+            While `requested`: `enrollment` (the workspace's application is not approved yet), `funding` (add the amount in `message` to open the saved request), `capacity` (queued, nothing needed now) or `provisioning` (being created, usually minutes). Null otherwise.
+
+            Without enough balance, `capacity` can change to `funding` when its turn comes.
           enum:
           - enrollment
           - capacity
@@ -189859,10 +189859,10 @@ components:
         conversions:
           $ref: "#/components/schemas/OpenedManagedAdAccount_conversions"
         waitingFor:
-          description: "`enrollment`: the workspace's application is not approved\
-            \ yet. `funding`: the request is saved. Add the amount in `message` to\
-            \ open the account automatically. `capacity`: the network has no room\
-            \ for a new account yet. `provisioning`: being created, usually minutes."
+          description: |-
+            `enrollment`: the workspace's application is not approved yet. `funding`: the request is saved. Add the amount in `message` to open the account automatically. `capacity`: queued, nothing needed now. `provisioning`: being created, usually minutes.
+
+            Without enough balance, `capacity` can change to `funding` when its turn comes.
           enum:
           - enrollment
           - capacity
@@ -263854,10 +263854,10 @@ components:
           description: The plan paid today compared with usage-based billing. Null
             when it cannot be read.
     createManagedAdsEnrollment_201_response_next_action:
-      description: "Returned when funding is needed before the approved account can\
-        \ open. Omitted for already-funded owners, internal-billing workspaces, and\
-        \ rejected applications. The one-day link is bound to the enrollment and billing\
-        \ owner; one top-up is accepted, with same-payment retries safe."
+      description: |-
+        Returned when funding is needed before the approved account can open. Omitted for already-funded owners, internal-billing workspaces, and rejected applications. The one-day link is bound to the enrollment and billing owner; one top-up is accepted, with same-payment retries safe.
+
+        Also omitted while new accounts are paused on every network the business asked for. The ad account's `message` then says it waits.
       example:
         reason: reason
         type: fund_account
@@ -266459,10 +266459,10 @@ components:
             - LinkedIn: a creative held off is created DRAFT, because LinkedIn refuses PAUSED on a creative until its review is APPROVED. A DRAFT creative is not submitted for review and cannot serve; it reads `paused`. Resuming the ad (PUT /v1/ads/{adId}/status `active`) switches it ACTIVE, which starts the review.
             - X: returns a 400. A promoted post has no switch of its own, so hold the line item with `adSetStatus`.
         budgetLevel:
-          description: |
-            Meta, and TikTok on Smart+ campaigns. Same semantics as POST /v1/ads/create: campaign = Advantage campaign budget (CBO), the budget and bid strategy sit on the campaign and the ad set inherits them. Default adset on Meta. Not allowed with adSetId.
-
-            On TikTok, omitted means campaign with `smartPlus: true`, and adset when Zernio builds the boost as Smart+ on its own.
+          description: "Meta, and TikTok with `smartPlus` (where omitted means campaign).\
+            \ Same semantics as POST /v1/ads/create: campaign = Advantage campaign\
+            \ budget (CBO), the budget and bid strategy sit on the campaign and the\
+            \ ad set inherits them. Default adset on Meta. Not allowed with adSetId."
           enum:
           - adset
           - campaign
@@ -268667,7 +268667,7 @@ components:
 
             Google Demand Gen also reads it. A new Demand Gen campaign accepts only `campaign` or no value. With `existingCampaignId` or `adSetId`, omit it: the budget stays on the existing campaign.
 
-            TikTok reads it on Smart+ campaigns. Omitted means `campaign` with `smartPlus: true`, and `adset` when Zernio builds the ad as Smart+ on its own. Other platforms ignore it.
+            TikTok reads it with `smartPlus: true`, where omitted means `campaign`. Other platforms ignore it.
           enum:
           - adset
           - campaign

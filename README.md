@@ -29,7 +29,7 @@ Add the JitPack repository and dependency to your `pom.xml`. If these sections a
   <dependency>
     <groupId>com.github.zernio-dev</groupId>
     <artifactId>zernio-java</artifactId>
-    <version>v0.1.793</version>
+    <version>v0.1.794</version>
   </dependency>
 </dependencies>
 ```
@@ -45,7 +45,7 @@ repositories {
 }
 
 dependencies {
-  implementation 'com.github.zernio-dev:zernio-java:v0.1.793'
+  implementation 'com.github.zernio-dev:zernio-java:v0.1.794'
 }
 ```
 

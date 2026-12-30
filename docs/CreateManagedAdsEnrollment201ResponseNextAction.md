@@ -2,7 +2,7 @@
 
 # CreateManagedAdsEnrollment201ResponseNextAction
 
-Returned when funding is needed before the approved account can open. Omitted for already-funded owners, internal-billing workspaces, and rejected applications. The one-day link is bound to the enrollment and billing owner; one top-up is accepted, with same-payment retries safe.
+Returned when funding is needed before the approved account can open. Omitted for already-funded owners, internal-billing workspaces, and rejected applications. The one-day link is bound to the enrollment and billing owner; one top-up is accepted, with same-payment retries safe.  Also omitted while new accounts are paused on every network the business asked for. The ad account's `message` then says it waits.
 
 ## Properties
 
