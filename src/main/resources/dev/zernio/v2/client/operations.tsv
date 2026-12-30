@@ -395,6 +395,8 @@ startManagedAdAccountPageShare	POST	/ads/managed-ad-accounts/{managedAdAccountId
 cancelManagedAdAccountPageShare	DELETE	/ads/managed-ad-accounts/{managedAdAccountId}/page	false	NONE
 getManagedAdAccountMerchantCenter	GET	/ads/managed-ad-accounts/{managedAdAccountId}/merchant-center	false	NONE
 startManagedAdAccountMerchantCenter	POST	/ads/managed-ad-accounts/{managedAdAccountId}/merchant-center	true	NONE
+getManagedAdAccountMerchantCenterConnection	GET	/ads/managed-ad-accounts/{managedAdAccountId}/merchant-center/connection	false	NONE
+connectManagedAdAccountMerchantCenter	POST	/ads/managed-ad-accounts/{managedAdAccountId}/merchant-center/connection	false	NONE
 getAdAccountAppAuthorization	GET	/ad-accounts/{adAccountId}/app-authorizations/{appId}	false	NONE
 createManagedAdReviewRecheck	POST	/ads/managed-reviews/{adId}/rechecks	true	NONE
 createManagedAdReviewDispute	POST	/ads/managed-reviews/{adId}/disputes	false	NONE

@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   ReviewWebhookReviewReply.JSON_PROPERTY_TEXT,
   ReviewWebhookReviewReply.JSON_PROPERTY_CREATED_AT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T17:56:44.564449349Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T18:43:42.723440242Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ReviewWebhookReviewReply {
   public static final String JSON_PROPERTY_TEXT = "text";
   @javax.annotation.Nonnull
