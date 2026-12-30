@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261230.102311
+  version: 1.20261230.120216
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -262441,6 +262441,9 @@ components:
         spendCap: 1.4658129805029452
         balance: 0.8008281904610115
         adAccountId: adAccountId
+        unavailableFields:
+        - fundingSource
+        - fundingSource
         currency: currency
         fundingSource:
           displayString: displayString
@@ -262464,6 +262467,15 @@ components:
           type: number
         fundingSource:
           $ref: "#/components/schemas/getAdAccountFinance_200_response_fundingSource"
+        unavailableFields:
+          description: "Fields Meta refused to show this connection, so their value\
+            \ is unknown. fundingSource needs a login that manages the ad account.\
+            \ Absent when everything was read."
+          items:
+            enum:
+            - fundingSource
+            type: string
+          type: array
     getAdAccountHealth_200_response_blockers_inner_fix:
       example:
         label: label
@@ -263353,6 +263365,9 @@ components:
         spendCap: 1.4658129805029452
         balance: 0.8008281904610115
         name: name
+        unavailableFields:
+        - fundingSource
+        - fundingSource
         currency: currency
         fundingSource:
           displayString: displayString
@@ -263372,12 +263387,23 @@ components:
           type: number
         fundingSource:
           $ref: "#/components/schemas/updateAdAccount_200_response_settings_fundingSource"
+        unavailableFields:
+          description: "Fields Meta refused to show this connection, so their value\
+            \ is unknown. Absent when everything was read."
+          items:
+            enum:
+            - fundingSource
+            type: string
+          type: array
     updateAdAccount_200_response:
       example:
         settings:
           spendCap: 1.4658129805029452
           balance: 0.8008281904610115
           name: name
+          unavailableFields:
+          - fundingSource
+          - fundingSource
           currency: currency
           fundingSource:
             displayString: displayString

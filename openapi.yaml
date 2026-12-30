@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261230.102311"
+  version: "1.20261230.120216"
   description: |
     Marketing infrastructure for products and agents: posting, DMs and comments inbox,
     ads, analytics, white-label creator campaigns, SMS/WhatsApp/calls and conversions,
@@ -121696,6 +121696,10 @@ paths:
                     properties:
                       displayString: { type: string, description: "Human-readable payment method, e.g. 'Mastercard *4985'." }
                       type: { type: integer, description: "Meta funding source type code." }
+                  unavailableFields:
+                    type: array
+                    items: { type: string, enum: [fundingSource] }
+                    description: "Fields Meta refused to show this connection, so their value is unknown. fundingSource needs a login that manages the ad account. Absent when everything was read."
         '400': { description: "Invalid input, or Meta rejected the query", content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } } }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '402': { $ref: '#/components/responses/AccountBillingRequired' }
@@ -122457,6 +122461,10 @@ paths:
                         properties:
                           displayString: { type: string }
                           type: { type: integer }
+                      unavailableFields:
+                        type: array
+                        items: { type: string, enum: [fundingSource] }
+                        description: "Fields Meta refused to show this connection, so their value is unknown. Absent when everything was read."
         '400':
           description: Unsupported platform (non-Meta account), invalid adAccountId, or Meta rejected the update
           content:

@@ -14,6 +14,15 @@ Present when name, spendCap or resetAmountSpent was passed.
 |**amountSpent** | **BigDecimal** |  |  [optional] |
 |**spendCap** | **BigDecimal** |  |  [optional] |
 |**fundingSource** | [**UpdateAdAccount200ResponseSettingsFundingSource**](UpdateAdAccount200ResponseSettingsFundingSource.md) |  |  [optional] |
+|**unavailableFields** | [**List&lt;UnavailableFieldsEnum&gt;**](#List&lt;UnavailableFieldsEnum&gt;) | Fields Meta refused to show this connection, so their value is unknown. Absent when everything was read. |  [optional] |
+
+
+
+## Enum: List&lt;UnavailableFieldsEnum&gt;
+
+| Name | Value |
+|---- | -----|
+| FUNDING_SOURCE | &quot;fundingSource&quot; |
 
 
 
