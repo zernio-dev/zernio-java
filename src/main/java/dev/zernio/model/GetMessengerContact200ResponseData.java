@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   GetMessengerContact200ResponseData.JSON_PROPERTY_TIMEZONE,
   GetMessengerContact200ResponseData.JSON_PROPERTY_GENDER
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T14:49:12.019209767Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T15:00:04.728338368Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetMessengerContact200ResponseData {
   public static final String JSON_PROPERTY_LOCALE = "locale";
   @javax.annotation.Nullable

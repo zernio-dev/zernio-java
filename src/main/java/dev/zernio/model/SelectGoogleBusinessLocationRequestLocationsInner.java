@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   SelectGoogleBusinessLocationRequestLocationsInner.JSON_PROPERTY_LOCATION_ID,
   SelectGoogleBusinessLocationRequestLocationsInner.JSON_PROPERTY_ACCOUNT_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T14:49:12.019209767Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T15:00:04.728338368Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SelectGoogleBusinessLocationRequestLocationsInner {
   public static final String JSON_PROPERTY_LOCATION_ID = "locationId";
   @javax.annotation.Nonnull

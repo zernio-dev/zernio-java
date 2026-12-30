@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   ListInboxConversations200ResponseDataInnerInstagramProfile.JSON_PROPERTY_IS_VERIFIED,
   ListInboxConversations200ResponseDataInnerInstagramProfile.JSON_PROPERTY_FETCHED_AT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T14:49:12.019209767Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T15:00:04.728338368Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListInboxConversations200ResponseDataInnerInstagramProfile {
   public static final String JSON_PROPERTY_IS_FOLLOWER = "isFollower";
   private JsonNullable<Boolean> isFollower = JsonNullable.<Boolean>undefined();

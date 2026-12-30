@@ -45,7 +45,7 @@ import dev.zernio.ApiClient;
   SendEvents200ResponseDestinationsInnerFailuresInner.JSON_PROPERTY_TRANSIENT,
   SendEvents200ResponseDestinationsInnerFailuresInner.JSON_PROPERTY_PLATFORM_ERROR
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T14:49:12.019209767Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T15:00:04.728338368Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SendEvents200ResponseDestinationsInnerFailuresInner {
   public static final String JSON_PROPERTY_EVENT_INDEX = "eventIndex";
   @javax.annotation.Nullable
