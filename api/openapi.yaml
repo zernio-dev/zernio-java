@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261229.205454
+  version: 1.20261230.61427
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -98107,7 +98107,7 @@ paths:
           - Meta CDN links are signed and expire: download what you need before each item's `expires_at`.
           - `media` and `destination_urls` are `null` when Meta would not render the snapshot for that ad. `media` is `[]` for a text-only ad, `destination_urls` is `[]` for an ad with no outbound link (lead forms, messages).
           - Every ad is rendered in a browser, so responses take several seconds longer, and `limit` is capped at 25 (`limit` > 25 is a 400).
-          - With a `fields` override, include `ad_snapshot_url` or no row gets `media` or `destination_urls`.
+          - With a `fields` override that leaves out `ad_snapshot_url`, rows carry it anyway: the media is rendered from it.
         explode: true
         in: query
         name: includeMedia
