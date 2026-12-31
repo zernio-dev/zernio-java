@@ -101,7 +101,7 @@ All URIs are relative to *https://zernio.com/api*
 
 Activate creator campaign
 
-Moves a &#x60;draft&#x60; or &#x60;paused&#x60; campaign to &#x60;active&#x60;, where creators can join and submit posts and tracked views accrue earnings. Needs at least one platform and a budget above zero; any other starting state answers 409.  On &#x60;per_post&#x60; and &#x60;retainer&#x60; campaigns the budget must cover at least one payout (&#x60;perApprovedPostCents&#x60;, or the first &#x60;viewBonuses&#x60; tier when &#x60;perApprovedPostCents&#x60; is &#x60;0&#x60;, or &#x60;amountCents&#x60;), otherwise 409. 
+Moves a &#x60;draft&#x60; or &#x60;paused&#x60; campaign to &#x60;active&#x60;, where creators can join and submit posts and tracked views accrue earnings. Needs at least one platform and a budget above zero. Any other starting state answers 409.  At or after &#x60;endsAt&#x60;, activation and resume return 409 &#x60;invalid_resource_state&#x60;. To go live, set a future end date or clear it with &#x60;endsAt: null&#x60;, then retry. To finish a paused campaign without reopening submissions, approve or reject each &#x60;pending_review&#x60; post and close the campaign.  On &#x60;per_post&#x60; and &#x60;retainer&#x60; campaigns the budget must cover at least one payout (&#x60;perApprovedPostCents&#x60;, or the first &#x60;viewBonuses&#x60; tier when &#x60;perApprovedPostCents&#x60; is &#x60;0&#x60;, or &#x60;amountCents&#x60;), otherwise 409. 
 
 ### Example
 
@@ -178,7 +178,7 @@ public class Example {
 
 Activate creator campaign
 
-Moves a &#x60;draft&#x60; or &#x60;paused&#x60; campaign to &#x60;active&#x60;, where creators can join and submit posts and tracked views accrue earnings. Needs at least one platform and a budget above zero; any other starting state answers 409.  On &#x60;per_post&#x60; and &#x60;retainer&#x60; campaigns the budget must cover at least one payout (&#x60;perApprovedPostCents&#x60;, or the first &#x60;viewBonuses&#x60; tier when &#x60;perApprovedPostCents&#x60; is &#x60;0&#x60;, or &#x60;amountCents&#x60;), otherwise 409. 
+Moves a &#x60;draft&#x60; or &#x60;paused&#x60; campaign to &#x60;active&#x60;, where creators can join and submit posts and tracked views accrue earnings. Needs at least one platform and a budget above zero. Any other starting state answers 409.  At or after &#x60;endsAt&#x60;, activation and resume return 409 &#x60;invalid_resource_state&#x60;. To go live, set a future end date or clear it with &#x60;endsAt: null&#x60;, then retry. To finish a paused campaign without reopening submissions, approve or reject each &#x60;pending_review&#x60; post and close the campaign.  On &#x60;per_post&#x60; and &#x60;retainer&#x60; campaigns the budget must cover at least one payout (&#x60;perApprovedPostCents&#x60;, or the first &#x60;viewBonuses&#x60; tier when &#x60;perApprovedPostCents&#x60; is &#x60;0&#x60;, or &#x60;amountCents&#x60;), otherwise 409. 
 
 ### Example
 
@@ -763,7 +763,7 @@ ApiResponse<[**ApproveCampaignSample200Response**](ApproveCampaignSample200Respo
 
 Approve campaign submission
 
-Approves a &#x60;tracking&#x60; or &#x60;pending_review&#x60; submission of an active campaign and fires &#x60;campaign_submission.approved&#x60;.  The Zernio dashboard offers Approve only on &#x60;pending_review&#x60; (a post that needs a decision) and waits for &#x60;tracking&#x60; posts to get there. The API accepts &#x60;tracking&#x60; so an integration can approve early.  ### Earnings  - What the post earned so far moves to owed and is held for the campaign&#39;s &#x60;holdDays&#x60;. - Later earnings post straight to owed. - A per-post campaign pays &#x60;perApprovedPostCents&#x60; here when above zero.  ### Errors  - 409: the submission is in any other state. - 409 (&#x60;invalid_resource_state&#x60;, \&quot;This post is already approved in another campaign of yours.\&quot;): the same post was approved in another of your campaigns, so one post never earns twice. 
+Approves a &#x60;tracking&#x60; or &#x60;pending_review&#x60; submission of an active campaign and fires &#x60;campaign_submission.approved&#x60;.  A paused campaign also allows approval of &#x60;pending_review&#x60; posts at or after &#x60;endsAt&#x60;. It stays paused and accepts no new submissions. Early approval of &#x60;tracking&#x60; posts requires an active campaign.  The Zernio dashboard offers Approve only on &#x60;pending_review&#x60; (a post that needs a decision) and waits for &#x60;tracking&#x60; posts to get there. The API accepts &#x60;tracking&#x60; so an integration can approve early.  ### Earnings  - What the post earned so far moves to owed and is held for the campaign&#39;s &#x60;holdDays&#x60;. - Later earnings post straight to owed. - A per-post campaign pays &#x60;perApprovedPostCents&#x60; here when above zero.  ### Errors  - 409: the campaign or submission is in any other state. - 409 (&#x60;invalid_resource_state&#x60;, \&quot;This post is already approved in another campaign of yours.\&quot;): the same post was approved in another of your campaigns, so one post never earns twice. 
 
 ### Example
 
@@ -845,7 +845,7 @@ public class Example {
 
 Approve campaign submission
 
-Approves a &#x60;tracking&#x60; or &#x60;pending_review&#x60; submission of an active campaign and fires &#x60;campaign_submission.approved&#x60;.  The Zernio dashboard offers Approve only on &#x60;pending_review&#x60; (a post that needs a decision) and waits for &#x60;tracking&#x60; posts to get there. The API accepts &#x60;tracking&#x60; so an integration can approve early.  ### Earnings  - What the post earned so far moves to owed and is held for the campaign&#39;s &#x60;holdDays&#x60;. - Later earnings post straight to owed. - A per-post campaign pays &#x60;perApprovedPostCents&#x60; here when above zero.  ### Errors  - 409: the submission is in any other state. - 409 (&#x60;invalid_resource_state&#x60;, \&quot;This post is already approved in another campaign of yours.\&quot;): the same post was approved in another of your campaigns, so one post never earns twice. 
+Approves a &#x60;tracking&#x60; or &#x60;pending_review&#x60; submission of an active campaign and fires &#x60;campaign_submission.approved&#x60;.  A paused campaign also allows approval of &#x60;pending_review&#x60; posts at or after &#x60;endsAt&#x60;. It stays paused and accepts no new submissions. Early approval of &#x60;tracking&#x60; posts requires an active campaign.  The Zernio dashboard offers Approve only on &#x60;pending_review&#x60; (a post that needs a decision) and waits for &#x60;tracking&#x60; posts to get there. The API accepts &#x60;tracking&#x60; so an integration can approve early.  ### Earnings  - What the post earned so far moves to owed and is held for the campaign&#39;s &#x60;holdDays&#x60;. - Later earnings post straight to owed. - A per-post campaign pays &#x60;perApprovedPostCents&#x60; here when above zero.  ### Errors  - 409: the campaign or submission is in any other state. - 409 (&#x60;invalid_resource_state&#x60;, \&quot;This post is already approved in another campaign of yours.\&quot;): the same post was approved in another of your campaigns, so one post never earns twice. 
 
 ### Example
 
@@ -931,7 +931,7 @@ ApiResponse<[**ApproveCampaignSubmission200Response**](ApproveCampaignSubmission
 
 Close creator campaign
 
-Closes an &#x60;active&#x60; or &#x60;paused&#x60; campaign for good and fires &#x60;creator_campaign.closed&#x60;. Open tracking windows are cancelled.  A pool campaign is split among participants at this moment by their approved eligible views. Closing a pool campaign therefore answers 409 while any post still awaits review.  A campaign also closes by itself once &#x60;endsAt&#x60; passed and every tracking window had its final read. 
+Closes an &#x60;active&#x60; or &#x60;paused&#x60; campaign for good and fires &#x60;creator_campaign.closed&#x60;. Open tracking windows are cancelled.  Closing any campaign returns 409 while a post awaits review. At or after &#x60;endsAt&#x60;, you can approve or reject &#x60;pending_review&#x60; posts and close a paused campaign without resuming it or changing its end date. A pool campaign is split among participants at close by their approved eligible views.  An active campaign also closes automatically once it reaches &#x60;endsAt&#x60;, no post awaits review and every tracking window has had its final read. 
 
 ### Example
 
@@ -1008,7 +1008,7 @@ public class Example {
 
 Close creator campaign
 
-Closes an &#x60;active&#x60; or &#x60;paused&#x60; campaign for good and fires &#x60;creator_campaign.closed&#x60;. Open tracking windows are cancelled.  A pool campaign is split among participants at this moment by their approved eligible views. Closing a pool campaign therefore answers 409 while any post still awaits review.  A campaign also closes by itself once &#x60;endsAt&#x60; passed and every tracking window had its final read. 
+Closes an &#x60;active&#x60; or &#x60;paused&#x60; campaign for good and fires &#x60;creator_campaign.closed&#x60;. Open tracking windows are cancelled.  Closing any campaign returns 409 while a post awaits review. At or after &#x60;endsAt&#x60;, you can approve or reject &#x60;pending_review&#x60; posts and close a paused campaign without resuming it or changing its end date. A pool campaign is split among participants at close by their approved eligible views.  An active campaign also closes automatically once it reaches &#x60;endsAt&#x60;, no post awaits review and every tracking window has had its final read. 
 
 ### Example
 
@@ -5093,7 +5093,7 @@ ApiResponse<[**MoveCampaignParticipant200Response**](MoveCampaignParticipant200R
 
 Pause creator campaign
 
-Moves an &#x60;active&#x60; campaign to &#x60;paused&#x60;: no new submissions, and approvals answer 409 until the campaign is activated again. 
+Moves an &#x60;active&#x60; campaign to &#x60;paused&#x60;. New submissions stop. Approvals return 409 unless the campaign has reached &#x60;endsAt&#x60; and the post is &#x60;pending_review&#x60;. You can still reject posts. 
 
 ### Example
 
@@ -5170,7 +5170,7 @@ public class Example {
 
 Pause creator campaign
 
-Moves an &#x60;active&#x60; campaign to &#x60;paused&#x60;: no new submissions, and approvals answer 409 until the campaign is activated again. 
+Moves an &#x60;active&#x60; campaign to &#x60;paused&#x60;. New submissions stop. Approvals return 409 unless the campaign has reached &#x60;endsAt&#x60; and the post is &#x60;pending_review&#x60;. You can still reject posts. 
 
 ### Example
 
