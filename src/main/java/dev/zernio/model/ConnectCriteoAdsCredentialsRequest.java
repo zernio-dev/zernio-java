@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   ConnectCriteoAdsCredentialsRequest.JSON_PROPERTY_STATE,
   ConnectCriteoAdsCredentialsRequest.JSON_PROPERTY_REDIRECT_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T22:52:30.408784356Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-30T23:58:14.637131907Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ConnectCriteoAdsCredentialsRequest {
   public static final String JSON_PROPERTY_CRITEO_PARTNER_ID = "criteoPartnerId";
   @javax.annotation.Nonnull
