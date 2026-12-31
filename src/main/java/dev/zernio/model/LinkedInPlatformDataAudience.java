@@ -47,7 +47,7 @@ import dev.zernio.ApiClient;
   LinkedInPlatformDataAudience.JSON_PROPERTY_FIELDS_OF_STUDY,
   LinkedInPlatformDataAudience.JSON_PROPERTY_ORGANIZATIONS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T12:38:34.038327813Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T12:46:41.983412293Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class LinkedInPlatformDataAudience {
   public static final String JSON_PROPERTY_COUNTRIES = "countries";
   @javax.annotation.Nullable

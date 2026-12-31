@@ -45,7 +45,7 @@ import dev.zernio.ApiClient;
   CreatorCampaignAdResults.JSON_PROPERTY_CREATORS,
   CreatorCampaignAdResults.JSON_PROPERTY_CAPABILITIES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T12:38:34.038327813Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T12:46:41.983412293Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreatorCampaignAdResults {
   public static final String JSON_PROPERTY_CURRENCY = "currency";
   @javax.annotation.Nonnull

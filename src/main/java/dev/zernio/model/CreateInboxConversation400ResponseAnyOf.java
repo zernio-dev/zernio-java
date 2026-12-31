@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   CreateInboxConversation400ResponseAnyOf.JSON_PROPERTY_ERROR,
   CreateInboxConversation400ResponseAnyOf.JSON_PROPERTY_CODE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T12:38:34.038327813Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T12:46:41.983412293Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateInboxConversation400ResponseAnyOf {
   public static final String JSON_PROPERTY_ERROR = "error";
   @javax.annotation.Nullable

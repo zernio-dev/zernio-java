@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   GoogleListingGroupDimensionProductCategory.JSON_PROPERTY_CATEGORY_ID,
   GoogleListingGroupDimensionProductCategory.JSON_PROPERTY_LEVEL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T12:38:34.038327813Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T12:46:41.983412293Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GoogleListingGroupDimensionProductCategory {
   public static final String JSON_PROPERTY_CATEGORY_ID = "categoryId";
   @javax.annotation.Nullable
