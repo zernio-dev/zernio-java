@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261231.81758"
+  version: "1.20261231.93501"
   description: |
     Marketing infrastructure for products and agents: posting, DMs and comments inbox,
     ads, analytics, white-label creator campaigns, SMS/WhatsApp/calls and conversions,
@@ -94406,6 +94406,8 @@ paths:
       description: |
         Message volume and approximate cost for one connected WhatsApp number. Read live from Meta's `pricing_analytics` on the WhatsApp Business Account and scoped to that account's phone number.
 
+        Meta withholds the cost of most numbers connected through Embedded Signup. `cost` is then null, and a query with COST in `metricTypes` can be refused with a 400.
+
         Meta's figures are approximate and can lag; Meta bills from its own invoice.
 
         Meta limits how far back and how fine the data goes (for example HALF_HOUR only over short ranges), and answers out-of-range requests with an error.
@@ -94477,7 +94479,7 @@ paths:
                         pricingType: { type: [string, "null"], description: 'Set when dimensions includes PRICING_TYPE.' }
                         pricingCategory: { type: [string, "null"], description: 'Set when dimensions includes PRICING_CATEGORY.' }
                         volume: { type: [integer, "null"], description: Messages delivered. }
-                        cost: { type: [number, "null"], description: 'Approximate charge, in the currency given by `currency`.' }
+                        cost: { type: [number, "null"], description: 'Approximate charge, in the currency given by `currency`. Null when Meta withholds it.' }
               example:
                 accountId: '66e000000000000000000001'
                 phoneNumber: '34600000000'
@@ -94494,7 +94496,7 @@ paths:
 
             When Meta refuses:
 
-            - `error` carries Meta's own reason (for example "Too small time window to get monthly granularity data." or that COST is not shown for businesses billed through a partner).
+            - `error` carries Meta's own reason (for example "Too small time window to get monthly granularity data." or that COST is not shown for businesses billed through a partner, which alone does not prove that another company pays for the messages).
             - `code` is `invalid_field_value` and `platformError` holds Meta's raw error.
             - `param` is `granularity` when the range is too short for MONTHLY.
           content:
