@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   SetBusinessAgentConnectorCredentialsRequestOneOf1.JSON_PROPERTY_KIND,
   SetBusinessAgentConnectorCredentialsRequestOneOf1.JSON_PROPERTY_OAUTH_CONFIG
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T13:13:25.090986130Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T15:35:40.344922806Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SetBusinessAgentConnectorCredentialsRequestOneOf1 {
   /**
    * Gets or Sets kind

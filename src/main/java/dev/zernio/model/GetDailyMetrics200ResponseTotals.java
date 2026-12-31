@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   GetDailyMetrics200ResponseTotals.JSON_PROPERTY_VIEWS,
   GetDailyMetrics200ResponseTotals.JSON_PROPERTY_ENGAGEMENT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T13:13:25.090986130Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T15:35:40.344922806Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetDailyMetrics200ResponseTotals {
   public static final String JSON_PROPERTY_POST_COUNT = "postCount";
   @javax.annotation.Nullable
