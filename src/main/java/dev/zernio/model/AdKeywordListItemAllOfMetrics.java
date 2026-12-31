@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   AdKeywordListItemAllOfMetrics.JSON_PROPERTY_PAID_SUBSCRIPTIONS,
   AdKeywordListItemAllOfMetrics.JSON_PROPERTY_LIFETIME_REVENUE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T12:46:41.983412293Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T13:13:25.090986130Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdKeywordListItemAllOfMetrics {
   public static final String JSON_PROPERTY_REVENUE = "revenue";
   private JsonNullable<BigDecimal> revenue = JsonNullable.<BigDecimal>undefined();

@@ -45,7 +45,7 @@ import dev.zernio.ApiClient;
   AutomationScheduleTrigger.JSON_PROPERTY_ENDS_AT,
   AutomationScheduleTrigger.JSON_PROPERTY_QUIET_HOURS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T12:46:41.983412293Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T13:13:25.090986130Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AutomationScheduleTrigger {
   /**
    * Gets or Sets type

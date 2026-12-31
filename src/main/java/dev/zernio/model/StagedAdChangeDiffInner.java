@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   StagedAdChangeDiffInner.JSON_PROPERTY_ADDED,
   StagedAdChangeDiffInner.JSON_PROPERTY_REMOVED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T12:46:41.983412293Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T13:13:25.090986130Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class StagedAdChangeDiffInner {
   public static final String JSON_PROPERTY_FIELD = "field";
   @javax.annotation.Nonnull

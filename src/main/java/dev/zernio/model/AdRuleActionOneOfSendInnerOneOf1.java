@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   AdRuleActionOneOfSendInnerOneOf1.JSON_PROPERTY_ACCOUNT_ID,
   AdRuleActionOneOfSendInnerOneOf1.JSON_PROPERTY_TO
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T12:46:41.983412293Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T13:13:25.090986130Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdRuleActionOneOfSendInnerOneOf1 {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nonnull

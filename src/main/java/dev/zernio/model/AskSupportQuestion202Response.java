@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   AskSupportQuestion202Response.JSON_PROPERTY_STATUS,
   AskSupportQuestion202Response.JSON_PROPERTY_POLL_AFTER_SECONDS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T12:46:41.983412293Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T13:13:25.090986130Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AskSupportQuestion202Response {
   public static final String JSON_PROPERTY_RUN_ID = "runId";
   @javax.annotation.Nonnull

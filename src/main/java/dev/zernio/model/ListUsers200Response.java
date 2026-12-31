@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   ListUsers200Response.JSON_PROPERTY_CURRENT_USER_ID,
   ListUsers200Response.JSON_PROPERTY_USERS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T12:46:41.983412293Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T13:13:25.090986130Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListUsers200Response {
   public static final String JSON_PROPERTY_CURRENT_USER_ID = "currentUserId";
   @javax.annotation.Nullable

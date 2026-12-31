@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   CreateYoutubePlaylist201ResponsePlaylist.JSON_PROPERTY_ITEM_COUNT,
   CreateYoutubePlaylist201ResponsePlaylist.JSON_PROPERTY_THUMBNAIL_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T12:46:41.983412293Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T13:13:25.090986130Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateYoutubePlaylist201ResponsePlaylist {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull
