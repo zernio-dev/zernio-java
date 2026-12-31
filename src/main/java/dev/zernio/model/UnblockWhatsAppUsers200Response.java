@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   UnblockWhatsAppUsers200Response.JSON_PROPERTY_UNBLOCKED,
   UnblockWhatsAppUsers200Response.JSON_PROPERTY_FAILED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T11:31:44.443370188Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T12:38:34.038327813Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UnblockWhatsAppUsers200Response {
   public static final String JSON_PROPERTY_UNBLOCKED = "unblocked";
   @javax.annotation.Nullable
