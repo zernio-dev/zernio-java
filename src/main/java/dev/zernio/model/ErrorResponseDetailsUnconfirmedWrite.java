@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   ErrorResponseDetailsUnconfirmedWrite.JSON_PROPERTY_TYPE,
   ErrorResponseDetailsUnconfirmedWrite.JSON_PROPERTY_PARENT_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T11:08:57.479784512Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T11:31:44.443370188Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ErrorResponseDetailsUnconfirmedWrite {
   /**
    * Gets or Sets type
