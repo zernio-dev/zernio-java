@@ -45,7 +45,7 @@ import dev.zernio.ApiClient;
   XApiOperation.JSON_PROPERTY_TIER,
   XApiOperation.JSON_PROPERTY_TRIGGERED_BY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T05:57:44.416374455Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T08:07:27.591596653Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class XApiOperation {
   public static final String JSON_PROPERTY_OPERATION = "operation";
   @javax.annotation.Nullable

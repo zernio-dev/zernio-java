@@ -46,7 +46,7 @@ import dev.zernio.ApiClient;
   EstimateAdReach200Response.JSON_PROPERTY_ESTIMATE_READY,
   EstimateAdReach200Response.JSON_PROPERTY_ESTIMABLE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T05:57:44.416374455Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T08:07:27.591596653Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class EstimateAdReach200Response {
   public static final String JSON_PROPERTY_AVAILABLE = "available";
   @javax.annotation.Nonnull

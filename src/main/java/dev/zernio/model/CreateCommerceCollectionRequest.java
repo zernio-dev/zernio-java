@@ -46,7 +46,7 @@ import dev.zernio.ApiClient;
   CreateCommerceCollectionRequest.JSON_PROPERTY_IMAGE,
   CreateCommerceCollectionRequest.JSON_PROPERTY_PRODUCT_IDS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T05:57:44.416374455Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T08:07:27.591596653Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateCommerceCollectionRequest {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nonnull

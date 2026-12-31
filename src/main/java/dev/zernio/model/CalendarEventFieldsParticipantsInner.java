@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   CalendarEventFieldsParticipantsInner.JSON_PROPERTY_OPTIONAL,
   CalendarEventFieldsParticipantsInner.JSON_PROPERTY_RESOURCE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T05:57:44.416374455Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T08:07:27.591596653Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CalendarEventFieldsParticipantsInner {
   public static final String JSON_PROPERTY_EMAIL = "email";
   @javax.annotation.Nonnull
