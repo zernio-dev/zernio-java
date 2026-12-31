@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261231.93501
+  version: 1.20261231.104851
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -49451,7 +49451,7 @@ paths:
         `commentCount` semantics differ by platform:
 
         - YouTube's and Instagram's include replies.
-        - Facebook's counts top-level comments only.
+        - Facebook's counts top-level comments only. On a post with several photos it includes the comments on each photo.
       operationId: listInboxComments
       parameters:
       - description: Filter by profile ID
@@ -49706,6 +49706,8 @@ paths:
         ### Facebook order
 
         Facebook returns top-level comments oldest first, so on a post with many comments the newest ones are on the last page: follow `cursor` to the end. To act on new comments as they arrive, subscribe to the `comment.received` webhook.
+
+        On a post with several photos, the post's own comments come first, then the comments on each photo.
 
         ### Caching
 
