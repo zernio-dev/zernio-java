@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261230.223324
+  version: 1.20261231.23311
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -59761,8 +59761,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/purchasePhoneNumber_503_response"
-          description: "The carrier could not take the order just now (code CARRIER_UNAVAILABLE);\
-            \ the number is not taken, retry the same request in a minute."
+          description: We could not complete the order (code CARRIER_UNAVAILABLE).
+            Retry the same request later.
         "202":
           content:
             application/json:
@@ -60255,8 +60255,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/purchasePhoneNumber_503_response"
-          description: "The carrier could not take the order just now (code CARRIER_UNAVAILABLE);\
-            \ the number is not taken, retry the same request in a minute."
+          description: We could not complete the order (code CARRIER_UNAVAILABLE).
+            Retry the same request later.
         "202":
           content:
             application/json:
@@ -228440,6 +228440,7 @@ components:
           type: string
     purchasePhoneNumber_503_response:
       example:
+        retryable: true
         code: CARRIER_UNAVAILABLE
         error: error
       properties:
@@ -228449,6 +228450,9 @@ components:
           enum:
           - CARRIER_UNAVAILABLE
           type: string
+        retryable:
+          description: Always true for this response.
+          type: boolean
     purchasePhoneNumber_202_response:
       example:
         country: country

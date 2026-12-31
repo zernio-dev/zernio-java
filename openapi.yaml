@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261230.223324"
+  version: "1.20261231.23311"
   description: |
     Marketing infrastructure for products and agents: posting, DMs and comments inbox,
     ads, analytics, white-label creator campaigns, SMS/WhatsApp/calls and conversions,
@@ -95310,7 +95310,7 @@ paths:
                   code: { type: string, enum: [PURCHASE_VELOCITY, AREA_CODE_UNAVAILABLE, PHONE_NUMBER_UNAVAILABLE, COUNTRY_OUT_OF_STOCK, NO_WHATSAPP_ELIGIBLE_NUMBER] }
         '429': { $ref: '#/components/responses/ApiKeyRateLimited' }
         '503':
-          description: 'The carrier could not take the order just now (code CARRIER_UNAVAILABLE); the number is not taken, retry the same request in a minute.'
+          description: 'We could not complete the order (code CARRIER_UNAVAILABLE). Retry the same request later.'
           content:
             application/json:
               schema:
@@ -95318,6 +95318,7 @@ paths:
                 properties:
                   error: { type: string }
                   code: { type: string, enum: [CARRIER_UNAVAILABLE] }
+                  retryable: { type: boolean, description: Always true for this response. }
         '202':
           description: Country requires end-user KYC before the number can be ordered.
           content:
@@ -95874,7 +95875,7 @@ paths:
                   code: { type: string, enum: [PURCHASE_VELOCITY, AREA_CODE_UNAVAILABLE, PHONE_NUMBER_UNAVAILABLE, COUNTRY_OUT_OF_STOCK, NO_WHATSAPP_ELIGIBLE_NUMBER] }
         '429': { $ref: '#/components/responses/ApiKeyRateLimited' }
         '503':
-          description: 'The carrier could not take the order just now (code CARRIER_UNAVAILABLE); the number is not taken, retry the same request in a minute.'
+          description: 'We could not complete the order (code CARRIER_UNAVAILABLE). Retry the same request later.'
           content:
             application/json:
               schema:
@@ -95882,6 +95883,7 @@ paths:
                 properties:
                   error: { type: string }
                   code: { type: string, enum: [CARRIER_UNAVAILABLE] }
+                  retryable: { type: boolean, description: Always true for this response. }
         '202':
           description: Country requires end-user KYC before the number can be ordered.
           content:

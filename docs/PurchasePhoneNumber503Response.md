@@ -9,6 +9,7 @@
 |------------ | ------------- | ------------- | -------------|
 |**error** | **String** |  |  [optional] |
 |**code** | [**CodeEnum**](#CodeEnum) |  |  [optional] |
+|**retryable** | **Boolean** | Always true for this response. |  [optional] |
 
 
 
