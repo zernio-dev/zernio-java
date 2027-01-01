@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20261231.204102
+  version: 1.20270101.105440
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -201074,8 +201074,9 @@ components:
         message:
           type: string
         redirect_url:
-          description: Redirect URL if a custom redirect_url was provided. On an ads
-            connect it also carries `adsAccountId`.
+          description: "Redirect URL if a custom redirect_url was provided. On an\
+            \ ads connect it also carries `adsAccountId`, and `missing_permissions`\
+            \ (comma-separated) when the user left out a requested area."
           type: string
         adsAccountId:
           description: "Ads connect only (the redirect_url carries adsConnect=true,\

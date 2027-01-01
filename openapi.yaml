@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20261231.204102"
+  version: "1.20270101.105440"
   description: |
     Marketing infrastructure for products and agents: posting, DMs and comments inbox,
     ads, analytics, white-label creator campaigns, SMS/WhatsApp/calls and conversions,
@@ -62858,7 +62858,7 @@ paths:
                   message: { type: string }
                   redirect_url:
                     type: string
-                    description: 'Redirect URL if a custom redirect_url was provided. On an ads connect it also carries `adsAccountId`.'
+                    description: 'Redirect URL if a custom redirect_url was provided. On an ads connect it also carries `adsAccountId`, and `missing_permissions` (comma-separated) when the user left out a requested area.'
                   adsAccountId:
                     type: string
                     description: 'Ads connect only (the redirect_url carries adsConnect=true, as it does after GET /v1/connect/{platform}/ads). The metaads SocialAccount ID to use with the /v1/ads endpoints. `account.accountId` is the Instagram posting account. Absent when the ads account could not be created.'
