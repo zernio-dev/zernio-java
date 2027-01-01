@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   InstagramHashtagResearch.JSON_PROPERTY_RECENTLY_SEARCHED_COUNT,
   InstagramHashtagResearch.JSON_PROPERTY_WEEKLY_SEARCH_LIMIT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T19:32:21.982441122Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T19:59:38.776980209Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class InstagramHashtagResearch {
   public static final String JSON_PROPERTY_HASHTAG = "hashtag";
   @javax.annotation.Nonnull

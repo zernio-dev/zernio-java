@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   ListPaymentMethods200Response.JSON_PROPERTY_PAYMENT_METHODS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T19:32:21.982441122Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T19:59:38.776980209Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListPaymentMethods200Response {
   public static final String JSON_PROPERTY_PAYMENT_METHODS = "paymentMethods";
   @javax.annotation.Nonnull

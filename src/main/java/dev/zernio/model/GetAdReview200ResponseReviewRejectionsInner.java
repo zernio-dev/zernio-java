@@ -47,7 +47,7 @@ import dev.zernio.ApiClient;
   GetAdReview200ResponseReviewRejectionsInner.JSON_PROPERTY_FORBIDDEN_LOCATIONS,
   GetAdReview200ResponseReviewRejectionsInner.JSON_PROPERTY_CONTENT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T19:32:21.982441122Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T19:59:38.776980209Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAdReview200ResponseReviewRejectionsInner {
   public static final String JSON_PROPERTY_REASONS = "reasons";
   @javax.annotation.Nullable

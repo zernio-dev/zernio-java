@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   AutomationOneOf3AllOfEnrollments.JSON_PROPERTY_COMPLETED,
   AutomationOneOf3AllOfEnrollments.JSON_PROPERTY_EXITED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T19:32:21.982441122Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T19:59:38.776980209Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AutomationOneOf3AllOfEnrollments {
   public static final String JSON_PROPERTY_TOTAL = "total";
   @javax.annotation.Nonnull

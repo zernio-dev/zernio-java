@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   DiscordGuildMemberUser.JSON_PROPERTY_AVATAR,
   DiscordGuildMemberUser.JSON_PROPERTY_GLOBAL_NAME
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T19:32:21.982441122Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T19:59:38.776980209Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class DiscordGuildMemberUser {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable

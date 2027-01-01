@@ -77,7 +77,7 @@ import dev.zernio.ApiClient;
   TargetingSpec.JSON_PROPERTY_CONVERSATION_KEYWORDS,
   TargetingSpec.JSON_PROPERTY_EXCLUDED_CONVERSATION_KEYWORDS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T19:32:21.982441122Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T19:59:38.776980209Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class TargetingSpec {
   public static final String JSON_PROPERTY_USER_OS = "userOs";
   @javax.annotation.Nullable

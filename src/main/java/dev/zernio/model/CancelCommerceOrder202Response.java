@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   CancelCommerceOrder202Response.JSON_PROPERTY_ORDER,
   CancelCommerceOrder202Response.JSON_PROPERTY_CANCELLED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T19:32:21.982441122Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T19:59:38.776980209Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CancelCommerceOrder202Response {
   public static final String JSON_PROPERTY_ORDER = "order";
   @javax.annotation.Nullable

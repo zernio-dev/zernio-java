@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   ChannelPicker.JSON_PROPERTY_TEAM,
   ChannelPicker.JSON_PROPERTY_CHANNELS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T19:32:21.982441122Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T19:59:38.776980209Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ChannelPicker {
   public static final String JSON_PROPERTY_TEAM = "team";
   @javax.annotation.Nonnull

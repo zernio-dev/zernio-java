@@ -64,7 +64,7 @@ import dev.zernio.ApiClient;
   Product.JSON_PROPERTY_UPDATED_AT,
   Product.JSON_PROPERTY_PUBLISHED_AT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T19:32:21.982441122Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T19:59:38.776980209Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class Product {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable

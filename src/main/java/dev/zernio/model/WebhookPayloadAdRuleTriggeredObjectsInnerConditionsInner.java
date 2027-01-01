@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadAdRuleTriggeredObjectsInnerConditionsInner.JSON_PROPERTY_VALUE,
   WebhookPayloadAdRuleTriggeredObjectsInnerConditionsInner.JSON_PROPERTY_ACTUAL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T19:32:21.982441122Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T19:59:38.776980209Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadAdRuleTriggeredObjectsInnerConditionsInner {
   public static final String JSON_PROPERTY_METRIC = "metric";
   @javax.annotation.Nonnull

@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   TrashEmailMessage200ResponseData.JSON_PROPERTY_ID,
   TrashEmailMessage200ResponseData.JSON_PROPERTY_TRASHED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T19:32:21.982441122Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T19:59:38.776980209Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class TrashEmailMessage200ResponseData {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable
