@@ -55,7 +55,7 @@ import dev.zernio.ApiClient;
   ListExternalPosts200ResponsePostsInner.JSON_PROPERTY_ID,
   ListExternalPosts200ResponsePostsInner.JSON_PROPERTY_CONTENT_NOT_RETAINED
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T19:59:38.776980209Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T20:08:47.537509474Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListExternalPosts200ResponsePostsInner {
   public static final String JSON_PROPERTY_PLATFORM = "platform";
   @javax.annotation.Nullable

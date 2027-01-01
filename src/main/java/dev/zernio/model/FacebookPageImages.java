@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   FacebookPageImages.JSON_PROPERTY_COVER_PHOTO_ID,
   FacebookPageImages.JSON_PROPERTY_COVER_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T19:59:38.776980209Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T20:08:47.537509474Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class FacebookPageImages {
   public static final String JSON_PROPERTY_PICTURE_URL = "pictureUrl";
   @javax.annotation.Nullable

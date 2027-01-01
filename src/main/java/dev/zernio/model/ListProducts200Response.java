@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   ListProducts200Response.JSON_PROPERTY_PRODUCTS,
   ListProducts200Response.JSON_PROPERTY_NEXT_CURSOR
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T19:59:38.776980209Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T20:08:47.537509474Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListProducts200Response {
   /**
    * Gets or Sets platform

@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   CreatorPortalParticipantRetainer.JSON_PROPERTY_REQUIRED_APPROVED_POSTS,
   CreatorPortalParticipantRetainer.JSON_PROPERTY_COMMISSION_CENTS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T19:59:38.776980209Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T20:08:47.537509474Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreatorPortalParticipantRetainer {
   public static final String JSON_PROPERTY_PERIOD_START = "periodStart";
   @javax.annotation.Nonnull

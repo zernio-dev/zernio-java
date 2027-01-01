@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   GetAdAccountBilling200ResponsePaymentsAccountsInner.JSON_PROPERTY_PAYMENTS_PROFILE_ID,
   GetAdAccountBilling200ResponsePaymentsAccountsInner.JSON_PROPERTY_PAYING_MANAGER_CUSTOMER_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T19:59:38.776980209Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T20:08:47.537509474Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAdAccountBilling200ResponsePaymentsAccountsInner {
   public static final String JSON_PROPERTY_PAYMENTS_ACCOUNT_ID = "paymentsAccountId";
   @javax.annotation.Nullable

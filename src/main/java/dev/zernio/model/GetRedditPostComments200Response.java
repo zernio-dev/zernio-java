@@ -45,7 +45,7 @@ import dev.zernio.ApiClient;
   GetRedditPostComments200Response.JSON_PROPERTY_ITEMS,
   GetRedditPostComments200Response.JSON_PROPERTY_MORE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T19:59:38.776980209Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T20:08:47.537509474Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetRedditPostComments200Response {
   public static final String JSON_PROPERTY_POST = "post";
   private JsonNullable<RedditPost> post = JsonNullable.<RedditPost>undefined();

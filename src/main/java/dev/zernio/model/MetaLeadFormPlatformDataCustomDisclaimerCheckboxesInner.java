@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   MetaLeadFormPlatformDataCustomDisclaimerCheckboxesInner.JSON_PROPERTY_IS_REQUIRED,
   MetaLeadFormPlatformDataCustomDisclaimerCheckboxesInner.JSON_PROPERTY_IS_CHECKED_BY_DEFAULT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T19:59:38.776980209Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T20:08:47.537509474Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class MetaLeadFormPlatformDataCustomDisclaimerCheckboxesInner {
   public static final String JSON_PROPERTY_KEY = "key";
   @javax.annotation.Nonnull

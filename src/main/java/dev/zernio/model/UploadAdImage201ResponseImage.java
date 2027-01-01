@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   UploadAdImage201ResponseImage.JSON_PROPERTY_HASH,
   UploadAdImage201ResponseImage.JSON_PROPERTY_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T19:59:38.776980209Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T20:08:47.537509474Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UploadAdImage201ResponseImage {
   public static final String JSON_PROPERTY_HASH = "hash";
   @javax.annotation.Nullable

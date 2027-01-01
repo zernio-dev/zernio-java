@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   MetaDatasetAuditEventsInnerDedupInner.JSON_PROPERTY_SERVER_WITH_KEY_PCT,
   MetaDatasetAuditEventsInnerDedupInner.JSON_PROPERTY_BROWSER_DEDUPED_PCT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T19:59:38.776980209Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T20:08:47.537509474Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class MetaDatasetAuditEventsInnerDedupInner {
   public static final String JSON_PROPERTY_KEY = "key";
   @javax.annotation.Nonnull
