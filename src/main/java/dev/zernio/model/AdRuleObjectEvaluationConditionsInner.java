@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   AdRuleObjectEvaluationConditionsInner.JSON_PROPERTY_ACTUAL,
   AdRuleObjectEvaluationConditionsInner.JSON_PROPERTY_MET
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T20:08:47.537509474Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T20:24:52.940504382Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdRuleObjectEvaluationConditionsInner {
   /**
    * Gets or Sets metric

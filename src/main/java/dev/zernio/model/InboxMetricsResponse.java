@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   InboxMetricsResponse.JSON_PROPERTY_PAGINATION,
   InboxMetricsResponse.JSON_PROPERTY_META
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T20:08:47.537509474Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T20:24:52.940504382Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class InboxMetricsResponse {
   public static final String JSON_PROPERTY_DATA = "data";
   @javax.annotation.Nonnull

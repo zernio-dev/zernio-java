@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   SendDiscordDirectMessage200ResponseRecipient.JSON_PROPERTY_USER_ID,
   SendDiscordDirectMessage200ResponseRecipient.JSON_PROPERTY_PLATFORM
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T20:08:47.537509474Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T20:24:52.940504382Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SendDiscordDirectMessage200ResponseRecipient {
   public static final String JSON_PROPERTY_USER_ID = "userId";
   @javax.annotation.Nullable

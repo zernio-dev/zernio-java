@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   TrackingSiteProxyGoogleTagsInner.JSON_PROPERTY_ID,
   TrackingSiteProxyGoogleTagsInner.JSON_PROPERTY_SRC
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T20:08:47.537509474Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T20:24:52.940504382Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class TrackingSiteProxyGoogleTagsInner {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable
