@@ -29,7 +29,7 @@ Add the JitPack repository and dependency to your `pom.xml`. If these sections a
   <dependency>
     <groupId>com.github.zernio-dev</groupId>
     <artifactId>zernio-java</artifactId>
-    <version>v0.1.834</version>
+    <version>v0.1.835</version>
   </dependency>
 </dependencies>
 ```
@@ -45,7 +45,7 @@ repositories {
 }
 
 dependencies {
-  implementation 'com.github.zernio-dev:zernio-java:v0.1.834'
+  implementation 'com.github.zernio-dev:zernio-java:v0.1.835'
 }
 ```
 
@@ -3885,6 +3885,7 @@ Class | Method | HTTP request | Description
  - [CampaignSubmissionDetail](docs/CampaignSubmissionDetail.md)
  - [CampaignSubmissionDetailAllOfSamples](docs/CampaignSubmissionDetailAllOfSamples.md)
  - [CampaignSubmissionFlag](docs/CampaignSubmissionFlag.md)
+ - [CampaignSubmissionImpressions](docs/CampaignSubmissionImpressions.md)
  - [CampaignSubmissionPost](docs/CampaignSubmissionPost.md)
  - [CampaignSubmissionWindow](docs/CampaignSubmissionWindow.md)
  - [CancelBroadcast200Response](docs/CancelBroadcast200Response.md)

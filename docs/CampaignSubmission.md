@@ -7,6 +7,8 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
+|**pinMetric** | [**PinMetricEnum**](#PinMetricEnum) | Pinterest counting unit. Unknown counts zero until Pinterest confirms the type. |  [optional] |
+|**impressions** | [**CampaignSubmissionImpressions**](CampaignSubmissionImpressions.md) |  |  [optional] |
 |**id** | **String** |  |  |
 |**campaignId** | **String** |  |  |
 |**participantId** | **String** |  |  |
@@ -49,6 +51,16 @@
 |**paidOutCents** | **Integer** | What rejecting this post could not take back now: releasedCents beyond the creator&#39;s payable balance. It stays paid; the dashboard warns before such a reject. |  |
 |**window** | [**CampaignSubmissionWindow**](CampaignSubmissionWindow.md) |  |  |
 |**post** | [**CampaignSubmissionPost**](CampaignSubmissionPost.md) |  |  |
+
+
+
+## Enum: PinMetricEnum
+
+| Name | Value |
+|---- | -----|
+| VIEWS | &quot;views&quot; |
+| IMPRESSIONS | &quot;impressions&quot; |
+| UNKNOWN | &quot;unknown&quot; |
 
 
 

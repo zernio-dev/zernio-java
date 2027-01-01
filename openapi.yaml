@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20270101.191439"
+  version: "1.20270101.211028"
   description: |
     Marketing infrastructure for products and agents: posting, DMs and comments inbox,
     ads, analytics, white-label creator campaigns, SMS/WhatsApp/calls and conversions,
@@ -10977,6 +10977,9 @@ components:
       title: CPM
       required: [type, ratePer1kCents, minViewsToEarn, budgetCents]
       properties:
+        countPinImpressions:
+          type: boolean
+          description: Count image and carousel pin impressions at the video view rate. Applies to view CPM, post bonuses and pool shares. Defaults to false.
         type: { type: string, enum: [cpm] }
         metric:
           type: string
@@ -10998,6 +11001,9 @@ components:
       title: Per post
       required: [type, perApprovedPostCents, budgetCents]
       properties:
+        countPinImpressions:
+          type: boolean
+          description: Count image and carousel pin impressions at the video view rate. Applies to view CPM, post bonuses and pool shares. Defaults to false.
         type: { type: string, enum: [per_post] }
         perApprovedPostCents: { type: integer, minimum: 0, description: 'Base pay per approved post in cents. May be 0 when `viewBonuses` is set (view-bonus-only per-post campaign).' }
         maxPostsPerParticipant: { type: integer, minimum: 1, description: 'The most posts per participant that earn `perApprovedPostCents`. Posts past it can still be approved: they earn no base pay, but still earn view bonuses.' }
@@ -11046,6 +11052,9 @@ components:
       title: Pool
       required: [type, budgetCents, minViewsToQualify]
       properties:
+        countPinImpressions:
+          type: boolean
+          description: Count image and carousel pin impressions at the video view rate. Applies to view CPM, post bonuses and pool shares. Defaults to false.
         type: { type: string, enum: [pool] }
         budgetCents: { type: integer, minimum: 0 }
         minViewsToQualify: { type: integer, minimum: 0 }
@@ -11471,6 +11480,18 @@ components:
       type: object
       required: [id, campaignId, participantId, creatorId, accountId, platform, platformPostId, platformPostUrl, externalPostId, trackingWindowId, mediaHash, submittedAt, postPublishedAt, status, rejectReason, reviewRound, reviewedBy, reviewedAt, viewsAtSubmission, viewsLatest, viewsEligible, engagementsLatest, viewsPaid, paidViewsReadAt, lastAccruedViews, accruedCents, approvedCents, viewBonusCents, authenticityScore, authenticityConfidence, flags, draftId, createdAt, updatedAt, creator, authenticity, earnedCents, releasedCents, paidOutCents, window, post]
       properties:
+        pinMetric:
+          type: [string, "null"]
+          enum: [views, impressions, unknown, null]
+          description: Pinterest counting unit. Unknown counts zero until Pinterest confirms the type.
+        impressions:
+          type: object
+          description: Static Pinterest pin counts. The corresponding view fields are null.
+          properties:
+            atSubmission: { type: [integer, "null"] }
+            latest: { type: [integer, "null"] }
+            eligible: { type: [integer, "null"] }
+            lastAccrued: { type: integer }
         id: { type: string }
         campaignId: { type: string }
         participantId: { type: string }

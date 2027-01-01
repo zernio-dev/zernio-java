@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20270101.191439
+  version: 1.20270101.211028
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -141189,6 +141189,7 @@ components:
         metric: views
         organicViewsOnly: false
         ratePer1kCents: 1
+        countPinImpressions: true
         type: cpm
         engagementTypes:
         - likes
@@ -141196,6 +141197,11 @@ components:
         minViewsToEarn: 0
         budgetCents: 0
       properties:
+        countPinImpressions:
+          description: "Count image and carousel pin impressions at the video view\
+            \ rate. Applies to view CPM, post bonuses and pool shares. Defaults to\
+            \ false."
+          type: boolean
         type:
           enum:
           - cpm
@@ -141252,6 +141258,11 @@ components:
       title: CPM
     CreatorCampaignEconomicsPerPost:
       properties:
+        countPinImpressions:
+          description: "Count image and carousel pin impressions at the video view\
+            \ rate. Applies to view CPM, post bonuses and pool shares. Defaults to\
+            \ false."
+          type: boolean
         type:
           enum:
           - per_post
@@ -141323,6 +141334,11 @@ components:
       - tiers
     CreatorCampaignEconomicsPool:
       properties:
+        countPinImpressions:
+          description: "Count image and carousel pin impressions at the video view\
+            \ rate. Applies to view CPM, post bonuses and pool shares. Defaults to\
+            \ false."
+          type: boolean
         type:
           enum:
           - pool
@@ -141754,6 +141770,7 @@ components:
           metric: views
           organicViewsOnly: false
           ratePer1kCents: 1
+          countPinImpressions: true
           type: cpm
           engagementTypes:
           - likes
@@ -142058,6 +142075,7 @@ components:
           metric: views
           organicViewsOnly: false
           ratePer1kCents: 1
+          countPinImpressions: true
           type: cpm
           engagementTypes:
           - likes
@@ -142304,6 +142322,7 @@ components:
           metric: views
           organicViewsOnly: false
           ratePer1kCents: 1
+          countPinImpressions: true
           type: cpm
           engagementTypes:
           - likes
@@ -142623,10 +142642,11 @@ components:
       - raisedAt
     CampaignSubmission:
       example:
+        pinMetric: views
         reviewRound: 0
         trackingWindowId: trackingWindowId
-        viewsAtSubmission: 6
-        authenticityConfidence: 7.386281948385884
+        viewsAtSubmission: 2
+        authenticityConfidence: 6.84685269835264
         creatorId: creatorId
         reviewedAt: 2000-01-23T04:56:07.000+00:00
         flags:
@@ -142636,10 +142656,10 @@ components:
         - code: duplicate_media
           raisedAt: 2000-01-23T04:56:07.000+00:00
           detail: detail
-        viewsLatest: 1
-        paidOutCents: 7
+        viewsLatest: 7
+        paidOutCents: 9
         externalPostId: externalPostId
-        accruedCents: 9
+        accruedCents: 7
         platform: tiktok
         participantId: participantId
         createdAt: 2000-01-23T04:56:07.000+00:00
@@ -142650,34 +142670,39 @@ components:
           accountHandle: accountHandle
           caption: caption
           thumbnailUrl: thumbnailUrl
-        authenticityScore: 41
+        authenticityScore: 14
         platformPostUrl: platformPostUrl
         id: id
         submittedAt: 2000-01-23T04:56:07.000+00:00
-        viewsEligible: 5
+        viewsEligible: 9
         mediaHash: mediaHash
         viewsPaid: 2
-        releasedCents: 6
+        releasedCents: 5
         updatedAt: 2000-01-23T04:56:07.000+00:00
-        viewBonusCents: 2
+        viewBonusCents: 1
         draftId: draftId
         creator:
           avatarUrl: avatarUrl
           displayName: displayName
           id: id
-        approvedCents: 3
+        approvedCents: 1
         campaignId: campaignId
         authenticity:
-          score: 1
+          score: 7
           reasons:
           - ""
           - ""
-          confidence: 1.0246457001441578
+          confidence: 1.1730742509559433
+        impressions:
+          eligible: 1
+          atSubmission: 0
+          latest: 6
+          lastAccrued: 5
         paidViewsReadAt: 2000-01-23T04:56:07.000+00:00
-        lastAccruedViews: 7
+        lastAccruedViews: 4
         reviewedBy: reviewedBy
         accountId: accountId
-        earnedCents: 1
+        earnedCents: 4
         window:
           id: id
           endsAt: 2000-01-23T04:56:07.000+00:00
@@ -142685,8 +142710,20 @@ components:
         hasSparkCode: true
         platformPostId: platformPostId
         status: received
-        engagementsLatest: 5
+        engagementsLatest: 3
       properties:
+        pinMetric:
+          description: Pinterest counting unit. Unknown counts zero until Pinterest
+            confirms the type.
+          enum:
+          - views
+          - impressions
+          - unknown
+          - null
+          nullable: true
+          type: string
+        impressions:
+          $ref: "#/components/schemas/CampaignSubmission_impressions"
         id:
           type: string
         campaignId:
@@ -142904,6 +142941,7 @@ components:
         required:
         - samples
       example:
+        pinMetric: views
         reviewRound: 0
         trackingWindowId: trackingWindowId
         viewsAtSubmission: 6
@@ -142949,11 +142987,16 @@ components:
         approvedCents: 3
         campaignId: campaignId
         authenticity:
-          score: 1
+          score: 7
           reasons:
           - ""
           - ""
-          confidence: 1.0246457001441578
+          confidence: 1.1730742509559433
+        impressions:
+          eligible: 1
+          atSubmission: 0
+          latest: 6
+          lastAccrued: 5
         paidViewsReadAt: 2000-01-23T04:56:07.000+00:00
         lastAccruedViews: 7
         reviewedBy: reviewedBy
@@ -287734,6 +287777,7 @@ components:
             metric: views
             organicViewsOnly: false
             ratePer1kCents: 1
+            countPinImpressions: true
             type: cpm
             engagementTypes:
             - likes
@@ -287833,6 +287877,7 @@ components:
             metric: views
             organicViewsOnly: false
             ratePer1kCents: 1
+            countPinImpressions: true
             type: cpm
             engagementTypes:
             - likes
@@ -287945,6 +287990,7 @@ components:
             metric: views
             organicViewsOnly: false
             ratePer1kCents: 1
+            countPinImpressions: true
             type: cpm
             engagementTypes:
             - likes
@@ -288545,12 +288591,13 @@ components:
       - inviteUrl
     listCampaignSubmissions_200_response:
       example:
-        total: 1
+        total: 9
         submissions:
-        - reviewRound: 0
+        - pinMetric: views
+          reviewRound: 0
           trackingWindowId: trackingWindowId
-          viewsAtSubmission: 6
-          authenticityConfidence: 7.386281948385884
+          viewsAtSubmission: 2
+          authenticityConfidence: 6.84685269835264
           creatorId: creatorId
           reviewedAt: 2000-01-23T04:56:07.000+00:00
           flags:
@@ -288560,10 +288607,10 @@ components:
           - code: duplicate_media
             raisedAt: 2000-01-23T04:56:07.000+00:00
             detail: detail
-          viewsLatest: 1
-          paidOutCents: 7
+          viewsLatest: 7
+          paidOutCents: 9
           externalPostId: externalPostId
-          accruedCents: 9
+          accruedCents: 7
           platform: tiktok
           participantId: participantId
           createdAt: 2000-01-23T04:56:07.000+00:00
@@ -288574,34 +288621,39 @@ components:
             accountHandle: accountHandle
             caption: caption
             thumbnailUrl: thumbnailUrl
-          authenticityScore: 41
+          authenticityScore: 14
           platformPostUrl: platformPostUrl
           id: id
           submittedAt: 2000-01-23T04:56:07.000+00:00
-          viewsEligible: 5
+          viewsEligible: 9
           mediaHash: mediaHash
           viewsPaid: 2
-          releasedCents: 6
+          releasedCents: 5
           updatedAt: 2000-01-23T04:56:07.000+00:00
-          viewBonusCents: 2
+          viewBonusCents: 1
           draftId: draftId
           creator:
             avatarUrl: avatarUrl
             displayName: displayName
             id: id
-          approvedCents: 3
+          approvedCents: 1
           campaignId: campaignId
           authenticity:
-            score: 1
+            score: 7
             reasons:
             - ""
             - ""
-            confidence: 1.0246457001441578
+            confidence: 1.1730742509559433
+          impressions:
+            eligible: 1
+            atSubmission: 0
+            latest: 6
+            lastAccrued: 5
           paidViewsReadAt: 2000-01-23T04:56:07.000+00:00
-          lastAccruedViews: 7
+          lastAccruedViews: 4
           reviewedBy: reviewedBy
           accountId: accountId
-          earnedCents: 1
+          earnedCents: 4
           window:
             id: id
             endsAt: 2000-01-23T04:56:07.000+00:00
@@ -288609,11 +288661,12 @@ components:
           hasSparkCode: true
           platformPostId: platformPostId
           status: received
-          engagementsLatest: 5
-        - reviewRound: 0
+          engagementsLatest: 3
+        - pinMetric: views
+          reviewRound: 0
           trackingWindowId: trackingWindowId
-          viewsAtSubmission: 6
-          authenticityConfidence: 7.386281948385884
+          viewsAtSubmission: 2
+          authenticityConfidence: 6.84685269835264
           creatorId: creatorId
           reviewedAt: 2000-01-23T04:56:07.000+00:00
           flags:
@@ -288623,10 +288676,10 @@ components:
           - code: duplicate_media
             raisedAt: 2000-01-23T04:56:07.000+00:00
             detail: detail
-          viewsLatest: 1
-          paidOutCents: 7
+          viewsLatest: 7
+          paidOutCents: 9
           externalPostId: externalPostId
-          accruedCents: 9
+          accruedCents: 7
           platform: tiktok
           participantId: participantId
           createdAt: 2000-01-23T04:56:07.000+00:00
@@ -288637,34 +288690,39 @@ components:
             accountHandle: accountHandle
             caption: caption
             thumbnailUrl: thumbnailUrl
-          authenticityScore: 41
+          authenticityScore: 14
           platformPostUrl: platformPostUrl
           id: id
           submittedAt: 2000-01-23T04:56:07.000+00:00
-          viewsEligible: 5
+          viewsEligible: 9
           mediaHash: mediaHash
           viewsPaid: 2
-          releasedCents: 6
+          releasedCents: 5
           updatedAt: 2000-01-23T04:56:07.000+00:00
-          viewBonusCents: 2
+          viewBonusCents: 1
           draftId: draftId
           creator:
             avatarUrl: avatarUrl
             displayName: displayName
             id: id
-          approvedCents: 3
+          approvedCents: 1
           campaignId: campaignId
           authenticity:
-            score: 1
+            score: 7
             reasons:
             - ""
             - ""
-            confidence: 1.0246457001441578
+            confidence: 1.1730742509559433
+          impressions:
+            eligible: 1
+            atSubmission: 0
+            latest: 6
+            lastAccrued: 5
           paidViewsReadAt: 2000-01-23T04:56:07.000+00:00
-          lastAccruedViews: 7
+          lastAccruedViews: 4
           reviewedBy: reviewedBy
           accountId: accountId
-          earnedCents: 1
+          earnedCents: 4
           window:
             id: id
             endsAt: 2000-01-23T04:56:07.000+00:00
@@ -288672,7 +288730,7 @@ components:
           hasSparkCode: true
           platformPostId: platformPostId
           status: received
-          engagementsLatest: 5
+          engagementsLatest: 3
       properties:
         submissions:
           items:
@@ -288686,6 +288744,7 @@ components:
     getCampaignSubmission_200_response:
       example:
         submission:
+          pinMetric: views
           reviewRound: 0
           trackingWindowId: trackingWindowId
           viewsAtSubmission: 6
@@ -288731,11 +288790,16 @@ components:
           approvedCents: 3
           campaignId: campaignId
           authenticity:
-            score: 1
+            score: 7
             reasons:
             - ""
             - ""
-            confidence: 1.0246457001441578
+            confidence: 1.1730742509559433
+          impressions:
+            eligible: 1
+            atSubmission: 0
+            latest: 6
+            lastAccrued: 5
           paidViewsReadAt: 2000-01-23T04:56:07.000+00:00
           lastAccruedViews: 7
           reviewedBy: reviewedBy
@@ -288770,10 +288834,11 @@ components:
     approveCampaignSubmission_200_response:
       example:
         submission:
+          pinMetric: views
           reviewRound: 0
           trackingWindowId: trackingWindowId
-          viewsAtSubmission: 6
-          authenticityConfidence: 7.386281948385884
+          viewsAtSubmission: 2
+          authenticityConfidence: 6.84685269835264
           creatorId: creatorId
           reviewedAt: 2000-01-23T04:56:07.000+00:00
           flags:
@@ -288783,10 +288848,10 @@ components:
           - code: duplicate_media
             raisedAt: 2000-01-23T04:56:07.000+00:00
             detail: detail
-          viewsLatest: 1
-          paidOutCents: 7
+          viewsLatest: 7
+          paidOutCents: 9
           externalPostId: externalPostId
-          accruedCents: 9
+          accruedCents: 7
           platform: tiktok
           participantId: participantId
           createdAt: 2000-01-23T04:56:07.000+00:00
@@ -288797,34 +288862,39 @@ components:
             accountHandle: accountHandle
             caption: caption
             thumbnailUrl: thumbnailUrl
-          authenticityScore: 41
+          authenticityScore: 14
           platformPostUrl: platformPostUrl
           id: id
           submittedAt: 2000-01-23T04:56:07.000+00:00
-          viewsEligible: 5
+          viewsEligible: 9
           mediaHash: mediaHash
           viewsPaid: 2
-          releasedCents: 6
+          releasedCents: 5
           updatedAt: 2000-01-23T04:56:07.000+00:00
-          viewBonusCents: 2
+          viewBonusCents: 1
           draftId: draftId
           creator:
             avatarUrl: avatarUrl
             displayName: displayName
             id: id
-          approvedCents: 3
+          approvedCents: 1
           campaignId: campaignId
           authenticity:
-            score: 1
+            score: 7
             reasons:
             - ""
             - ""
-            confidence: 1.0246457001441578
+            confidence: 1.1730742509559433
+          impressions:
+            eligible: 1
+            atSubmission: 0
+            latest: 6
+            lastAccrued: 5
           paidViewsReadAt: 2000-01-23T04:56:07.000+00:00
-          lastAccruedViews: 7
+          lastAccruedViews: 4
           reviewedBy: reviewedBy
           accountId: accountId
-          earnedCents: 1
+          earnedCents: 4
           window:
             id: id
             endsAt: 2000-01-23T04:56:07.000+00:00
@@ -288832,7 +288902,7 @@ components:
           hasSparkCode: true
           platformPostId: platformPostId
           status: received
-          engagementsLatest: 5
+          engagementsLatest: 3
       properties:
         submission:
           $ref: "#/components/schemas/CampaignSubmission"
@@ -297624,15 +297694,35 @@ components:
           type: string
       required:
       - status
+    CampaignSubmission_impressions:
+      description: Static Pinterest pin counts. The corresponding view fields are
+        null.
+      example:
+        eligible: 1
+        atSubmission: 0
+        latest: 6
+        lastAccrued: 5
+      properties:
+        atSubmission:
+          nullable: true
+          type: integer
+        latest:
+          nullable: true
+          type: integer
+        eligible:
+          nullable: true
+          type: integer
+        lastAccrued:
+          type: integer
     CampaignSubmission_authenticity:
       description: "0 to 100, where 100 means the view pattern looks organic. Null\
         \ until the post is scored."
       example:
-        score: 1
+        score: 7
         reasons:
         - ""
         - ""
-        confidence: 1.0246457001441578
+        confidence: 1.1730742509559433
       properties:
         score:
           type: integer

@@ -669,6 +669,7 @@ docs/CampaignSubmissionCounts.md
 docs/CampaignSubmissionDetail.md
 docs/CampaignSubmissionDetailAllOfSamples.md
 docs/CampaignSubmissionFlag.md
+docs/CampaignSubmissionImpressions.md
 docs/CampaignSubmissionPost.md
 docs/CampaignSubmissionWindow.md
 docs/CancelBroadcast200Response.md
@@ -5489,6 +5490,7 @@ src/main/java/dev/zernio/model/CampaignSubmissionCounts.java
 src/main/java/dev/zernio/model/CampaignSubmissionDetail.java
 src/main/java/dev/zernio/model/CampaignSubmissionDetailAllOfSamples.java
 src/main/java/dev/zernio/model/CampaignSubmissionFlag.java
+src/main/java/dev/zernio/model/CampaignSubmissionImpressions.java
 src/main/java/dev/zernio/model/CampaignSubmissionPost.java
 src/main/java/dev/zernio/model/CampaignSubmissionWindow.java
 src/main/java/dev/zernio/model/CancelBroadcast200Response.java
@@ -9479,3 +9481,4 @@ src/main/java/dev/zernio/model/YouTubeScopeMissingResponse.java
 src/main/java/dev/zernio/model/YouTubeScopeMissingResponseScopeStatus.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponse.java
 src/main/java/dev/zernio/model/YouTubeVideoRetentionResponseRetentionCurveInner.java
+src/test/java/dev/zernio/model/CampaignSubmissionImpressionsTest.java

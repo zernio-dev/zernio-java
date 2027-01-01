@@ -7,6 +7,8 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
+|**pinMetric** | [**PinMetricEnum**](#PinMetricEnum) | Pinterest counting unit. Unknown counts zero until Pinterest confirms the type. |  [optional] |
+|**impressions** | [**CampaignSubmissionImpressions**](CampaignSubmissionImpressions.md) |  |  [optional] |
 |**id** | **String** |  |  |
 |**campaignId** | **String** |  |  |
 |**participantId** | **String** |  |  |
@@ -50,6 +52,16 @@
 |**window** | [**CampaignSubmissionWindow**](CampaignSubmissionWindow.md) |  |  |
 |**post** | [**CampaignSubmissionPost**](CampaignSubmissionPost.md) |  |  |
 |**samples** | [**List&lt;CampaignSubmissionDetailAllOfSamples&gt;**](CampaignSubmissionDetailAllOfSamples.md) | Counters per sync, newest first, up to 500. |  |
+
+
+
+## Enum: PinMetricEnum
+
+| Name | Value |
+|---- | -----|
+| VIEWS | &quot;views&quot; |
+| IMPRESSIONS | &quot;impressions&quot; |
+| UNKNOWN | &quot;unknown&quot; |
 
 
 
