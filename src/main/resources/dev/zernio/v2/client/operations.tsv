@@ -207,6 +207,7 @@ listAccountAlbums	GET	/accounts/{accountId}/albums	false	QUERY
 listAccountBlockedUsers	GET	/accounts/{accountId}/blocked-users	false	QUERY
 blockAccountUser	POST	/accounts/{accountId}/blocked-users	false	NONE
 unblockAccountUser	DELETE	/accounts/{accountId}/blocked-users	false	NONE
+createCatalogAccess	POST	/accounts/{accountId}/catalog-access	false	NONE
 createPickerSession	POST	/files/picker-sessions	false	NONE
 listFiles	GET	/files	false	QUERY
 uploadFile	POST	/files	true	NONE

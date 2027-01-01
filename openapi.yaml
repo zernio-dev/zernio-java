@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20270101.172138"
+  version: "1.20270101.191439"
   description: |
     Marketing infrastructure for products and agents: posting, DMs and comments inbox,
     ads, analytics, white-label creator campaigns, SMS/WhatsApp/calls and conversions,
@@ -1244,7 +1244,7 @@ components:
       in: query
       required: false
       schema: { type: string }
-      description: "A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet"
+      description: "A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. Add the permission once per login with Connect catalogs, in the Catalogs tab of the dashboard"
     BusinessAgentAccountId:
       name: accountId
       in: path
@@ -1542,9 +1542,9 @@ components:
             param: adAccountId
             details: { accountId: 6a0000000000000000000001, adAccountId: act_222, selectedAdAccountIds: [act_111] }
     CatalogPermissionDenied:
-      x-summary: "The Meta login lacks catalog permission, which Meta grants only to people with a role on Zernio's Meta app until App Review approves it."
+      x-summary: "The Meta login lacks catalog permission. Add it once with Connect catalogs, in the Catalogs tab of the dashboard."
       description: |-
-        The Meta login behind the account lacks catalog_management (code insufficient_permissions). The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio's Meta app, so neither reconnecting nor passing catalogAccountId adds it for your connections.
+        The Meta login behind the account lacks catalog_management (code insufficient_permissions). A normal connect does not ask for it: add it once per login with Connect catalogs, in the Catalogs tab of the dashboard.
 
         Also 403 `insufficient_permissions` when the caller may not perform the operation: a restricted API key or OAuth grant without its resource group (`required_group` names it), or, on a write, read-only access.
       content:
@@ -93569,7 +93569,7 @@ paths:
       description: |
         Lists the Meta Commerce catalogs connected to the number's WhatsApp Business Account.
 
-        Pass `catalogAccountId`. The WhatsApp connection's own (embedded signup) token answers an empty list even when a catalog is linked; only a Meta login with catalog_management sees the link, and catalog_management is pending Meta App Review, so your connections do not hold it yet.
+        Pass `catalogAccountId`. The WhatsApp connection's own (embedded signup) token answers an empty list even when a catalog is linked; only a Meta login with catalog_management sees the link. Add the permission once per login with Connect catalogs, in the Catalogs tab of the dashboard.
 
         A linked catalog is what product, product_list and catalog_message interactive messages sell from (see POST /v1/inbox/conversations/{conversationId}/messages). It is also what customers browse in the WhatsApp app.
 
@@ -93604,7 +93604,7 @@ paths:
       operationId: linkWhatsAppCatalog
       tags: [WhatsApp]
       summary: Link a catalog to a WhatsApp number
-      description: "Connects a Meta Commerce catalog (owned by the same business portfolio as the WhatsApp Business Account) to the number's WABA. The WhatsApp connection's own token cannot do this, so it needs `catalogAccountId` naming a facebook, instagram or metaads account whose Meta login carries catalog_management.\n\ncatalog_management is pending Meta App Review, so your connections do not hold it yet."
+      description: "Connects a Meta Commerce catalog (owned by the same business portfolio as the WhatsApp Business Account) to the number's WABA. The WhatsApp connection's own token cannot do this, so it needs `catalogAccountId` naming a facebook, instagram or metaads account whose Meta login carries catalog_management.\n\nAdd that permission once per login with Connect catalogs, in the Catalogs tab of the dashboard."
       security:
         - bearerAuth: []
       requestBody:
@@ -129486,7 +129486,7 @@ paths:
 
         ### Permission
 
-        Listing catalogs needs catalog_management on the Meta login. The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio's Meta app.
+        Listing catalogs needs catalog_management on the Meta login. A normal connect does not ask for it: add it once per login with Connect catalogs, in the Catalogs tab of the dashboard.
 
         So your connections get the 403 below (Meta's code 100 "This application has not been approved to use this api"), and neither reconnecting nor passing catalogAccountId changes that.
 
@@ -129495,7 +129495,7 @@ paths:
         - bearerAuth: []
       parameters:
         - { name: accountId, in: query, required: true, schema: { type: string }, description: "A facebook, instagram, metaads or whatsapp account ID" }
-        - { name: catalogAccountId, in: query, required: false, schema: { type: string }, description: "A facebook, instagram or metaads account whose token is used instead of the account's own (needed for WhatsApp connections, whose token cannot manage catalogs). It works only when its Meta login carries catalog_management, and catalog_management is pending Meta App Review, so your connections do not hold it yet." }
+        - { name: catalogAccountId, in: query, required: false, schema: { type: string }, description: "A facebook, instagram or metaads account whose token is used instead of the account's own (needed for WhatsApp connections, whose token cannot manage catalogs). It works only when its Meta login carries catalog_management, added once per login with Connect catalogs, in the Catalogs tab of the dashboard." }
         - { name: adAccountId, in: query, required: false, schema: { type: string }, description: "Meta ad account ID (act_...) whose owner business to list" }
         - { name: businessId, in: query, required: false, schema: { type: string }, description: "Meta business portfolio ID to list. When it is omitted and the Meta login can see several portfolios, the 400 carries `details.businesses` (id + name) so a client can offer the choice." }
       responses:
@@ -145436,7 +145436,7 @@ paths:
 
         ### Catalog account
 
-        `catalogAccountId` is a connected facebook, instagram or metaads account whose Meta login can manage the catalog (the catalog_management permission). catalog_management is pending Meta App Review, so your connections do not hold it yet. Find catalogs with `GET /v1/ads/catalogs`.
+        `catalogAccountId` is a connected facebook, instagram or metaads account whose Meta login can manage the catalog (the catalog_management permission, added once per login with Connect catalogs, in the Catalogs tab of the dashboard). Find catalogs with `GET /v1/ads/catalogs`.
       security:
         - bearerAuth: []
       requestBody:
