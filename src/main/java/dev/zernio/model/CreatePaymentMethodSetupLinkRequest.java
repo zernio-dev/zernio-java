@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   CreatePaymentMethodSetupLinkRequest.JSON_PROPERTY_SUCCESS_URL,
   CreatePaymentMethodSetupLinkRequest.JSON_PROPERTY_CANCEL_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T11:14:17.323061951Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T12:10:57.509483666Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreatePaymentMethodSetupLinkRequest {
   public static final String JSON_PROPERTY_MAKE_DEFAULT = "makeDefault";
   @javax.annotation.Nullable

@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   LinkedInAdsPlatformDataSpotlight.JSON_PROPERTY_SHOW_MEMBER_PROFILE_PHOTO,
   LinkedInAdsPlatformDataSpotlight.JSON_PROPERTY_BACKGROUND_IMAGE_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T11:14:17.323061951Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T12:10:57.509483666Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class LinkedInAdsPlatformDataSpotlight {
   public static final String JSON_PROPERTY_HEADLINE = "headline";
   @javax.annotation.Nonnull

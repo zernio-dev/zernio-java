@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   UpdateSalesforceSettingsRequest.JSON_PROPERTY_USE_OPPORTUNITIES_IN_RESULTS,
   UpdateSalesforceSettingsRequest.JSON_PROPERTY_REPORT_OPPORTUNITIES_TO_ADS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T11:14:17.323061951Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T12:10:57.509483666Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateSalesforceSettingsRequest {
   public static final String JSON_PROPERTY_SYNC_CONTACTS = "syncContacts";
   @javax.annotation.Nullable

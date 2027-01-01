@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   AdNegativeKeywordListKeyword.JSON_PROPERTY_TEXT,
   AdNegativeKeywordListKeyword.JSON_PROPERTY_MATCH_TYPE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T11:14:17.323061951Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T12:10:57.509483666Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdNegativeKeywordListKeyword {
   public static final String JSON_PROPERTY_CRITERION_ID = "criterionId";
   @javax.annotation.Nullable

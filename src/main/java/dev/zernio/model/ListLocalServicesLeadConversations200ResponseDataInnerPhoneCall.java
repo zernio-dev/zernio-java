@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   ListLocalServicesLeadConversations200ResponseDataInnerPhoneCall.JSON_PROPERTY_CALL_DURATION_MILLIS,
   ListLocalServicesLeadConversations200ResponseDataInnerPhoneCall.JSON_PROPERTY_CALL_RECORDING_URL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T11:14:17.323061951Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T12:10:57.509483666Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListLocalServicesLeadConversations200ResponseDataInnerPhoneCall {
   public static final String JSON_PROPERTY_CALL_DURATION_MILLIS = "callDurationMillis";
   private JsonNullable<Integer> callDurationMillis = JsonNullable.<Integer>undefined();

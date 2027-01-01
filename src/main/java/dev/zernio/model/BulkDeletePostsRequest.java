@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   BulkDeletePostsRequest.JSON_PROPERTY_POST_IDS,
   BulkDeletePostsRequest.JSON_PROPERTY_FILTERS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T11:14:17.323061951Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T12:10:57.509483666Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class BulkDeletePostsRequest {
   public static final String JSON_PROPERTY_POST_IDS = "postIds";
   private JsonNullable<List<String>> postIds = JsonNullable.<List<String>>undefined();

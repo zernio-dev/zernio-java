@@ -48,7 +48,7 @@ import dev.zernio.ApiClient;
   CreatorCampaignAdResultsSubmissionsInner.JSON_PROPERTY_LAUNCHES,
   CreatorCampaignAdResultsSubmissionsInner.JSON_PROPERTY_RESULTS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T11:14:17.323061951Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T12:10:57.509483666Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreatorCampaignAdResultsSubmissionsInner {
   public static final String JSON_PROPERTY_SUBMISSION_ID = "submissionId";
   @javax.annotation.Nonnull

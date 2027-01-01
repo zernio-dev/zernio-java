@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   ProfileCallLimitsResponseTeam.JSON_PROPERTY_DAILY_FORWARD_SPEND_USD,
   ProfileCallLimitsResponseTeam.JSON_PROPERTY_FORWARDED_MINUTES_PER_HOUR
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T11:14:17.323061951Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T12:10:57.509483666Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ProfileCallLimitsResponseTeam {
   public static final String JSON_PROPERTY_CONCURRENT_CALLS = "concurrentCalls";
   @javax.annotation.Nullable

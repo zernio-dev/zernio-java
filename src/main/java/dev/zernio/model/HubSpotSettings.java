@@ -57,7 +57,7 @@ import dev.zernio.ApiClient;
   HubSpotSettings.JSON_PROPERTY_USE_DEALS_AS_RESULTS,
   HubSpotSettings.JSON_PROPERTY_QUALIFIED_LEADS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T11:14:17.323061951Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T12:10:57.509483666Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class HubSpotSettings {
   public static final String JSON_PROPERTY_ID = "_id";
   @javax.annotation.Nonnull
