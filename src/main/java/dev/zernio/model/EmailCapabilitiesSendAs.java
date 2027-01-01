@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   EmailCapabilitiesSendAs.JSON_PROPERTY_LIST,
   EmailCapabilitiesSendAs.JSON_PROPERTY_SHARED_MAILBOXES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-31T20:58:28.655077967Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T07:49:17.885357510Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class EmailCapabilitiesSendAs {
   /**
    * &#x60;provider&#x60;: &#x60;GET /v1/email/send-as&#x60; lists every address the provider accepts. &#x60;partial&#x60;: shared mailboxes are not listed; declare them with &#x60;POST /v1/email/send-as&#x60;.
