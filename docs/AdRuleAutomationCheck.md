@@ -13,6 +13,7 @@ One check of an ad rule.
 |**checkedAt** | **OffsetDateTime** |  |  |
 |**outcome** | [**OutcomeEnum**](#OutcomeEnum) |  |  |
 |**evaluated** | **Integer** | Objects judged. |  |
+|**oldNumbersFrom** | **OffsetDateTime** | When the numbers were last read from the ad network. Present only when that was over 24 hours before the check: such numbers count as unknown, except for a pause on spend, impressions or clicks already past their limit. |  [optional] |
 |**subjects** | [**List&lt;AdRuleAutomationCheckSubjectsInner&gt;**](AdRuleAutomationCheckSubjectsInner.md) |  |  |
 |**actions** | [**List&lt;AdRuleAutomationCheckActionsInner&gt;**](AdRuleAutomationCheckActionsInner.md) |  |  |
 |**notification** | [**AdRuleAutomationCheckNotification**](AdRuleAutomationCheckNotification.md) |  |  |

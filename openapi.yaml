@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20270101.105440"
+  version: "1.20270101.172138"
   description: |
     Marketing infrastructure for products and agents: posting, DMs and comments inbox,
     ads, analytics, white-label creator campaigns, SMS/WhatsApp/calls and conversions,
@@ -28221,6 +28221,7 @@ components:
         checkedAt: { type: string, format: date-time }
         outcome: { type: string, enum: [triggered, cooldown, daily_limit, no_match, failed, paused] }
         evaluated: { type: integer, description: Objects judged. }
+        oldNumbersFrom: { type: string, format: date-time, description: 'When the numbers were last read from the ad network. Present only when that was over 24 hours before the check: such numbers count as unknown, except for a pause on spend, impressions or clicks already past their limit.' }
         subjects:
           type: array
           items:
@@ -28446,6 +28447,7 @@ components:
         timezoneAssumed: { type: boolean, description: True when the ad account timezone is unknown and UTC was used. }
         currency: { type: [string, 'null'] }
         hourlyThrough: { type: [string, 'null'], format: date-time, description: "Where the hourly windows (`last_complete_hour`, `last_3h`, `today_so_far`) ended: the end of the latest hour a sync has settled. Null when the rule has none or they could not be read." }
+        oldNumbersFrom: { type: string, format: date-time, description: 'When the numbers were last read from the ad network. Present only when that was over 24 hours ago: such numbers count as unknown, except for a pause on spend, impressions or clicks already past their limit.' }
         evaluated: { type: integer }
         matched: { type: integer }
         truncated: { type: boolean, description: 'True when more subjects were judged than `limit` lists.' }
