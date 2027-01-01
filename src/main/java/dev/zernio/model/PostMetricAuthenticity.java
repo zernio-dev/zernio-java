@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   PostMetricAuthenticity.JSON_PROPERTY_COMPUTED_AT,
   PostMetricAuthenticity.JSON_PROPERTY_SAMPLE_COUNT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T21:23:22.465397629Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T21:33:55.302976370Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class PostMetricAuthenticity {
   public static final String JSON_PROPERTY_SCORE = "score";
   @javax.annotation.Nonnull

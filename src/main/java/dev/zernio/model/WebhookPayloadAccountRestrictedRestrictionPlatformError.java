@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadAccountRestrictedRestrictionPlatformError.JSON_PROPERTY_SUBCODE,
   WebhookPayloadAccountRestrictedRestrictionPlatformError.JSON_PROPERTY_MESSAGE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T21:23:22.465397629Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T21:33:55.302976370Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadAccountRestrictedRestrictionPlatformError {
   public static final String JSON_PROPERTY_CODE = "code";
   @javax.annotation.Nullable

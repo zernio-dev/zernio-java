@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   GetAccountHealth200ResponseLineWebhook.JSON_PROPERTY_DESTINATION,
   GetAccountHealth200ResponseLineWebhook.JSON_PROPERTY_CHECKED_AT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T21:23:22.465397629Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T21:33:55.302976370Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAccountHealth200ResponseLineWebhook {
   public static final String JSON_PROPERTY_ACTIVE = "active";
   private JsonNullable<Boolean> active = JsonNullable.<Boolean>undefined();

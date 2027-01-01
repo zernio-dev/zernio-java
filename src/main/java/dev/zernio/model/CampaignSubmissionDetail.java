@@ -94,7 +94,7 @@ import dev.zernio.ApiClient;
   CampaignSubmissionDetail.JSON_PROPERTY_POST,
   CampaignSubmissionDetail.JSON_PROPERTY_SAMPLES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T21:23:22.465397629Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T21:33:55.302976370Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CampaignSubmissionDetail {
   /**
    * Pinterest counting unit. Unknown counts zero until Pinterest confirms the type.

@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   WebhookPayloadBlogArticlePublishedAccount.JSON_PROPERTY_PLATFORM,
   WebhookPayloadBlogArticlePublishedAccount.JSON_PROPERTY_USERNAME
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T21:23:22.465397629Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T21:33:55.302976370Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class WebhookPayloadBlogArticlePublishedAccount {
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nonnull

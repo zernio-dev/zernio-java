@@ -43,7 +43,7 @@ import dev.zernio.ApiClient;
   GetAccountHealth200ResponsePlatformConnectionMessagingBlockersInner.JSON_PROPERTY_DESCRIPTION,
   GetAccountHealth200ResponsePlatformConnectionMessagingBlockersInner.JSON_PROPERTY_POSSIBLE_SOLUTION
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T21:23:22.465397629Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-01T21:33:55.302976370Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAccountHealth200ResponsePlatformConnectionMessagingBlockersInner {
   public static final String JSON_PROPERTY_ENTITY_TYPE = "entityType";
   private JsonNullable<String> entityType = JsonNullable.<String>undefined();
