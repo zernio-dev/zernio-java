@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20270101.211028"
+  version: "1.20270102.11027"
   description: |
     Marketing infrastructure for products and agents: posting, DMs and comments inbox,
     ads, analytics, white-label creator campaigns, SMS/WhatsApp/calls and conversions,
@@ -122596,7 +122596,7 @@ paths:
                           type: array
                           description: 'With `documents_needed`: the documents still missing.'
                           items: { type: string, enum: [representative_id, registration_document] }
-                        deadline: { type: [string, "null"], format: date-time, description: 'With `documents_needed` or `verify_with_google`: Google''s deadline.' }
+                        deadline: { type: [string, "null"], format: date-time, description: 'Google''s deadline while the verification is not finished. Null when there is none.' }
                   prefill:
                     type: object
                     properties:

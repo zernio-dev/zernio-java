@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20270101.211028
+  version: 1.20270102.11027
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -263590,8 +263590,8 @@ components:
             type: string
           type: array
         deadline:
-          description: "With `documents_needed` or `verify_with_google`: Google's\
-            \ deadline."
+          description: Google's deadline while the verification is not finished. Null
+            when there is none.
           format: date-time
           nullable: true
           type: string
