@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   GetGoogleBusinessLocationDetails200ResponseRelationshipData.JSON_PROPERTY_CHILDREN_LOCATIONS,
   GetGoogleBusinessLocationDetails200ResponseRelationshipData.JSON_PROPERTY_PARENT_CHAIN
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T03:14:01.923958328Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T07:31:43.800988869Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetGoogleBusinessLocationDetails200ResponseRelationshipData {
   public static final String JSON_PROPERTY_PARENT_LOCATION = "parentLocation";
   @javax.annotation.Nullable

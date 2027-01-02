@@ -35,7 +35,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   GetAdCampaignDetails200Response.JSON_PROPERTY_CAMPAIGN
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T03:14:01.923958328Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T07:31:43.800988869Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetAdCampaignDetails200Response {
   public static final String JSON_PROPERTY_CAMPAIGN = "campaign";
   @javax.annotation.Nullable

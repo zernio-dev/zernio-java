@@ -52,7 +52,7 @@ import dev.zernio.ApiClient;
   CreateMetaAdAccountRequest.JSON_PROPERTY_FUNDING_ID,
   CreateMetaAdAccountRequest.JSON_PROPERTY_AD_ACCOUNT_CREATED_FROM_BM_FLAG
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T03:14:01.923958328Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T07:31:43.800988869Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateMetaAdAccountRequest {
   /**
    * Optional. Omit it or send meta for a Meta ad account.

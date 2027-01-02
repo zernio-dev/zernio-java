@@ -47,7 +47,7 @@ import dev.zernio.ApiClient;
   CreateCommerceProductVariantsRequestVariantsInner.JSON_PROPERTY_COMPARE_AT_PRICE,
   CreateCommerceProductVariantsRequestVariantsInner.JSON_PROPERTY_OPTIONS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T03:14:01.923958328Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T07:31:43.800988869Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreateCommerceProductVariantsRequestVariantsInner {
   public static final String JSON_PROPERTY_SKU = "sku";
   @javax.annotation.Nullable

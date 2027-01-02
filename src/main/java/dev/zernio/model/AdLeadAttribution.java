@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   AdLeadAttribution.JSON_PROPERTY_SOURCE_URL,
   AdLeadAttribution.JSON_PROPERTY_SITE_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T03:14:01.923958328Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T07:31:43.800988869Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AdLeadAttribution {
   public static final String JSON_PROPERTY_CLICK_IDS = "clickIds";
   @javax.annotation.Nullable

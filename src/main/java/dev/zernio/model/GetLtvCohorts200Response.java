@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   GetLtvCohorts200Response.JSON_PROPERTY_TO_MONTH,
   GetLtvCohorts200Response.JSON_PROPERTY_COHORTS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T03:14:01.923958328Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T07:31:43.800988869Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetLtvCohorts200Response {
   public static final String JSON_PROPERTY_FROM_MONTH = "fromMonth";
   @javax.annotation.Nonnull

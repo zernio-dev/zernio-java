@@ -37,7 +37,7 @@ import dev.zernio.ApiClient;
   CampaignReportViews.JSON_PROPERTY_TOTAL,
   CampaignReportViews.JSON_PROPERTY_PAID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T03:14:01.923958328Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T07:31:43.800988869Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CampaignReportViews {
   public static final String JSON_PROPERTY_ELIGIBLE = "eligible";
   @javax.annotation.Nonnull

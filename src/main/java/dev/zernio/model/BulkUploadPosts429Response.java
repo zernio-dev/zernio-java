@@ -55,7 +55,7 @@ import com.fasterxml.jackson.databind.ser.std.StdSerializer;
 import dev.zernio.ApiClient;
 import dev.zernio.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T03:14:01.923958328Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T07:31:43.800988869Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 @JsonDeserialize(using = BulkUploadPosts429Response.BulkUploadPosts429ResponseDeserializer.class)
 @JsonSerialize(using = BulkUploadPosts429Response.BulkUploadPosts429ResponseSerializer.class)
 public class BulkUploadPosts429Response extends AbstractOpenApiSchema {

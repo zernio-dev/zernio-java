@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   AmazonSponsoredProductsAdDataAllOfNegativeProductTargets.JSON_PROPERTY_TYPE,
   AmazonSponsoredProductsAdDataAllOfNegativeProductTargets.JSON_PROPERTY_VALUE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T03:14:01.923958328Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T07:31:43.800988869Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AmazonSponsoredProductsAdDataAllOfNegativeProductTargets {
   /**
    * Gets or Sets type
