@@ -37,7 +37,7 @@ info:
     send is reused as that id.
   termsOfService: https://zernio.com/tos
   title: Zernio API
-  version: 1.20270102.11027
+  version: 1.20270102.25417
   x-logo:
     url: https://zernio.com/icon.png?v=3
   x-long-description: |
@@ -83612,7 +83612,8 @@ paths:
     post:
       description: |
         Hides an alert from `GET /v1/ads/alerts` for 30 days for the calling user. If the problem is still there after
-        that, the alert comes back.
+        that, the alert comes back. It also comes back earlier when a warning to check billing or the ad account turns
+        into a confirmed problem.
       operationId: dismissAdsAlert
       parameters:
       - description: The `id` of an alert from GET /v1/ads/alerts.
@@ -165059,6 +165060,14 @@ components:
           - sync_failing
           type: string
         severity:
+          description: |
+            A `payment` alert is an `error` only with a real debt on Meta: a balance read in the last 36 hours, above zero and below the total spent.
+
+            It is a `warning` to check billing when Meta marks the ad account as unpaid and Zernio has no recent balance.
+
+            A recent balance that shows no failed payment raises no alert. The exception is an ad account whose live ads stopped spending this week while it has a balance: that is a `warning` too.
+
+            An alert from a Meta ad account status last read more than 48 hours ago is a `warning` that gives the date.
           enum:
           - error
           - warning

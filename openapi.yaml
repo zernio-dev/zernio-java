@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Zernio API
-  version: "1.20270102.11027"
+  version: "1.20270102.25417"
   description: |
     Marketing infrastructure for products and agents: posting, DMs and comments inbox,
     ads, analytics, white-label creator campaigns, SMS/WhatsApp/calls and conversions,
@@ -23736,7 +23736,17 @@ components:
       properties:
         id: { type: string, description: "Stable for the same problem on the same entity. Pass it to POST /v1/ads/alerts/{alertId}/dismiss." }
         kind: { type: string, enum: [ad_rejected, delivery_issue, payment, budget_limited, spend_no_results, connection_lost, sync_failing] }
-        severity: { type: string, enum: [error, warning, info] }
+        severity:
+          type: string
+          enum: [error, warning, info]
+          description: |
+            A `payment` alert is an `error` only with a real debt on Meta: a balance read in the last 36 hours, above zero and below the total spent.
+
+            It is a `warning` to check billing when Meta marks the ad account as unpaid and Zernio has no recent balance.
+
+            A recent balance that shows no failed payment raises no alert. The exception is an ad account whose live ads stopped spending this week while it has a balance: that is a `warning` too.
+
+            An alert from a Meta ad account status last read more than 48 hours ago is a `warning` that gives the date.
         title: { type: string }
         message: { type: string, description: "What happened, in plain words. For a rejection or delivery issue, the platform's own reason when it gave one." }
         platform: { type: string }
@@ -115506,7 +115516,8 @@ paths:
       summary: Dismiss an ads alert
       description: |
         Hides an alert from `GET /v1/ads/alerts` for 30 days for the calling user. If the problem is still there after
-        that, the alert comes back.
+        that, the alert comes back. It also comes back earlier when a warning to check billing or the ad account turns
+        into a confirmed problem.
       security:
         - bearerAuth: []
       parameters:
