@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   UpdateCampaignAssetsRequest.JSON_PROPERTY_CUSTOMER_ID,
   UpdateCampaignAssetsRequest.JSON_PROPERTY_UPDATES
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T07:31:43.800988869Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T08:44:19.395894464Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class UpdateCampaignAssetsRequest {
   public static final String JSON_PROPERTY_STAGE = "stage";
   @javax.annotation.Nullable

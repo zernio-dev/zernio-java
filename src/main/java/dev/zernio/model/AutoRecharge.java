@@ -47,7 +47,7 @@ import dev.zernio.ApiClient;
   AutoRecharge.JSON_PROPERTY_AWAITS_FIRST_PAYMENT,
   AutoRecharge.JSON_PROPERTY_UNTOUCHED_DEFAULT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T07:31:43.800988869Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T08:44:19.395894464Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AutoRecharge {
   public static final String JSON_PROPERTY_ENABLED = "enabled";
   @javax.annotation.Nonnull

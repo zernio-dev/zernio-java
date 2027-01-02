@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   GetGoogleBusinessLocationDetails200ResponseRelationshipDataParentLocation.JSON_PROPERTY_PLACE_ID,
   GetGoogleBusinessLocationDetails200ResponseRelationshipDataParentLocation.JSON_PROPERTY_RELATION_TYPE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T07:31:43.800988869Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T08:44:19.395894464Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetGoogleBusinessLocationDetails200ResponseRelationshipDataParentLocation {
   public static final String JSON_PROPERTY_PLACE_ID = "placeId";
   @javax.annotation.Nullable

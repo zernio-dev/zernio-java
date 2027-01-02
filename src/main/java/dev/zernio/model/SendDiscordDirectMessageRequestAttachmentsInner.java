@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   SendDiscordDirectMessageRequestAttachmentsInner.JSON_PROPERTY_MIME_TYPE,
   SendDiscordDirectMessageRequestAttachmentsInner.JSON_PROPERTY_SIZE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T07:31:43.800988869Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T08:44:19.395894464Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class SendDiscordDirectMessageRequestAttachmentsInner {
   /**
    * Gets or Sets type

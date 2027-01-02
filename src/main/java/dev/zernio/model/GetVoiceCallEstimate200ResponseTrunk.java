@@ -49,7 +49,7 @@ import dev.zernio.ApiClient;
   GetVoiceCallEstimate200ResponseTrunk.JSON_PROPERTY_WOULD_BLOCK,
   GetVoiceCallEstimate200ResponseTrunk.JSON_PROPERTY_BLOCK_REASONS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T07:31:43.800988869Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T08:44:19.395894464Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetVoiceCallEstimate200ResponseTrunk {
   public static final String JSON_PROPERTY_ID = "id";
   private JsonNullable<String> id = JsonNullable.<String>undefined();

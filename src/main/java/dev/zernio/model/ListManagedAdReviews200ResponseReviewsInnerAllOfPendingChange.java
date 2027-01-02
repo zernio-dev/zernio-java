@@ -42,7 +42,7 @@ import dev.zernio.ApiClient;
   ListManagedAdReviews200ResponseReviewsInnerAllOfPendingChange.JSON_PROPERTY_REASON,
   ListManagedAdReviews200ResponseReviewsInnerAllOfPendingChange.JSON_PROPERTY_SUBMITTED_AT
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T07:31:43.800988869Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T08:44:19.395894464Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ListManagedAdReviews200ResponseReviewsInnerAllOfPendingChange {
   /**
    * Gets or Sets status

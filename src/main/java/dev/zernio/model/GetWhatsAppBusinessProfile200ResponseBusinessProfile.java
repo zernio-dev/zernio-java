@@ -44,7 +44,7 @@ import dev.zernio.ApiClient;
   GetWhatsAppBusinessProfile200ResponseBusinessProfile.JSON_PROPERTY_WEBSITES,
   GetWhatsAppBusinessProfile200ResponseBusinessProfile.JSON_PROPERTY_VERTICAL
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T07:31:43.800988869Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T08:44:19.395894464Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetWhatsAppBusinessProfile200ResponseBusinessProfile {
   public static final String JSON_PROPERTY_ABOUT = "about";
   @javax.annotation.Nullable
