@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   RcsLaunchRequestConsentOptInMethodsInner.JSON_PROPERTY_TYPE,
   RcsLaunchRequestConsentOptInMethodsInner.JSON_PROPERTY_DESCRIPTION
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T01:28:36.146708348Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T03:00:09.467910928Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class RcsLaunchRequestConsentOptInMethodsInner {
   /**
    * Gets or Sets type

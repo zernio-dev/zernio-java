@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   OAuthAppSlackEvents.JSON_PROPERTY_REQUEST_URL,
   OAuthAppSlackEvents.JSON_PROPERTY_BOT_EVENTS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T01:28:36.146708348Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T03:00:09.467910928Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class OAuthAppSlackEvents {
   public static final String JSON_PROPERTY_REQUEST_URL = "requestUrl";
   @javax.annotation.Nonnull
