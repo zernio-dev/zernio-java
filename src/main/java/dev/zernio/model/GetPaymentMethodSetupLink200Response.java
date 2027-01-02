@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   GetPaymentMethodSetupLink200Response.JSON_PROPERTY_PAYMENT_METHOD_ID,
   GetPaymentMethodSetupLink200Response.JSON_PROPERTY_VERIFICATION
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T08:44:19.395894464Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T08:56:59.518971673Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetPaymentMethodSetupLink200Response {
   public static final String JSON_PROPERTY_SESSION_ID = "sessionId";
   @javax.annotation.Nonnull

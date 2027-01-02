@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
   CreatorCampaignEconomicsPool.JSON_PROPERTY_MIN_VIEWS_TO_QUALIFY,
   CreatorCampaignEconomicsPool.JSON_PROPERTY_ORGANIC_VIEWS_ONLY
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T08:44:19.395894464Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T08:56:59.518971673Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CreatorCampaignEconomicsPool {
   public static final String JSON_PROPERTY_COUNT_PIN_IMPRESSIONS = "countPinImpressions";
   @javax.annotation.Nullable

@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   GetContentFormatBreakdown200ResponseOverall.JSON_PROPERTY_AVG_ENGAGEMENT_RATE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T08:44:19.395894464Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T08:56:59.518971673Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetContentFormatBreakdown200ResponseOverall {
   public static final String JSON_PROPERTY_AVG_ENGAGEMENT_RATE = "avgEngagementRate";
   @javax.annotation.Nonnull

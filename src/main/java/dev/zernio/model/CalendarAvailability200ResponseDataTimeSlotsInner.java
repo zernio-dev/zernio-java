@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   CalendarAvailability200ResponseDataTimeSlotsInner.JSON_PROPERTY_TO,
   CalendarAvailability200ResponseDataTimeSlotsInner.JSON_PROPERTY_ACCOUNT_IDS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T08:44:19.395894464Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T08:56:59.518971673Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class CalendarAvailability200ResponseDataTimeSlotsInner {
   public static final String JSON_PROPERTY_FROM = "from";
   @javax.annotation.Nullable

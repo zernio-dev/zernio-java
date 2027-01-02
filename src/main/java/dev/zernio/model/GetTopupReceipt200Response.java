@@ -47,7 +47,7 @@ import dev.zernio.ApiClient;
   GetTopupReceipt200Response.JSON_PROPERTY_TAX_CENTS,
   GetTopupReceipt200Response.JSON_PROPERTY_CHARGED_CENTS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T08:44:19.395894464Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T08:56:59.518971673Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetTopupReceipt200Response {
   public static final String JSON_PROPERTY_URL = "url";
   @javax.annotation.Nonnull
