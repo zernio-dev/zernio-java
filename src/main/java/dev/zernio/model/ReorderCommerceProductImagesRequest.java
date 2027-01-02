@@ -38,7 +38,7 @@ import dev.zernio.ApiClient;
   ReorderCommerceProductImagesRequest.JSON_PROPERTY_ACCOUNT_ID,
   ReorderCommerceProductImagesRequest.JSON_PROPERTY_IMAGE_IDS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T09:36:54.488112845Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T12:03:45.236719907Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class ReorderCommerceProductImagesRequest {
   public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
   @javax.annotation.Nonnull

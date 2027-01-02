@@ -41,7 +41,7 @@ import dev.zernio.ApiClient;
   GetCampaignManagerStandardReport200Response.JSON_PROPERTY_DATA,
   GetCampaignManagerStandardReport200Response.JSON_PROPERTY_META
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T09:36:54.488112845Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T12:03:45.236719907Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetCampaignManagerStandardReport200Response {
   /**
    * Gets or Sets status

@@ -40,7 +40,7 @@ import dev.zernio.ApiClient;
   AutomationGraphLimits.JSON_PROPERTY_MAX_CHANGES_PER_OBJECT,
   AutomationGraphLimits.JSON_PROPERTY_STOP_ON
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T09:36:54.488112845Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T12:03:45.236719907Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class AutomationGraphLimits {
   public static final String JSON_PROPERTY_COOLDOWN = "cooldown";
   @javax.annotation.Nullable

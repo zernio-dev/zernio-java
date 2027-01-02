@@ -36,7 +36,7 @@ import dev.zernio.ApiClient;
   RequestWhatsAppVerificationCodeRequest.JSON_PROPERTY_METHOD,
   RequestWhatsAppVerificationCodeRequest.JSON_PROPERTY_LANGUAGE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T09:36:54.488112845Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T12:03:45.236719907Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class RequestWhatsAppVerificationCodeRequest {
   /**
    * Gets or Sets method

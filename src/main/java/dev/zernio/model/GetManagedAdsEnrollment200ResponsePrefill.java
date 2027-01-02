@@ -39,7 +39,7 @@ import dev.zernio.ApiClient;
 @JsonPropertyOrder({
   GetManagedAdsEnrollment200ResponsePrefill.JSON_PROPERTY_REGISTERED_ADDRESS
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T09:36:54.488112845Z[Etc/UTC]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2027-01-02T12:03:45.236719907Z[Etc/UTC]", comments = "Generator version: 7.19.0")
 public class GetManagedAdsEnrollment200ResponsePrefill {
   public static final String JSON_PROPERTY_REGISTERED_ADDRESS = "registeredAddress";
   private JsonNullable<String> registeredAddress = JsonNullable.<String>undefined();
